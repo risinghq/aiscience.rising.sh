@@ -1,0 +1,38 @@
+title: Mathematicians respond to AI mathematics
+fields: [math]
+summary: Open letters, a sponsorship withdrawal and a boycott call after the September 2026 claims.
+entries:
+  - date: 2026-09-10
+    title: A Caltech letter on "slop mathematics"; OpenAI withdraws a $1M sponsorship
+    kind: policy
+    status: confirmed
+    summary: A letter signed by 771 people at Caltech called some AI mathematics output "slop mathematics". OpenAI withdrew its $1M sponsorship of a Caltech AI maths contest on 10 September. Anthropic's $1M sponsorship stayed. The Mathathon was set for 30 October to 1 November.
+    who: [Caltech signatories, OpenAI, Anthropic]
+    sources:
+      - {url: "https://thenextweb.com/news/openai-withdraws-caltech-mathathon-slop-mathematics-fields-medallists", outlet: The Next Web, date: 2026-09-10, role: press, checked: read}
+  - date: 2026-09-11
+    title: 'Declaration "A Severe Misalignment of AI in Mathematics"'
+    kind: critique
+    status: confirmed
+    summary: 25 Fields medallists, including Tao, Scholze, Viazovska, Deligne, Villani, Bhargava and Hairer, signed a declaration at mathandai.org. It calls problem solving "a tool and proxy" for understanding and raises questions of attribution and plagiarism. Other sources give different signatory counts.
+    who: [Fields medallists, Terence Tao]
+    sources:
+      - {url: "https://mathandai.org/", outlet: mathandai.org, date: 2026-09-11, role: primary, checked: read}
+      - {url: "https://techcrunch.com/2026/09/11/openais-feud-with-mathematicians-is-only-escalating/", outlet: TechCrunch, date: 2026-09-11, role: press, checked: read}
+  - date: 2026-10-07
+    title: Association for Human Mathematics statement on OpenAI
+    kind: critique
+    status: disputed
+    summary: The Association for Human Mathematics (AHM) said OpenAI violated community norms, and Tao reposted the statement on his blog. The Decoder describes a boycott call. Its 28 November article says Tao and others called for it. Other sources say Tao only reposted the statement. The AHM statement itself was not read.
+    who: [Association for Human Mathematics, Terence Tao, OpenAI]
+    sources:
+      - {url: "https://the-decoder.com/ai-keeps-cracking-unsolved-math-problems-and-mathematicians-have-mixed-feelings/", outlet: The Decoder, date: 2026-10-08, role: press, checked: read}
+      - {url: "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/", outlet: The Decoder, date: 2026-11-28, role: press, checked: read}
+  - date: 2026-11-09
+    title: Tao calls big-tech AI proofs "toxic waste"
+    kind: critique
+    status: confirmed
+    summary: The Decoder reports Terence Tao on the Hard Fork podcast, recorded on 9 November. He used the term "Big Math", called AI proofs from big technology firms "toxic waste", and said AI-generated papers flood journals. The Decoder published on 28 November.
+    who: [Terence Tao, Hard Fork hosts]
+    sources:
+      - {url: "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/", outlet: The Decoder, date: 2026-11-28, role: press, checked: read}

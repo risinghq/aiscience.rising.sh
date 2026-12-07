@@ -1,0 +1,13 @@
+title: Benchmark quality
+fields: [cross-field]
+summary: Audits of the answer keys of benchmarks used to measure AI on science questions.
+entries:
+  - date: 2026-08-11
+    title: Epoch rates Humanity's Last Exam "Flawed"
+    kind: critique
+    status: confirmed
+    summary: Epoch audited a random sample of 48 questions and found 22 (46%) with accuracy-altering errors, 12 of them impossible as written. Epoch used an LLM to flag candidates, then reviewed them by hand. Epoch's documentation lists other verdicts, such as GPQA Diamond Verified (16 November 2026) and ARC-AGI-3 Flawed (30 October 2026).
+    who: [Epoch AI, Center for AI Safety, Scale AI]
+    sources:
+      - {url: "https://epoch.ai/benchmarks/hle/review", outlet: Epoch AI, date: 2026-08-11, role: primary, checked: read}
+      - {url: "https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks", outlet: Epoch AI, role: primary, checked: read}

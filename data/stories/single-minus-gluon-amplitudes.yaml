@@ -1,0 +1,30 @@
+title: Single-minus gluon amplitudes and GPT-5.2 Pro
+fields: [physics]
+summary: A conjecture and proof produced with an OpenAI model, checked by the physicists who posted it.
+entries:
+  - date: 2026-02-12
+    title: Preprint shows single-minus gluon tree amplitudes can be nonzero
+    kind: result
+    status: confirmed
+    summary: Guevara, Lupsasca, Skinner, Strominger and Weil posted the preprint. It shows nonvanishing amplitudes in "half-collinear" configurations in Klein space or for complexified momenta. It was revised on 9 March 2026.
+    who: [Guevara, Lupsasca, Skinner, Strominger, Weil]
+    sources:
+      - {url: "https://arxiv.org/abs/2602.12176", outlet: arXiv, date: 2026-02-12, role: primary, checked: partial}
+  - date: 2026-02-13
+    title: OpenAI describes the role of GPT-5.2 Pro
+    kind: claim
+    status: confirmed
+    summary: OpenAI said GPT-5.2 Pro conjectured the general-n formula (Eq. 39), where humans had computed up to n = 6 by hand. An internal scaffolded model ran about 12 hours and produced a proof. The authors checked it against the Berends–Giele recursion and the soft theorem.
+    who: [OpenAI, the paper's authors]
+    sources:
+      - {url: "https://openai.com/index/new-result-theoretical-physics/", outlet: OpenAI, date: 2026-02-13, role: primary, checked: read}
+  - date: 2026-03-04
+    title: The result is extended to gravitons
+    kind: result
+    status: claimed
+    summary: A follow-up preprint and an OpenAI post extend the single-minus result to gravitons, again using GPT-5.2 Pro.
+    who: [OpenAI, the paper's authors]
+    sources:
+      - {url: "https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/", outlet: OpenAI, date: 2026-03-04, role: primary, checked: read}
+      - {url: "https://arxiv.org/abs/2603.04330", outlet: arXiv, date: 2026-03-04, role: primary, checked: partial}
+      - {url: "https://gigazine.net/gsc_news/en/20260305-gpt-ai-new-result-quantum-gravity/", outlet: GIGAZINE, date: 2026-03-05, role: press, checked: partial}

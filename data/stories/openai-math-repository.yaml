@@ -1,0 +1,37 @@
+title: OpenAI's open math repository
+fields: [math]
+summary: A public repository of AI-generated manuscripts, with withdrawals, corrections and claims of very different significance.
+entries:
+  - date: 2026-10-07
+    title: OpenAI releases 372 results on github.com/openai/math
+    kind: release
+    status: ongoing
+    summary: The release holds 372 results, each averaging about three hours of ChatGPT Pro compute. OpenAI consulted the IAS Advisory Group on Mathematics and AI, which includes Tim Gowers, and did not publish prompts. The repository now lists 736 manuscripts in 376 families, with about 42% of top-line results formalized, under Apache-2.0. The README calls them "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit". Critics say Lean cannot judge relevance.
+    who: [OpenAI, IAS Advisory Group on Mathematics and AI]
+    sources:
+      - {url: "https://the-decoder.com/openai-dumps-372-ai-generated-math-proofs-on-github-telling-the-academic-world-to-keep-up/", outlet: The Decoder, date: 2026-10-07, role: press, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/README.md", outlet: GitHub, role: primary, checked: read}
+  - date: 2026-10-07
+    title: OpenAI withdraws three manuscripts after a sign error and revises fourteen
+    kind: correction
+    status: retracted
+    summary: history.md says OpenAI withdrew three manuscripts. One is "Algebraicity of Weil classes on split abelian eightfolds". Two dependent manuscripts were withdrawn, including the rational Hodge conjecture for K3 products. The cause was a sign error. Fourteen other manuscripts were revised.
+    who: [OpenAI]
+    sources:
+      - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
+  - date: 2026-10-26
+    title: "\"The Exponential Time Hypothesis is False\" is posted"
+    kind: claim
+    status: claimed
+    summary: OpenAI posted a manuscript claiming the Exponential Time Hypothesis is false. It named Russell Impagliazzo, Ramamohan Paturi and Ryan Williams to lead an independent examination.
+    who: [OpenAI, Russell Impagliazzo, Ramamohan Paturi, Ryan Williams]
+    sources:
+      - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
+  - date: 2026-11-23
+    title: "\"VP and VNP are different\" and later complexity and geometry claims"
+    kind: claim
+    status: claimed
+    summary: history.md lists the VP versus VNP manuscript on 23 November. On 24 November it lists a matrix-multiplication exponent of 9/4, a sunflower bound, strongly polynomial linear programming and a disproof of the polynomial Hirsch conjecture for bounded simple rational polytopes. On 4 December it lists exotic four-spheres and the smooth Poincaré conjecture (family 381) with a Lean proof. No independent verification was found.
+    who: [OpenAI]
+    sources:
+      - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}

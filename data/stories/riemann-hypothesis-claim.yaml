@@ -1,0 +1,54 @@
+title: The Riemann Hypothesis claim
+fields: [math]
+summary: A Lean-only proof posted by an Anthropic researcher, its formal verification, a rival human claim, and the effort to extract a readable proof.
+entries:
+  - date: 2026-11-20
+    title: Alpöge posts a four-page note and a Lean library claiming the Riemann Hypothesis
+    kind: claim
+    status: claimed
+    summary: Levent Alpöge of Anthropic posted a four-page note on his website claiming a proof of the Riemann Hypothesis made with Claude. The method reportedly also covers the generalized hypothesis (GRH). He released a Lean library of about 17 million lines that depends only on Mathlib. There is no human-readable paper. Anthropic did not respond to the AP. The Clay Institute site still listed the problem as unsolved hours later.
+    who: [Levent Alpöge, Anthropic, Clay Mathematics Institute]
+    sources:
+      - {url: "https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai", outlet: NPR, date: 2026-11-21, role: press, checked: read}
+      - {url: "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/", outlet: TechCrunch, date: 2026-11-20, role: press, checked: read}
+  - date: 2026-11-20
+    title: A rival all-human GRH manuscript from Alessandro Masullo
+    kind: claim
+    status: unclear
+    summary: AMS president Ravi Vakil posted a manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI" and that it went out earlier than planned.
+    who: [Ravi Vakil, Alessandro Masullo]
+    sources:
+      - {url: "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/", outlet: TechCrunch, date: 2026-11-20, role: press, checked: read}
+  - date: 2026-11-21
+    title: Lean FRO and Mathlib Initiative state that the formal proof checks
+    kind: result
+    status: confirmed
+    summary: The joint statement says "full confidence" that the formal proof is correct. It lists four checks. Mathlib's statement of the hypothesis was vetted. The library compiles, and dozens of people reproduced the build. Comparator and con-leche show the theorem equals Mathlib's statement. The Lean kernel and independent checkers accepted the export. This confirms the formal statement and the compile. The mathematical content has not been reviewed by humans.
+    who: [Lean FRO, Mathlib Initiative, Andrew Sutherland]
+    sources:
+      - {url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/", outlet: Lean community blog, date: 2026-11-21, role: primary, checked: read}
+  - date: 2026-11-21
+    title: Reactions from Clay, Kontorovich, Glazer and Bloom
+    kind: critique
+    status: ongoing
+    summary: Clay president Martin Bridson called the announcement "of historic significance" and said real understanding would be "long and difficult". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formal statement is the generalized hypothesis.
+    who: [Martin Bridson, Alex Kontorovich, Elliot Glazer, Thomas Bloom]
+    sources:
+      - {url: "https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai", outlet: NPR, date: 2026-11-21, role: press, checked: read}
+      - {url: "https://officechai.com/ai/how-mathematicians-have-reacted-to-claimed-riemann-hypothesis-proof-by-anthropics-levent-alpoge/", outlet: OfficeChai, date: 2026-11, role: press, checked: partial}
+  - date: 2026-11-24
+    title: A Polymath project is proposed to extract a human-readable proof
+    kind: tool
+    status: ongoing
+    summary: Terence Tao's blog hosts a guest post, "G.R.H. Polymath", by Sahay, Sawin and Silberman. It proposes a Polymath project, coordinated on Zulip, to extract a human-readable proof from the Lean certificate.
+    who: [Sahay, Sawin, Silberman, Terence Tao]
+    sources:
+      - {url: "https://terrytao.wordpress.com/", outlet: Terence Tao's blog, date: 2026-11-24, role: primary, checked: partial}
+  - date: 2026-11-26
+    title: The Decoder reports a former OpenAI researcher's view of the proof
+    kind: critique
+    status: ongoing
+    summary: The Decoder article is titled "Former OpenAI researcher says the Riemann proof matters less than the fact that an AI system can produce it". Only its framing is recorded here.
+    who: [The Decoder]
+    sources:
+      - {url: "https://the-decoder.com/former-openai-researcher-says-the-riemann-proof-matters-less-than-the-fact-that-an-ai-system-can-produce-it/", outlet: The Decoder, date: 2026-11-26, role: press, checked: partial}

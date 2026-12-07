@@ -1,0 +1,21 @@
+title: Weather forecasting and the Rubin alert stream
+fields: [earth, astronomy]
+summary: Specialised models in operational forecasting, and the first alert release from a new survey telescope.
+entries:
+  - date: 2026-02-24
+    title: Rubin Observatory releases its first alerts
+    kind: release
+    status: confirmed
+    summary: SLAC reported that Rubin released about 800,000 alerts on 24 February 2026. A claim that machine learning classifies the alerts came from a search summary and not from the page text.
+    who: [NSF–DOE Vera C. Rubin Observatory, SLAC]
+    sources:
+      - {url: "https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring", outlet: SLAC, date: 2026-02-25, role: primary, checked: read}
+  - date: 2026-08-06
+    title: Nature paper on operational AI cyclone forecasting
+    kind: result
+    status: confirmed
+    summary: Google DeepMind's WeatherNext Cyclones shows an average lead-time advantage of one day or more over leading operational models, evaluated on 2023–2025 cyclones. Google's blog says WeatherNext 2 is open-sourced.
+    who: [Google DeepMind, Google Research]
+    sources:
+      - {url: "https://www.nature.com/articles/s41586-026-10953-2", outlet: Nature, date: 2026-08-06, role: primary, checked: read}
+      - {url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2-cyclones/", outlet: Google blog, date: 2026-08-06, role: primary, checked: read}

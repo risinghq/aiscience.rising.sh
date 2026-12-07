@@ -1,0 +1,38 @@
+title: Erdős problems as an AI proving ground
+fields: [math]
+summary: Thomas Bloom's list of Erdős problems and the AI results on it, from the unit-distance counterexample to the maintainers' own record of correct and incorrect results.
+entries:
+  - date: 2026-05-20
+    title: OpenAI says a model disproved Erdős's planar unit-distance conjecture
+    kind: result
+    status: confirmed
+    summary: OpenAI said an unreleased internal model found a counterexample to the 1946 unit-distance conjecture (n^(1+δ) unit distances). External mathematicians checked it and a companion paper was released. Tim Gowers said he would have recommended it for the Annals. Quanta reports that humans improved the result within weeks. The date comes from Quanta. The OpenAI page showed none.
+    who: [OpenAI, Tim Gowers, Noga Alon, Arul Shankar]
+    sources:
+      - {url: "https://openai.com/index/model-disproves-discrete-geometry-conjecture/", outlet: OpenAI, role: primary, checked: read}
+      - {url: "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/", outlet: Quanta Magazine, date: 2026-08-03, role: press, checked: read}
+  - date: 2026-06-30
+    title: The community wiki of AI contributions to Erdős problems is frozen
+    kind: tool
+    status: confirmed
+    summary: The wiki in Terence Tao's teorth/erdosproblems project sorts AI contributions into standalone work, work alongside the literature, work building on the literature and human collaboration. It marks each item full, partial, incorrect or unverified, and lists several incorrect proofs. It says it is no longer updated, holds data to 2026-06-30, is not a benchmark, and has selection bias.
+    who: [teorth/erdosproblems contributors]
+    sources:
+      - {url: "https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems", outlet: GitHub wiki, date: 2026-06-30, role: primary, checked: read}
+  - date: 2026-08-01
+    title: OpenAI announces ten advances from a model named Astra, including three more Erdős problems
+    kind: claim
+    status: claimed
+    summary: OpenAI announced that an unreleased model named Astra made ten advances. Quanta calls the Erdős problems "a series of PR coups" for large technology companies. It reports that Bloom's list moved 111 problems from open to solved between 2024 and August 2025, some of them rediscoveries of existing results.
+    who: [OpenAI, Thomas Bloom, Noga Alon]
+    sources:
+      - {url: "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/", outlet: Quanta Magazine, date: 2026-08-03, role: press, checked: read}
+  - date: 2026-10-08
+    title: erdosproblems.com blog posts "Erdős problems in the OpenAI proofs"
+    kind: critique
+    status: ongoing
+    summary: The site's blog lists the post. lefttosolve.com records Erdős #3 as claimed by an OpenAI internal model with a Lean proof, while erdosproblems.com still lists it as open. The post body was not read.
+    who: [erdosproblems.com, OpenAI]
+    sources:
+      - {url: "https://www.erdosproblems.com/", outlet: erdosproblems.com, date: 2026-12-07, role: primary, checked: partial}
+      - {url: "https://lefttosolve.com/status", outlet: lefttosolve.com, date: 2026-11-28, role: press, checked: read}

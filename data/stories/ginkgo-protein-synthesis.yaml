@@ -1,0 +1,12 @@
+title: GPT-5 and Ginkgo's cell-free protein synthesis
+fields: [biology]
+summary: An optimisation loop run by an OpenAI model in a cloud lab.
+entries:
+  - date: 2026-02-05
+    title: OpenAI reports a 40% cut in protein production cost
+    kind: result
+    status: claimed
+    summary: GPT-5 worked with Ginkgo's cloud lab on more than 36,000 cell-free protein synthesis compositions across 580 plates in six rounds. OpenAI reports a 40% cost reduction. The work covers only sfGFP, so generalisation is not shown. Independent review was not checked.
+    who: [OpenAI, Ginkgo Bioworks]
+    sources:
+      - {url: "https://openai.com/index/gpt-5-lowers-protein-synthesis-cost", outlet: OpenAI, date: 2026-02-05, role: primary, checked: read}

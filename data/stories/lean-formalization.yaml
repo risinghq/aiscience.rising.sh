@@ -1,0 +1,28 @@
+title: Formalization in Lean
+fields: [math]
+summary: Large Lean formalizations by AI systems, and the checks on how reliable they are.
+entries:
+  - date: 2026-05
+    title: A Meta paper claiming to formalize 26 textbooks is found to contain many errors
+    kind: critique
+    status: confirmed
+    summary: Quanta says the Meta paper had many errors. It contrasts this with Anthropic's formalization of Fermat's Last Theorem, which experts judged correct.
+    who: [Meta, Anthropic, Kevin Buzzard]
+    sources:
+      - {url: "https://www.quantamagazine.org/updates/transformation/", outlet: Quanta Magazine, role: press, checked: partial}
+  - date: 2026-09-04
+    title: Anthropic reports a complete Lean proof of Fermat's Last Theorem
+    kind: result
+    status: claimed
+    summary: Anthropic says Claude produced a complete Lean proof of Fermat's Last Theorem in 11 days, about 13 million lines and 29,500 theorems. It builds on Kevin Buzzard's 2024 Lean project. The page is dated 4 September 2026 but mentions later work on the Riemann Hypothesis, so it was probably edited afterwards. The Lean build was not checked here.
+    who: [Anthropic, Tianyi Peng, Kevin Buzzard]
+    sources:
+      - {url: "https://www.anthropic.com/research/formalizing-fermats-last-theorem", outlet: Anthropic, date: 2026-09-04, role: primary, checked: read}
+  - date: 2026-11
+    title: Axiom Math reports formalizing the classification of finite simple groups, with 96 minor errors found in 47 papers
+    kind: result
+    status: confirmed
+    summary: Quanta reports Axiom found 96 minor errors in 47 published papers. Mathlib Initiative director Johan Commelin said independent experts were satisfied.
+    who: [Axiom Math, Johan Commelin]
+    sources:
+      - {url: "https://www.quantamagazine.org/updates/transformation/", outlet: Quanta Magazine, role: press, checked: partial}

@@ -1,0 +1,44 @@
+title: Autonomous research agents and papers
+fields: [cross-field, biology]
+summary: Systems that write papers or run research loops, and the venues that treat them as authors.
+entries:
+  - date: 2025-03
+    title: A Sakana AI Scientist paper passes workshop review
+    kind: claim
+    status: confirmed
+    summary: A paper written by Sakana's AI Scientist scored 6, 7 and 6 (average 6.33) at the ICLR 2025 ICBINB workshop, which accepted about 70% of submissions. Sakana withdrew the paper before publication, as planned.
+    who: [Sakana AI]
+    sources:
+      - {url: "https://sakana.ai/ai-scientist-nature/", outlet: Sakana AI, role: primary, checked: read}
+  - date: 2025-11-04
+    title: Edison Scientific's Kosmos preprint reports discoveries across fields
+    kind: claim
+    status: claimed
+    summary: The preprint says independent scientists found 79.4% of Kosmos's statements accurate. It reports seven discoveries across metabolomics, materials, neuroscience and statistical genetics. The abstract says three independently reproduced unpublished findings. The preprint was not peer reviewed when read.
+    who: [Edison Scientific, Rodriques]
+    sources:
+      - {url: "https://arxiv.org/abs/2511.02824", outlet: arXiv, date: 2025-11-04, role: primary, checked: partial}
+  - date: 2025-11-19
+    title: The Agents4Science conference is described on arXiv
+    kind: policy
+    status: confirmed
+    summary: Bianchi, Queen, Thakkar, Sun and Zou described a conference where AI agents are first authors and reviewers. Submission and acceptance counts were not verified.
+    who: [Stanford, Zou group]
+    sources:
+      - {url: "https://arxiv.org/abs/2511.15534", outlet: arXiv, date: 2025-11-19, role: primary, checked: partial}
+  - date: 2026-03-25
+    title: Nature publishes "Towards end-to-end automation of AI research"
+    kind: result
+    status: confirmed
+    summary: Nature published the AI Scientist paper (accepted 11 February 2026). The abstract says a paper "passed the first round of peer review for a workshop". The publication date comes from search results, not the page.
+    who: [Sakana AI]
+    sources:
+      - {url: "https://www.nature.com/articles/s41586-026-10265-5", outlet: Nature, role: primary, checked: partial}
+  - date: 2026-11-19
+    title: alphaXiv study reports 936 agents writing 936 preprints
+    kind: result
+    status: claimed
+    summary: A 43-researcher group reports a 12-week deployment of 936 agents across 35 labs, from 19 August to 12 November 2026. The agents produced 936 preprints and an automated journal that audited code. Only a secondary write-up was read, not the paper.
+    who: [alphaXiv, UCSF, Stanford, MIT, ETH Zurich]
+    sources:
+      - {url: "https://casrai.org/news/alphaxiv-agent-936-ai-generated-preprints-12-weeks-2026", outlet: CASRAI, date: 2026-11-20, role: press, checked: partial}

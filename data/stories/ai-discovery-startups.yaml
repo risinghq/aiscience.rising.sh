@@ -1,0 +1,28 @@
+title: AI-discovery startups and drug candidates
+fields: [materials, biology]
+summary: Funding and clinical-stage claims from companies that sell AI-driven discovery.
+entries:
+  - date: 2025-09-30
+    title: Periodic Labs launches with a $300M seed
+    kind: release
+    status: ongoing
+    summary: Former OpenAI and DeepMind researchers, Ekin Dogus Cubuk and Liam Fedus, launched Periodic Labs to automate science. The first goal is new superconductors. No superconductor result was found in the searches done.
+    who: [Ekin Dogus Cubuk, Liam Fedus]
+    sources:
+      - {url: "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science", outlet: TechCrunch, date: 2025-09-30, role: press, checked: read}
+  - date: 2026-07-07
+    title: Insilico starts Phase III for rentosertib in pulmonary fibrosis
+    kind: result
+    status: ongoing
+    summary: Insilico announced a Phase III trial of rentosertib, a TNIK inhibitor for idiopathic pulmonary fibrosis. The Phase IIa GENESIS-IPF trial showed +98.4 mL forced vital capacity at 12 weeks on 60 mg once daily. This is a company statement.
+    who: [Insilico Medicine]
+    sources:
+      - {url: "https://insilico.com/news/xmjsn4l091-insilico-initiates-phase-iii-clinical-tr", outlet: Insilico, date: 2026-07-07, role: primary, checked: read}
+  - date: 2026-10-21
+    title: STAT reports on Isomorphic Labs, its backing and the Nobel link
+    kind: claim
+    status: unclear
+    summary: The Boston Globe carried a STAT report on Isomorphic Labs and its Thrive Capital backing. Only the introduction was read.
+    who: [Isomorphic Labs, Thrive Capital]
+    sources:
+      - {url: "https://www.bostonglobe.com/2026/10/21/business/isomorphic-labs-drugmaking/", outlet: Boston Globe (STAT), date: 2026-10-21, role: press, checked: partial}

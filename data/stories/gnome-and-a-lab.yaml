@@ -1,0 +1,28 @@
+title: GNoME and the A-Lab materials dispute
+fields: [materials]
+summary: DeepMind and Berkeley claims of AI-found materials, and outside critiques.
+entries:
+  - date: 2023-11-29
+    title: GNoME paper reports 2.2 million predicted crystal structures
+    kind: claim
+    status: disputed
+    summary: DeepMind published a Nature paper on graph-network materials exploration. It reports 2.2 million structures below the convex hull of known materials. Later critics said many entries are not useful or not new.
+    who: [Google DeepMind, Merchant, Cubuk]
+    sources:
+      - {url: "https://www.nature.com/articles/s41586-023-06735-9", outlet: Nature, date: 2023-11-29, role: primary, checked: partial}
+  - date: 2023-11-29
+    title: A-Lab claims 41 new materials made by a robot
+    kind: claim
+    status: disputed
+    summary: Berkeley Lab and Google reported an autonomous lab that synthesised new inorganic materials. Nature news described a "row" over the claim. Only the page header of the news piece was read, so the details of the dispute are not recorded here.
+    who: [Berkeley Lab, Ceder group, Google DeepMind]
+    sources:
+      - {url: "https://www.nature.com/articles/d41586-023-03956-w", outlet: Nature news, role: press, checked: partial}
+  - date: 2024-04-11
+    title: Materials chemists publish a critique of GNoME
+    kind: critique
+    status: disputed
+    summary: Cheetham and Seshadri argued in Chemistry of Materials that many GNoME entries are of limited use. DeepMind said it stands by all its claims.
+    who: [Anthony Cheetham, Ram Seshadri, Google DeepMind]
+    sources:
+      - {url: "https://www.theregister.com/2024/04/11/google_deepmind_material_study/", outlet: The Register, date: 2024-04-11, role: press, checked: read}

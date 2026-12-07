@@ -1,0 +1,45 @@
+title: Euler and Navier–Stokes blow-up claims
+fields: [math]
+summary: Overlapping claims of finite-time singularities in fluid equations, and a priority and credit dispute between NYU researchers and OpenAI.
+entries:
+  - date: 2026-09-07
+    title: Buckmaster and Alpöge post three blow-up preprints with Lean formalizations
+    kind: result
+    status: claimed
+    summary: Tristan Buckmaster (NYU) and Levent Alpöge posted three preprints with Lean formalizations. They show finite-time blow-up with smooth forcing for the IPM equation, the 2D Boussinesq equations and the 3D Euler equations. The dates come from a secondary library post, which says the first blow-up solution came on 15 August and the Lean verification on 22 August.
+    who: [Tristan Buckmaster, Levent Alpöge]
+    sources:
+      - {url: "https://rits.shanghai.nyu.edu/ai/openai-navier-stokes-proof-credit-dispute/", outlet: NYU Shanghai library, date: 2026-09-09, role: press, checked: read}
+  - date: 2026-09-08
+    title: OpenAI announces a Navier–Stokes singularity
+    kind: claim
+    status: disputed
+    summary: OpenAI announced a finite-time singularity for the forced version of the Clay problem (smooth force, finite energy). It used an unreleased internal model with about 10,000 agents over about 88 hours, then 17 more hours for the Lean formalization. OpenAI said it would not claim the prize. Quanta reports that Charles Fefferman was thrilled and credited Córdoba and Martínez-Zoroa. It also reports that Buckmaster's statement leaves open whether OpenAI benefited from his use of OpenAI models. OpenAI cedes priority on 3D Euler.
+    who: [OpenAI, Charles Fefferman, Tristan Buckmaster, Levent Alpöge]
+    sources:
+      - {url: "https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/", outlet: Quanta Magazine, date: 2026-09-08, role: press, checked: read}
+      - {url: "https://en.wikipedia.org/wiki/OpenAI_bulk_release_of_mathematical_papers", outlet: Wikipedia, role: press, checked: partial}
+  - date: 2026-09
+    title: Authorship and credit dispute between NYU and OpenAI
+    kind: dispute
+    status: disputed
+    summary: The library post says Buckmaster alleges OpenAI proposed sole authorship and that Sébastien Bubeck replied "Why would you ruin your career?". It says Bubeck called this "false and inflammatory". It says OpenAI states it did not use their prompts. This rests on one secondary source.
+    who: [Tristan Buckmaster, Sébastien Bubeck, OpenAI]
+    sources:
+      - {url: "https://rits.shanghai.nyu.edu/ai/openai-navier-stokes-proof-credit-dispute/", outlet: NYU Shanghai library, date: 2026-09-09, role: press, checked: read}
+  - date: 2026-10-06
+    title: Critique argues Lean checking of an autoformalization does not certify the original proof
+    kind: critique
+    status: disputed
+    summary: Bastounis, Circelli and Hansen (King's College London) argue that a Lean-checked autoformalization does not show that the natural-language proof is right. KCL said the paper does not yet establish that OpenAI's original proof is incorrect.
+    who: [Bastounis, Circelli, Hansen]
+    sources:
+      - {url: "https://arxiv.org/abs/2610.08144", outlet: arXiv, date: 2026-10-06, role: primary, checked: partial}
+  - date: 2026-11-20
+    title: Alpöge and Buckmaster post a 79-page Navier–Stokes blow-up paper with a Lean package
+    kind: release
+    status: ongoing
+    summary: The GitHub README lists "Finite-time blow-up for the Navier-Stokes equations", 79 pages, version of 2026-11-20. It comes with a Lean package of about 2,270 files and 600,000 lines. The README says the certificate and the interval-arithmetic computation are not in the repository. The README does not make clear whether this is the Clay case (forced, smooth).
+    who: [Levent Alpöge, Tristan Buckmaster]
+    sources:
+      - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md", outlet: GitHub, date: 2026-11-20, role: primary, checked: read}

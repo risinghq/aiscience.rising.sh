@@ -1,0 +1,29 @@
+title: Google's AI co-scientist
+fields: [biology]
+summary: A hypothesis-generation system, from a lab test to a product.
+entries:
+  - date: 2025-02-19
+    title: Imperial reports that co-scientist matched an unpublished finding
+    kind: result
+    status: claimed
+    summary: Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. The findings were described as not yet peer reviewed.
+    who: [Imperial College London, Google]
+    sources:
+      - {url: "https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/", outlet: Imperial News, date: 2025-02-19, role: press, checked: read}
+  - date: 2026-05-19
+    title: Gemini for Science launches at Google I/O
+    kind: release
+    status: confirmed
+    summary: Google announced Gemini for Science with three parts. These are Hypothesis Generation (Co-Scientist), Computational Discovery (AlphaEvolve and ERA) and Literature Insights (NotebookLM). Demis Hassabis said the field was in the "foothills of the singularity".
+    who: [Google DeepMind, Google Research, Demis Hassabis]
+    sources:
+      - {url: "https://blog.google/innovation-and-ai/technology/research/gemini-for-science-io-2026/", outlet: Google blog, date: 2026-05, role: primary, checked: read}
+      - {url: "https://www.technologyreview.com/2026/05/22/1137813/google-i-o-showed-how-the-path-for-ai-science-is-shifting/", outlet: MIT Technology Review, date: 2026-05-22, role: press, checked: read}
+  - date: 2026-06-09
+    title: Google lists four co-scientist research use cases
+    kind: result
+    status: claimed
+    summary: Google described uses in infectious-disease molecular switches, liver disease, ALS and genetic leads for cellular ageing. The post is a company account.
+    who: [Google]
+    sources:
+      - {url: "https://blog.google/innovation-and-ai/technology/research/co-scientist-research-problems/", outlet: Google blog, date: 2026-06-09, role: primary, checked: read}

@@ -1,0 +1,37 @@
+title: Anthropic's science programs and the enzyme-system dispute
+fields: [biology]
+summary: Anthropic's protein-design and drug-development reports, and an autonomous-discovery claim contested by a lab whose work may have fed it.
+entries:
+  - date: 2026-08
+    title: Claude designs protein binders and analyses NMR and LC-MS data
+    kind: result
+    status: claimed
+    summary: Anthropic reports that Claude designed binders for 15 targets and succeeded on 14. The hit rate was 22–35% of designs, against 10–15% typical. Claude's analysis of NMR and LC-MS data took 23 and 19 minutes, with purity 96.4% against the lab's 96.33%. The month comes from search.
+    who: [Anthropic]
+    sources:
+      - {url: "https://anthropic.com/research/Claude-accelerates-protein-design", outlet: Anthropic, date: 2026-08, role: primary, checked: read}
+  - date: 2026-09-23
+    title: Anthropic says Claude discovered an enzyme system
+    kind: claim
+    status: disputed
+    summary: Anthropic said Claude "autonomously discovered" an enzyme system tied to a DNA repeat array, similar in pattern to CRISPR, with unknown function. It rests on a reverse transcriptase found in a jumbo phage, which the post says was identified in earlier studies. Feng Zhang called it "genuinely intriguing and merits further investigation". The date comes from search.
+    who: [Anthropic, Feng Zhang]
+    sources:
+      - {url: "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system", outlet: Anthropic, date: 2026-09-23, role: primary, checked: read}
+  - date: 2026-09-28
+    title: A Copenhagen researcher disputes the claim
+    kind: dispute
+    status: disputed
+    summary: Mario Rodriguez Mestre of the University of Copenhagen said his team studied these enzymes for four years and shared key findings with Claude over about three years. He worries the information was used for training. Anthropic said it knew of no earlier published work describing the system and that Claude was not trained on user transcripts.
+    who: [Mario Rodriguez Mestre, Anthropic]
+    sources:
+      - {url: "https://www.irishtimes.com/world/2026/09/28/did-anthropics-artificial-intelligence-really-make-a-scientific-discovery-on-its-own/", outlet: Irish Times (New York Times, Carl Zimmer), date: 2026-09-28, role: press, checked: read}
+      - {url: "https://en.sedaily.com/international/2026/09/29/can-ai-be-a-scientist-anthropic-discovery-claim-sparks", outlet: Seoul Economic Daily, date: 2026-09-29, role: press, checked: read}
+  - date: 2026-10-27
+    title: Anthropic reports early drug-development results with six partners
+    kind: result
+    status: claimed
+    summary: The partners are BigHat, Bristol Myers Squibb, Divergence Labs, Enveda, Generate Biomedicines and The Column Group. Divergence designed about 35,000 antibodies and found three IgE binders. BigHat tested about 1,010 variants in 10 weeks, with the best binding more than 10 times tighter. These are early lab results, not patient data. The date comes from search.
+    who: [Anthropic, BigHat, Divergence Labs]
+    sources:
+      - {url: "https://anthropic.com/research/early-progress-drug-development", outlet: Anthropic, date: 2026-10, role: primary, checked: read}

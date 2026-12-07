@@ -1,0 +1,5 @@
+url: https://officechai.com/ai/openai-says-it-has-disproved-the-smooth-4d-poincare-conjecture-the-last-open-piece-of-maths-most-famous-shape-problem/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2e99a35144b04a846ae55b88cc501127471cc0f3db810d045acd0cbd70d49aaa
+body: withheld, press text is copyrighted

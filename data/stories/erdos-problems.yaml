@@ -48,3 +48,12 @@ entries:
       - {url: "https://www.erdosproblems.com/forum/thread/blog:10", outlet: "erdosproblems.com blog", date: 2026-10-08, role: primary, checked: read}
       - {url: "https://www.erdosproblems.com/3", outlet: erdosproblems.com, role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve.com, date: 2026-11-28, role: press, checked: read}
+  - date: 2026-12-04
+    title: Robert Leshner's Lean proof of Erdős problem 561 is accepted
+    kind: result
+    status: confirmed
+    summary: Problem 561 asks for the size Ramsey number of two star forests. Earlier proofs covered special cases, and a full proof by three authors was withdrawn the next day in June 2026. erdosproblems.ai says Leshner's Lean 4 proof gives the formula for all star forests. On 4 December it rebuilt the proof from its pinned commit, and Comparator accepted it against the Formal Conjectures statement. The site says the acceptance is of the Lean proof only, and the written account was not reviewed. erdosproblems.com lists the problem with the same statement.
+    who: [Robert Leshner, erdosproblems.ai, erdosproblems.com]
+    sources:
+      - {url: "https://erdosproblems.ai/problems/561", outlet: erdosproblems.ai, date: 2026-12-04, role: primary, checked: read}
+      - {url: "https://www.erdosproblems.com/561", outlet: erdosproblems.com, role: primary, checked: read}

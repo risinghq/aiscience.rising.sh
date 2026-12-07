@@ -1,0 +1,588 @@
+url: https://erdosproblems.ai/problems/561
+fetched: 2026-12-07
+method: cap browser read
+sha256: 07b9e23e3ff60e9ed6d7dbd1b5001e0d809aed6bec2bcef17069ee6d9b3f79e0
+body: full text
+---
+Erdős Problems
+Problems
+Wiki
+About
+Search
+Ctrl K
+Log in
+All problems
+Problem 561
+STATEMENT
+
+Let 
+𝑅
+^
+(
+𝐺
+1
+,
+𝐺
+2
+)
+R
+^
+(G
+1
+	​
+
+,G
+2
+	​
+
+) denote the size Ramsey number, the minimal number of edges 
+𝑚
+m such that there is a graph 
+𝐻
+H with 
+𝑚
+m edges such that in any red/blue colouring of the edges of 
+𝐻
+H there is a red copy of 
+𝐺
+1
+G
+1
+	​
+
+ or a blue copy of 
+𝐺
+2
+G
+2
+	​
+
+.
+
+Let 
+𝐹
+1
+F
+1
+	​
+
+ and 
+𝐹
+2
+F
+2
+	​
+
+ be the union of stars. More precisely, let 
+𝐹
+1
+=
+∪
+𝑖
+≤
+𝑠
+𝐾
+1
+,
+𝑛
+𝑖
+F
+1
+	​
+
+=∪
+i≤s
+	​
+
+K
+1,n
+i
+	​
+
+	​
+
+ and 
+𝐹
+2
+=
+∪
+𝑗
+≤
+𝑡
+𝐾
+1
+,
+𝑚
+𝑗
+F
+2
+	​
+
+=∪
+j≤t
+	​
+
+K
+1,m
+j
+	​
+
+	​
+
+ with 
+𝑛
+1
+≥
+⋯
+≥
+𝑛
+𝑠
+≥
+1
+n
+1
+	​
+
+≥⋯≥n
+s
+	​
+
+≥1 and 
+𝑚
+1
+≥
+⋯
+≥
+𝑚
+𝑡
+≥
+1
+m
+1
+	​
+
+≥⋯≥m
+t
+	​
+
+≥1. Prove that
+
+𝑅
+^
+(
+𝐹
+1
+,
+𝐹
+2
+)
+=
+∑
+2
+≤
+𝑘
+≤
+𝑠
++
+𝑡
+𝑙
+𝑘
+R
+^
+(F
+1
+	​
+
+,F
+2
+	​
+
+)=
+2≤k≤s+t
+∑
+	​
+
+l
+k
+	​
+
+
+where
+
+𝑙
+𝑘
+=
+max
+⁡
+{
+𝑛
+𝑖
++
+𝑚
+𝑗
+−
+1
+:
+𝑖
++
+𝑗
+=
+𝑘
+}
+.
+l
+k
+	​
+
+=max{n
+i
+	​
+
++m
+j
+	​
+
+−1:i+j=k}.
+
+Source: erdosproblems.com/561
+
+STATUS
+Solved
+·
+,
+Proved
+
+An accepted solution exists. The statement is true.
+
+Solved. Robert Leshner's Lean 4 proof gives the formula for all star forests, and the claim is accepted as formalized. On 2026-12-04 this corpus rebuilt the proof from its pinned commit, Comparator accepted it against the Formal Conjectures statement, its dependency closure was replayed in the kernel, and a graded review found the Lean statement to be the modified Statement's formula; the claim page (Leshner, 2026) links the records. The acceptance is of the Lean proof: the written account of the proof was not reviewed.
+
+Before that proof the formula was known in special cases only. [BEFRS78] Theorem 1 (refereed, 1978) proves it in the uniform case, with all 
+𝑛
+𝑖
+n
+i
+	​
+
+ equal and all 
+𝑚
+𝑗
+m
+j
+	​
+
+ equal. Győri and Schelp [GySc02] Theorem 2 (refereed, 2002) prove it under the condition 
+(
+𝑙
+𝑘
+2
+)
+>
+∑
+𝑘
+≤
+𝑖
+≤
+𝑠
++
+𝑡
+𝑙
+𝑖
+(
+2
+l
+k
+	​
+
+	​
+
+)>∑
+k≤i≤s+t
+	​
+
+l
+i
+	​
+
+ for all 
+𝑘
+k. The inequality is strict as printed. The paper [DJKR25] (Ars Math. Contemp. 25 (2025), refereed) proves it for 
+𝑠
+=
+1
+s=1 and for 
+𝑠
+=
+2
+s=2 with 
+𝑛
+1
+=
+𝑛
+2
+n
+1
+	​
+
+=n
+2
+	​
+
+, both when every star of 
+𝐹
+2
+F
+2
+	​
+
+ has at least two edges. It also proves it for all 
+𝑛
+𝑖
+n
+i
+	​
+
+ and 
+𝑚
+𝑗
+m
+j
+	​
+
+ odd, and for all 
+𝑛
+𝑖
+n
+i
+	​
+
+ equal to one odd number with 
+𝑚
+1
+m
+1
+	​
+
+ odd and 
+𝑚
+𝑡
+≥
+2
+m
+t
+	​
+
+≥2. A June 2026 arXiv preprint claimed in its first version to "completely confirm" the conjecture. It withdrew the claim the next day, and its later versions treat only uniform star forests [FLN26]. It is recorded as a withdrawn claim on its claim page (Fu, Luo and Ni, 2026). Two partial proof claims on erdosproblems.com's claim tab (August and September 2026) both declare AI assistance. Each is recorded on a claim page below, and neither has acceptance evidence.
+
+NOTES
+
+The erdosproblems.com wording defines only the one-graph size Ramsey number 
+𝑅
+^
+(
+𝐺
+)
+R
+^
+(G), with a monochromatic copy of 
+𝐺
+G, and then asks about 
+𝑅
+^
+(
+𝐹
+1
+,
+𝐹
+2
+)
+R
+^
+(F
+1
+	​
+
+,F
+2
+	​
+
+), which it leaves undefined. The source fixes the two-graph form: [BEFRS78] p. 187 writes 
+𝐹
+→
+(
+𝐺
+,
+𝐻
+)
+F→(G,H) when every red-blue coloring of the edges of 
+𝐹
+F has a red 
+𝐺
+G or a blue 
+𝐻
+H, and defines the size Ramsey number 
+𝑟
+^
+(
+𝐺
+,
+𝐻
+)
+r
+^
+(G,H) as the least number of edges of such an 
+𝐹
+F; its conjecture (p. 194) is stated for 
+𝑟
+^
+(
+𝐹
+1
+,
+𝐹
+2
+)
+r
+^
+(F
+1
+	​
+
+,F
+2
+	​
+
+) in this sense. The change replaces the definition sentence by the two-graph definition, with 
+𝑅
+^
+(
+𝐺
+)
+R
+^
+(G) the case 
+𝐺
+1
+=
+𝐺
+2
+=
+𝐺
+G
+1
+	​
+
+=G
+2
+	​
+
+=G; nothing else changes. The results the page records, in [BEFRS78], [GySc02], [DJKR25] and [FLN26] and in the proof claims, are stated for this two-graph number. No result about the erdosproblems.com wording is recorded.
+
+References
+Proof claims
+7
+Sign in to submit a proof claim
+Leshner's Lean proof of the size Ramsey formula for star forests
+Accepted
+·
+,
+Full
+·
+,
+Proved
+Formalized
+Dec 3, 2026
+By Robert Leshner
+tienxion, the star-forest formula under local gap conditions at the bad diagonals
+Claimed
+·
+,
+Partial
+·
+,
+Proved
+Sep 4, 2026
+Cipollini, the star-forest formula as a lower bound up to one edge per diagonal
+Claimed
+·
+,
+Partial
+·
+,
+Proved
+Aug 6, 2026
+By Ricky Cipollini
+Fu, Luo and Ni, the star-forest formula in full, withdrawn the next day
+Withdrawn
+·
+,
+Full
+·
+,
+Proved
+Jun 3, 2026
+By P. Fu, Z. Luo, Z. Ni
+Davoodi, Javadi, Kamranian and Raeisi, the formula for one star, two equal stars and odd sizes
+Accepted
+·
+,
+Partial
+·
+,
+Proved
+Refereed
+Nov 3, 2021
+By A. Davoodi, R. Javadi, A. Kamranian, G. Raeisi
+Győri and Schelp, the formula when each diagonal maximum is large against its tail
+Accepted
+·
+,
+Partial
+·
+,
+Proved
+Refereed
+Apr 2002
+By E. Győri, R. H. Schelp
+Burr, Erdős, Faudree, Rousseau and Schelp, the formula for uniform star forests
+Accepted
+·
+,
+Partial
+·
+,
+Proved
+Refereed
+1978
+By S. A. Burr, P. Erdős, R. J. Faudree, C. C. Rousseau, R. H. Schelp
+Discussion
+0
+Sign in to comment
+
+No comments yet.
+
+Questions, observations and approaches are welcome.
+Previous
+Problem 560
+Next
+Problem 562
+ON THIS PAGE
+Statement
+Status
+References
+Proof claims
+7
+Discussion
+STATUS
+Solved
+·
+,
+Proved
+TOPICS
+Graph theory
+Ramsey theory
+IN THE WIKI
+Wiki page
+Plasma AI
+Terms
+Privacy
+info@plasma.ai

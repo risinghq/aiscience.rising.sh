@@ -45,6 +45,8 @@
 
 # Sites and outlets that act in an entry
 - {name: erdosproblems.com, kind: org}
+- {name: erdosproblems.ai, kind: org}
+- {name: Robert Leshner, kind: person}
 - {name: conjecture.ai, kind: org}
 
 # Groups

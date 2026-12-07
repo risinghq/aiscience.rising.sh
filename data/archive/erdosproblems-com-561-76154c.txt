@@ -1,0 +1,68 @@
+url: https://www.erdosproblems.com/561
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2172a806979f2b11f96e8a992f417aced33b4f84213cd6e26f707ed30cf8ed78
+body: full text
+---
+Forum
+Inbox
+Favourites
+Tags
+More
+ Go
+ Go
+Random
+Let 
+ˆ
+𝑅
+⁡(𝐺)
+ denote the size Ramsey number, the minimal number of edges 𝑚
+ such that there is a graph 𝐻
+ with 𝑚
+ edges such that in any 2
+-colouring of the edges of 𝐻
+ there is a monochromatic copy of 𝐺
+.
+
+Let 𝐹1
+ and 𝐹2
+ be the union of stars. More precisely, let 𝐹1 =∪𝑖≤𝑠𝐾1,𝑛𝑖
+ and 𝐹2 =∪𝑗≤𝑡𝐾1,𝑚𝑗
+ with 𝑛1 ≥⋯ ≥𝑛𝑠 ≥1
+ and 𝑚1 ≥⋯ ≥𝑚𝑡 ≥1
+. Prove that
+ˆ
+𝑅
+⁡(𝐹1,𝐹2)=∑
+2≤𝑘≤𝑠+𝑡𝑙𝑘
+where
+𝑙𝑘=max⁡{𝑛𝑖+𝑚𝑗−1:𝑖+𝑗=𝑘}.
+#561: [BEFRS78]
+graph theory | ramsey theory
+Burr, Erdős, Faudree, Rousseau, and Schelp [BEFRS78] proved this when all the 𝑛𝑖
+ are identical and all the 𝑚𝑖
+ are identical.
+
+Győri and Schelp [GySc02] proved this when (
+𝑙𝑘
+2
+) >∑𝑘≤𝑖≤𝑠+𝑡𝑙𝑖
+ for all 2 ≤𝑘 ≤𝑠 +𝑡
+. More special cases, including all cases when 𝑠 =1
+, or 𝑠 =2
+ and 𝑛1 =𝑛2
+, or all 𝑛𝑖
+ and 𝑚𝑗
+ are odd, or all 𝑛𝑖
+ are an identical odd number and 𝑚1
+ is odd, were proved by Davoodi, Javadi, Kamranian, and Raeisi [DJKR25].
+
+This problem is #30 in Ramsey Theory in the graphs problem collection.
+Additional thanks to: Alfaiz
+Proof expositions (0)
+Comments (5)
+Proof claims (2)
+More information and links
+Reactions
+Previous
+Next

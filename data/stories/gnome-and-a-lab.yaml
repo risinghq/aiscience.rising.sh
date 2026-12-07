@@ -14,15 +14,18 @@ entries:
     title: A-Lab claims 41 new materials made by a robot
     kind: claim
     status: disputed
-    summary: Berkeley Lab and Google reported an autonomous lab that synthesised new inorganic materials. Nature news described a "row" over the claim. Only the page header of the news piece was read, so the details of the dispute are not recorded here.
+    summary: Berkeley Lab and Google reported an autonomous lab that synthesised new inorganic materials. The Nature page now says it made 36 of 57 target compounds in 17 days. A January 2026 author correction says concerns were raised about identifying the structures by diffraction and about novelty. It says "new" meant new to the prediction platform, not necessarily new to science, and that the platform was right in 36 of 40 reported successes. Nature news described a "row" over the claim; that piece was not read in full.
     who: [Berkeley Lab, Ceder group, Google DeepMind]
     sources:
+      - {url: "https://www.nature.com/articles/s41586-023-06734-w", outlet: Nature, date: 2023-11-29, role: primary, checked: read}
+      - {url: "https://www.nature.com/articles/s41586-025-09992-y", outlet: "Nature (author correction)", date: 2026-01-19, role: primary, checked: read}
       - {url: "https://www.nature.com/articles/d41586-023-03956-w", outlet: Nature news, role: press, checked: partial}
   - date: 2024-04-11
     title: Materials chemists publish a critique of GNoME
     kind: critique
     status: disputed
-    summary: Cheetham and Seshadri argued in Chemistry of Materials that many GNoME entries are of limited use. DeepMind said it stands by all its claims.
+    summary: Cheetham and Seshadri wrote in Chemistry of Materials that they had "yet to find any strikingly novel compounds" in the GNoME listings. They examined the first 250 entries, not comprehensively, and say many are trivial adaptations of known materials. The Register reports that DeepMind stands by all its claims.
     who: [Anthony Cheetham, Ram Seshadri, Google DeepMind]
     sources:
+      - {url: "https://pubs.acs.org/doi/full/10.1021/acs.chemmater.4c00643", outlet: Chemistry of Materials, date: 2024-04-08, role: primary, checked: partial}
       - {url: "https://www.theregister.com/2024/04/11/google_deepmind_material_study/", outlet: The Register, date: 2024-04-11, role: press, checked: read}

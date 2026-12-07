@@ -6,9 +6,10 @@ entries:
     title: Imperial reports that co-scientist matched an unpublished finding
     kind: result
     status: claimed
-    summary: Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. The findings were described as not yet peer reviewed.
+    summary: Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. The findings were not yet peer reviewed in February 2025. A Cell paper has since appeared; only its abstract was seen, and it says the top-ranked hypothesis matched the confirmed mechanism.
     who: [Imperial College London, Google]
     sources:
+      - {url: "https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/", outlet: Google Research, date: 2025-02-19, role: primary, checked: partial}
       - {url: "https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/", outlet: Imperial News, date: 2025-02-19, role: press, checked: read}
   - date: 2026-05-19
     title: Gemini for Science launches at Google I/O

@@ -3,12 +3,14 @@ fields: [math]
 summary: Open letters, a sponsorship withdrawal and a boycott call after the September 2026 claims.
 entries:
   - date: 2026-09-10
-    title: A Caltech letter on "slop mathematics"; OpenAI withdraws a $1M sponsorship
+    title: A letter on "slop mathematics"; OpenAI withdraws from the Caltech Mathathon
     kind: policy
     status: confirmed
-    summary: A letter signed by 771 people at Caltech called some AI mathematics output "slop mathematics". OpenAI withdrew its $1M sponsorship of a Caltech AI maths contest on 10 September. Anthropic's $1M sponsorship stayed. The Mathathon was set for 30 October to 1 November.
+    summary: An open letter with 771 signatories at publication asked Caltech to suspend the Mathathon. It says Anthropic and OpenAI would supply 2 million dollars in AI credits and names "the creation of slop mathematics" as its first concern. The organizers confirm over 2M in compute credits and dates of 30 October to 1 November. Press reports say OpenAI withdrew and Anthropic stayed. The withdrawal was not found in a primary source.
     who: [Caltech signatories, OpenAI, Anthropic]
     sources:
+      - {url: "https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/", outlet: "Open letter about the Mathathon", date: 2026-09-10, role: primary, checked: read}
+      - {url: "https://proofsandprompts.com/2026/09/10/a-response-from-mathathon/", outlet: "Mathathon organizers", date: 2026-09-10, role: primary, checked: read}
       - {url: "https://thenextweb.com/news/openai-withdraws-caltech-mathathon-slop-mathematics-fields-medallists", outlet: The Next Web, date: 2026-09-10, role: press, checked: read}
   - date: 2026-09-11
     title: 'Declaration "A Severe Misalignment of AI in Mathematics"'

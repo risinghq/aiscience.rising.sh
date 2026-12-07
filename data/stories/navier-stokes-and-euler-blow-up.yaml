@@ -45,8 +45,9 @@ entries:
     title: Alpöge and Buckmaster post a 79-page Navier–Stokes blow-up paper with a Lean package
     kind: release
     status: ongoing
-    summary: The GitHub README lists "Finite-time blow-up for the Navier-Stokes equations", 79 pages, version of 2026-11-20. It comes with a Lean package of about 2,270 files and 600,000 lines. The README says the certificate and the interval-arithmetic computation are not in the repository. The README does not make clear whether this is the Clay case (forced, smooth).
+    summary: The GitHub README lists "Finite-time blow-up for the Navier-Stokes equations", 79 pages, version of 2026-11-20. It comes with a Lean package of about 2,270 files and 600,000 lines. The README says the certificate and the interval-arithmetic computation are not in the repository. The paper's abstract says the equations are unforced, with smooth data on R³ and T³, and that this disproves statements (A) and (B) of the Millennium problem as Fefferman formulated it. The authors say they used only Claude models, and the certificate hash is given but the certificate is not yet released. No independent verification is claimed.
     who: [Levent Alpöge, Tristan Buckmaster]
     sources:
+      - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/paper/finite-time-blow-up-navier-stokes.pdf", outlet: "Alpöge and Buckmaster (paper)", date: 2026-11-20, role: primary, checked: partial}
       - {url: "https://arxiv.org/abs/2611.26772", outlet: "arXiv (3D Euler finite-time singularity, Alpöge, Buckmaster, Coiculescu)", date: 2026-11-19, role: primary, checked: partial}
       - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md", outlet: GitHub, date: 2026-11-20, role: primary, checked: read}

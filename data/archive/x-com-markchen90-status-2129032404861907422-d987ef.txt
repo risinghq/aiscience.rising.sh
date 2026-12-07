@@ -1,0 +1,159 @@
+url: https://x.com/markchen90/status/2129032404861907422
+fetched: 2026-12-07
+method: cap browser read
+sha256: 693c388be25b9e11ffd9cc75ded0fffb86b3edfaaf66e7014567b3cce329596a
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Mark Chen en X: "@OpenAI hasn’t proved P=BQP. This rumor shouldn't drown out guidance from the US government to speed up the move to post-quantum cryptography, starting with critical systems. We're working with other labs and the USG to share findings responsibly."
+Conversación
+Mark Chen
+@markchen90
+Mostrar traducción
+@OpenAI hasn’t proved P=BQP.
+
+This rumor shouldn't drown out guidance from the US government to speed up the move to post-quantum cryptography, starting with critical systems. We're working with other labs and the USG to share findings responsibly.
+Martin Shkreli
+@MartinShkreli
+4 dic
+posted on Godel Terminal 5 min ago:
+
+**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES
+
+**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES
+
+**MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT “WEATHER THE STORM”, SOURCES
+Los lectores añadieron contexto
+This claim is unverified. Neither OpenAI nor U.S. intelligence agencies have confirmed a P=BQP proof. Notably, Shkreli co-founded Godel Terminal, making this a self-sourced rumor.
+
+Source: officechai.com/ai/martin-shkr…
+¿Te resultó útil?
+Califícala
+Última edición 20:57 · 4 dic 2026
+·
+362,5 mil
+Vistas
+122
+500
+2 mil
+355
+Relevante
+Ver citas
+En respuesta a @markchen90 y a @OpenAI
+
+
+Responder
+AJ
+@AJ__1337
+4 dic
+so when do we send @MartinShkreli back to jail
+6
+2
+242
+14 mil
+Exit Liquidity
+@Exit_Liquidity2
+5 dic
+Traducido del hindi
+Mostrar original
+Cárcel para Shkreli (otra vez)
+46
+5 mil
+Dylan Field
+@zoink
+4 dic
+Thank you
+1
+1
+43
+6 mil
+Tom Karren (Post Quantum)
+@tomkarren
+5 dic
+You guys could be more on top of quashing these irresponsible rumors.
+2
+26
+3 mil
+Nick Almond
+@DrNickA
+4 dic
+Just answers the questions please
+Nick Almond
+@DrNickA
+4 dic
+So despite causing market chaos, we still don't know: 
+
+Which cryptographic algorithms are affected.
+
+Whether the attack is classical or quantum.
+
+How substantially it reduces computational complexity.
+
+Whether it is practically executable with existing hardware.
+
+Whether the
+1
+8
+4 mil
+.Neil
+@NPH_On_X
+4 dic
+So, did another lab prove it then?
+4
+19
+6 mil
+Personas relevantes
+Mark Chen
+@markchen90
+Seguir
+Chief Research Officer at @OpenAI. Coach for the USA IOI Team.
+OpenAI
+@OpenAI
+Seguir
+OpenAI’s mission is to ensure that artificial general intelligence benefits all of humanity. We’re hiring: openai.com/jobs
+Martin Shkreli
+@MartinShkreli
+Seguir
+Founder/CEO of godelterminal.com
+linktr.ee/mshkreli - join our start-up focused Discord!
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+Cuidado
+Tendencia en Perú
+Zurdos
+Tendencia en Perú
+San Marcos
+Tendencia en Perú
+Somos Perú
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

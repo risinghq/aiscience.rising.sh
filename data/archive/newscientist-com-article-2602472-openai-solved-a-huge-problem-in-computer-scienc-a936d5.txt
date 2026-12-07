@@ -1,0 +1,5 @@
+url: https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 7e5cef02c54863d3cd84e1c8bd5135d5944e0dac3f0d6a48df9f17b56b0ae1e4
+body: withheld, press text is copyrighted

@@ -1,0 +1,41 @@
+title: OpenAI and the matrix multiplication exponent
+fields: [math]
+summary: OpenAI's papers that put the exponent of matrix multiplication at 9/4, and the circuit lower bound that outside researchers found inside the second one.
+entries:
+  - date: 2026-10-02
+    title: OpenAI posts a proof that matrix multiplication takes at most n^(9/4) operations over the complex numbers
+    kind: result
+    status: claimed
+    summary: The paper proves that two n × n complex matrices can be multiplied in O(n^(9/4+ε)) operations for every ε > 0, so the exponent is at most 9/4. It builds on Strassen's asymptotic spectrum and Coppersmith and Winograd's methods. The repository also lists earlier papers, from 24 September, on complex matrix multiplication below 2.258 and on staggered extraction over every field. This entry rests on OpenAI's repository and paper, which no outside party is cited as checking.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/README.md", outlet: "GitHub (openai/math)", date: 2026-10-02, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/Matrix-Multiplication-Nine-Fourths-October-2-2026/paper.pdf", outlet: "OpenAI (An Upper Bound of 9/4)", date: 2026-10-02, role: primary, checked: read}
+  - date: 2026-11-06
+    title: Four researchers post an independent exposition of the 9/4 upper bound, valid over every field
+    kind: result
+    status: confirmed
+    summary: Doğan, Lysikov, Sakabe and Walter write up OpenAI's 9/4 upper bound with a different main tool, a fractional symmetrized variant of the Coppersmith–Winograd tensor value in place of spectral points. They prove the bound over every field, using the degenerations of polynomial multiplication tensors from the OpenAI proof. The paper covers the upper bound only.
+    who: [Mahmut Levent Doğan, Vladimir Lysikov, Keiya Sakabe, Michael Walter, OpenAI]
+    sources:
+      - {url: "https://arxiv.org/abs/2611.09716", outlet: arXiv 2611.09716, date: 2026-11-06, role: primary, checked: read}
+  - date: 2026-11-24
+    title: OpenAI posts a matching lower bound, so the exponent is exactly 9/4
+    kind: result
+    status: claimed
+    summary: The paper claims that over every field, a formal arithmetic circuit for two n × n matrices needs at least n^(9/4)/2 multiplication or division gates. The proof shows that a smaller exponent would compress tensor networks enough to break a lower bound for testing whether the words in each of several lists are all different. The Lean development proves the square exponent 9/4 for division-free circuits computing formal polynomial identities. It does not cover circuits with division. OpenAI lists the paper in its 24 November release with a companion paper on tensor geometry.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf", outlet: "OpenAI (The matrix multiplication exponent is nine fourths)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md", outlet: "GitHub (openai/math)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/107.md", outlet: "OpenAI (Lean scope note, family 107)", date: 2026-11-24, role: primary, checked: read}
+  - date: 2026-12-04
+    title: Zamir and Williams say the 9/4 paper contains a superlinear Boolean circuit lower bound that OpenAI did not announce
+    kind: claim
+    status: claimed
+    summary: New Scientist reports that Or Zamir and Ryan Williams found a Boolean circuit consequence of the paper's list-distinctness theorem. They say it gives a lower bound of order n (log n)^a for element distinctness, the first superlinear bound for a non-trivial Boolean circuit problem. Williams calls the area a black hole for research since the early 1970s. Zamir says researchers do not yet understand how the bound was reached, that the paper is long and obfuscated, and that the step to the circuit result needs only a little mathematics, which he believes is correct. The paper's Theorem 2.2 is a tensor-network volume bound for list distinctness. The circuit statement itself is not in the paper's abstract, and the Lean development does not cover it. OpenAI did not respond before publication. Dan Roberts then posted "we knew" on X and gave no further comment. No one outside the two researchers has checked the claim.
+    who: [Or Zamir, Ryan Williams, Dan Roberts, OpenAI]
+    sources:
+      - {url: "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/", outlet: New Scientist, date: 2026-12-04, role: press, checked: read}
+      - {url: "https://x.com/danintheory/status/2128956641773297962", outlet: Dan Roberts on X, date: 2026-12-04, role: social, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf", outlet: "OpenAI (The matrix multiplication exponent is nine fourths)", date: 2026-11-24, role: primary, checked: read}

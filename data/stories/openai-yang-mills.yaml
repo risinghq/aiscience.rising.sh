@@ -1,0 +1,32 @@
+title: OpenAI's Yang–Mills existence proof
+fields: [physics, math]
+summary: OpenAI says its models proved that quantum Yang–Mills theory exists. A committee it asked to shepherd the release checked the Lean code. The mass gap is not claimed.
+entries:
+  - date: 2026-10-26
+    title: OpenAI announces a proof that Yang–Mills theory and QCD exist, and hands the release to a committee
+    kind: result
+    status: claimed
+    summary: OpenAI says its models produced a natural language proof of Yang–Mills existence on 9 September and one for QCD on 18 September, and finished the Lean formalization of Yang–Mills on 16 October. It builds on Balaban's constructive work. David Gross chairs a committee with Douglas, Jaffe, Klebanov and Nekrasov, which decides when and how to release the materials. OpenAI says it seeks no academic credit.
+    who: [OpenAI, David Gross, Michael Douglas, Arthur Jaffe, Igor Klebanov, Nikita Nekrasov, Yang–Mills shepherding committee]
+    sources:
+      - {url: "https://openai.com/index/building-scientific-understanding-with-academic-communities/", outlet: OpenAI, date: 2026-10-26, role: primary, checked: read}
+      - {url: "https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf", outlet: "Yang–Mills shepherding committee (1st statement)", date: 2026-10, role: primary, checked: read}
+  - date: 2026-11-10
+    title: The committee releases the Lean code and confirms that a Wightman QFT is constructed, without a mass gap
+    kind: release
+    status: confirmed
+    summary: The committee judges that the submission constructs a relativistic QFT satisfying the Wightman axioms as a scaling limit of four-dimensional Wilson lattice gauge theory, for any simple compact gauge group. It does not prove that the infinite-volume limit is unique, and it proves no mass gap. A clean rebuild of 9,470 modules, an axiom audit and Comparator passed. The group says it does not yet fully understand the proof. It criticizes the code quality and the odd file names. NYU's Scott Armstrong welcomed the release and said review is faster in the open.
+    who: [Yang–Mills shepherding committee, OpenAI, Scott Armstrong]
+    sources:
+      - {url: "https://github.com/yang-mills-group/YM/raw/main/docs/assessment-1.pdf", outlet: "Yang–Mills shepherding committee (assessment 1)", date: 2026-11-10, role: primary, checked: read}
+      - {url: "https://www.kitp.ucsb.edu/sites/default/files/3rd-Statement-About-Quantum-YangMills-Theory_Nov-9.pdf", outlet: "Yang–Mills shepherding committee (3rd statement)", date: 2026-11-09, role: primary, checked: read}
+      - {url: "https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/", outlet: Scientific American, date: 2026-11-11, role: press, checked: read}
+  - date: 2026-11-25
+    title: The committee reviews OpenAI's second submission, which adds perturbative matching
+    kind: result
+    status: ongoing
+    summary: OpenAI's 4 November submission matches the construction to a specified perturbative reference at every finite order. Both combined targets passed Comparator with standard Lean axioms only. Neither release shows a mass gap or a unique infinite-volume limit. The committee says agreement of the reference with conventional perturbation theory is under review and human review is limited. The repository lists a further submission by Alpöge and Sussman on 15 November as work in progress.
+    who: [Yang–Mills shepherding committee, OpenAI]
+    sources:
+      - {url: "https://github.com/yang-mills-group/submissions/raw/main/docs/assessments/november-4-assessment.pdf", outlet: "Yang–Mills shepherding committee (November assessment)", date: 2026-11-25, role: primary, checked: read}
+      - {url: "https://github.com/yang-mills-group/YM", outlet: "GitHub (yang-mills-group/YM)", date: 2026-11-25, role: primary, checked: read}

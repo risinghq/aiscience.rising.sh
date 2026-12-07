@@ -50,3 +50,11 @@ entries:
       - {url: "https://podcasts.apple.com/us/podcast/how-a-i-is-transforming-mathematics/id1528594034?i=1000804370450", outlet: "Hard Fork, The New York Times (episode listing)", date: 2026-11-27, role: primary, checked: partial}
       - {url: "https://terrytao.wordpress.com/2026/12/02/even-more-of-my-interviews-and-talks/", outlet: "Terence Tao's blog (interview list, gives the 9 November recording date)", date: 2026-12-02, role: primary, checked: partial}
       - {url: "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/", outlet: The Decoder, date: 2026-11-28, role: press, checked: read}
+  - date: 2026-11-17
+    title: The Academy for the Mathematical Sciences publishes a report on AI and the UK mathematical community
+    kind: policy
+    status: confirmed
+    summary: The report names four risks, an eroding pipeline of early-career expertise, decisions on weak foundations, concentration of capability in a few overseas firms, and strained verification and credit. It sets four priorities. They are to protect the pipeline, secure access and shared infrastructure, reform assessment, publication and norms, and build independent evidence through a standing observatory. It says AI costs should be eligible on grants. Thomas Bloom is one of the six authors.
+    who: [Academy for the Mathematical Sciences, Christoph Reisinger, Thomas Bloom]
+    sources:
+      - {url: "https://eprints.gla.ac.uk/398675/1/398675.pdf", outlet: "Academy for the Mathematical Sciences (report, via Glasgow Enlighten)", date: 2026-11-17, role: primary, checked: read}

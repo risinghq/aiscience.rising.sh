@@ -37,6 +37,7 @@
 - {name: Clay Mathematics Institute, kind: org}
 - {name: IAS Advisory Group on Mathematics and AI, kind: group}
 - {name: Association for Human Mathematics, kind: org}
+- {name: Academy for the Mathematical Sciences, kind: org}
 - {name: Center for AI Safety, kind: org}
 - {name: Epoch AI, kind: org}
 - {name: Lean FRO, kind: org}
@@ -54,6 +55,7 @@
 - {name: Fields medallists, kind: group}
 - {name: Caltech signatories, kind: group}
 - {name: Mathathon organizers, kind: group}
+- {name: Yang–Mills shepherding committee, kind: group}
 - {name: SAIR, kind: org, aliases: [Foundation for Science and AI Research]}
 - {name: XTX Markets, kind: org}
 - {name: Ceder group, kind: group, affiliations: [Berkeley Lab]}
@@ -122,5 +124,13 @@
 - {name: Campbell Wheeler, kind: person, aliases: [Wheeler]}
 - {name: Māris Ozols, kind: person, aliases: [Ozols]}
 - {name: Akram Hussein, kind: person, aliases: [Hussein], affiliations: [conjecture.ai]}
+- {name: David Gross, kind: person, aliases: [Gross], affiliations: [Yang–Mills shepherding committee]}
+- {name: Michael Douglas, kind: person, aliases: [Douglas], affiliations: [Yang–Mills shepherding committee]}
+- {name: Arthur Jaffe, kind: person, aliases: [Jaffe], affiliations: [Yang–Mills shepherding committee]}
+- {name: Igor Klebanov, kind: person, aliases: [Klebanov], affiliations: [Yang–Mills shepherding committee]}
+- {name: Nikita Nekrasov, kind: person, aliases: [Nekrasov], affiliations: [Yang–Mills shepherding committee]}
+- {name: Scott Armstrong, kind: person, aliases: [Armstrong], affiliations: [NYU]}
+- {name: Christoph Reisinger, kind: person, aliases: [Reisinger], affiliations: [Academy for the Mathematical Sciences]}
+- {name: Johan de Jong, kind: person, aliases: [de Jong]}
 - {name: Ábel Czupor, kind: person, aliases: [Czupor]}
 - {name: Yohsuke Takahashi, kind: person, aliases: [Takahashi]}

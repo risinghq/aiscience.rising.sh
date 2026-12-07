@@ -28,6 +28,15 @@ entries:
       - {url: "https://axiommath.ai/research/the-enormous-theorem-formalized/", outlet: Axiom Math, date: 2026-10-26, role: primary, checked: read}
       - {url: "https://cfsg.axiommath.ai/CFSG_errata.pdf", outlet: "Axiom Math (errata)", date: 2026-10-28, role: primary, checked: partial}
       - {url: "https://www.quantamagazine.org/updates/transformation/", outlet: Quanta Magazine, role: press, checked: partial}
+  - date: 2026-11-04
+    title: Axiom Math releases a Lean formalization of the Stacks Project
+    kind: release
+    status: claimed
+    summary: Axiom says coordinated swarms of AI agents formalized the roughly 7,500-page algebraic geometry reference in about 16 million lines of Lean. The repository has two tiers. StacksCore is human-reviewed. StacksFrontier is written by AI agents and still needs review. The README says proofs use only the standard axioms and there is no sorry. Axiom says the agents found dozens of Stacks statements with missing hypotheses or edge cases, and built counterexamples. Johan de Jong asked on 21 October that AI-generated comments and pull requests stay out of the upstream project, and Axiom keeps its corrections in its own repository.
+    who: [Axiom Math, Johan de Jong]
+    sources:
+      - {url: "https://axiommath.ai/research/the-stacks-project-formalized/", outlet: Axiom Math, date: 2026-11-04, role: primary, checked: read}
+      - {url: "https://github.com/AxiomMath/Stacks", outlet: "GitHub (AxiomMath/Stacks)", role: primary, checked: read}
   - date: 2026-11-26
     title: A Lean formalization of the SIC-POVM existence proof is registered on Palomar
     kind: result

@@ -34,6 +34,14 @@ entries:
     who: [dots.ai]
     sources:
       - {url: "https://studio.dots.ai/dots/imo-en.html", outlet: dots.ai, date: 2026-07-22, role: primary, checked: partial}
+  - date: 2026-07-24
+    title: Huawei says its Celia assistant scored 42 of 42 at IMO 2026
+    kind: claim
+    status: claimed
+    summary: Huawei's press page says Celia competed on special invitation and quotes IMO president Gregor Dolinar writing that Huawei's solutions earned a perfect 42. The quote is Huawei's, relayed by it. The IMO has published no marking report. The page is in Chinese.
+    who: [Huawei]
+    sources:
+      - {url: "https://consumer.huawei.com/cn/press/news/2026/celia-imo-2026-gold-medal/", outlet: "Huawei Consumer (Chinese)", date: 2026-07-24, role: primary, checked: read}
   - date: 2026-09-03
     title: Epoch releases FrontierMath Erdős and expands its open-problems set
     kind: tool

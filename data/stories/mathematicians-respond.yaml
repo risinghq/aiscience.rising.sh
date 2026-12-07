@@ -37,4 +37,6 @@ entries:
     summary: The Decoder reports Terence Tao on the Hard Fork podcast, recorded on 9 November. He used the term "Big Math", called AI proofs from big technology firms "toxic waste", and said AI-generated papers flood journals. The Decoder published on 28 November.
     who: [Terence Tao, Hard Fork hosts]
     sources:
+      - {url: "https://podcasts.apple.com/us/podcast/how-a-i-is-transforming-mathematics/id1528594034?i=1000804370450", outlet: "Hard Fork, The New York Times (episode listing)", date: 2026-11-27, role: primary, checked: partial}
+      - {url: "https://terrytao.wordpress.com/2026/12/02/even-more-of-my-interviews-and-talks/", outlet: "Terence Tao's blog (interview list, gives the 9 November recording date)", date: 2026-12-02, role: primary, checked: partial}
       - {url: "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/", outlet: The Decoder, date: 2026-11-28, role: press, checked: read}

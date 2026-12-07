@@ -78,9 +78,8 @@ entries:
     title: Google DeepMind publishes Formal Papers, AI-written Lean 4 formalizations of published papers
     kind: release
     status: ongoing
-    summary: DeepMind's formal-papers repository on GitHub (created 4 December), split into repositories by year, holds Lean 4 formalizations of research papers in mathematics and computer science, with a shared library called PaperLib. Its README says AI systems generated them autonomously and warns to expect mistakes. The Lean kernel checks the proofs, but a statement can still misstate the paper. Well-known theorems that need missing theory are stated as "megatheorems", backed by an axiom that is visible to the kernel. The portal lists 24,205 papers. A widely shared post says nearly 28,000 papers and 42 repositories, and we did not find those figures at DeepMind.
+    summary: DeepMind's formal-papers repository on GitHub (created 4 December), split into repositories by year, holds Lean 4 formalizations of research papers in mathematics and computer science, with a shared library called PaperLib. Its README says AI systems generated them autonomously and warns to expect mistakes. The Lean kernel checks the proofs, but a statement can still misstate the paper. Well-known theorems that need missing theory are stated as "megatheorems", backed by an axiom that is visible to the kernel. The portal lists 24,205 papers on 7 December.
     who: [Google DeepMind]
     sources:
       - {url: "https://github.com/google-deepmind/formal-papers", outlet: "GitHub (google-deepmind/formal-papers)", date: 2026-12-04, role: primary, checked: read}
       - {url: "https://google-deepmind.github.io/formal-papers/", outlet: "Formal Papers portal", role: primary, checked: read}
-      - {url: "https://x.com/Dr_Singularity/status/2129743623491321954", outlet: Dr Singularity on X, date: 2026-12-06, role: social, checked: read}

@@ -11,4 +11,3 @@ entries:
     sources:
       - {url: "https://hy.tencent.ai/research/hymath?langVersion=en", outlet: Tencent Hy, date: 2026-12-02, role: primary, checked: read}
       - {url: "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md", outlet: Tencent-Hunyuan/Hyra-results, date: 2026-12-02, role: primary, checked: read}
-      - {url: "https://x.com/Dr_Singularity/status/2129743623491321954", outlet: Dr Singularity on X, date: 2026-12-06, role: social, checked: read}

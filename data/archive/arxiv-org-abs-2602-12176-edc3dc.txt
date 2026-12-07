@@ -1,86 +1,748 @@
 url: https://arxiv.org/abs/2602.12176
 fetched: 2026-12-07
-method: cap browser read
-sha256: 0fc770eee376182fd76d22e9fd16c8f23b0a032162d0318608e65e2af0ceeab3
+method: curl + pdftotext
+sha256: 080e372350dfac4d8b202aecbf65f01c50d80d149f9c755b5ef31ab09d47e28a
 body: full text
 ---
-Skip to main content
-Search
-Submit
-Donate
-Log in
-High Energy Physics - Theory
-[Submitted on 12 Feb 2026 (v1), last revised 9 Mar 2026 (this version, v2)]
-Single-minus gluon tree amplitudes are nonzero
-Alfredo Guevara, Alexandru Lupsasca, David Skinner, Andrew Strominger, Kevin Weil
-Single-minus tree-level 
-n
--gluon scattering amplitudes are reconsidered. Often presumed to vanish, they are shown here to be nonvanishing for certain "half-collinear" configurations existing in Klein space or for complexified momenta. We derive a piecewise-constant closed-form expression for the decay of a single minus-helicity gluon into 
-n−1
- plus-helicity gluons as a function of their momenta. This formula nontrivially satisfies multiple consistency conditions including Weinberg's soft theorem.
-Comments:	10 pages, no figures. v2: minor edits
-Subjects:	High Energy Physics - Theory (hep-th); High Energy Physics - Phenomenology (hep-ph)
-Cite as:	arXiv:2602.12176 [hep-th]
- 	(or arXiv:2602.12176v2 [hep-th] for this version)
- 	
-https://doi.org/10.48550/arXiv.2602.12176
-Focus to learn more
-Submission history
-From: Alexandru Lupsasca [view email]
-[v1] Thu, 12 Feb 2026 17:09:06 UTC (22 KB)
-[v2] Mon, 9 Mar 2026 18:00:01 UTC (22 KB)
+                                                                           Single-minus gluon tree amplitudes are nonzero
 
-Access Paper:
-View PDF
-HTML (experimental)
-TeX Source
-view license
-Current browse context:
-hep-th
-< prev   |   next >
+                                                                             Alfredo Guevara,1 Alexandru Lupsasca,2,3 David Skinner,4
+                                                                            Andrew Strominger,5 and Kevin Weil2 on behalf of OpenAI
+                                                        1                                  2            3                           4                          5
+                                                            Institute for Advanced Study       OpenAI       Vanderbilt University       Cambridge University       Harvard University
 
-new | recent | 2026-02
-Change to browse by:
-hep-ph
+                                                          Single-minus tree-level n-gluon scattering amplitudes are reconsidered. Often presumed to vanish,
+                                                        they are shown here to be nonvanishing for certain “half-collinear” configurations existing in Klein
+                                                        space or for complexified momenta. We derive a piecewise-constant closed-form expression for the
+                                                        decay of a single minus-helicity gluon into n − 1 plus-helicity gluons as a function of their momenta.
+                                                        This formula nontrivially satisfies multiple consistency conditions including Weinberg’s soft theorem.
 
-References & Citations
-INSPIRE HEP
 
-SciX
-Google Scholar
-Semantic Scholar
-Export BibTeX Citation
-Bookmark
- 
-Bibliographic Tools
-Bibliographic and Citation Tools
-Bibliographic Explorer Toggle
-Bibliographic Explorer (What is the Explorer?)
-Connected Papers Toggle
-Connected Papers (What is Connected Papers?)
-Litmaps Toggle
-Litmaps (What is Litmaps?)
-scite.ai Toggle
-scite Smart Citations (What are Smart Citations?)
-Code, Data, Media
-Demos
-Related Papers
-About arXivLabs
-Which authors of this paper are endorsers? | Disable MathJax (What is MathJax?)
-We gratefully acknowledge support from our major funders, member institutions, and all contributors.
-About
-·
-Help
-·
-Contact
-·
-Subscribe
-·
-Copyright
-·
-Privacy
-·
-Accessibility
-·
-Operational Status
-(opens in new tab)
+                                            The laws of physics are succinctly encoded in scatter-                        collinear” kinematics.3 The amplitude is divided into
+                                         ing amplitudes, which give the quantum probabilities for                         chambers whose walls are regions where sums of vari-
+                                         any given collection of incoming particles to collide and                        ous subsets of the half-collinear momenta are orthogo-
+
+
+
+
+arXiv:2602.12176v2 [hep-th] 9 Mar 2026
+                                         produce any given collection of outgoing particles. These                        nal as described below. The (stripped) amplitudes are
+                                         amplitudes may be systematically derived from the Feyn-                          piecewise-constant integers in each chamber. These val-
+                                         man diagram expansion, which perturbatively sums over                            ues are determined from the perturbative Berends–Giele
+                                         all possible quantum processes. Theoretical results from                         recursion [17], which is equivalent to Feynman diagrams.
+                                         the Feynman diagram expansion of the Standard Model                                 Moreover, for the special kinematic region correspond-
+                                         agree with experiment to an unprecedented 14 decimal                             ing to single-minus decay into n−1 plus, we give a simple
+                                         places [1–3].                                                                    formula for all n. In this special region, the stripped am-
+                                            In practice, the computation of scattering amplitudes                         plitude only takes the values of +1, −1, or 0.
+                                         can be extremely difficult.1 Among other obstacles, the                             The key formula (39) for the amplitude in this region
+                                         growth in the number of Feynman diagrams for an n-                               was first conjectured by GPT-5.2 Pro and then proved by
+                                         particle amplitude is faster than exponential in n. How-                         a new internal OpenAI model. The solution was checked
+                                         ever, despite this apparent complexity, cancellations lead                       by hand using the Berends–Giele recursion and was more-
+                                         in a variety of contexts to a very simple final answer. This                     over shown to nontrivially obey the soft theorem, cyclic-
+                                         indicates that our present understanding of the quantum                          ity, Kleiss–Kuijf, and U(1) decoupling identities—none of
+                                         laws of physics is seriously incomplete and that a more                          which are evident from direct inspection.
+                                         efficient formulation is needed. The last few decades have                          The structural role of these single-minus amplitudes in
+                                         seen much effort in this direction and delivered promising                       Yang–Mills theory remains to be understood. We note
+                                         insights; see, e.g., [4–10].                                                     that, while our expression is a dramatic simplification
+                                            A prominent example of this phenomenon arises in the                          of the direct Feynman-diagram expression, it is entirely
+                                         tree-level color-ordered scattering of gluons—the parti-                         possible that a yet simpler expression may be obtained
+                                         cles that mediate the strong force and comprise Yang–                            with a clever choice of analytic continuation, variables or
+                                         Mills theory. Naively, the n-gluon scattering amplitude                          basis, even outside the single-minus decay channel. We
+                                         involves order n! terms. Famously, for the special case                          suspect that there are more interesting insights to come
+                                         of MHV (maximally helicity violating) tree amplitudes,                           with our methodology and hope that this paper is a step
+                                         Parke and Taylor [11] gave a simple and beautiful, closed-                       on the road to a more complete understanding of the
+                                         form, single-term expression for all n.                                          inner structure of scattering amplitudes.
+                                            By definition, n-gluon MHV amplitudes have 2 minus-                              Single-minus amplitudes also arise in self-dual Yang–
+                                         helicity particles and n − 2 plus-helicity gluons, which                         Mills theory (SDYM) [18], a restricted sector of Yang–
+                                         for generic (complexified) kinematics at tree level is the                       Mills, and potentially resolve a puzzle therein. In gen-
+                                         maximally allowed number [4, 11–14]. This gives them a                           eral, the tree amplitudes of the Feynman expansion are
+                                         privileged role in the theory, enabling their use as efficient                   thought to be equivalent to the fully nonlinear classi-
+                                         building blocks for the full Yang–Mills theory.                                  cal theory. However, on the one hand the classical so-
+                                            In general, n − 2 is actually not the maximally al-                           lution space of SDYM is extremely nontrivial [19–21],
+                                         lowed number of plus gluons. In this paper, we show                              while the tree diagrams were previously supposed to yield
+                                         that n − 1 plus (or “single-minus”) amplitudes are in                            trivial two-point and three-point expressions. The latter
+                                         fact allowed even at tree level2 with restricted “half-                          seem insufficient to reproduce the former. Potentially,
+                                                                                                                          the single-minus tree amplitudes in SDYM found here
+                                                                                                                          resolve this tension.
+                                         1 The aforementioned agreement between theory and experiment
+
+                                           required over a half century of analytic and numerical work.
+                                         2 Witten [5] notes that single-minus tree amplitudes are supported               3 The half-collinear condition can be viewed as restricting the in-
+
+                                           at a point in twistor space; see also [6]. All-plus and single-minus             going and outgoing momenta to a one-dimensional null circle on
+                                           amplitudes are generically corrected at loop level [15, 16].                     the celestial torus at the boundary of Klein space.
+                                                                                                                                            2
+
+   This paper is organized as follows. In Sec. I, we set                  where zij := zi − zj and z̃ij := z̃i − z̃j . We take our
+up notation, describe the standard MHV amplitudes, ex-                    polarization vectors to be
+plain how half-collinear single-minus amplitudes evade                                     √ |r]⟨j|           √ |k]⟨r|
+the usual no-go condition, and then derive the general                               ϵ−
+                                                                                      j =   2       ,   ϵ+
+                                                                                                         k =    2       ,      (6)
+Berends–Giele recursion relation. The solution passes                                          [rj]               ⟨rk⟩
+various consistency checks, including the soft theorem,                   where |r⟩ and |r] are arbitrary reference spinors. We note
+and we provide explicit formulas up to n = 6 points,                      that with our conventions (2) for fixing the little group
+where there are already 32 terms. In Sec. II, we restrict                 frame, ϵ± has mass dimension ±1, which will affect the
+to a special kinematic channel denoted R1 with one in-                    mass dimensions of the amplitudes given below. To avoid
+going minus and n − 1 outgoing plus gluons. There, us-                    proliferation of factors of 2π, we normalize all δ-functions
+ing various identities through n = 6, we find the answer                  such that
+can be expressed as a signed product of n − 2 projec-                       Z
+                                                                                                       1        1 ϵ→0
+tion operators. This motivates a guess for the all-n for-                      δ(x) dx = 2π,               −         = −i δ(x). (7)
+                                                                                                    x + iϵ x − iϵ
+mula, which we verify directly via the Berends–Giele re-
+cursion. We derive a multi-δ-function identity in App. A                  Throughout this paper, we use the standard Feynman
+and give more details of the single-minus specialization                  propagator 1/(p2 + iϵ). Other prescriptions have been
+of the Berends–Giele recursion in App. B.                                 considered in Klein signature [24].
+   Further details of our analysis, including a longer gen-                 To clarify our conventions, with our normalization, the
+eral formula for the single-minus amplitude outside of                    n-point MHV (double-minus) color-ordered tree ampli-
+R1 , will appear elsewhere. Our main result immediately                   tude AMHV
+                                                                                 n    (1+ , . . . r− , . . . s− , . . . , n+ ) is
+leads to a number of extensions. The construction gener-                                                       4                  n
+                                                                                                                                      !
+alizes directly from gluon to graviton amplitudes and has                            MHV                  ⟨rs⟩               4
+                                                                                                                                 X
+                                                                                   An      =i                              δ        pk . (8)
+a simple supersymmetrization. The results should trans-                                          ⟨12⟩⟨23⟩ · · · ⟨n1⟩
+                                                                                                                         k=1
+form under the S-algebra, the Lw1+∞ algebra [22, 23],
+                                                                          In fact, for full generality, we will need to be careful about
+and their supersymmetric extensions. In the context of
+                                                                          the iϵ prescription. We therefore introduce the regular-
+celestial holography, the Mellin transform of the ampli-
+                                                                          ized Parke-Taylor factor
+tudes in some sectors is given by Lauricella functions.
+These results will be reported elsewhere.                                           n                n
+                                                                                    Y  [k, k + 1]    Y         1
+                                                                            PTcyc =                =                      , (9)
+                                                                                      p2k,k+1 + iϵ     zk,k+1 +iϵ sgk,k+1
+                                                                                       k=1                   k=1
+           A.    Notation and useful identities                           with n + 1 ≡ 1, and where we have defined
+                                                                                                                 
+  This subsection defines our notation4 and presents sev-                                    sgij = sg [λ̃i λ̃j ]                        (10)
+eral useful identities. We use spinor-helicity variables for
+massless momenta [13]                                                     in the frame (2).5 Here, sg(x) = 2Θ(x) − 1 denotes the
+                                                                          sign function and Θ(x) is the step function. The MHV
+                          pαα̇ = λα λ̃α̇ ,                          (1)   tree amplitude can then be written using PTcyc as
+                                                                                                               n
+                                                                                                                    !
+where (λ, λ̃) are real spinors in (2, 2) Klein signature. As                           MHV         4        4
+                                                                                                              X
+usual in the description of scattering, it is convenient to                          An     = i⟨rs⟩ PTcyc δ       pk .      (11)
+                                                                                                                      k=1
+fix a suitable Lorentz and helicity frame to perform the
+calculation, which can be restored at the end. With the                   Away from walls where ⟨k k+1⟩ = 0, we may ignore the
+benefit of hindsight, we write                                            iϵ prescription and (11) reduces to (8).
+                                                                             It will also be useful to define an “incomplete” or “open
+         |i⟩ = λi = (1, zi ),           |i] = λ̃i = ωi (1, z̃i ),   (2)   chain” Parke-Taylor factor as
+with zi and z̃i real and independent. We use standard                                    n−1                   n−1
+brackets for contracting helicity spinors,
+                                                                                         Y      [k, k + 1]   Y         1
+                                                                             PT1···n =          2          =                      .
+                                                                                               pk,k+1 + iϵ     zk,k+1 +iϵ sgk,k+1
+                                            β                                            k=1                   k=1
+                  ⟨ij⟩ = ⟨λi λj ⟩ = ϵαβ λα
+                                         i λj ,                     (3)                                                                  (12)
+                          h         i
+                                                      β̇
+                   [ij] = λ̃i λ̃j       = ϵα̇β̇ λ̃α̇
+                                                  i λ̃j ,           (4)   This incomplete factor PT1···n is what naturally appears
+                                                                          in App. B inside the Berends–Giele recursion as the de-
+with p2ij = (pi + pj )2 = ⟨ij⟩[ij]. In our parameterization,              nominator of the off-shell current with momentum p1···n :
+                                                                          the cyclic factor is “opened” because one leg is off-shell.
+                ⟨ij⟩ = zij ,        [ij] = ωi ωj z̃ij ,             (5)
+
+                                                                          5 Without fixing a frame, we would take sg
+                                                                                                                        ij = sg([ij]⟨ir⟩⟨jr⟩),
+4 Our conventions are close to those of [5], except for a factor of 2       where |r⟩ is any fixed reference spinor. In AMHV , the difference
+                                                                                                                         n
+  on the LHS of (2.7) therein.                                              in choices of |r⟩ can be absorbed by ϵ.
+                                                                                                                                                     3
+
+         I.   SINGLE-MINUS AMPLITUDES                                Here, we introduced the stripped amplitude A1···n . The δ-
+                                                                     functions imposing ⟨1a⟩ = 0 simply ensure the full ampli-
+   In this section, we first explain why the standard ar-            tude is supported only in the half-collinear regime, while
+gument that the single-minus n-particle tree amplitudes              the δ-functions in λ̃ enforce the remaining components of
+vanish in fact fails when all the external particles become          momentum conservation. The prefactor ensures that An
+collinear. We then present a recursion relation, derived             has the correct little-group scaling for a single-minus am-
+in App. B, that determines these amplitudes for all n.               plitude. The collinear δ-functions ensure that this prefac-
+                                                                     tor and the λ̃ δ-functions are independent of the reference
+                                                                     spinor |r⟩, as long as it is chosen so that ⟨r1⟩ ̸= 0.
+              A.    The half-collinear regime                           The interest is in the stripped amplitude A1···n , which
+                                                                     carries no helicity weight and depends only on kinemat-
+   The kinematic locus we call the half-collinear regime             ics. In the frame (2) and picking |r⟩ = (0, 1), A1···n is a
+is defined by                                                        function only of {λ̃i }, and (15) becomes7
+               ⟨ij⟩ = 0         ∀ i, j ∈ {1, . . . , n}.     (13)                                 n              n
+                                                                                                                      !
+                                                                                                  Y              X
+                                                                                       2−n                     2
+                                                                               An = i      A1···n    δ(z1a ) δ     λ̃i .     (16)
+In (2,2) signature, this is compatible with nonzero [ij],
+                                                                                                          a=2                      i=1
+unlike in Minkowski space.6 In the frame (2), this locus
+implies all zij = 0 but does not restrict the ωi or z̃i .            We will sometimes use the shorthand
+  We will now show that single-minus tree amplitudes                                                            n−1
+can be nonzero in the half-collinear regime. This can be                                                        Y
+                                                                                        δ1···n = i1−n                   δ(zk,k+1 )                (17)
+demonstrated by exposing the “loophole” in the power-
+                                                                                                                k=1
+counting argument that single-minus amplitudes vanish.
+We choose polarization vectors for the n gluons as in (6)            to denote these half-collinear δ-functions.
+        √ |r]⟨1|             √ |r⟩[a|
+  ϵ−
+   1 =    2       ,    ϵ+
+                        a =   2            for a ≥ 2, (14)
+             [r1]               ⟨ra⟩                                                  B.    The recursion relation
+where |r] and |r⟩ are arbitrary reference spinors. Now, for
+generic kinematics, if we choose |r⟩ = |1⟩, then we find                The first main result of this paper is the recursion re-
+that all the polarization vectors are orthogonal. As such,           lation presented in (21) below. This relation determines
+the amplitude can be nonzero only if they are contracted             all n-particle single-minus tree amplitudes. Solving it
+with momenta in the numerator. Powers of momenta in                  is equivalent to, but slightly simpler than, summing the
+the numerator appear only from vertices, and there are               Feynman diagrams for these amplitudes.
+at most n − 2. These are insufficent to contract with all               For any ordered list S = (q, . . . , p), we first define the
+the polarization vectors. Hence, single-minus amplitudes             list momentum λ̃S = i∈S λ̃i using the frame (2).8 We
+                                                                                            P
+vanish for generic kinematics.                                       then define the preamplitude ĀS by taking
+   The loophole in the argument is that we cannot choose
+|r⟩ = |1⟩ if ⟨1a⟩ = 0 for any |a⟩, as the polarization vec-                                Āq = 1,                    Āqp = 0,                  (18)
+tors ϵ+a would become singular. Therefore, we cannot
+conclude that the amplitude vanishes on the locus where              when |S| = 1 and |S| = 2, and extending recursively to
+⟨1a⟩ = 0. In fact, the single-minus 3-point amplitude                |S| ≥ 3 via
+(also anti-MHV) is known to have a factor δ(⟨12⟩)δ(⟨13⟩)
+                                                                                                                                A
+restricting to this locus. Moreover, it can be shown by                                           X                             Y
+                                                                                   Āq···p = −               Vλ̃S ···λ̃S              ĀSa ,      (19)
+induction that the n-point amplitude may only be sup-                                                              1       A
+                                                                                                      o.p.                      a=1
+ported when all ⟨ij⟩ = 0.
+   To express the fact that it is supported in the half-             where the sum is over all ordered partitions of (q · · · p) =
+collinear regime, the single-minus tree-level n-gluon am-            (S1 |S2 | · · · |SA ) into A ≥ 3 parts.
+plitude An (1− , 2+ , . . . , n+ ) can be written as
+                          n+1                 n
+                      ⟨r1⟩                   Y
+       An = i2−n                      A1···n     δ(⟨1a⟩)
+                  ⟨r2⟩⟨r3⟩ · · · ⟨rn⟩        a=2
+                                                                     7 Some readers may find more intuitive an alternative expression,
+
+                                                                       obtained in the frame λ̃ → √1 λ̃, λ →
+                                                                                                                               p
+                       n
+                                  !                                                                                             |ω|λ, which renders the
+                      X                                                                                      |ω|
+                × δ2     ⟨ri⟩λ̃i .                           (15)      polarizations (14) dimensionless and gives An scaling as ω −n :
+                                                                                                            n               n p
+                                                                                                                                       !
+                          i=1                                                            ω1                Y               X
+                                                                                2−n                                      2
+                                                                        An → i                      A1···n     δ(z1a ) δ       |ωi |λ̃i .
+                                                                                     ω2 ω3 · · · ωn        a=2             i=1
+
+6 The half-collinear regime also makes sense for complex momenta.    8 In a generic frame, λ̃
+                                                                                                      P
+                                                                                                  i∈S λ̃i ⟨ir⟩ for any reference spinor |r⟩.
+                                                                                                S =
+  We believe single-minus amplitudes also exist with complex mo-       The dependence of both this expression and the sign functions
+  menta; it would be interesting to understand their continuation.     on |r⟩ drops out on the support of the collinear δ-functions.
+                                                                                                                                      4
+
+  Here, the vertex term Vλ̃S ···λ̃S is defined by                            2. Reflection symmetry:
+                                    1       k
+
+
+
+               n−1
+                                    h            i                                        A12···n = (−1)n An···21 .               (25)
+               Y                λ̃1···k λ̃k+1···n
+   Vλ̃1 ···λ̃n =     sgk,k+1 Θ− h           i ,                  (20)
+                 k=1                λ̃  λ̃
+                                       k k+1                                 3. U(1) decoupling:
+
+in the case where each block Sa contains only one ele-                              A12···n + A13···n2 + A14···23 + . . . = 0.      (26)
+ment. We also take Vλ̃1 = 1. Having determined ĀS , the
+stripped amplitude A1···n itself is then given by                            4. Kleiss–Kuijf (KK) relations. For instance, at n = 5,
+
+                         X                          A
+                                                    Y                              A12345 + A12354 + A12435 + A14235 = 0.           (27)
+           A1···n = −            PT
+                                 c
+                                   λ̃S ···λ̃S             ĀSa ,   (21)
+                                        1       A
+                          o.p.                      a=1                         (The general form of these relations can be found,
+                                                                                e.g., in [13]).
+where the ordered partition of (2 . . . n) now has A ≥ 1                     5. Weinberg’s soft theorem:9
+parts, while
+                                                                                               1               
+              PTλ̃1 ···λ̃n = Vλ̃1 ···λ̃n − V̄λ̃1 ···λ̃n ,          (22)         lim A1···n =     sgn−1,n + sgn1 A1···n−1 .          (28)
+              c                                                                 ωn →0          2
+
+where V̄λ̃1 ···λ̃n is given by (20) with a + sign within the                It is far from evident that all these properties are
+argument of Θ. We may refer to this object as on-shell                    obeyed by the solution of the recursion relation (21).
+Parke–Taylor, as it is related to PT1···n by a standard                   Nonetheless, we have verified by explicit calculation that
+LSZ reduction procedure fleshed out in App. B.                            they do indeed hold. Details of this calculation will ap-
+  It is also useful to note that the incomplete Parke-                    pear elsewhere.
+Taylor factor PT1···n , the collinear δ-functions and the
+vertex function Vλ̃1 ···λ̃n are related via the useful identity
+                                                                                          D.    Concrete examples
+         PT1···n − δ1···n Vλ̃1 ···λ̃n
+                h                  i
+           n−1 λ̃
+           X             λ̃
+                   1···j j+1···n
+                                                                            From (21), the 3-point to 6-point
+                                                                                                           h single-minus istripped
+         =                           PT1···j PTj+1···n ,           (23)   amplitudes are, using sgi,jk = sg λ̃i , λ̃j + λ̃k , etc.,
+           j=1
+                   p21···n + iϵ
+
+which follows from a master identity given in App. A.                                A123 = sg12 ,                                (29)
+                                                                                             1
+                                                                                    A1234 = (sg23 sg41 + sg12 sg34 );             (30)
+                                                                                             2
+                   C.   Consistency checks                                            1 h
+                                                                             A12345 =     sg51 sg34 sg2,34 + sg51 sg23 sg23,4     (31)
+                                                                                      4
+  It follows from the definition (15) that the stripped                                   − sg51 sg2,34 sg23,4 + sg45 sg23 sg1,23
+amplitudes A12···n satisfy the following properties:                                      + sg45 sg12 sg12,3 − sg45 sg1,23 sg12,3
+                                                                                                                                 i
+   1. Cyclicity:                                                                          + sg51 sg45 sg12,34 + sg12 sg34 sg12,34 ,
+                        A12···n = A2···n1 .                        (24)
+
+
+
+             1h
+ A123456 =      − sg1,23 sg12,3 sg123,4 sg56 + sg1,23 sg123,4 sg23 sg56 + sg1,234 sg12,34 sg123,4 sg56 − sg1,234 sg12,34 sg34 sg56
+             8
+                − sg1,234 sg123,4 sg23 sg56 − sg1,234 sg2,34 sg23,4 sg56 + sg1,234 sg2,34 sg34 sg56 + sg1,234 sg23 sg23,4 sg56
+                + sg12 sg12,3 sg123,4 sg56 − sg12 sg12,34 sg123,4 sg56 + sg12 sg12,34 sg34 sg56 + sg12 sg345,6 sg45,6 sg56
+                − sg1,23 sg12,3 sg45 sg45,6 + sg1,23 sg23 sg45 sg45,6 + sg12 sg12,3 sg45 sg45,6 − sg12 sg3,45 sg34,5 sg345,6
+                + sg12 sg3,45 sg345,6 sg45 + sg12 sg34 sg34,5 sg345,6 − sg2,34 sg23,4 sg234,5 sg61 + sg2,34 sg234,5 sg34 sg61
+                + sg2,345 sg23,45 sg234,5 sg61 − sg2,345 sg23,45 sg45 sg61 − sg2,345 sg234,5 sg34 sg61 − sg2,345 sg3,45 sg34,5 sg61
+                + sg2,345 sg3,45 sg45 sg61 + sg2,345 sg34 sg34,5 sg61 + sg23 sg23,4 sg234,5 sg61 − sg23 sg23,45 sg234,5 sg61
+                                                                                                                     i
+                + sg23 sg23,45 sg45 sg61 + sg345,6 sg45 sg45,6 sg61 + sg23 sg45,6 sg56 sg61 + sg34 sg345,6 sg56 sg61 .              (32)
+                                                                                                                                     5
+
+Clearly a more concise formula is needed!                              of the previous section dramatically simplify to
+
+                                                                                          1
+                                                                               A123 |R1 =   (sg + sg23 ),                          (35)
+                                                                                          2 12
+   II.     AMPLITUDES IN THE FIRST REGION                                                 1
+                                                                              A1234 |R1 = (sg12 + sg23 )(sg34 + sg41 ),            (36)
+                                                                                          4
+   This section presents the next main result of this paper:                              1                             
+                                                                             A12345 |R1 = (sg12 + sg23 ) sg34 + sg1,23             (37)
+a simple formula for the n-point single-minus amplitudes                                  8
+(21) with partially restricted kinematics within the half-                                      (sg45 + sg51 ),
+collinear regime.                                                                         1                               
+                                                                            A123456 |R1 =    (sg12 + sg23 ) sg34 + sg1,23          (38)
+                                                                                          16             
+                                                                                           sg45 + sg1,234 (sg56 + sg61 ).
+A.       Restricted kinematics within the half-collinear
+                         regime
+                                                                       This suggests the possibility that there may exist a
+                                                                       shorter formula for all n.
+
+   We define the kinematic region R1 by the condition
+that, with λ̃α̇ = ω(1, z̃), there exists at least one SO(2, 2)                            C.      General formula
+frame in which
+                                                                         A conjecture that extends the pattern (35)–(38) to all
+           ω1 < 0,        ωa > 0,       a ∈ {2, . . . , n}.     (33)   n-particle amplitudes in region R1 is
+
+This region is fully consistent with the half-collinear                                     1
+                                                                                                   n−1
+                                                                                                   Y                         
+regime where all ⟨ij⟩ = 0 and further restricts the kine-                   A1···n R =                    sgm,m+1 + sg1,2···m .    (39)
+matics within that regime. Unlike in Minkowski signa-
+                                                                                    1    2n−2     m=2
+ture, we note that in Klein signature, there is no in-
+variant meaning to a particle having positive frequency.               How sensible is this guess? Regarding requirements (24)–
+Nonetheless, R1 is SO(2, 2)-invariant because we only ask              (28), the region R1 is clearly not cyclically invariant,
+that there exists some frame in which (33) holds. Geo-                 as it singles out particle 1. However, we can trivially
+metrically, it amounts to requiring that there exists some             construct a cyclically invariant answer by using cyclic-
+straight line through the origin in R2 such that λ̃1 lies on           ity to extend (39) to other regions Rk where only parti-
+one side and all other λ̃a lie on the other. R1 describes              cle k has ωk < 0. The remaining four conditions, when
+a single ingoing self-dual gluon decaying to n − 1 outgo-              combined with cyclicity, do impose quite nontrivial con-
+ing anti-self-dual gluons, where ingoing/outgoing refers               straints within R1 . These constraints are all obeyed by
+to the frame in which the inequalities (33) hold.                      our solution (39). In fact, in this form, it is direct to
+   Interestingly, we will see that the amplitudes dramati-             check the soft theorem (28) in the last label, and with
+cally simplify in R1 , where certain sign functions become             some more work, in any other label but 1.
+independent of the frequencies ωk . In particular,                        The simplified form (21) has a simple interpretation:
+                                                                       in R1 , each factor is 12 (±1 ± 1) ∈ {−1, 0, 1}, so A1···n |R1
+                                                                       is piecewise-constant and jumps across codimension-one
+     sgij = sg z̃ij ,     sg1j = sg z̃j1          ∀ i, j ≥ 2.   (34)
+                                                                       walls where the relevant brackets change sign. The prod-
+                                                                       uct form simply makes those walls explicit.
+Note however that the ωk cannot be eliminated from ex-                    The rest of this work is devoted to proving that the
+pressions such as sg2,34 .                                             conjecture (39) is correct. The proof uses ideas from
+                                                                       time-ordered perturbation theory and proceeds in three
+                                                                       parts. First, one shows that in R1 ,
+                    B.   Concrete examples
+                                                                                                Vλ̃2 ···λ̃n        = 0,            (40)
+                                                                                                              R1
+  In region R1 , using (34), momentum conservation and
+spinor identities, one may show that the long expressions              whilst V̄λ̃2 ···λ̃n remains nonzero. Second, one must show
+                                                                       that with (40), the recursion (21) collapses to become
+
+                                                                                         A1···n R1 = V̄λ̃2 ···λ̃n              .   (41)
+                                                                                                                          R1
+9 Through (16), this is seen to follow from the conventional form
+
+                                                                       Finally, one must show that in R1 , V̄λ̃2 ···λ̃n reduces to our
+                                             
+              ⟨1r⟩ [n,1]   ⟨n−1,r⟩ [n,n−1]
+  An →        ⟨nr⟩ p2 +iϵ
+                          − ⟨nr⟩ p2     +iϵ
+                                                  An−1 .
+                   n,1              n,n−1                              final formula (39). We briefly sketch each step below.
+                                                                                                                                                           6
+
+                        1.     Vanishing of V                            Now apply the recursion (21) to A2···n1 , i.e., partition
+                                                                         the ordered set (2, 3, . . . , n). By (48), the only nonzero
+   We wish to show that within R1 ,                                      contribution is the all-singleton partition (2|3| · · · |n), so
+
+                              Vλ̃2 ···λ̃n = 0                   (42)                        A2···n1           = −PT
+                                                                                                                 c
+                                                                                                                    λ̃2 λ̃3 ···λ̃n        .              (50)
+                                                                                                         R1                          R1
+
+for n ≥ 3. This can be interpreted as a causality con-
+dition10 in R1 in the frame in which (33) holds. Impor-                                                     PT = V − V̄ = −V̄ for
+                                                                         But since Vλ̃2 ···λ̃n = 0, we have c
+tantly, all the ω’s appearing in this expression are posi-               this list. Therefore,
+tive. This will force at least one of the arguments of the
+Θ-functions to be negative, implying (42). For each cut                                    A1···n        = A2···n1          = V̄λ̃2 ···λ̃n .             (51)
+                                                                                                    R1                 R1
+j, write left- and right-partial sums as
+                                                                         This proves the collapse of the recursion (21) to (41).
+                              j
+                              X
+                     λ̃L =          λ̃a = ΩL (1, z̃L ),         (43)
+                             a=2                                                                    3.   Evaluating V̄λ̃2 ···λ̃n
+                             n
+                             X
+                  λ̃R =             λ̃a = ΩR (1, z̃R ),         (44)
+                                                                            Last but not least, we reorganize the vertex in terms
+                          a=j+1
+                                                                         of sign functions. Recall that V̄λ̃2 ···λ̃n is defined as
+with ΩL,R > 0 and z̃L,R weighted averages of the z̃’s on                                                           h      i
+each side. Then                                                                             n−1
+                                                                                            Y            λ̃2···m λ̃m+1···n
+                 h        i                                                 V̄λ̃2 ···λ̃n =     sgm,m+1 Θ h            i .                              (52)
+                   λ̃R λ̃L = ΩL ΩR z̃R,L ,          (45)                                   m=2               λ̃m λ̃m+1
+               h          i
+                λ̃j+1 λ̃j = ωj ωj+1 z̃j+1,j .       (46)                 By momentum conservation, λ̃m+1···n = −λ̃1 − λ̃2···m ,
+                                                                         and using the antisymmetry of the bracket, (52) becomes
+Since ΩL ΩR > 0 and ωj ωj+1 > 0, the sign of the ra-
+                                                                                                          h              i
+tio in the Θ-factor in (20) is the sign of z̃R,L /z̃j+1,j . A                                n−1              λ̃1 λ̃2···m
+weighted-variance identity implies that as j runs from 2
+                                                                                             Y
+                                                                              V̄λ̃2 ···λ̃n =     sgm,m+1 Θ h             i . (53)
+to n, there must be at least one cut j ⋆ for which z̃R,L                                     m=2             λ̃m λ̃m+1
+has the same sign as the adjacent increment z̃j+1,j . For
+that j ⋆ , the ratio is positive, so the corresponding factor            Using the relation between the sg and Θ functions, one
+Θ(−positive) = 0, and thus the whole product in (20)                     readily finds that
+vanishes.
+                                                                                                    n−1 
+                                                                                             1      Y                         h                 i
+                                                                          V̄λ̃2 ···λ̃n =                      sgm,m+1 + sg         λ̃1 λ̃2···m         . (54)
+                   2.   Collapsing the recursion                                           2n−2 m=2
+
+                                                                         Combining (51) with (54) recovers exactly our final result
+  We have in fact shown something slightly more general:
+                                                                         (39).
+for every consecutive S ⊂ {2, . . . , n} with |S| ≥ 2,
+
+                             Vλ̃S ···λ̃S = 0.                   (47)
+                                1        k                                                   ACKNOWLEDGMENTS
+
+Then, from (19), we find that on R1 ,
+                                                                            We are grateful to Nima Arkani-Hamed, Freddy Cac-
+                                                                         hazo, Juan Maldacena, Mark Spradlin and Anastasia
+                              ĀS        = 0,                   (48)
+                                    R1                                   Volovich for useful discussions. AL was supported in
+                                                                         part by NSF grant AST-2307888, the NSF CAREER
+while singletons remain, Āi = 1. This collapses the recur-              award PHY-2340457, and the Simons Foundation grant
+sion. Using the cyclicity of the color-ordered amplitude,                SFI-MPS-BH-00012593-09. AG acknowledges the Roger
+we may write                                                             Dashen membership at the IAS, and additional support
+                                                                         from DOE grant DE-SC0009988. AS & DS are supported
+                          A1···n = A2···n1 .                    (49)     in part by the Simons Collaboration for Celestial Holog-
+                                                                         raphy. DS is also supported by the STFC (UK) grant
+                                                                         ST/X000664/1. AS is supported by the Black Hole Ini-
+                                                                         tiative and DOE grant DE-SC/0007870, and is grateful
+10 It is very reminiscent of the largest-time equation in time-ordered   for the hospitality of OpenAI where this project was com-
+   perturbation theory [25].                                             pleted.
+                                                                                                                                        7
+
+                                                  Appendix A: The master identity
+
+  Consider the well-known identity
+                                           
+                           a1        a2                           i
+                                 +           δ(a1 b1 + a2 b2 ) = − [sg(a1 ) + sg(a2 )]δ(b1 )δ(b2 ),                                 (A1)
+                        (b2 + iϵ) (b1 + iϵ)                       2
+                                         1
+which readily follows from writing b+iϵ       = PV 1b − 2i δ(b), where the δ-function is normalized as in (7). In this appendix,
+we use manipulations from time-ordered perturbation theory to derive a powerful generalization of this identity:
+                    n
+                             ! n
+                   X          X             ai
+               δ       ak bk      Q
+                   k=1        i=1     j̸=i (bj + iϵ)
+                          "                                                                                              # n
+                     1      X                  X                              X                                           Y
+              =                sg(ai 1
+                                       ) +            sg(a i1
+                                                              ai 2
+                                                                   ai 3
+                                                                        ) +          sg(ai 1
+                                                                                             ai 2
+                                                                                                  ai 3
+                                                                                                       ai4
+                                                                                                           ai 5
+                                                                                                                ) + . . .     δ(bi ). (A2)
+                 (2i)n−1 i                   i <i <i                        i <···<i                                      i=1
+                                 1            1    2     3                1     5
+
+
+For example, when n = 3, this generalizes the identity (A1) to
+                                3
+                                         !                                                          
+                              X                     a1                 a2                 a3
+                   LHS = δ         ai bi                      +                  +                                                  (A3)
+                               i=1
+                                            (b2 + iϵ)(b3 + iϵ) (b1 + iϵ)(b3 + iϵ) (b1 + iϵ)(b2 + iϵ)
+                              1
+                     = RHS = − [sg(a1 ) + sg(a2 ) + sg(a3 ) + sg(a1 ) sg(a2 ) sg(a3 )]δ(b1 )δ(b2 )δ(b3 ).                           (A4)
+                              4
+To establish the generalized identity (A2), we prove its Fourier transform, that is, the corresponding identity in the
+time domain where we may think of the bi as energies. We then have the following:
+     Z                    n
+                                   ! n
+               P         X           X           ai
+        dn b ei tk bk δ      ak bk       Q
+                         k=1         i=1    j̸=i j + iϵ)
+                                                (b
+       n Z      Z                                                       n Z ∞
+      X                    P                    ai                     X                          Y
+   =          dγ dn b ei (tk −γak )bk Q                   = (−2πi)n−1           dγ δ(ti − γai )ai      Θ(−tj + γaj )   (A5)
+      i=1                                 j̸=i (bj + iϵ)               i=1 −∞                     j̸=i
+                        Z ∞       n
+                                                                                             " n                 #γ=∞
+              n−1
+                                 X    ∂                  Y
+                                                                                     n−1
+                                                                                               Y
+   = (−2πi)       (2π)       dγ          Θ(−ti + γai )        Θ(−tj + γaj ) = (−2πi)     (2π)       Θ(−ti + γai )      (A6)
+                         −∞      i=1
+                                     ∂γ                                                        i=1
+                                                         j̸=i                                                     γ=−∞
+                        " n            n
+                                                    #
+                         Y            Y
+              n−1
+   = (−2πi)       (2π)      Θ(ai ) −      Θ(−ai ) .                                                                    (A7)
+                          i=1           i=1
+
+Finally, Fourier transforming in ti yields
+                         n
+                                 ! n                                  n                       n
+                        X          X                 ai              Y                       Y
+                     δ     ak bk       Q                      = i1−n     Θ(ai )δ(bi ) − i1−n     Θ(−ai )δ(bi ),                     (A8)
+                           k=1          i=1    j̸=i (bj + iϵ)        i=1                     i=1
+
+
+which recovers the master identity after using Θ(x) = 1+sg(x)
+                                                         2    .
+
+
+                                        Appendix B: Derivation of recursion relation
+
+  This appendix derives the Berends–Giele recursion relation [17] for the off-shell currents in Yang–Mills theory. In
+turn, this implies a recursion formula for the planar form factors of the theory.
+
+
+                                                    1.       Berends–Giele Recursion
+
+  In QFT, n-point scattering amplitudes can be computed from form factors FS with one leg off-shell and n − 1 legs
+on-shell. For a color-ordered gluon amplitude, the ordering is inherited from the corresponding form factor.
+                                                                                                                               8
+
+   To avoid notational clutter, we have here taken the last particle to be negative helicity (as opposed to the first one
+in the main text). The final on-shell formula is insensitive to this choice. We thus write
+                                                                          n
+                                                                                 !                 n−1
+                                                                          X                        X
+                                A1···n = lim
+                                         2
+                                                 −ip2n F1···n−1 δ 4             pi ,      pn = −           pi .            (B1)
+                                         pn →0
+                                                                          i=1                      i=1
+
+These planar coefficients satisfy the Berends–Giele (BG) recursion, equivalent to summing over Feynman diagrams
+with one leg off-shell. When the rest of the (on-shell) legs are plus-helicity gluons, it is known that this recursion is
+equal to the one in Self-Dual Yang–Mills theory (SDYM) [18, 26], which reads
+                                                                m−1
+                                                   1            Xh                    i
+                                   F1···m =                          λ̃1···j λ̃j+1···m F1···j Fj+1···m ,                   (B2)
+                                              p21···m + iϵ j=1
+
+                 Pm                Pm
+where p1···m = i=1 pi and λ̃1···m = i=1 λ̃i . This is essentially the equation of motion of the theory and determines
+its classical solutions.
+
+
+                                                    2.     General form factor
+
+   The form factor recursion (B2) is solved by means of our two-dimensional preamplitudes ĀS in (19), by “replacing
+one vertex by PT” where PT refers to the incomplete Parke-Taylor factor (12). Let (S1 | · · · |SA ) be an ordered partition
+                                                          P
+of the word (1 · · · m), and write the block momenta Ka = i∈Sa λ̃i . We claim the solution to the recursion (B2) is
+
+                                                         X                   A 
+                                                                             Y               
+                                           F1···m =             PTK1 ···KA           ĀSa δSa ,                            (B3)
+                                                         o.p.                a=1
+
+
+where the sum is over all possible ordered partitions of (1 · · · m) into A blocks Sa , as well as over the number
+A = 1, . . . , m of blocks. As in the main text, δSa denotes the product of δ(zi,i+1 ) internal to the block Sa .
+  To see this, we first establish (23), which we quote again here for the benefit of the reader:
+                                                                  h               i
+                                                              n−1
+                                                              X λ̃1···j λ̃j+1···n
+                               PT1···n − δ1···n Vλ̃1 ···λ̃n =                       PT1···j PTj+1···n .           (B4)
+                                                              j=1
+                                                                    p21···n + iϵ
+
+Away from the half-collinear regime, we have δ1···n = 0, the iϵ’s on the RHS may be neglected, and this identity is a
+standard algebraic identity for Parke-Taylor factors. The iϵ’s are important in the half-collinear limit and the general
+identity (B4) follows from (A2) with the values
+                                        h                 i Yh         i
+                                 ar = − λ̃1···r λ̃r+1···n     λ̃ℓ λ̃ℓ+1 , br = p2r,r+1 ,                           (B5)
+                                                                   ℓ̸=r
+
+
+for r = 1, . . . , n − 1, while an = ℓ [ℓ, ℓ + 1] and bn = p21...n .
+                                     Q
+  Next, we will verify (B3) is a solution by inserting it into the RHS of (B2). For each term in the sum over j in
+(B2), we now have sums over all ordered partitions (1 · · · j) = (L1 | · · · |LB ) and (j + 1 · · · m) = (R1 | · · · |RC ):
+                                             h              i
+                                    m−1
+                                    X X λ̃1···j λ̃j+1···m
+                           F1···m =                           PTL1 L2 ···LB PTR1 R2 ···RC
+                                    j=1 o.p.
+                                               p21···m + iϵ
+                                                     × ĀL1 · · · ĀLB ĀR1 · · · ĀRC δL1 · · · δLB δR1 · · · δRC ,       (B6)
+
+where we have abused notation        P                              P the set and its block momentum by the same letter La
+                                               slightly, denoting both
+or Rb . Note that λ̃1···j =                λ̃
+                                        k Lk      and  λ̃ j+1···m =  k λ̃Rk . The second line depends only on the total partition
+(S1 | · · · |SA ) = (L1 | · · · |LB |R1 | · · · |RC ), with A = B + C, and does not know about the separation into “left” and
+“right”. For a fixed such partition, the j-sum is exactly the PT recursion (B4): it produces (i) a PT for the combined
+partition, and (ii) a contact term δ V .
+                                                                                                                                                9
+
+  In equations, we have
+                                                                               h                  i                          
+                             X                                          X        λ̃1···j λ̃j+1···m
+                  F1···m =            ĀS1 · · · ĀSA δS1 · · · δSA                   PTL1 ···LB PTR1 ···RC                                (B7)
+                             n.t.p.
+                                                                         p21···m + iϵ
+                                                            B+C=A
+                           X                                                       X
+                         =   ĀS1 · · · ĀSA δS1 · · · δSA PTS1 S2 ···SA − δ1···m     ĀS1 · · · ĀSA VS1 S2 ···SA                           (B8)
+                             n.t.p.                                                             n.t.p.
+                             X
+                         =            ĀS1 · · · ĀSA δS1 · · · δSA PTS1 S2 ···SA + δ1···m Ā1···m ,                                         (B9)
+                             n.t.p.
+
+where n.t.p. denotes nontrivial partitions (having more than one block). The PT piece reproduces the nontrivial
+A-block contribution on the LHS of (B3). The contact piece δ V precisely stitches blocks together by a V -vertex, and
+the resulting sum over nontrivial partitions is the recursion (19) for the preamplitudes. The final term in the third
+line is the missing 1-term partition, thus recovering (B3).
+
+
+                                                            3.    LSZ Reduction
+
+   The single-minus amplitude is obtained by putting the “last” leg on-shell, as in (B1). On the support of the collinear
+δ-functions inside each block of the form factor (B3), every block momentum Ka is null. The only remaining singular
+factor is the PT term associated to adjacent channels. The on-shell limit of a PT factor is evaluated using the master
+identity in App. A, resulting in
+                                       !                                                                                
+                             k
+                             X                                     X                                                 X
+    lim
+    2
+          p2n PTK1 ···Kk δ 4   Ka + pn = PT c K ···K δ1···k,n δ 2 
+                                                1   k
+                                                                     λ̃j  = (VK1 ···Kk − V̄K1 ···Kk )δ1···k,n δ 2    λ̃j .
+   pn →0
+                             a=1                                                   j                                                  j
+                                                                                                                                           (B10)
+                                                                                                Pn                            Pn−1
+After stripping off the universal momentum-conservation support (here,                              i=1 λ̃i = 0, so λ̃n = −    i=1 λ̃i ), (B3) and
+(B10) yield, after some algebra, the final result (21):
+
+                                                                 X                                k
+                                                                                                  Y
+                                          A1···n = −                            PT
+                                                                                c
+                                                                                  λ̃S ···λ̃S             ĀSa .                            (B11)
+                                                                                       1    k
+                                                         (1···n−1)=S1 |...|Sk                    a=1
+                                                                k≥1
+
+
+
+
+ [1] T. Aoyama, T. Kinoshita, and M. Nio, “Revised and Improved Value of the QED Tenth-Order Electron Anomalous
+     Magnetic Moment,” Phys. Rev. D 97 no. 3, (2018) 036001, arXiv:1712.06060 [hep-ph].
+ [2] L. Morel, Z. Yao, P. Cladé, and S. Guellati-Khélifa, “Determination of the fine-structure constant with an accuracy of 81
+     parts per trillion,” Nature 588 no. 7836, (2020) 61–65.
+ [3] X. Fan, T. G. Myers, B. A. D. Sukra, and G. Gabrielse, “Measurement of the Electron Magnetic Moment,” Phys. Rev.
+     Lett. 130 no. 7, (2023) 071801, arXiv:2209.13084 [physics.atom-ph].
+ [4] L. J. Dixon, “Calculating scattering amplitudes efficiently,” in Theoretical Advanced Study Institute in Elementary
+     Particle Physics (TASI 95): QCD and Beyond, pp. 539–584. 1, 1996. arXiv:hep-ph/9601359.
+ [5] E. Witten, “Perturbative gauge theory as a string theory in twistor space,” Commun. Math. Phys. 252 (2004) 189–258,
+     arXiv:hep-th/0312171.
+ [6] R. Roiban, M. Spradlin, and A. Volovich, “On the tree level S matrix of Yang-Mills theory,” Phys. Rev. D 70 (2004)
+     026009, arXiv:hep-th/0403190.
+ [7] Z. Bern, L. J. Dixon, and V. A. Smirnov, “Iteration of planar amplitudes in maximally supersymmetric Yang-Mills
+     theory at three loops and beyond,” Phys. Rev. D 72 (2005) 085001, arXiv:hep-th/0505205.
+ [8] R. Britto, F. Cachazo, B. Feng, and E. Witten, “Direct proof of tree-level recursion relation in Yang-Mills theory,” Phys.
+     Rev. Lett. 94 (2005) 181602, arXiv:hep-th/0501052.
+ [9] N. Arkani-Hamed, J. L. Bourjaily, F. Cachazo, A. B. Goncharov, A. Postnikov, and J. Trnka, Grassmannian Geometry of
+     Scattering Amplitudes. Cambridge University Press, 4, 2016. arXiv:1212.5605 [hep-th].
+[10] N. Arkani-Hamed and J. Trnka, “The Amplituhedron,” JHEP 10 (2014) 030, arXiv:1312.2007 [hep-th].
+[11] S. J. Parke and T. R. Taylor, “An amplitude for n-gluon scattering,” Phys. Rev. Lett. 56 (1986) 2459–2460.
+[12] M. T. Grisaru and H. N. Pendleton, “Some Properties of Scattering Amplitudes in Supersymmetric Theories,” Nucl.
+     Phys. B 124 (1977) 81–92.
+                                                                                                                         10
+
+[13] H. Elvang and Y.-t. Huang, “Scattering Amplitudes,” arXiv:1308.1697 [hep-th].
+[14] Z. Bern, L. J. Dixon, D. C. Dunbar, and D. A. Kosower, “One loop n point gauge theory amplitudes, unitarity and
+     collinear limits,” Nucl. Phys. B 425 (1994) 217–260, arXiv:hep-ph/9403226.
+[15] Z. Bern, G. Chalmers, L. J. Dixon, and D. A. Kosower, “One loop N gluon amplitudes with maximal helicity violation
+     via collinear limits,” Phys. Rev. Lett. 72 (1994) 2134–2137, arXiv:hep-ph/9312333.
+[16] G. Mahlon, “Multi - gluon helicity amplitudes involving a quark loop,” Phys. Rev. D 49 (1994) 4438–4453,
+     arXiv:hep-ph/9312276.
+[17] F. A. Berends and W. T. Giele, “Recursive Calculations for Processes with n Gluons,” Nucl. Phys. B 306 (1988) 759–808.
+[18] D. Cangemi, “Selfdual Yang-Mills theory and one loop like - helicity QCD multi - gluon amplitudes,” Nucl. Phys. B 484
+     (1997) 521–537, arXiv:hep-th/9605208.
+[19] R. S. Ward and R. O. Wells, Twistor Geometry and Field Theory. Cambridge University Press, Cambridge, 1990.
+[20] R. S. Ward, “On self-dual gauge fields,” Physics Letters A 61 no. 2, (1977) 81–82.
+[21] M. F. Atiyah, N. J. Hitchin, V. G. Drinfeld, and Y. I. Manin, “Construction of instantons,” Physics Letters A 65 no. 3,
+     (1978) 185–187.
+[22] A. Guevara, E. Himwich, M. Pate, and A. Strominger, “Holographic symmetry algebras for gauge theory and gravity,”
+     JHEP 11 (2021) 152, arXiv:2103.03961 [hep-th].
+[23] A. Strominger, “w1+∞ Algebra and the Celestial Sphere: Infinite Towers of Soft Graviton, Photon, and Gluon
+     Symmetries,” Phys. Rev. Lett. 127 no. 22, (2021) 221601, arXiv:2105.14346 [hep-th].
+[24] N. Arkani-Hamed, F. Cachazo, C. Cheung, and J. Kaplan, “The S-Matrix in Twistor Space,” JHEP 03 (2010) 110,
+     arXiv:0903.2110 [hep-th].
+[25] S. Caron-Huot, “Loops and trees,” JHEP 05 (2011) 080, arXiv:1007.3224 [hep-ph].
+[26] W. A. Bardeen, “Self-dual yang-mills theory, integrability and multiparton amplitudes,” Progress of Theoretical Physics
+     Supplement 123 (02, 1996) 1–8. https://doi.org/10.1143/PTPS.123.1.
+

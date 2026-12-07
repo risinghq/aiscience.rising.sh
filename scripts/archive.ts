@@ -89,12 +89,17 @@ async function fetchPage(source: string): Promise<string | null> {
   return body.length > 200 ? body : null;
 }
 
+/** An arXiv abstract page holds only the abstract. The archive keeps the paper, so it fetches the PDF. */
+function paperUrl(url: string): string {
+  return url.replace(/^(https?:\/\/arxiv\.org)\/abs\//, "$1/pdf/");
+}
+
 function looksLikePdf(url: string): boolean {
-  return /\.pdf($|\?)/i.test(url) || /arxiv\.org\/pdf\//.test(url);
+  return /\.pdf($|\?)/i.test(url) || /arxiv\.org\/pdf\//.test(paperUrl(url));
 }
 
 async function archive(source: Source): Promise<boolean> {
-  const text = looksLikePdf(source.url) ? await fetchPdf(source.url) : await fetchPage(source.url);
+  const text = looksLikePdf(source.url) ? await fetchPdf(paperUrl(source.url)) : await fetchPage(source.url);
   if (text === null) return false;
   const keepBody = source.role !== "press";
   const header = [

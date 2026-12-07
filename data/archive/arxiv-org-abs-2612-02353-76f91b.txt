@@ -1,83 +1,921 @@
 url: https://arxiv.org/abs/2612.02353
 fetched: 2026-12-07
-method: cap browser read
-sha256: 3513ac4c5a429f2e41658bfc904ee31a755b68268aaa53c4dd0bbce798659180
+method: curl + pdftotext
+sha256: a3a28111b5e2e0adf3fee59b95b6b552e3420630fa3b46dc908feb800a563a2e
 body: full text
 ---
-Skip to main content
-Search
-Submit
-Donate
-Log in
-Quantum Physics
-[Submitted on 1 Dec 2026]
-Autonomous formalisation of finite-dimensional quantum mechanics grounded in axiomatic foundations
-Weichen Winston Yin, Jacob M. Taylor, Dirk R. Englund, Frank H. L. Koppens
-Formalisation in a proof assistant gives mathematics machine-checked rigour, and artificial intelligence (AI) now performs this autoformalisation at scale. Physics has seen far less of this progress, although it arguably has more to gain. A formal physics library would trace every result back to its foundations, expose the assumptions and approximations that informal derivations leave implicit, catch errors reliably, and give AI-generated physics a verifier that checks not only its mathematics but its consistency with physical principles. Autoformalising a physics library requires more than certifying the mathematical correctness of individual results, as in the recent autoformalisation of new proofs of mathematical conjectures. It must also ensure that the mathematics captures the physical meaning of the source text, distinguish between a physical concept and its mathematical representation, and support practical use cases. We present an agentic AI system that, given only the source text, a mathematical foundation and the postulates of quantum mechanics, autonomously plans, writes, reviews and repairs a Lean 4 library of finite-dimensional quantum mechanics, coordinating its agents through live knowledge graphs. As a proof of concept, we applied the system to the textbook of Nielsen & Chuang. Without human intervention in the content of any item, it formalised 505 of the 509 items within its scope and corrected 24 errors in the book. The same library then served as the foundation for formalising research results beyond the book, including three research papers and 28 landmark theorems. To our knowledge, this is the first fully autonomous, textbook-scale autoformalisation of a field of physics, and the first physics library with a formally enforced postulate layer separating physics from mathematics. The system could be applied to any field of physics with a core of formal postulates.
-Comments:	12 pages, 5 figures, 1 Extended Data table
-Subjects:	Quantum Physics (quant-ph); Artificial Intelligence (cs.AI); Logic in Computer Science (cs.LO)
-Cite as:	arXiv:2612.02353 [quant-ph]
- 	(or arXiv:2612.02353v1 [quant-ph] for this version)
- 	
-https://doi.org/10.48550/arXiv.2612.02353
-Focus to learn more
-Submission history
-From: Frank Koppens [view email]
-[v1] Tue, 1 Dec 2026 18:11:44 UTC (8,104 KB)
+                                           Autonomous formalisation of
+                                           finite-dimensional quantum mechanics
+                                           grounded in axiomatic foundations
+                                           Weichen Winston Yin1,∗ , Jacob M. Taylor1 , Dirk R. Englund1,3,∗ , Frank H. L. Koppens2,4,∗
+                                           1 Axiomatic AI. 2 Institut de Ciències Fotòniques (ICFO). 3 Massachusetts Institute of Technology (MIT). 4 Institució Catalana de Recerca i
 
-Access Paper:
-View PDF
-HTML (experimental)
-TeX Source
-view license
-Current browse context:
-quant-ph
-< prev   |   next >
+                                           Estudis Avançats (ICREA). ∗ Corresponding author(s): winston.yin@axiomatic-ai.com, dirk@axiomatic-ai.com, frank.koppens@icfo.eu
 
-new | recent | 2026-12
-Change to browse by:
-cs
-cs.AI
-cs.LO
 
-References & Citations
-INSPIRE HEP
 
-SciX
-Google Scholar
-Semantic Scholar
-Export BibTeX Citation
-Bookmark
- 
-Bibliographic Tools
-Bibliographic and Citation Tools
-Bibliographic Explorer Toggle
-Bibliographic Explorer (What is the Explorer?)
-Connected Papers Toggle
-Connected Papers (What is Connected Papers?)
-Litmaps Toggle
-Litmaps (What is Litmaps?)
-scite.ai Toggle
-scite Smart Citations (What are Smart Citations?)
-Code, Data, Media
-Demos
-Related Papers
-About arXivLabs
-Which authors of this paper are endorsers? | Disable MathJax (What is MathJax?)
-We gratefully acknowledge support from our major funders, member institutions, and all contributors.
-About
-·
-Help
-·
-Contact
-·
-Subscribe
-·
-Copyright
-·
-Privacy
-·
-Accessibility
-·
-Operational Status
-(opens in new tab)
+                                           Formalisation in a proof assistant gives mathematics machine-checked rigour, and artificial intelligence (AI) now
+                                           performs this autoformalisation at scale. Physics has seen far less of this progress, although it arguably has more
+
+
+
+
+arXiv:2612.02353v1 [quant-ph] 1 Dec 2026
+                                           to gain. A formal physics library would trace every result back to its foundations, expose the assumptions and
+                                           approximations that informal derivations leave implicit, catch errors reliably, and give AI-generated physics a verifier
+                                           that checks not only its mathematics but its consistency with physical principles. Autoformalising a physics library
+                                           requires more than certifying the mathematical correctness of individual results, as in the recent autoformalisation of
+                                           new proofs of mathematical conjectures. It must also ensure that the mathematics captures the physical meaning of
+                                           the source text, distinguish between a physical concept and its mathematical representation, and be able to support
+                                           a range of practical use cases. We present an agentic AI system that, given only the source text, a mathematical
+                                           foundation and the postulates of quantum mechanics, autonomously plans, writes, reviews and repairs a Lean 4
+                                           library of finite-dimensional quantum mechanics, coordinating its agents through live knowledge graphs. As a proof
+                                           of concept, we applied the system to the textbook of Nielsen & Chuang, a demanding test because it covers an entire
+                                           field. Without human intervention in the content of any item, it formalised 505 of the 509 items within its scope and
+                                           corrected 24 errors in the book. The same library then served as the foundation for formalising research results
+                                           beyond the book, including three research papers and 28 landmark theorems. To our knowledge, this is the first
+                                           fully autonomous, textbook-scale autoformalisation of a field of physics, and the first physics library with a formally
+                                           enforced postulate layer separating physics from mathematics. The system could be applied to any field of physics
+                                           with a core of formal postulates.
+
+                                              In a proof assistant such as Lean 4, every definition,               quantum field theory axioms 14 , formalisations of individual
+                                           theorem and proof is written as code that elaborates to an              results in quantum information such as Shor’s factorisa-
+                                           explicit term in dependent type theory, the formal logic on             tion algorithm 15 , the generalised Stein’s lemma 16 , quantum
+                                           which Lean is built. The rules of dependent type theory                 error correction algorithms 17 and an AI-discovered resolu-
+                                           are mechanical, so a computer can check that definitions                tion of an open quantum-optimisation conjecture 18 , agentic
+                                           and statements are well formed and that proofs are sound.               theorem-proving frameworks aimed at quantum physics 19 ,
+                                           Formalising mathematics that would otherwise exist only                 and formalisations in chemical physics 20 and quantum com-
+                                           in natural language or diagrams therefore sets a standard of            puting for power-systems analysis 21 . These efforts hand
+                                           rigour where no assumption is left implicit and no step is              the checking of the formal parts of physical reasoning to
+                                           left as an exercise to the reader. This process is, however,            a machine, at a level of rigour rarely reached in physics.
+                                           tedious and demands highly specialised knowledge beyond                 None has yet reached the scale of a whole textbook, and
+                                           the subject matter being formalised. Autoformalisation with             formalising every item of a textbook makes the challenges
+                                           artificial intelligence (AI), in particular generative large            described below far more pronounced than they are for a
+                                           language models (LLMs) 1 , has dramatically lowered the                 single result.
+                                           barrier to translating informal mathematical arguments into
+                                           a machine-checkable form and has scaled up the formal
+                                           libraries produced 2–5 . AI systems have achieved top perfor-           Challenges in physics formalisation
+                                           mance in the International Mathematical Olympiad 6 and can              Formalising physics shares some challenges with formalis-
+                                           rapidly formalise mathematical proofs that would have taken             ing pure mathematics, but also raises challenges unique to
+                                           a team of human experts years to complete 7,8 . Provided                physics. The first challenge is meaning: whether the for-
+                                           with source texts, AI systems have generated formal libraries           malised statement means, rigorously and physically, what its
+                                           of more than one hundred thousand lines of code 9 and tens              source intended. It can fail in three ways. (F1) A statement
+                                           of thousands of declarations 10 .                                       can pass the machine verifier and still fail to capture the
+                                                                                                                   semantics of the concept it represents 22–24 . (F2) It can be
+                                              In contrast, physicists have only recently begun building            formally correct yet logically weaker than its source, for
+                                           formal libraries in a proof assistant, often with the help of AI,       example because it adds assumptions or proves only part
+                                           following a decade of formalising quantum protocols and                 of the claim 25–27 . (F3) It can compile while carrying no
+                                           quantum computation in earlier proof assistants 11,12 . Recent          trace of the physical interpretation assigned to its underlying
+                                           work includes a community-maintained physics library 13 ,               mathematical objects, and so be indistinguishable in code
+
+
+                                                                                                               1
+                                                                   a                                                                                           b
+from an object used for a different purpose.
+   The soundness of a proof can be checked mechanically, but
+none of these three failure modes has a complete, automatic                                                                                                        Textbook la
+                                                                                                                    Classical information
+solution. Existing systems that autoformalise mathematics                                                                                                          7 declarati
+textbooks still require some human input during the run,
+from occasional interaction over a week-long run 28 to a                                                                                                           Core layer
+                                                                                                          Multi-controlled gates                                   1 declarati
+few messages of general advice a day 10 . Their faithfulness
+is judged by AI reviewers and rubric scores or certified                                                                           Quantum channels
+                                                                                                                                                                   Derived lay
+by human experts statement by statement 6,9,22,29 . F3 has                                                             Bloch sphere
+                                                                                                                                                                   14 declara
+                                                                                                                  Qudits & Fourier transform
+no counterpart in mathematics, and neither kind of review                                                       Multi-qubit registers
+                                                                                              Pauli matrices                               Clifford circuits
+checks it deterministically.                                                                                                  Quantum states & entropy
+                                                                                                                                                                   Postulates
+                                                                                                                                                                   12 declara
+   A second challenge arises purely from scale: (S1) For-                                                   Qubits & evolution
+
+malising an entire textbook requires many AI agents to build                                                                Measurement
+                                                                                                                                            Pauli group            Concrete m
+one shared library in parallel. Agents working on different                                                           Observables                                  21 declara
+parts of the book may not see each other’s progress and may                      Error-correcting codes
+independently re-implement the same concept or lemma,                                                                                                              Mathlib for
+fragmenting the library into formally unrelated pieces. (S2)                                                                                                       2 declarati
+
+Code written at this scale can be organised poorly, hurting                                                                                                        Pre-existin
+readability and reuse, or fail to compile at all.                                                                                                                  Mathlib an
+
+
+Library design
+Our system formalises the contents of a textbook, here that of         Figure 1 | The verified library as a network. Each dot is one definition
+Nielsen & Chuang 30 , into a single Lean library (Fig. 1). The         or theorem (9,742) from the textbook and each line joins a result to one
+library is designed to separate mathematics from physics,              it uses (64,955). Results that use one another heavily are drawn close
+with the postulates of quantum mechanics as the dividing               together and share a colour. These groups were found from the links alone,
+                                                                       without reference to the book’s chapters (Methods). Recognisable topics in
+line. A Lean declaration (a named definition or theorem)               quantum information arise as clusters and are labelled.
+counts as physics if its statement depends on the postulates,
+directly or indirectly; otherwise, it counts as mathematics.
+The library’s six layers (Fig. 2) refine this division, with two         4. Collapse. After outcome 𝑖, the state of the system is
+layers of mathematics beneath the postulates and three of                   𝑀𝑖 𝜌𝑀𝑖† /𝑝(𝑖).
+physics above.
+   Each item of the textbook (a numbered exercise, problem               5. Evolution. A closed system evolves by a unitary opera-
+or theorem) is formalised as one or more declarations, which                tor 𝑈, which takes the state 𝜌 to 𝑈 𝜌𝑈 † .
+do not have to be confined to one layer: each is placed                  6. Composite systems. The Hilbert space of a composite
+according to its own statement.                                             system is the tensor product of the Hilbert spaces of its
+   To prevent an agent from formalising quantum mechanical                  parts.
+statements without reference to the postulates, we determin-
+istically check that statements in the core and textbook layers        These are the standard axioms (postulates) of textbook
+do not refer directly to the underlying matrices and vectors,          quantum mechanics. They are not arbitrary: reconstruc-
+so any quantum mechanical content they contain must come               tions derive them from operational principles 31 , and small
+through the postulates (we call such statements grounded).             changes to them lead to failures, leaving either no non-
+This is implemented as Lean linters we call the grounding              trivial dynamics, as when probabilities are computed from
+linters.                                                               a 𝑝-norm of the amplitudes with 𝑝 ≠ 2, or superluminal
+   The postulates themselves are kept small. We use six                signalling 32 . Whether the measurement postulates must
+standard postulates from the foundations of quantum me-                be assumed is contested: the form of the Born rule has
+chanics, which together cover the four postulates of Nielsen           been derived from symmetry 33,34 , and both measurement
+& Chuang in the density-operator form of its Section 2.4:              postulates have been argued to follow from the others 35 ,
+                                                                       although this is disputed 36 .
+  1. States. Each quantum system has a finite-dimensional                 We adopt all six as postulates without claiming that any
+     complex Hilbert space, and its state is a density operator        of them is independent of the others. Because each is
+     on that space, a positive operator of trace one. Pure             implemented as a separate set of declarations, each physics
+     states are unit vectors.                                          result can be traced to the one or more postulates that it relies
+  2. Observables. A measurable quantity is a self-adjoint              on. To audit the formalised postulates, a physicist needs to
+     operator on the system’s Hilbert space. Its eigenvalues           read only their definitions and theorem statements: about
+     are the possible measured values, and its expectation             280 lines of Lean, not counting proofs and documentation.
+     value in the state 𝜌 is tr( 𝐴𝜌).                                  Once implemented, the postulates are kept fixed throughout
+                                                                       the autoformalisation.
+  3. Measurement and the Born rule. A measurement
+     is a finite family of measurement operators 𝑀𝑖 with               Autonomous workflow
+     Í †
+       𝑖 𝑀𝑖 𝑀𝑖 = 1. Outcome 𝑖 occurs with probability                  Before the autonomous workflow starts, a physicist with
+     𝑝(𝑖) = tr(𝑀𝑖 𝜌𝑀𝑖† ).                                              Lean expertise formalises the six postulates, extending a fork
+
+
+                                                                   2
+              b
+                                                       Exercise 9.12                                The design keeps human input and subject-specific in-
+                                                                                                 struction to a minimum. Humans set only the postulates and
+                  Textbook layer                                                                 the rules of review, all before the run began, and did not
+                  7 declarations
+                                                                                                 intervene in the content or direction of any item. Beyond
+                  Core layer
+                                                                                                 the postulates and a few examples of which layer a decla-
+                  1 declaration                                                                  ration belongs in, the agent instructions for the author and
+s
+                                                                                                 judges contain no quantum information content. During
+                  Derived layer                                                                  the textbook formalisation, the agents did not access the
+                  14 declarations
+                                                                                                 open internet for any content, so the domain knowledge, the
+rd circuits                                                                                      solutions to exercises, the proof strategies and the errors
+                  Postulates
+ntropy
+                  12 declarations                                                                found all came from the book or the model itself (Methods).
+
+oup               Concrete mathematics                                                           Knowledge graphs and tools
+                  21 declarations
+                                                                                                 The agents are given access to tools exposed by the Model
+                  Mathlib fork                                                                   Context Protocol (MCP). A Lean language server lets an
+                  2 declarations                                                                 author compile its code and inspect the live proof states as it
+                                                                                                 writes. The informal knowledge graph records the book’s
+                  Pre-existing
+                                                      868 used directly (not drawn)
+                  Mathlib and Lean                                                               concepts and each item’s planned pull requests as depen-
+                                    headline declaration           used only by this item
+                                                                                                 dency graphs with thousands of nodes. Each node carries
+                                    also used by other items       postulate                     metadata, such as the formalisation status of a concept or a
+                                                                                                 pull request, that is updated as the formalisation progresses.
+              Figure 2 | The library’s layers, shown for one item. Everything that                  In the formal knowledge graph (Fig. 1), an edge connects
+              Exercise 9.12 depends on, arranged in layers from the textbook (top)
+              to Mathlib (bottom). Outlined dots are the exercise’s three headline               two declarations exactly when one uses the other in its
+              declarations. The other 54 dots are the definitions and theorems they              statement or its proof, including implicit uses that are not
+              rely on, directly or indirectly, and lines show the connections. A single          visible in the source code. We generate the graph from the
+              exercise thus draws on every layer. The crossed arrow marks a shortcut
+                                                                                                 kernel-checked Lean terms. A vector index is built for the
+              the grounding linters reject: physics statements that bypass the postulates.
+              The 868 pre-existing Mathlib and Lean declarations used directly are               declarations to enable semantic retrieval within the current
+              summarised, not drawn.                                                             library. Earlier Lean dependency graph tools 10,29,37–39 serve
+                                                                                                 other purposes (Methods), and Lean blueprints 40 coordinate
+                                                                                                 collaborative projects through dependencies declared by
+              of the community mathematics library Mathlib to support                            hand.
+              density operators.                                                                    Before writing new code, an author agent can ask either
+                 The autonomous workflow then proceeds in three stages.                          graph whether a concept or lemma already exists, so du-
+              (1) An AI agent extracts the items from the book and makes                         plicates are caught before they enter the library (S1). As
+              an initial classification of each as mathematics, physics                          both knowledge graphs can be queried by multiple agents
+              or not formalisable. (2) An AI agent collects the book’s                           concurrently, they serve as a shared source of information
+              concepts into an informal knowledge graph, linking those                           and a platform for project coordination.
+              already formalised in Mathlib or the postulates to their Lean
+              declarations. (3) Agents autoformalise each item and review                        Results
+              the results, orchestrated by a deterministic program that                          Of the book’s 687 items, 509 are in scope. We excluded
+              works on multiple items in parallel (Fig. 3). Items are taken                      items that cannot be formalised, such as essay questions
+              from a shared queue roughly in the book’s chapter order.                           and plots, as well as Chapter 1’s overview, Chapter 3’s
+              We ran no more than 12 items concurrently, as an item could                        classical computer science, the appendices and the parts of
+              need infrastructure that another item is still building, or                        Chapter 7 that need an infinite-dimensional Hilbert space.
+              agents could contend for the same concepts and wait on each                        The system formalised 505 of them, adding 7,708 theorems
+              other (S1).                                                                        and 1,898 definitions to the library; the other four are claims
+                 For each item, an author agent plans a dependency graph                         about computational cost, which the library had no means to
+              of pull requests (proposed additions to the library), each a                       express (Methods). Every formalised item passed all three
+              self-contained piece of work such as a concept, a missing                          checks on merging.
+              prerequisite or a refactor. It then writes the Lean code,                             After the run, AI agents audited all 505 formalised items
+              submitting it for review. Three checks must pass. First,                           against the book and the final library under six rules fixed
+              Lean confirms that every proof contains no unproved step                           by the authors (Methods). They judged 433 items (86%)
+              (marked sorry) and uses only the standard axioms. Second,                          to capture the book’s statement in full, 56 in part and 16
+              the grounding linters confirm that every declaration in the                        as borderline. Most of the remaining 72 items are claims
+              core and textbook layers is grounded (addressing F3). Third,                       about resources and procedures (operation, query and gate
+              a panel of up to three AI judges unanimously agrees that the                       counts, explicit circuits, fault-tolerant constructions and
+              pull request is faithful, physically meaningful, not vacuous                       protocols), whose primitives, such as a circuit model with
+              and well written (F1, F2 and S2). Only then is the pull                            a fixed gate set or a model of noise, were not part of
+              request merged into the library. Otherwise, it is sent back to                     the frozen postulate layer. The agents therefore defined
+              the author for revision. The median item went through three                        these primitives themselves during formalisation, and the
+              rounds of review.                                                                  grounding linters had no reference against which to check
+
+
+                                                                                             3
+                                                                                                             repeated for every pull request
+                                                                     Local Lean
+                                                                     repository
+
+
+
+                                              Concept                                               Review                   Lean
+                                                                     Author
+                                              survey                                                panel                    library
+                                                                                     revise
+
+
+
+
+                                                           Persistent sources of information
+
+
+
+
+                                            Source text             Informal                       Formal
+                                                                knowledge graph                knowledge graph
+
+
+
+Figure 3 | The autonomous formalisation workflow. Before any code is written, a concept survey extracts an informal knowledge graph of the book’s
+concepts from the source text. Each item is then formalised as a sequence of pull requests (proposed code changes), which its author agent plans and revises
+as it works. Every pull request passes three checks before it is merged into the library. Lean verifies that every proof is complete and uses only the standard
+axioms. The grounding linters verify that physics statements are built from the postulates. A panel of AI judges assesses faithfulness to the book, physical
+meaning, non-vacuity (not being trivially true) and code quality. Items are taken from a shared queue and formalised in parallel. Agents interact with the
+three persistent sources of information as their roles allow. Humans set only the postulates and the rules of review, before the run begins.
+
+
+
+them. These primitives, together with a cost model for                                        the core layer. All but three of those 42 are also used by
+classical computation, could instead be defined ahead of                                      other items.
+time, frozen and added to the grounding linters’ checks, at
+the cost of a somewhat larger postulate layer for a human to
+                                                                                              Results requiring new theory
+audit.
+                                                                                              The system also formalised several results that are harder
+   The formal knowledge graph organises itself into the topics                                to formalise than their textbook proofs suggest, building
+of quantum information. When declarations are grouped                                         the intermediate results they require without any human
+only by how tightly they depend on one another, ignoring                                      prompting. Strong subadditivity of the von Neumann entropy
+the book’s chapters and the library’s layers, familiar subjects                               (Theorem 11.14), proved by Lieb and Ruskai in 1973 41 and
+emerge, from quantum states and entropy to Clifford circuits                                  one of the deepest results in quantum information theory,
+and error-correcting codes (Fig. 1). The most widely used                                     was formalised in full. Its textbook proof relies on Lieb’s
+declarations are the three Pauli matrices, each a dependency                                  concavity theorem, an operator inequality that the agents
+of 26–31% of the formalised items, more than even the qubit                                   formalised from scratch. Uhlmann’s theorem (Theorem 9.4)
+(25%).                                                                                        gives the fidelity between two states as a maximum over
+                                                                                              their purifications. These purifications live in an auxiliary
+Example: postulate grounding in practice                                                      (ancilla) system of unbounded dimension; an informal proof
+Exercise 4.32 asks whether an unread measurement of                                           can assert that one exists, but a formal proof has to construct
+one half of a bipartite system disturbs the reduced state                                     it. The agents also formalised the Holevo–Schumacher–
+of the other half: the no-signalling property that prevents                                   Westmoreland theorem (Theorem 12.8) on the classical
+a distant measurement’s outcome, or even the choice of                                        capacity of a quantum channel.
+what to measure, from carrying information. Its formalised
+statement is                                                                                  Errors in the textbook
+                                                                                              The agents corrected 28 printed statements, 16 of them with
+      theorem unreadState_reducedLeft_onRight (m :
+      Measurement 𝜄 T) (𝜌 : State (𝑆 ⊗ 𝑇 )) :                                                 a formal refutation (a proof of the statement’s negation).
+        ((m.onRight S).unreadState 𝜌).reducedLeft =                                           Separate AI agents, following a rubric and working inde-
+      𝜌.reducedLeft
+                                                                                              pendently of the system, re-checked all 28 and found 24
+Every constant named in the statement traces back to the                                      errors and four ambiguities that a clarification in the book
+postulates: Measurement and State are Postulates 3 and 1,                                     would resolve. Twenty of the 24 errors appear in the authors’
+the composite type 𝑆 ⊗ 𝑇 is Postulate 6, and the operations                                   errata 42 or in published solution sets, and the remaining four
+onRight, unreadState and reducedLeft are each a sin-                                          are minor (Methods; Extended Data Table 1).
+gle definition away from these. The statement is therefore
+grounded.                                                                                     A library that builds on itself
+   Most items depend on more of the library than this. Exer-                                  Physicists rarely derive every result from first principles.
+cise 9.12, for example, asks for the trace distance between                                   Instead, they take previously established results as their
+two qubit states after a depolarising channel, using the Bloch                                starting point and derive new results from them. Scientific
+representation, and a proof that the channel is strictly con-                                 results earn their standing gradually, through peer review
+tractive. The three headline declarations that state its result                               and replication. An autoformalised library accumulates in
+depend on 12 declarations in the postulates and 42 that the                                   a similar way, with a different source of standing. When
+agents added, spanning every layer of the library (Fig. 2):                                   a concept is first added to the formal library, there is no
+from the Pauli matrices in concrete mathematics, through                                      kernel-checked guarantee that the formalisation captures
+trace distance in the derived layer, to strict contractivity in                               its intended meaning. However, as the library grows and
+
+
+                                                                                     4
+                                               Textbook layer
+                                               Core layer
+                                               Derived layer                                                     Qubit
+                                               Concrete mathematics
+                                     100                                                                         Computational basis |0⟩, |1⟩
+                                                definition
+                                                theorem
+                                                                                                                 Controlled-U gate
+                                                                                                                 Pauli-X gate
+                                      50                                                                         Qudit
+                                                                                                                 Von Neumann entropy S(ρ)
+                                                                                                                 CNOT gate
+                                                                                                                 Maximally mixed state
+                                                                                                                 Classical trace distance
+
+
+
+
+             items depending on it
+                                                                                                                 Maximally mixed state is positive
+                                      20                                                                         Fannes inequality
+                                                                                                                 Qudit orthonormal basis
+                                                                                                                 Is a quantum channel
+                                                                                                                 Pure states equal up to rescaling
+                                      10                                                                         Stinespring dilation
+                                                                                                                 Mixture under ⊗
+                                                                                                                 Rz(θ) on |0⟩
+                                                                                                                 Holevo χ
+
+                                       5                                                                         LOCC-convertible
+
+
+
+                                                                                                                 Entropy subadditivity
+
+
+                                       2                                                                         Coherent information
+
+
+
+
+                                       1
+
+
+                                           0         200         400   600   800    1000          1200    1400
+                                                                                   library revision
+
+
+Figure 4 | Reuse of verified results compounds over the project’s history. Each curve follows one of 21 definitions and theorems in the library and counts
+the items whose formalisation depends on it, directly or indirectly. A curve starts when the first item depending on it is added to the library and rises as more
+items are added in later revisions. The counts are computed from the formal knowledge graph at a subset of the library revisions (Methods).
+
+
+
+more results that depend on the concept are proved, an                                     measurably affects the “completeness” of the formalisation
+incorrectly formalised concept becomes less and less likely                                (F2). To see this, we ran the system separately on Exercise
+to go unnoticed. This argument requires a library that builds                              12.31 alone (“bare runs”), starting from only the postulates
+on previous results, rather than splintering into isolated                                 and the Mathlib fork, with no other items in the library.
+proofs that rederive shared foundations.                                                   Exercise 12.31 asks the reader to show that the entropy of a
+   We therefore measured how often formalised items share                                  quantum state limits how much information an eavesdropper
+foundational concepts as the library grew. This was enabled                                who fully controls the channel can extract. The book proves
+by the formal knowledge graph, which indexes the library’s                                 this in two steps, and the first is Holevo’s bound (Theorem
+dependency structure at individual revisions. High sharing                                 12.1).
+means that the system builds on theory already in the library
+rather than duplicating it. For a set of representative decla-
+rations, Fig. 4 shows how many formalised items depend on
+each as a function of library revision. Many declarations                                     In the main run, the library already contained Holevo’s
+keep gaining dependent items until the end of the run, in-                                 bound when the system reached this exercise, and the system
+cluding some introduced late. The Stinespring dilation of a                                formalised the exercise correctly, with no additional assump-
+channel, for example, entered the library more than halfway                                tions or missing steps. In one bare run, with access to neither
+through the run and is used by nine later items.                                           the formal nor the informal graph, the system assumed the
+   For the median item, 84% of its dependencies are shared                                 Holevo bound as a hypothesis instead of proving it (F2). In
+with other items, and 28% of items have no dependencies                                    another bare run, which had access to the informal graph
+unique to them (Fig. 5d). Of the 8,527 non-headline dec-                                   for planning, the headline theorem proves only the second
+larations the agents added, 33% are used by two or more                                    step. The eavesdropper’s information does not appear in
+items (Fig. 5a; Methods). These statistics show that each                                  its statement, so it no longer needs Holevo’s bound. The
+item’s dependencies are dominated by a minority of widely                                  theorem is true, but on its own it does not show that the
+used declarations such as the Pauli matrices. As a result,                                 entropy limits what the eavesdropper can learn (F1). The
+the system becomes more effective during the run even                                      judges failed to catch the F1 or F2 failures and accepted both
+though the underlying model is unchanged. As the library                                   versions. A more stringent rubric might let the judges catch
+grows, a larger fraction of each new item can be proved from                               these failures. Still, the main run formalised the statement
+declarations that already exist, as Figs. 4 and 5 show.                                    completely and the bare runs did not, which shows the value
+                                                                                           of building a formal foundation before formalising more ad-
+                                                                                           vanced results. The capabilities of the formalisation system
+Formalising without earlier results                                                        therefore improve during the run, as more and more results
+Giving the system prior results in the library to build on                                 are added to the library.
+
+
+                                                                                     5
+                     a                                                                                  b                                                                                            c
+                                                                                                             reused (R ≥ 2)                          used once              unused                              definitions    theorems
+
+
+
+                                                                                                                                                                                        Textbook layer
+                                      4,162
+                                                                                          Textbook layer      12%             57%                                 31%
+                                                                                                (n=729)
+                 4000
+                                                                                                Core layer                                                                                   Core layer
+                                                                                                                   35%                               45%              20%
+                                                                                                 (n=463)
+
+
+
+  declarations
+                 3000
+                                              reused (R ≥ 2): 2,838 (33.3%)                Derived layer            39%                               47%             14%                Derived layer
+                                                                                             (n=2,583)
+                 2000                         1,770
+                              1,527
+                                                                                   Concrete mathematics            29%                              50%               20%
+                                                                                              (n=3,258)                                                                          Concrete mathematics
+                 1000                                 652
+                                                            342                             Mathlib fork            42%                                   47%          11%
+                                                                                             (n=1,494)
+                                                                  52   22                                                                                                                 Mathlib fork
+                      0
+                                0      1      2-4     5-9 10-24 25-49 50+                                    0       20       40                      60         80     100                               0         20        40      60
+                              items depending on the declaration, R                                      share of the layer's declarations (%)                                                            declarations reused, R ≥ 2 (%)
+
+
+                 d                                                                                                                             e
+
+
+                  200                                                                                                                                           dashed: every dependency shared
+                                                                                   median 84%
+                  175
+
+
+
+
+                                                                                                                              shared dependencies
+                  150                                                                                                                               102
+
+                  125
+
+       items      100
+
+                     75                                                                                                                             101
+
+                     50
+
+                     25
+                                                                                                                                                    100
+                      0
+                          0                   20             40               60          80                 100                                           100                         101                        102
+                                                       % of dependencies shared                                                                                                              dependencies
+
+
+Figure 5 | Sharing of declarations among formalised items, per declaration and per item. a–c, Per declaration, over the 8,527 declarations the project
+added that are not themselves headline declarations (the theorems stating an item’s result). a, Number of items that depend on each declaration, 𝑅. b, Each
+layer’s composition: the share of its declarations used by two or more items, by exactly one and by none. c, The reused share (𝑅 ≥ 2), split into definitions
+and theorems. Definitions are reused more than theorems in every layer except concrete mathematics. d,e, Per formalised item, over the 475 items that
+depend on anything else the project added (Methods). d, Items by the share of their dependencies, direct or indirect, also used by another item. Dashed line
+represents the median. e, Shared against total dependencies per item, showing that the sharing remains high for items with many dependencies. Throughout,
+only declarations the project itself wrote are counted. Pre-existing Mathlib is excluded.
+
+
+
+Beyond the textbook                                                                                                       assumptions does this result depend on?” without having to
+The system can also formalise results beyond Nielsen &                                                                    reconstruct a derivation by hand or trace the citation chain.
+Chuang. Building on the same library and with a similar                                                                   Formalisation with this system also finds errors in its source,
+workflow, it autonomously formalised results from three                                                                   such as the 24 errors it found in Nielsen & Chuang. Other
+research papers and 28 landmark theorems. From the papers,                                                                recent formalisations have likewise found errors and gaps in
+it formalised Appendix D of a study of Clifford circuits for                                                              the published physics literature 16,46–48 .
+CSS codes 43 (Code availability), the three-qubit GHZ and                                                                    The bundled structures of the postulate layer let us state
+W entanglement classes of Dür, Vidal and Cirac 44 , and the                                                               physical concepts in a physicist’s own vocabulary. For
+main result of Tabia, Chen and Hsieh 45 for every 𝑑 ≥ 3. The                                                              example, a qubit is the quantum system qubit, and a state
+landmark theorems include the Kochen–Specker theorem                                                                      of it is (𝜌 : State qubit), rather than an operator
+in Cabello’s 18-vector form, the Coffman–Kundu–Wootters                                                                   that carries its defining conditions as separate hypotheses.1
+monogamy inequality, the no-broadcasting and no-deleting                                                                  The grounding linters ensure that statements in the core
+theorems, the Peres positive-partial-transpose criterion and                                                              and textbook layers are phrased with these structures, so
+the quantum leftover hash lemma.                                                                                          a physicist needs little Lean or Mathlib expertise to read
+                                                                                                                          what has been proved. The headline declarations also form
+                                                                                                                          AxQM 49 , a benchmark of 1,019 formal proof-synthesis
+Use cases                                                                                                                 tasks for AI systems and, to our knowledge, the largest of its
+Formalising physics builds a digital index of physical reason-                                                            kind in physics.
+ing. Each result in the library is stored with the definitions
+and earlier results that its statement and proof use, and the for-                                                           1Without the postulate layer, a qubit state would be written (𝜌 :
+mal knowledge graph makes these links searchable (Fig. 1).                                                                EuclideanSpace C (Fin 2) →L[C] EuclideanSpace C (Fin
+Instead of trusting a physics text, a physicist can query the                                                             2)) (hpos : 𝜌.IsPositive) (htr : LinearMap.trace C _
+formal library for a rigorous answer to the question “which                                                               (𝜌 : _ →ℓ [C] _) = 1).
+
+
+                                                                                                                     6
+Outlook                                                                         [14] Douglas, M. R., Hoback, S., Mei, A. & Nissim, R. Formalization of
+Our method also applies beyond quantum information. Any                              QFT (2026). arXiv:2603.15770.
+field with a source text and an axiomatic core small enough                     [15] Peng, Y. et al. A formally certified end-to-end implementation of
+to freeze in advance (e.g. thermodynamics, mechanics,                                Shor’s factorization algorithm. Proceedings of the National Academy
+optics, or control theory and verified numerical or cyber-                           of Sciences 120, e2218775120 (2023). URL https://doi.org/10.
+physical methods 50–52 ) could be formalised the same way.                           1073/pnas.2218775120.
+The approach is trustworthy because the postulate layer                         [16] Meiburg, A., Lessa, L. A. & Soldati, R. R. A formalization of the gen-
+is small: a human needs to check that a closed set of                                eralized quantum Stein’s lemma in Lean (2025). arXiv:2510.08672.
+postulates is formalised correctly, and that further physical
+                                                                                [17] Ehatamm, M., Lee, Y., Wu, X. & Tao, R. End-to-end formalization
+concepts are built correctly from them, without examining                            of quantum error correction (2026). arXiv:2605.16523.
+the mathematical representation of each derived concept.
+   With this system, the library can grow autonomously and                      [18] Kol, U., Ben-Shahar, M., Sulimany, K. & Englund, D. A
+                                                                                     machine-verified proof of a quantum-optimization conjecture (2026).
+potentially indefinitely. The two knowledge graphs could
+                                                                                     arXiv:2606.29687.
+also be used to search for existing results and plan new ones.
+Run at scale, our system could identify and prove theorems                      [19] Breen, B. et al. Ax-Prover: a deep reasoning agentic framework
+that follow from established physics but have not yet been                           for theorem proving in mathematics and quantum physics. Machine
+                                                                                     Learning: Science and Technology 7, 045073 (2026). URL https:
+formally stated. A larger, physically grounded library widens                        //doi.org/10.1088/2632-2153/ae9452.
+the set of open problems that can be posed this way, and we
+therefore plan to scale up the autoformalisation of quantum                     [20] Bobbin, M. P. et al. Formalizing chemical physics using the Lean
+                                                                                     theorem prover. Digital Discovery 3, 264–280 (2024). URL https:
+mechanics and extend it to other fields.
+                                                                                     //doi.org/10.1039/D3DD00077J.
+
+                                                                                [21] Khanpour, C. & Talkington, S. Proving the limits of quantum power
+References                                                                           flow (2026). arXiv:2607.19263.
+ [1] Yang, K. et al. Position: Formal mathematical reasoning — a new            [22] Mohammad, N. I. S. & Sheikh, T. The faithfulness gap: Certi-
+     frontier in AI. In Proceedings of the 42nd International Conference             fying semantic equivalence between natural-language and formal
+     on Machine Learning (ICML 2025), vol. 267, 82384–82398 (2025).                  mathematical statements (2026). arXiv:2606.16541.
+ [2] Yang, K. et al. LeanDojo: Theorem proving with retrieval-augmented         [23] Dai, C., Yan, Z. & Lin, Z. The signal-coverage matrix: Stratifying
+     language models. In Advances in Neural Information Processing                   type and semantic errors in statement autoformalization (2026).
+     Systems (NeurIPS 2023), Datasets and Benchmarks Track, vol. 36,                 arXiv:2606.28013.
+     21573–21612 (2023).
+                                                                                [24] Klowden, T. & Tao, T. Mathematical methods and human thought in
+ [3] Azerbayev, Z. et al. ProofNet: Autoformalizing and formally proving             the age of AI (2026). arXiv:2603.26524.
+     undergraduate-level mathematics (2023). arXiv:2302.12433.
+                                                                                [25] Meadows, J., Zhang, L. & Freitas, A. FormalScience: Scalable
+ [4] Azerbayev, Z. et al. Llemma: An open language model for mathe-
+                                                                                     human-in-the-loop autoformalisation of science with agentic code
+     matics. In International Conference on Learning Representations
+                                                                                     generation in Lean. In Proceedings of the 64th Annual Meeting of
+     (ICLR 2024) (2024).
+                                                                                     the Association for Computational Linguistics (ACL 2026), Volume 1:
+ [5] Xin, H. et al. DeepSeek-Prover-V1.5: Harnessing proof assistant                 Long Papers, 23059–23077 (2026). URL https://aclanthology.
+     feedback for reinforcement learning and Monte-Carlo tree search. In             org/2026.acl-long.1057/.
+     International Conference on Learning Representations (ICLR 2025)
+                                                                                [26] Meek, T., Ge, S., Xiang, D. Q., Chess, S. & Ilin, V. Formalizing
+     (2025).
+                                                                                     numerical analysis: An agent pipeline and quality audit beyond kernel
+ [6] Hubert, T. et al. Olympiad-level formal mathematical reasoning                  acceptance (2026). arXiv:2606.14000.
+     with reinforcement learning. Nature 651, 607–613 (2026). URL
+                                                                                [27] Lu, S., Tjoa, E. & Cirac, J. I. Multi-agent autoformalization of tensor
+     https://doi.org/10.1038/s41586-025-09833-y.
+                                                                                     network theory (2026). arXiv:2607.07857.
+ [7] Math, Inc. Introducing Gauss, an agent for autoformalization. https:
+     //www.math.inc/gauss (2025). Accessed 19 October 2026.                     [28] Gloeckle, F. et al.      Automatic textbook formalization (2026).
+                                                                                     arXiv:2604.03071.
+ [8] Hariharan, S. et al. Progress in formalizing sphere packing in
+     dimension 8 (2026). arXiv:2604.23468.                                      [29] Yanahama, B. & Sannai, A. Lean Atlas: An integrated proof envi-
+                                                                                     ronment for scalable human-AI collaborative formalization (2026).
+ [9] Wang, Z. et al. M2F: Automated formalization of mathematical                    arXiv:2604.16347.
+     literature at scale (2026). arXiv:2602.17016.
+                                                                                [30] Nielsen, M. A. & Chuang, I. L. Quantum Computation and Quan-
+[10] Rammal, A. et al.      Formalizing mathematics at scale (2026).                 tum Information (Cambridge Univ. Press, Cambridge, 2010), 10th
+     arXiv:2605.29955.                                                               anniversary edn.
+
+[11] Boender, J., Kammüller, F. & Nagarajan, R. Formalization of                [31] Hardy, L. Quantum theory from five reasonable axioms (2001).
+     quantum protocols using Coq. Electronic Proceedings in Theoretical              arXiv:quant-ph/0101012.
+     Computer Science (EPTCS) 195, 71–83 (2015). URL https://doi.
+     org/10.4204/EPTCS.195.6. Proceedings of the 12th International             [32] Aaronson, S. Is quantum mechanics an island in theoryspace? (2004).
+     Workshop on Quantum Physics and Logic (QPL 2015).                               arXiv:quant-ph/0401062.
+
+[12] Bordg, A., Lachnitt, H. & He, Y. Certified quantum computation in          [33] Zurek, W. H. Probabilities from entanglement, Born’s rule 𝑝𝑘 =
+     Isabelle/HOL. Journal of Automated Reasoning 65, 691–709 (2021).                | 𝜓𝑘 | 2 from envariance. Physical Review A 71, 052105 (2005). URL
+     URL https://doi.org/10.1007/s10817-020-09584-7.                                 https://doi.org/10.1103/PhysRevA.71.052105.
+
+[13] Tooby-Smith, J. HepLean: Digitalising high energy physics.                 [34] Hossenfelder, S. A derivation of Born’s rule from symmetry. Annals
+     Computer Physics Communications 308, 109457 (2025). URL                         of Physics 425, 168394 (2021). URL https://doi.org/10.1016/
+     https://doi.org/10.1016/j.cpc.2024.109457.                                      j.aop.2020.168394.
+
+
+                                                                            7
+[35] Masanes, L., Galley, T. D. & Müller, M. P. The measurement                      Methods
+     postulates of quantum mechanics are operationally redundant. Nature
+     Communications 10, 1361 (2019). URL https://doi.org/10.                         Scope and completeness. Of the book’s 687 items, 34 cannot
+     1038/s41467-019-09348-x.
+                                                                                     be formalised because they are essay questions, plots, numerical
+[36] Kent, A. The measurement postulates of quantum mechanics are not                estimates and the like. We excluded 144 more by design: Chapter
+     redundant. Quantum 9, 1749 (2025). URL https://doi.org/10.                      1’s overview (one item), Chapter 3’s classical computer science (38),
+     22331/q-2025-05-20-1749.                                                        the appendices (90) and 15 items of Chapter 7, most of which are
+                                                                                     general mathematics or need an infinite-dimensional Hilbert space.
+[37] Asher, J. LeanExplore: A search engine for Lean 4 declarations                  That leaves 509 items in scope, of which 505 were formalised. The
+     (2025). arXiv:2506.11085.                                                       other four (Problems 4.2, 6.1 and 6.3, and the threshold theorem for
+                                                                                     fault-tolerant computation) are claims about computational cost,
+[38] Cabral, R. et al. ProofFlow: A dependency graph approach to faithful
+     proof autoformalization. In International Conference on Learning                which the author agents set aside because the library had no model
+     Representations (ICLR 2026) (2026).                                             of cost at the time. A strict audit, comparing each of the 505
+                                                                                     formalised items in the final library with its statement in the book,
+[39] Wang, H. et al. Aria: An agent for retrieval and iterative auto-                finds that 433 capture it in full, 56 in part and 16 borderline. The
+     formalization via dependency graph. In International Conference on              missing parts are mostly ones the library has no apparatus for, such
+     Learning Representations (ICLR 2026) (2026).                                    as the 𝑂 (𝐿 3 ) operation counts of Theorems 5.1 and 5.2, a circuit
+                                                                                     for the quantum Fourier transform modulo a prime (Problem 5.1)
+[40] Massot, P.     leanblueprint: plasTeX plugin to build for-
+     malization blueprints. https://github.com/PatrickMassot/                        and the fault-tolerant constructions of Section 10.6.
+     leanblueprint (2021). Accessed 19 October 2026.
+                                                                                     Audit of the formalised items. After the run, AI agents
+[41] Lieb, E. H. & Ruskai, M. B. Proof of the strong subadditiv-
+     ity of quantum-mechanical entropy. Journal of Mathematical                      with read-only access audited each formalised item against its
+     Physics 14, 1938–1941 (1973). URL https://doi.org/10.1063/                      printed statement in the book and its headline declarations in
+     1.1666274.                                                                      the final library, reading the theorem statements themselves. An
+                                                                                     item is complete if every claim it makes is proved as a formal
+[42] Nielsen, M. A. & Chuang, I. L.    Errata list for Quan-                         theorem; partial if a claim is missing, weakened or stated only in
+     tum Computation and Quantum Information (2004).    URL                          documentation; and borderline otherwise.
+     https://web.archive.org/web/20240723211304/https:
+     //michaelnielsen.org/qcqi/errata/errata/errata.html.
+                                                                                         The audit applied six rules, fixed by the authors in advance, to
+     Archived 23 July 2024.                                                          cases that recur in the book. When an exercise claims that a task
+                                                                                     takes a certain number of operations, gates or queries, that claim
+[43] Albert, V. V. Beyond transversality: structure of Clifford circuits for         has to be proved. When the book asks for a circuit, measurement,
+     CSS codes (2026). arXiv:2608.05688.                                             protocol or code, the formalisation has to write one down and prove
+                                                                                     that it works; proving that one exists is not enough. Questions such
+[44] Dür, W., Vidal, G. & Cirac, J. I. Three qubits can be entangled in              as “explain how” or “why” count as claims whenever their answer
+     two inequivalent ways. Physical Review A 62, 062314 (2000). URL
+     https://doi.org/10.1103/PhysRevA.62.062314.
+                                                                                     can be stated as a theorem. A gate count is accepted only if it is
+                                                                                     read off an explicit circuit in the book’s gate set that is proved to
+[45] Tabia, G. N. M., Chen, K.-S. & Hsieh, M.-H. Two-copy distillability             implement the intended unitary. Where the book’s statement is
+     of one-copy-undistillable negative-partial-transpose states in every            wrong, the item is complete once the corrected statement is proved
+     dimension (2026). arXiv:2608.08836.                                             (see Errors and ambiguities in the textbook). An item is judged on
+                                                                                     its result alone, so a proof that takes a different route from the one
+[46] Tooby-Smith, J. Formalizing the stability of the two Higgs doublet              the book suggests still counts as complete. Of the 505 items, 433
+     model potential into Lean: identifying an error in the literature (2026).
+     arXiv:2603.08139.
+                                                                                     are complete, 56 partial and 16 borderline.
+
+[47] Zhao, T. & Yu, N. Formalizing CHSH rigidity in Lean 4 (2026).                   Library architecture and postulate grounding. The li-
+     arXiv:2604.03884.
+                                                                                     brary is organised into the six layers of Fig. 2. The postulate
+[48] Jing, M., Zhang, L., Zhao, Y., Yao, H. & Wang, X. An agentic                    layer consists of bundled primitive types (quantum system, state
+     formalization for certified quantum neural network design (2026).               and pure state, observable, measurement, unitary evolution and
+     arXiv:2607.12981.                                                               composite systems), each carrying its mathematical object together
+                                                                                     with its defining conditions. Their definitions and theorem state-
+[49] Yin, W. W., Taylor, J. M., Englund, D. R. & Koppens, F. H. L.                   ments come to about 280 lines; the rest is proofs and file structure.
+     AxQM: A textbook-scale benchmark for formal proof synthesis in                  These 280 lines are what an auditor must read to check that the
+     a library of finite-dimensional quantum mechanics (2026). URL
+                                                                                     layer means what it should. This layer is unchanged throughout
+     https://github.com/Axiomatic-AI/AxQM. arXiv:2609.05157.
+                                                                                     the autoformalisation and serves as the machine-checked divid-
+[50] Doll, M. & Shames, I. Foundations of machine-checked control                    ing line between mathematics and physics content in the library.
+     theory in Lean. IEEE Control Systems Letters (2026). URL https:                 These 106 declarations and 9 notations are the files directly under
+     //doi.org/10.1109/LCSYS.2026.3745557.                                           AxQM/Postulates in the public repository (see Code availability);
+                                                                                     its subfolder API is the API layer.
+[51] Tekriwal, M., Duraisamy, K. & Jeannin, J.-B. A formal proof                         Two layers of mathematics lie below the postulate layer.
+     of the Lax equivalence theorem for finite difference schemes. In
+     NASA Formal Methods (NFM 2021), vol. 12673 of Lecture Notes
+                                                                                     The Mathlib fork holds the general mathematical the-
+     in Computer Science, 322–339 (Springer, 2021). URL https:                       ory on which the library is built.             It branches from
+     //doi.org/10.1007/978-3-030-76384-8_20.                                         leanprover-community/mathlib4 at commit e560e3ad (6
+                                                                                     April 2026), on Lean toolchain v4.30.0-rc1. Before autofor-
+[52] Huerta y Munive, J. J. et al. IsaVODEs: Interactive verifica-                   malisation began, the fork’s additions to Mathlib included the
+     tion of cyber-physical systems at scale. Journal of Automated                   operator theory on which the postulates are built, such as density
+     Reasoning 68, 21 (2024). URL https://doi.org/10.1007/
+                                                                                     operators, positive operator-valued measures, partial traces and
+     s10817-024-09709-2.
+                                                                                     purifications. During autoformalisation, the agents added, for
+
+
+                                                                                 8
+example, Shannon entropy and Fano’s inequality, the capacity of              A shared declaration counts towards the dependencies of every
+discrete memoryless channels, the Hamming codes, majorisation                item that uses it, while a declaration used by one item or by none
+and the Lie–Trotter product formula. The concrete mathematics                counts at most once, so a minority of widely used declarations
+layer contains mathematical content that likely does not meet Math-          makes up most of each item’s dependencies. A related measure
+lib’s standards for generality, such as specific matrices and vectors.       has been reported for a human-directed AI formalisation of the
+Neither mathematics layer may depend on the postulates.                      Vlasov equation, in which 49 of 299 declarations (about a sixth)
+   Three physics layers build on the postulate layer. The derived            separate into a self-contained layer of general mathematics that
+layer holds physical quantities and operations defined from the pos-         compiles against Mathlib alone 53 .
+tulates, such as entropy and fidelity, together with their expressions
+in terms of the underlying matrices. The core layer holds theory             Web access. During the textbook run the agents had no web
+stated using the postulates and the derived quantities without direct        search or web fetch tools, and a scan of the run logs found no other
+reference to those matrices. The textbook layer is the entry point           access to the open internet apart from the project’s own GitHub
+to each item’s formalisation: it either contains the item’s headline         repository; the formalisations beyond the textbook (Results) were
+declarations, stated and proved with the shared theory, or points            not restricted in this way.
+through documentation to headline declarations in other layers.
+   Deterministic grounding linters, run on every change to the               Vacuity review. The judges reject a statement as vacuous if
+library, enforce which declarations each layer may depend on,                it holds for a trivial reason that bypasses its intended content, for
+directly or indirectly.                                                      example, because no object satisfies its hypotheses, or because it
+                                                                             holds only through a value that Lean assigns by convention, such
+The knowledge graphs. The informal knowledge graph of the                    as 𝑥/0 = 0.
+concept survey (main text, Stage 2) is a persistent graph database
+with a custom schema, built by an AI agent reading and writing it            Run statistics. The run ended on 19 August 2026, with every
+through custom MCP tools. The author agents later maintain their             agent running on Claude Opus 4.8. It cost about $46,000 in model
+pull request plans in the same database. When multiple agents are            usage over 1,525 agent-hours, a median of $45 per item. Library
+working in parallel, they are able to read from and write to the             statistics in the main text are measured at the end of the run.
+same shared informal knowledge graph, with mechanisms to avoid
+collision and duplication of work.                                           Errors and ambiguities in the textbook. When an author
+   The formal knowledge graph is a versioned map of the growing              agent concludes that a statement in its source is false, it proves
+library, extracted from the information available to the Lean kernel         the negation in Lean, usually with an explicit counterexample, and
+rather than from the source code. Each node represents a definition          proves a corrected statement in its place. The system’s own records
+or theorem in the Lean library, and each edge represents a direct            of which items were affected proved unreliable, so we identified
+usage of a declaration in another declaration’s statement or proof.          them from the final library: it refutes 16 printed statements of the
+Through custom MCP tools, an AI agent can search for declarations            book 30 and proves a corrected form of 12 more without stating
+in the library using natural language and query the dependency               that the printed form is false.
+structure at any point in the library’s history. Fig. 1 includes                A Lean refutation or correction may itself misstate the printed
+the declarations Lean generates automatically from the postulates’           claim, so each was re-checked by AI agents using a rubric, inde-
+structures. We found the figure’s communities with the Louvain               pendently of the system and without reference to its notes. For
+method as implemented in NetworkX, with edge directions ignored              each, the agent read the printed statement under the book’s own
+(resolution 1.3, which yields somewhat smaller communities than              conventions, checked the verdict by a computation independent of
+the default of 1; random seed 7); the layout is force-directed, with         the Lean proof, checked that the Lean statements faithfully encode
+the members of each community attracted to one another.                      the printed claim and its correction, and searched the authors’ er-
+   Earlier Lean dependency graph tools serve other purposes: static          rata 42 , published solution sets and the literature for earlier reports
+search 37 , a scaffold for decomposing a single statement that is            (the system itself had no access to the open internet during the
+discarded afterwards 38 , transient memory for an agent working              textbook run). Typographical slips that change no mathematical
+against an external library 39 , cheat detection while authors search        claim are not counted.
+a separate index 10 , and a post-hoc index that reduces a reviewer’s            Extended Data Table 1 gives the outcome for each item. Of the
+remaining workload 29 . Our formal knowledge graph indexes the               28 corrected statements, 24 are errors and four are ambiguities
+system’s own output and is updated as the library grows.                     that a clarification in the book would resolve. Twenty of the 24
+   The formal graph informs AI agents’ judgement but plays no                errors had been documented before 54–56 , and the remaining four
+role in certifying correctness: all certificates are computed from           are minor. Ten of the 16 refutations prove exactly that the printed
+the compiled Lean library alone.                                             statement is false. Four target a real error but prove something
+                                                                             slightly different from the printed statement’s negation. The other
+Reuse measurement. For each declaration the project added,                   two refutations show that the literal reading of two ambiguous
+we count the formalised items whose headline declarations depend             statements is false.
+on it, directly or transitively, through the formal knowledge graph
+at the final revision of the library; a headline declaration is not          Public release. The public repository contains the Lean library
+counted as used by its own item. For Fig. 4, the count is computed           for Nielsen & Chuang in a form adapted for release. It differs from
+from the formal knowledge graph at each of the 791 revisions                 the library at the end of the autoformalisation run in the four ways
+of the library. The per-item statistics of Fig. 5d,e cover the 475           described below.
+formalised items whose headline declarations depend on anything
+else the project added; the remaining 30 items are either already            Mathlib. During the run, the system worked in our own fork
+in Mathlib or proved directly from it. A declaration is shared if            of Mathlib and modified its files (see Library architecture and
+two or more items depend on it. Counted per declaration, 33% of              postulate grounding). The release instead depends directly on
+the 8,527 non-headline declarations the project wrote are shared             Mathlib (commit 8b36beaa, 18 November 2026, Lean toolchain
+(Fig. 5a). This low per-declaration share is consistent with the             v4.36.0), which now includes the same change to multilinear
+higher per-item figures of the main text, for the following reason.          maps that our fork made. Our fork’s additions to Mathlib are
+
+
+                                                                         9
+released in a separate directory, ToMathlib. The release uses the               Methods references
+original Mathlib form of five lemmas that our fork had restated
+                                                                                [53] Miller, J. K. A formalization of the mean-field derivation of the
+under different assumptions; the original form suffices for the
+                                                                                     Vlasov equation (2026). arXiv:2607.08986.
+Nielsen & Chuang formalisation. Three declarations that the
+system added to Mathlib during the run have since been merged                   [54] Shor, P. W. Homework 9 solutions, 18.435/2.111 quantum com-
+into Mathlib, and the release takes them from there.                                 putation. Massachusetts Institute of Technology course materi-
+                                                                                     als, Fall 2006 (2006). URL https://math.mit.edu/~shor/18.
+                                                                                     435-fall2006/hw9_solutions.pdf.
+Proofs and names. Proofs were updated for the newer versions
+of Lean and Mathlib. All declarations keep their names except                   [55] Zakaryan, H. Solutions for Nielsen and Chuang’s “Quan-
+                                                                                     tum Computation and Quantum Information”. GitHub reposi-
+eight. The four declarations hadamardABC_A, hadamardABC_
+                                                                                     tory (2022). URL https://github.com/hrachya-zakaryan/
+B, hadamardABC_C and hadamardABC_A_mul_B_mul_C_eq_                                   nielsen-chuang-solutions.
+one are renamed hadamardWitnessA, hadamardWitnessB,
+hadamardWitnessC and hadamardWitnessA_mul_B_mul_C_                              [56] Weil, R. & Adhikary, A. Solutions to Quantum Computation and
+eq_one.       The three lemmas whose names end in _                                  Quantum Information. https://nielsenandchuangsolutions.
+mem_stdSimplex now end in _mem_probSimplex, because                                  github.io/ (2026).
+Mathlib has replaced the set stdSimplex by a struc-                             [57] Willsch, D., Willsch, M., Jin, F., De Raedt, H. & Michielsen,
+ture. ContinuousLinearMap.adjoint_toLinearMap is re-                                 K. Large-scale simulation of Shor’s quantum factoring algorithm.
+named ContinuousLinearMap.adjoint_toLinearMap_of_                                    Mathematics 11, 4222 (2023). URL https://doi.org/10.3390/
+completeSpace, because Mathlib now uses the old name for                             math11194222.
+the converse equation. A few declarations were added during the
+                                                                                [58] Division of Atomic Physics, Lund University.   Quantum
+update, among them Real.probSimplex, the set of probability                          information course 2019: third and final hand-in assign-
+vectors, which replaces stdSimplex.                                                  ment.      https://www.atomic.physics.lu.se/fileadmin/
+                                                                                     atomfysik/Education/Elective_courses/Quantum_
+                                                                                     information/Handin3-2019.pdf (2019).       Accessed 19
+Comments. Long quotations from the book were replaced by                             October 2026.
+one-sentence paraphrases that keep the item number and page, and
+comments that recorded the development process were removed.                    [59] Bennett, C. H., Brassard, G., Crépeau, C. & Maurer, U. M. Gen-
+                                                                                     eralized privacy amplification. IEEE Transactions on Information
+                                                                                     Theory 41, 1915–1923 (1995). URL https://doi.org/10.1109/
+Statistics. The statistics in the main text were measured on the                     18.476316.
+library at the end of the run. Measured the same way on the release,
+the formal knowledge graph has 9,739 nodes and 64,844 edges,
+                                                                                Acknowledgements. We thank Luigi Massacci, Michail
+three nodes and 111 edges (0.2%) fewer than in Fig. 1, because three
+                                                                                Karatarakis and Victor Galitski for their critical inspection of
+declarations moved into Mathlib and some proofs were updated.
+                                                                                the code and for checking the faithfulness of formal statements to
+All 1,109 headline declarations of the 505 formalised items are
+                                                                                the textbook.
+present. Their statements are unchanged except for four, whose
+instance hypotheses were adjusted to match Mathlib. We formally
+verified that each of the four is logically equivalent to its statement         Funding. The authors received no specific funding for this work.
+from the main run.
+                                                                                Author contributions. W.W.Y. produced the foundational
+                                                                                library of quantum physics, contributed to the development and
+Use of AI. This work documents how AI was used throughout                       testing of the agentic autoformalisation pipeline, performed the
+the formalisation. In addition, we used Axiomatic AI’s Lemma,
+                                                                                quality check and preparations for the library’s release, and pro-
+and Anthropic’s Opus 5.5, to provide feedback, criticism, and
+                                                                                duced the figures. J.M.T. reviewed the code and checked formal
+improvements to the manuscript text.
+                                                                                statements against the textbook for faithfulness. D.R.E. proposed
+                                                                                and carried out initial work on agentic formalisation grounded
+Data availability. All data in this paper were derived from the                 in the axioms of quantum mechanics, and its specialisation to
+Lean library described under Code availability. Readers who do                  quantum information and to Nielsen and Chuang in particular,
+not use Lean can explore the library at https://octoinform.                     including the restriction of the library to finite-dimensional Hilbert
+axiomatic.ai/. For each formalised item, it explains in plain                   spaces. F.H.L.K. built the first agentic harness for autonomous
+mathematical and physical language what the Lean statement says,                formalisation of the Nielsen and Chuang textbook, produced the
+and lets the reader follow the concepts and results it builds on, so            prototype of the foundational library of quantum physics grounded
+that anyone can judge whether the formal statement says what the                in the axioms of quantum mechanics, and, with W.W.Y., developed
+textbook intended.                                                              the harness that built the library at scale. All authors discussed the
+                                                                                results and contributed to the manuscript.
+Code availability. The Lean library formalising Nielsen &
+Chuang, with its postulates, all six layers and every formalised item,          Competing interests. W.W.Y., D.R.E. and J.M.T. are affiliated
+is publicly available at https://github.com/Axiomatic-AI/                       with Axiomatic AI, and F.H.L.K. and D.R.E. are co-founders of
+AxQMLib. The formalisation of Appendix D of ref. 43 is                          Axiomatic AI.
+publicly available at https://github.com/Axiomatic-AI/
+CliffordCSS; the other formalisations beyond the textbook are                   Additional information. Correspondence and requests for
+available from the corresponding authors on request. The release                materials should be addressed to Weichen Winston Yin or Frank
+differs from the library at the end of the run in ways that do not              H. L. Koppens.
+change what was formalised (Methods). The statistics in this paper
+were measured on the library at the end of the run. The grounding
+linters are not part of the release; the frozen postulates are the files
+directly under AxQM/Postulates.
+
+
+                                                                           10
+   Extended Data
+
+Extended Data Table 1 | Statements of Nielsen & Chuang that the system refuted or corrected, each re-checked independently. Page and equation
+numbers refer to the tenth-anniversary edition 30 . Verdict: Error if the printed statement is false under its natural reading; Ambiguous if it holds under one
+reasonable reading and fails under another. Documented: where the error was reported before; W–A is the Weil–Adhikary solutions manual 56 . Lean
+refutation: sound if the theorem as stated contradicts the printed claim, otherwise the column states what the theorem falls short of. The system corrected
+the last 12 items without a Lean refutation.
+
+      Item            What is wrong                                                          Verdict           Documented            Lean refutation
+      Ex. 4.11        Eq. (4.13), 𝑈 = 𝑒𝑖 𝛼 𝑅𝑛ˆ (𝛽) 𝑅𝑚ˆ (𝛾) 𝑅𝑛ˆ ( 𝛿 ), is claimed for         Error             Errata 42 ; W–A       Sound
+      (p. 176)        any non-parallel axes but holds only for 𝑚      ˆ ⊥ ˆ𝑛; with
+                                ˆ = ( 35 , 0, 45 ) it cannot reach 𝑋
+                      𝑛ˆ = 𝑧ˆ , 𝑚
+      Ex. 4.15        The cross term in Eqs. (4.20) and (4.22) must be                       Error (sign)      Errata                Witness differs only by a
+      (p. 177)        +𝑠1 𝑠2 𝑛ˆ 2 × 𝑛ˆ 1 ; the printed sign is the law for the reverse                                               global phase
+                      order
+      Ex. 4.45        Read literally, the 𝑇-gate variant has entries in Z[𝑖 ]; the           Ambiguous         —                     Refutes the literal reading
+      (p. 198)        correct ring is Z[𝑒𝑖 𝜋/4 ]                                             (wording)
+      Thm. 5.1        The hypothesis |𝑠/𝑟 − 𝜑 | ≤ 1/2𝑟 2 must be strict; it fails            Error             Not found             Sound
+      (p. 229)        only for 𝑟 = 1, 𝜑 = 𝑠 − 12                                             (boundary)
+      Thm. 5.3        The bound 1 − 2 −𝑚 should be 1 − 2 − (𝑚−1) ; for 𝑁 = 21                Error             Errata; ref. 57       Statement also ranges over
+      (p. 233)        only 6 of 12 units succeed                                                                                     primes
+      Ex. 8.23        The single operator 𝐸1dr of Eq. (8.115) violates                       Error             Course solutions 54   Last step not formalised
+      (p. 381)        completeness ( 𝑘 𝐸𝑘† 𝐸𝑘 has eigenvalue 1 + 𝛾) and must
+                                          Í
+                      be split in two
+      Ex. 8.30        With the time constants of Eq. (7.144), amplitude                      Error (factor     Course notes 58       Sound (rate reading)
+      (p. 386)        damping gives 𝑇2 = 2𝑇1 and adding phase damping                        and inequality)
+                      𝑇2 < 2𝑇1 ; as rates, Γ2 = Γ1 /2 and Γ2 > Γ1 /2. The
+                      printed 𝑇2 ≤ 𝑇1 /2 fails under every reading
+      Ex. 9.16        ⟨𝑚| 𝐴 ⊗ 𝐵|𝑚⟩ = tr( 𝐴𝑇 𝐵), not tr( 𝐴† 𝐵) (Eq. 9.73)                     Error (typo)      Errata                Sound
+      (p. 411)
+      Prob. 9.1       The infimum in Eq. (9.145) equals 𝐹 2 , not 𝐹                          Error (typo)      Errata                Sound
+      (p. 423)
+      Ex. 10.34       The “if” direction fails: ⟨𝑋, 𝑍 ⟩, and the commuting                   Error             Community             Sound
+      (p. 457)        ⟨𝑋, −𝑋⟩, contain −𝐼                                                                      solutions 55
+      Ex. 10.38       Agreement on the conjugates of 𝑍1 , 𝑍2 , 𝑋1 , 𝑋2 fixes 𝑈               Error (global     Not found             Sound
+      (p. 461)        only up to a global phase (𝑉 = −𝑈 satisfies the                        phase)
+                      hypothesis), so “𝑈 = 𝑉” fails; true: 𝑈 = 𝑒𝑖 𝜃 𝑉
+      Ex. 10.66       𝑇 𝑋 = 𝑒 −𝑖 𝜋/4 𝑆𝑋 is false, not even up to a phase; it should          Error (typo)      Errata; W–A;          Sound
+      (p. 487)        read 𝑇 𝑋𝑇 † = 𝑒 −𝑖 𝜋/4 𝑆𝑋                                                                community
+                                                                                                               solutions 55
+      Ex. 11.16       The “if” direction fails: the 𝜌𝑖𝐴 must be identical, not               Error             W–A                   Sound
+      (p. 516)        merely share an eigenbasis
+      Prob. 11.3      Eq. (11.136), 𝑆 ( 𝐴, 𝐵|𝐶 ) ≥ 𝑆 ( 𝐴|𝐶 ) − 𝑆 ( 𝐵|𝐶 ), fails              Error             W–A                   Sound
+      (p. 526)        for the GHZ state (−1 against 0);
+                      𝑆 ( 𝐴, 𝐵|𝐶 ) ≥ 𝑆 ( 𝐴|𝐶 ) − 𝑆 ( 𝐵) holds
+      Ex. 12.9        The erasure channel’s capacity exceeds the binary                      Ambiguous         W–A                   Refutes 𝑝 = 1 only
+      (p. 553)        symmetric channel’s only for 𝑝 < 0.773; true under the                 (range of 𝑝)
+                      usual 𝑝 ≤ 12
+      Thm. 12.16      Eq. (12.172) drops the 1/ln 2 of its source 59 ; a universal           Error (constant) Not found              Weaker entropy definition
+      (p. 584)        family {0, 1} 5 → {0, 1} 4 gives 3.445 < 3.5                                                                   only
+      Prob. 2.2(3)    Eq. (2.232), Sch( 𝜓) ≥ |Sch( 𝜑) − Sch(𝛾) | for                         Ambiguous         Not found             None; corrected statement
+      (p. 118)        | 𝜓⟩ = 𝛼| 𝜑⟩ + 𝛽 | 𝛾⟩, fails if 𝛼 = 0 or 𝛽 = 0 (e.g. 𝛼 = 0,            (amplitudes)                            proved
+                      𝜑 of Schmidt number 3, 𝛾 a product state); it holds for
+                      𝛼, 𝛽 ≠ 0
+      Ex. 5.18        The final gcd(64 − 1, 19) = 7 should read                              Error (typo)      Errata                None; corrected statement
+      (p. 234)        gcd(64 − 1, 91) = 7; gcd(63, 19) = 1                                                                           proved
+      Ex. 5.20        √︁ root-of-unity sum in Eq. (5.69) equals 𝑁 /𝑟, not
+                      The                                                                    Error (typo)     Errata; community      None; corrected statement
+      (p. 238)           𝑁 /𝑟                                                                                 solutions 55 ; W–A     proved
+      Ex. 5.22        In Eq. (5.72) the unnormalised double sum is 𝑟 3/2 times               Error (constant) W–A                    None; corrected statement
+      (p. 239)        the right side, and it is non-zero iff ℓ1 ≡ 𝑠ℓ2 (mod 𝑟 ),                                                      proved
+                      not when “ℓ1 /𝑠 − ℓ2 is a multiple of 𝑟”
+      Ex. 5.23        Eq. (5.73) carries the forward sign 𝑒 −2 𝜋𝑖 (ℓ1 𝑥1 +ℓ2 𝑥2 )/𝑟 , so     Error (sign)      Community             None; printed sum
+      (p. 239)        the sum is a multiple of | 𝑓 (− 𝑥1 , − 𝑥2 ) ⟩, not | 𝑓 ( 𝑥1 , 𝑥2 ) ⟩                     solutions 55 ; W–A    computed, corrected
+                                                                                                                                     statement proved
+      Ex. 5.26        Assumes that every subgroup of a product of cyclic                     Error (premise) Not found               None; result proved for
+      (p. 242)        groups splits along the factors; the diagonal of Z2 × Z2                                                       split subgroups
+                      does not
+      Ex. 7.18        𝑒 −𝑖𝐻𝑡 for the printed 𝐻 of Eq. (7.76) has                             Error (sign)      Errata (Eq. 7.78)     None; corrected statement
+      (p. 303)        ⟨00|𝑈 |00⟩ = 𝑒+𝑖 𝛿𝑡 and off-diagonal +𝑖 (𝑔/Ω) sin Ω𝑡;                                                          proved
+                      Eq. (7.77) prints both with the opposite sign
+
+
+
+
+                                                                                      11
+Extended Data Table 1 (continued)
+Item          What is wrong                                                    Verdict         Documented    Lean refutation
+Ex. 7.27      With the printed 𝑗𝑧 = (𝑍1 + 𝑍2 + 𝑍3 )/2, the 𝑚 labels of         Error (sign)    W–A           None; corrected statement
+(p. 314)      the 𝑗 = 3/2 states (7.98)–(7.101) have the wrong sign                                          proved
+              ( 𝑗𝑧 |111⟩ = − 32 |111⟩); the same slip is in (7.94) and
+              (7.96)
+Ex. 7.29      Eq. (7.110) prints sin2 12 ( 𝜔 − 𝜔0 ) 2 𝑡; the argument is not   Error (typo)    Errata; W–A   None; corrected statement
+(p. 316)      squared, and as printed no constant decay rate results                                         proved
+Ex. 7.36      Eqs. (7.141) and (7.142) drop the 2−𝑛 of Eq. (7.140), and        Error           W–A           None; corrected statement
+(p. 329)      no single convention fits both; with the book’s 𝐻 = ℏ𝜔    2 𝑍    (normalisation)               proved
+              per spin, the coefficient in (7.142) should be ℏ𝜔 𝐵 /2𝑘 𝐵 𝑇
+Ex. 7.38      Since 𝑅 2𝑥1 = −𝑖𝑋1 , the left side of (7.150) equals             Error (global   W–A           None; corrected statement
+(p. 332)      −𝑒𝑖𝑎𝑍1 𝑡 ; (7.150) and (7.151) drop a global                     phase)                        proved
+                                                           √ −1
+Ex. 7.48      The drawn circuit gives ( |00⟩ − |11⟩ )/ 2 with the              Ambiguous       W–A           None; printed state proved
+(p. 338)      coupling period√𝑒+𝑖 𝜋 𝑍1 𝑍2 /4 of (7.152), and                   (sign                         with the last pulse reversed
+              ( |01⟩ + |10⟩ )/ 2 with 𝑒 −𝑖 𝜋 𝑍1 𝑍2 /4 ; read literally,        convention)
+              (7.169) makes the period −𝐼
+
+
+
+
+                                                                        12
+

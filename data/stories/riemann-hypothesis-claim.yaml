@@ -44,7 +44,7 @@ entries:
     summary: Terence Tao's blog hosts a guest post, "G.R.H. Polymath", by Sahay, Sawin and Silberman. It proposes a Polymath project, coordinated on Zulip, to extract a human-readable proof from the Lean certificate.
     who: [Sahay, Sawin, Silberman, Terence Tao]
     sources:
-      - {url: "https://terrytao.wordpress.com/", outlet: Terence Tao's blog, date: 2026-11-24, role: primary, checked: partial}
+      - {url: "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/", outlet: "Terence Tao's blog (G.R.H. Polymath)", date: 2026-11-24, role: primary, checked: partial}
   - date: 2026-11-26
     title: The Decoder reports a former OpenAI researcher's view of the proof
     kind: critique

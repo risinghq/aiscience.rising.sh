@@ -2,11 +2,19 @@ title: Trackers of AI-solved problems
 fields: [math]
 summary: Third-party catalogs that label AI claims, each with its own verification standard.
 entries:
+  - date: 2026-10-04
+    title: Akram Hussein announces conjecture.ai
+    kind: tool
+    status: ongoing
+    summary: Hussein posted on X that he had been tracking mathematical conjectures proved, disproved or advanced with AI, and built a site that keeps them in one place with sources and the story behind each result. The post gives no affiliation and no inclusion rule.
+    who: [Akram Hussein, conjecture.ai]
+    sources:
+      - {url: "https://x.com/ahussein/status/2106845786961244518", outlet: "X (Akram Hussein)", date: 2026-10-04, role: social, checked: read}
   - date: 2026-12
     title: conjecture.ai lists conjectures resolved or advanced by machines
     kind: tool
     status: ongoing
-    summary: The home page listed 20 entries (OpenAI 13, Meta 5, Anthropic 1, Google DeepMind 1). OpenAI items such as the irrationality of Catalan's constant, the Unique Games Conjecture and bounds on Hilbert's 16th problem are labelled "claimed proof, not independently verified". Meta Muse Spark entries are marked proved or disproved. The maintainer is not identified. Page 2 and the sub-pages were not read.
+    summary: The home page listed 20 entries (OpenAI 13, Meta 5, Anthropic 1, Google DeepMind 1). OpenAI items such as the irrationality of Catalan's constant, the Unique Games Conjecture and bounds on Hilbert's 16th problem are labelled "claimed proof, not independently verified". Meta Muse Spark entries are marked proved or disproved. Akram Hussein announced the site on 4 October. Page 2 and the sub-pages were not read.
     who: [conjecture.ai]
     sources:
       - {url: "https://conjecture.ai/", outlet: conjecture.ai, date: 2026-12, role: primary, checked: partial}

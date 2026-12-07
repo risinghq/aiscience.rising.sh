@@ -121,5 +121,6 @@
 - {name: Danylo Radchenko, kind: person, aliases: [Radchenko]}
 - {name: Campbell Wheeler, kind: person, aliases: [Wheeler]}
 - {name: Māris Ozols, kind: person, aliases: [Ozols]}
+- {name: Akram Hussein, kind: person, aliases: [Hussein], affiliations: [conjecture.ai]}
 - {name: Ábel Czupor, kind: person, aliases: [Czupor]}
 - {name: Yohsuke Takahashi, kind: person, aliases: [Takahashi]}

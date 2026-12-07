@@ -1,0 +1,31 @@
+title: OpenAI's linear programming, polytope and sunflower papers
+fields: [math]
+summary: Three papers in OpenAI's 24 November release. Each answers a question that stood open for decades, and each comes with a Lean development that covers part of it.
+entries:
+  - date: 2026-11-24
+    title: OpenAI posts a strongly polynomial algorithm for linear programming
+    kind: result
+    status: claimed
+    summary: The paper gives a deterministic algorithm for an explicitly given linear program with arbitrary real coefficients. The number of steps is polynomial in the numbers of variables and constraints, which answers Smale's ninth problem. For rational input, every intermediate number has bit length polynomial in the input length. The paper also covers convex quadratic programming and turn-based mean-payoff games. The Lean development covers rational data only. It proves polynomial instruction counts and bit lengths on fixed rational RAM programs, for feasibility and for optimization. The real-coefficient statement is not formalized. No outside party is cited as checking the paper.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md", outlet: "GitHub (openai/math)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/380.md", outlet: "OpenAI (Lean scope note, family 380)", date: 2026-11-24, role: primary, checked: read}
+  - date: 2026-11-24
+    title: OpenAI posts a disproof of the polynomial Hirsch conjecture
+    kind: result
+    status: claimed
+    summary: The paper constructs, for every large facet count n, a bounded simple rational polytope with n facets and subpolynomial dimension whose graph diameter grows faster than every fixed power of n. That disproves the polynomial Hirsch conjecture. Two vertices stay superpolynomially far apart even when each step may cross a face of dimension up to any prescribed n^o(1). The Lean development proves the refutation, the low-dimensional-face bound and the separation of vertices with a prescribed objective gap. The paper pairs it with the linear programming paper, which recovers exact certificates directly from the inequalities. No outside party is cited as checking it.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/README.md", outlet: "GitHub (openai/math)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/380.md", outlet: "OpenAI (Lean scope note, family 380)", date: 2026-11-24, role: primary, checked: read}
+  - date: 2026-11-24
+    title: OpenAI posts an exponential bound for the fixed-petal sunflower conjecture
+    kind: result
+    status: claimed
+    summary: The paper proves that for every r of at least 3, more than B_r^k distinct sets of size at most k contain r sets whose pairwise intersections are all the same, with log B_r of order (log r)^4 (log log 2r)^(5/2). The proof uses the geometry of the asymptotic spectrum of tensors from OpenAI's other papers of the day, to bound sunflower-free families of words. The Lean development proves only that some constant C_r exists for each r. The paper's quantitative dependence of the base on r is not formalized. No outside party is cited as checking it.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/README.md", outlet: "GitHub (openai/math)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/379.md", outlet: "OpenAI (Lean scope note, family 379)", date: 2026-11-24, role: primary, checked: read}

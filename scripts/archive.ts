@@ -66,7 +66,14 @@ async function fetchPdf(url: string): Promise<string | null> {
   return text.ok && text.out.trim() ? text.out : null;
 }
 
+/** Raw GitHub files are plain text. Fetching them needs no browser tab. */
+async function fetchRaw(url: string): Promise<string | null> {
+  const got = await run(["curl", "-sfL", "--max-time", "60", url]);
+  return got.ok && got.out.trim() ? got.out : null;
+}
+
 async function fetchPage(source: string): Promise<string | null> {
+  if (bareHost(source) === "raw.githubusercontent.com") return fetchRaw(source);
   const url = await finalUrl(source);
   if (bareHost(source) === "doi.org") await run(["cap", "browser", "--host", "workspace", "act", "open", "about:blank", "--act"]);
   const open = await run(["cap", "browser", "--host", "workspace", "act", "open", url, "--act"]);
@@ -105,7 +112,7 @@ async function archive(source: Source): Promise<boolean> {
   const header = [
     `url: ${source.url}`,
     `fetched: ${new Date().toISOString().slice(0, 10)}`,
-    `method: ${looksLikePdf(source.url) ? "curl + pdftotext" : "cap browser read"}`,
+    `method: ${looksLikePdf(source.url) ? "curl + pdftotext" : bareHost(source.url) === "raw.githubusercontent.com" ? "curl" : "cap browser read"}`,
     `sha256: ${createHash("sha256").update(text).digest("hex")}`,
     `body: ${keepBody ? "full text" : "withheld, press text is copyrighted"}`,
   ].join("\n");

@@ -1,7 +1,15 @@
 title: Anthropic's science results with Claude
-fields: [physics, biology]
-summary: Results Anthropic's own science team reports from Claude in quantum computing, biology and theoretical physics, each from Anthropic's post.
+fields: [physics, biology, astronomy]
+summary: Results Anthropic's own science team reports from Claude in astronomy, quantum computing, biology and theoretical physics, each from Anthropic's post.
 entries:
+  - date: 2026-10-08
+    title: Anthropic reports a complete map of the sky in ultraviolet light, a third of it predicted by Claude
+    kind: result
+    status: claimed
+    summary: Brice Ménard, an astrophysicist at Johns Hopkins and a researcher at Anthropic, says agents in Claude Science merged GALEX, Swift, FIMS/SPEAR and TD-1 data into one map. About a third of the sky has no UV data. Claude filled it by learning how UV brightness relates to visible, infrared and radio maps over the observed two-thirds, then added more than 100 million Gaia stars. Hidden patches of observed sky were recovered to within about 10%. Ménard found and had Claude fix a defect, faint discs from leftover atmospheric glow in GALEX images, which two rounds of agent review had missed. The map labels each pixel as measured or predicted and gives uncertainties. The predicted third is an estimate, not an observation. The post names no outside review.
+    who: [Anthropic, Brice Ménard]
+    sources:
+      - {url: "https://www.anthropic.com/research/the-missing-map-of-the-sky", outlet: Anthropic, date: 2026-10-08, role: primary, checked: read}
   - date: 2026-10-16
     title: Anthropic says Claude designed quantum circuits that beat the best published ones
     kind: result
@@ -10,6 +18,14 @@ entries:
     who: [Anthropic, Claude Mythos 5]
     sources:
       - {url: "https://www.anthropic.com/research/designing-efficient-quantum-circuits", outlet: Anthropic, date: 2026-10-16, role: primary, checked: read}
+  - date: 2026-10-20
+    title: Anthropic says Claude designed protein binders against scorpion neurotoxins, and 17 of 211 passed lab tests
+    kind: result
+    status: claimed
+    summary: An internal Anthropic research model, working in Claude Science for 64 hours with four follow-up prompts, generated 318,484 designs against scorpion neurotoxins. Anthropic chose 180 and added 31 of its own. Adaptyv Bio and Twist Bioscience tested all 211 by surface plasmon resonance. A binder had to hit at both labs, with KD of 1 µM or tighter and no signal against an unrelated protein. Seventeen met that bar, each against one toxin. None of the designs aimed at several toxins bound more than one. The two strongest, against Cn2, bind in the single-digit nanomolar range and compete with a known neutralizing antibody. Anthropic did not test any design against venom, cells or animals, so it does not claim an antivenom. It worked with Citrini Research, and two outside experts, Susana Vázquez Torres and Timothy Jenkins, called it a promising first step. Anthropic released all 211 designs and the data.
+    who: [Anthropic, Citrini Research, Adaptyv Bio, Twist Bioscience]
+    sources:
+      - {url: "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design", outlet: Anthropic, date: 2026-10-20, role: primary, checked: read}
   - date: 2026-11-04
     title: Anthropic reports the first 3D structure of a vault particle from a bacteriophage
     kind: result

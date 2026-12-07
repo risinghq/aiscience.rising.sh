@@ -149,6 +149,10 @@
 - {name: Office of the National Cyber Director, kind: org}
 - {name: UK NCSC, kind: org}
 - {name: Leonard Rome, kind: person}
+- {name: Brice Ménard, kind: person, affiliations: [Anthropic]}
+- {name: Citrini Research, kind: org}
+- {name: Adaptyv Bio, kind: org}
+- {name: Twist Bioscience, kind: org}
 - {name: Martin Shkreli, kind: person}
 - {name: Dan Roberts, kind: person, affiliations: [OpenAI]}
 - {name: Mark Chen, kind: person, affiliations: [OpenAI]}

@@ -18,13 +18,14 @@ entries:
     who: [Anthropic, Feng Zhang]
     sources:
       - {url: "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system", outlet: Anthropic, date: 2026-09-23, role: primary, checked: read}
-  - date: 2026-09-28
+  - date: 2026-09-27
     title: A Copenhagen researcher disputes the claim
     kind: dispute
     status: disputed
     summary: Mario Rodriguez Mestre of the University of Copenhagen said his team studied these enzymes for four years and shared key findings with Claude over about three years. He worries the information was used for training. Anthropic said it knew of no earlier published work describing the system and that Claude was not trained on user transcripts.
     who: [Mario Rodriguez Mestre, Anthropic]
     sources:
+      - {url: "https://www.nytimes.com/2026/09/27/science/anthropic-biology-enzyme-mestre.html", outlet: "The New York Times (Carl Zimmer)", date: 2026-09-27, role: press, checked: partial}
       - {url: "https://www.irishtimes.com/world/2026/09/28/did-anthropics-artificial-intelligence-really-make-a-scientific-discovery-on-its-own/", outlet: Irish Times (New York Times, Carl Zimmer), date: 2026-09-28, role: press, checked: read}
       - {url: "https://en.sedaily.com/international/2026/09/29/can-ai-be-a-scientist-anthropic-discovery-claim-sparks", outlet: Seoul Economic Daily, date: 2026-09-29, role: press, checked: read}
   - date: 2026-10-27

@@ -10,6 +10,14 @@ entries:
     who: [Periodic Labs, Ekin Dogus Cubuk, Liam Fedus]
     sources:
       - {url: "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science", outlet: TechCrunch, date: 2025-09-30, role: press, checked: read}
+  - date: 2026-05-12
+    title: Isomorphic Labs announces a $2.1 billion Series B
+    kind: release
+    status: confirmed
+    summary: Isomorphic Labs announced the raise to scale its AI drug design engine and progress its drug candidate pipeline. The company's release gives no clinical results.
+    who: [Isomorphic Labs]
+    sources:
+      - {url: "https://www.isomorphiclabs.com/press/isomorphic-labs-funding", outlet: Isomorphic Labs, date: 2026-05-12, role: primary, checked: partial}
   - date: 2026-07-07
     title: Insilico starts Phase III for rentosertib in pulmonary fibrosis
     kind: result
@@ -36,3 +44,12 @@ entries:
     sources:
       - {url: "https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/", outlet: STAT, date: 2026-10-19, role: primary, checked: partial}
       - {url: "https://www.bostonglobe.com/2026/10/21/business/isomorphic-labs-drugmaking/", outlet: Boston Globe (STAT), date: 2026-10-21, role: press, checked: partial}
+  - date: 2026-11-17
+    title: Isomorphic Labs announces a $5 billion Series C
+    kind: release
+    status: confirmed
+    summary: Greenoaks and Sequoia Capital co-led the round, with Andreessen Horowitz and continued Alphabet investment. Thrive Capital and all other existing investors took part. This is the second round of 2026, six months after the $2.1 billion Series B. The announcement reports no clinical results.
+    who: [Isomorphic Labs, Thrive Capital, Google]
+    sources:
+      - {url: "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round", outlet: Isomorphic Labs, date: 2026-11-17, role: primary, checked: read}
+      - {url: "https://www.reuters.com/legal/litigation/ai-drug-developer-isomorphic-raises-5-billion-series-c-round-2026-11-17/", outlet: Reuters, date: 2026-11-17, role: press, checked: partial}

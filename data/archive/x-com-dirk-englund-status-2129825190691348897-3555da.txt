@@ -1,0 +1,135 @@
+url: https://x.com/Dirk_Englund/status/2129825190691348897
+fetched: 2026-12-07
+method: cap browser read
+sha256: 984689043d609ad2a54dc171d3f0f38db21f19d38a286588482182f6e2acb7ab
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Dirk Englund en X: "New on arXiv with Winston Yin, Jake Taylor and Frank Koppens: an agentic AI system that autonomously formalised Nielsen & Chuang in Lean 4, grounded in the postulates of quantum mechanics. 505 of 509 items formalised, 24 textbook errors corrected. https://t.co/aJS6KcvAf3"
+Conversación
+Dirk Englund
+@Dirk_Englund
+Mostrar traducción
+New on arXiv with Winston Yin, Jake Taylor and Frank Koppens: an agentic AI system that autonomously formalised Nielsen & Chuang in Lean 4, grounded in the postulates of quantum mechanics. 505 of 509 items formalised, 24 textbook errors corrected.
+arxiv.org
+Autonomous formalisation of finite-dimensional quantum mechanics...
+Formalisation in a proof assistant gives mathematics machine-checked rigour, and artificial intelligence (AI) now performs this autoformalisation at scale. Physics has seen far less of this...
+1:27 · 7 dic 2026
+·
+10 mil
+Vistas
+5
+25
+136
+59
+Relevante
+Ver citas
+En respuesta a @Dirk_Englund
+
+
+Responder
+Pop-Tart Prophet
+@PopTartProphet_
+6h
+Hi. Why were 4 items not formalized?
+325
+Sichu(unaligned/reward hacked/illegal neuralese)
+@lu_sichu
+10h
+Von neumann and Dirac would have shed tears of joy
+3
+711
+Descubre más
+Olivia Lanes
+@Liv_Lanes
+5h
+Concerned about PQC? Don’t be. The NSA recommendations have been peer reviewed by
+
+*checks notes*
+
+…Clavicular and lil Pump.
+
+Our best people are on the case.
+Lil Pump
+@lilpump
+19h
+Have to agree with Clav's take on Bitcoin and quantum upgradeability. My own research into the field has led to similar conclusions. The potential PQ-Lattice and ECC breaks as well as theoretical RSA weaknesses means the time to act absolutely is now, and we have less of a runway
+3
+7
+89
+3 mil
+Dom Andrzejczuk
+@QuantumDom
+5h
+Kerr-cat qubits have been stuck at milliseconds of bit-flip protection.
+
+New from Weizmann Institute and QuamCore: 450 seconds. Over five orders of magnitude better, with no extra drives or circuit elements.
+
+The trick: their readout circuit now doubles as a cooler. 🧵
+1
+17
+1 mil
+Prof. Anima Anandkumar
+@AnimaAnandkumar
+17h
+Despite all the recent advances with AI theorem proving in Lean, a missing piece is verifying large-scale numerical computations in Lean, which is slow without specialized arithmetic and certificate checkers, especially under limited precision. Our new collection LeanPDE closes Mostrar más
+LeanPDE: Partial Differential Equations, Rigorous Numerics and Singularity Formation in Lean
+De leandojo.org
+26
+127
+566
+31 mil
+Ilya Kuprov
+@Ilya_Kuprov
+9h
+two tutorials and a science talk
+1
+49
+2 mil
+Mostrar instancia de probable spam
+Personas relevantes
+Dirk Englund
+@Dirk_Englund
+Seguir
+Views expressed are my own.
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+Maritere
+Política · Tendencia
+Irán
+Tendencia en Perú
+Latina
+Comida · Tendencia
+Doritos
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

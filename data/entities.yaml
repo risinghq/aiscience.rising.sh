@@ -133,3 +133,8 @@
 - {name: Johan de Jong, kind: person, aliases: [de Jong]}
 - {name: Ábel Czupor, kind: person, aliases: [Czupor]}
 - {name: Yohsuke Takahashi, kind: person, aliases: [Takahashi]}
+- {name: Axiomatic AI, kind: org}
+- {name: Weichen Winston Yin, kind: person, aliases: [Winston Yin], affiliations: [Axiomatic AI]}
+- {name: Jacob Taylor, kind: person, affiliations: [Axiomatic AI, MIT]}
+- {name: Dirk Englund, kind: person, affiliations: [Axiomatic AI, MIT]}
+- {name: Frank Koppens, kind: person, affiliations: [Axiomatic AI]}

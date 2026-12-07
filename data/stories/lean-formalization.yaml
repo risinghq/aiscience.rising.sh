@@ -65,3 +65,12 @@ entries:
     who: [Yohsuke Takahashi, lefttosolve operators]
     sources:
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve, date: 2026-11-28, role: primary, checked: read}
+  - date: 2026-12-01
+    title: An agentic system formalises Nielsen & Chuang's quantum computation textbook in Lean 4
+    kind: result
+    status: claimed
+    summary: Yin, Taylor, Englund and Koppens post a system that planned, wrote, reviewed and repaired a Lean 4 library from the textbook text and the postulates of quantum mechanics. It formalised 505 of 509 in-scope items. The other four are claims about computational cost, which the library could not express. A separate AI audit judged 433 items complete, 56 partial and 16 borderline. The system corrected 28 printed statements and a second AI check found 24 errors and four ambiguities. Twenty of the errors were already in the authors' errata or published solutions. All four authors are tied to Axiomatic AI, and Englund and Koppens co-founded it.
+    who: [Weichen Winston Yin, Jacob Taylor, Dirk Englund, Frank Koppens, Axiomatic AI]
+    sources:
+      - {url: "https://arxiv.org/abs/2612.02353", outlet: arXiv, date: 2026-12-01, role: primary, checked: read}
+      - {url: "https://x.com/Dirk_Englund/status/2129825190691348897", outlet: "Dirk Englund on X", date: 2026-12-07, role: social, checked: read}

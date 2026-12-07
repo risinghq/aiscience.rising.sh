@@ -12,6 +12,14 @@ entries:
       - {url: "https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/", outlet: Google Research, date: 2025-02-19, role: primary, checked: partial}
       - {url: "https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/", outlet: Imperial News, date: 2025-02-19, role: press, checked: read}
   - date: 2026-05-19
+    title: Nature publishes the Co-Scientist paper
+    kind: release
+    status: confirmed
+    summary: Nature published "Accelerating scientific discovery with Co-Scientist" online on 19 May 2026, in its July issue. An arXiv version dates from February 2025. The paper was not read in full here.
+    who: [Google, Google DeepMind]
+    sources:
+      - {url: "https://www.nature.com/articles/s41586-026-10644-y", outlet: Nature, date: 2026-05-19, role: primary, checked: partial}
+  - date: 2026-05-19
     title: Gemini for Science launches at Google I/O
     kind: release
     status: confirmed

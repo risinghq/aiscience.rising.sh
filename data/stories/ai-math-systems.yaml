@@ -1,0 +1,45 @@
+title: AI math systems and competitions
+fields: [math]
+summary: Papers and company claims about systems that prove theorems, and how each result was checked.
+entries:
+  - date: 2025-11-12
+    title: DeepMind publishes AlphaProof in Nature
+    kind: release
+    status: confirmed
+    summary: The Nature paper "Olympiad-level formal mathematical reasoning with reinforcement learning" describes AlphaProof, a system that proves statements in a formal language. The paper was not read in full here.
+    who: [Google DeepMind]
+    sources:
+      - {url: "https://www.nature.com/articles/s41586-025-09833-y", outlet: Nature, date: 2025-11-12, role: primary, checked: partial}
+  - date: 2026-02-11
+    title: DeepMind describes Aletheia, a math research agent built on Deep Think
+    kind: release
+    status: claimed
+    summary: DeepMind says Aletheia produced an AI-generated paper and a human-AI paper, and was run on 700 open problems from Thomas Bloom's Erdős database. The post says human experts graded the results. The papers were not read here.
+    who: [Google DeepMind, Thomas Bloom]
+    sources:
+      - {url: "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/", outlet: Google DeepMind, date: 2026-02-11, role: primary, checked: partial}
+  - date: 2026-02
+    title: Math Inc says its Gauss agent completed a formal proof of sphere packing
+    kind: result
+    status: claimed
+    summary: Math Inc says Gauss finished the Lean proof of sphere packing in dimensions 8 and 24, working with Maryna Viazovska and collaborators. It says the 8-dimensional remainder took 5 days and that the project team had estimated six more months with existing tools. The figures are from the company's page only.
+    who: [Math Inc, Maryna Viazovska]
+    sources:
+      - {url: "https://www.math.inc/sphere-packing", outlet: Math Inc, date: 2026-02, role: primary, checked: partial}
+  - date: 2026-07-22
+    title: A Chinese lab says its model scored 42 of 42 at IMO 2026
+    kind: claim
+    status: claimed
+    summary: The dots.ai team says organizers invited it to attempt the problems after the human exam, and that official marking gave 42 of 42 with no human intervention. The IMO's own site has no statement on AI results. No marking report from the IMO was found.
+    who: [dots.ai]
+    sources:
+      - {url: "https://studio.dots.ai/dots/imo-en.html", outlet: dots.ai, date: 2026-07-22, role: primary, checked: partial}
+  - date: 2026-09-03
+    title: Epoch releases FrontierMath Erdős and expands its open-problems set
+    kind: tool
+    status: ongoing
+    summary: Epoch's open-problems page lists problems solved by AI alone and by humans with AI. Epoch says OpenAI is the only buyer of the verifiers, and that Open Problems is Epoch-owned. The FrontierMath Erdős page reports a top score of 10% across 19 models.
+    who: [Epoch AI, OpenAI]
+    sources:
+      - {url: "https://epoch.ai/frontiermath/open-problems", outlet: Epoch AI, role: primary, checked: partial}
+      - {url: "https://epoch.ai/benchmarks/frontiermath-erdos", outlet: Epoch AI, date: 2026-09-03, role: primary, checked: partial}

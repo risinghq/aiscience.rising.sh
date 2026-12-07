@@ -87,6 +87,9 @@
 - {name: Thomas Bloom, kind: person}
 - {name: Ravi Vakil, kind: person}
 - {name: Scott Aaronson, kind: person}
+- {name: Math Inc, kind: org}
+- {name: Maryna Viazovska, kind: person}
+- {name: dots.ai, kind: org, aliases: [Xiaohongshu]}
 - {name: Martin Bridson, kind: person}
 - {name: Alex Kontorovich, kind: person}
 - {name: Elliot Glazer, kind: person}

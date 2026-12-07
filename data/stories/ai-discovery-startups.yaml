@@ -18,11 +18,12 @@ entries:
     who: [Insilico Medicine]
     sources:
       - {url: "https://insilico.com/news/xmjsn4l091-insilico-initiates-phase-iii-clinical-tr", outlet: Insilico, date: 2026-07-07, role: primary, checked: read}
-  - date: 2026-10-21
+  - date: 2026-10-19
     title: STAT reports on Isomorphic Labs, its backing and the Nobel link
     kind: claim
     status: unclear
-    summary: The Boston Globe carried a STAT report on Isomorphic Labs and its Thrive Capital backing. Only the introduction was read.
+    summary: STAT reported on Isomorphic Labs and its Thrive Capital backing, which it calls an 18-month courtship. The Boston Globe carried it on 21 October. Only the introduction was read, up to the paywall.
     who: [Isomorphic Labs, Thrive Capital]
     sources:
+      - {url: "https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/", outlet: STAT, date: 2026-10-19, role: primary, checked: partial}
       - {url: "https://www.bostonglobe.com/2026/10/21/business/isomorphic-labs-drugmaking/", outlet: Boston Globe (STAT), date: 2026-10-21, role: press, checked: partial}

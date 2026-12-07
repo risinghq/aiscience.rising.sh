@@ -16,9 +16,11 @@ entries:
     title: A rival all-human GRH manuscript from Alessandro Masullo
     kind: claim
     status: unclear
-    summary: AMS president Ravi Vakil posted a manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI" and that it went out earlier than planned.
+    summary: AMS president Ravi Vakil posted a manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI" and that Brian Conrad had given feedback for months. He said people had reported problems found with AI models, and that the proof needs community acceptance. The manuscript itself was not read here.
     who: [Ravi Vakil, Alessandro Masullo]
     sources:
+      - {url: "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/", outlet: "Ravi Vakil's blog", date: 2026-11-20, role: primary, checked: read}
+      - {url: "https://sites.google.com/view/tmotp/home", outlet: "Alessandro Masullo (The Music of the Primes)", date: 2026-11-20, role: primary, checked: partial}
       - {url: "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/", outlet: TechCrunch, date: 2026-11-20, role: press, checked: read}
   - date: 2026-11-21
     title: Lean FRO and Mathlib Initiative state that the formal proof checks
@@ -32,9 +34,12 @@ entries:
     title: Reactions from Clay, Kontorovich, Glazer and Bloom
     kind: critique
     status: ongoing
-    summary: Clay president Martin Bridson called the announcement "of historic significance" and said real understanding would be "long and difficult". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formal statement is the generalized hypothesis.
+    summary: Clay president Martin Bridson called the announcement "of historic significance" and said real understanding would be "long and difficult", as NPR reports. Clay's own statement of 4 December calls it "a moment of enormous historic significance" and says the journey to rigorous human understanding "will undoubtedly be arduous". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer posted that the formalized statement is in fact the generalized hypothesis. Thomas Bloom also posted.
     who: [Martin Bridson, Alex Kontorovich, Elliot Glazer, Thomas Bloom]
     sources:
+      - {url: "https://www.claymath.org/news/millennium-prize-problems-update/", outlet: Clay Mathematics Institute, date: 2026-12-04, role: primary, checked: read}
+      - {url: "https://x.com/ElliotGlazer/status/2123792743503933774", outlet: "Elliot Glazer on X", date: 2026-11-20, role: social, checked: read}
+      - {url: "https://x.com/thomasfbloom/status/2123796489197514945", outlet: "Thomas Bloom on X", date: 2026-11-20, role: social, checked: read}
       - {url: "https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai", outlet: NPR, date: 2026-11-21, role: press, checked: read}
       - {url: "https://officechai.com/ai/how-mathematicians-have-reacted-to-claimed-riemann-hypothesis-proof-by-anthropics-levent-alpoge/", outlet: OfficeChai, date: 2026-11, role: press, checked: partial}
   - date: 2026-11-24
@@ -46,10 +51,11 @@ entries:
     sources:
       - {url: "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/", outlet: "Terence Tao's blog (G.R.H. Polymath)", date: 2026-11-24, role: primary, checked: partial}
   - date: 2026-11-26
-    title: The Decoder reports a former OpenAI researcher's view of the proof
+    title: Scott Aaronson says the existence of the AI matters more than the proof
     kind: critique
     status: ongoing
-    summary: The Decoder article is titled "Former OpenAI researcher says the Riemann proof matters less than the fact that an AI system can produce it". Only its framing is recorded here.
-    who: [The Decoder]
+    summary: Aaronson writes that a proof of the hypothesis has "probably no direct implications" for everyday life, but that an AI capable of such things "has potentially staggering implications". The Decoder reported this as the view of a former OpenAI researcher.
+    who: [Scott Aaronson, The Decoder]
     sources:
+      - {url: "https://scottaaronson.blog/?p=10379", outlet: "Shtetl-Optimized", date: 2026-11-25, role: primary, checked: read}
       - {url: "https://the-decoder.com/former-openai-researcher-says-the-riemann-proof-matters-less-than-the-fact-that-an-ai-system-can-produce-it/", outlet: The Decoder, date: 2026-11-26, role: press, checked: partial}

@@ -19,10 +19,12 @@ entries:
     sources:
       - {url: "https://www.anthropic.com/research/formalizing-fermats-last-theorem", outlet: Anthropic, date: 2026-09-04, role: primary, checked: read}
   - date: 2026-11
-    title: Axiom Math reports formalizing the classification of finite simple groups, with 96 minor errors found in 47 papers
+    title: Axiom Math reports formalizing the classification of finite simple groups
     kind: result
-    status: confirmed
-    summary: Quanta reports Axiom found 96 minor errors in 47 published papers. Mathlib Initiative director Johan Commelin said independent experts were satisfied.
+    status: claimed
+    summary: Axiom says it formalized the classification in Lean, 43.1 million lines in 24 days, and lists 34 noteworthy deviations from the published record. Its errata file says its 96 entries are not a tally of errors or new discoveries. Quanta's figure of 96 minor errors in 47 papers appears only in Quanta. Mathlib Initiative director Johan Commelin said independent experts were satisfied.
     who: [Axiom Math, Johan Commelin]
     sources:
+      - {url: "https://axiommath.ai/research/the-enormous-theorem-formalized/", outlet: Axiom Math, date: 2026-10-26, role: primary, checked: read}
+      - {url: "https://cfsg.axiommath.ai/CFSG_errata.pdf", outlet: "Axiom Math (errata)", date: 2026-10-28, role: primary, checked: partial}
       - {url: "https://www.quantamagazine.org/updates/transformation/", outlet: Quanta Magazine, role: press, checked: partial}

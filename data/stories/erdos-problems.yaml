@@ -26,6 +26,8 @@ entries:
     summary: OpenAI announced that an unreleased model named Astra made ten advances. Quanta calls the Erdős problems "a series of PR coups" for large technology companies. It reports that Bloom's list moved 111 problems from open to solved between 2024 and August 2025, some of them rediscoveries of existing results.
     who: [OpenAI, Thomas Bloom, Noga Alon]
     sources:
+      - {url: "https://openai.com/index/ten-advances-in-mathematics/", outlet: OpenAI, date: 2026-08-01, role: primary, checked: partial}
+      - {url: "https://github.com/openai/ten-proofs", outlet: "GitHub (openai/ten-proofs)", date: 2026-08-05, role: primary, checked: partial}
       - {url: "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/", outlet: Quanta Magazine, date: 2026-08-03, role: press, checked: read}
   - date: 2026-10-08
     title: erdosproblems.com blog posts "Erdős problems in the OpenAI proofs"

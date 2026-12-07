@@ -2,6 +2,14 @@ title: Erdős problems as an AI proving ground
 fields: [math]
 summary: Thomas Bloom's list of Erdős problems and the AI results on it, from the unit-distance counterexample to the maintainers' own record of correct and incorrect results.
 entries:
+  - date: 2026-01-06
+    title: Erdős problem 728 is credited to Kevin Barreto and ChatGPT
+    kind: result
+    status: claimed
+    summary: erdosproblems.com says "Barreto and ChatGPT-5.2" proved the problem. A secondary account says Aristotle formalized it in Lean and that a first version covered only one reading of an ambiguous statement. A forum user found no earlier proof in the literature.
+    who: [Kevin Barreto, OpenAI, erdosproblems.com]
+    sources:
+      - {url: "https://www.erdosproblems.com/728", outlet: erdosproblems.com, date: 2026-01-06, role: primary, checked: partial}
   - date: 2026-05-20
     title: OpenAI says a model disproved Erdős's planar unit-distance conjecture
     kind: result

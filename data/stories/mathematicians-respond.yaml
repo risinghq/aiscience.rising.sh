@@ -6,7 +6,7 @@ entries:
     title: A letter on "slop mathematics"; OpenAI withdraws from the Caltech Mathathon
     kind: policy
     status: confirmed
-    summary: An open letter with 771 signatories at publication asked Caltech to suspend the Mathathon. It says Anthropic and OpenAI would supply 2 million dollars in AI credits and names "the creation of slop mathematics" as its first concern. The organizers confirm over 2M in compute credits and dates of 30 October to 1 November. Press reports say OpenAI withdrew and Anthropic stayed. The withdrawal was not found in a primary source.
+    summary: An open letter with 771 signatories at publication asked Caltech to suspend the Mathathon. It says Anthropic and OpenAI would supply 2 million dollars in AI credits and names "the creation of slop mathematics" as its first concern. The organizers confirm over 2M in compute credits and dates of 30 October to 1 November. Press reports say OpenAI withdrew and Anthropic stayed. The withdrawal was not found in a primary source. The event was later redesigned without AI-lab sponsors; see the 28 September entry.
     who: [Caltech signatories, OpenAI, Anthropic]
     sources:
       - {url: "https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/", outlet: "Open letter about the Mathathon", date: 2026-09-10, role: primary, checked: read}

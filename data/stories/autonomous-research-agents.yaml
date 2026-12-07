@@ -34,6 +34,14 @@ entries:
     who: [Sakana AI]
     sources:
       - {url: "https://www.nature.com/articles/s41586-026-10265-5", outlet: Nature, role: primary, checked: partial}
+  - date: 2026-05-19
+    title: Nature publishes FutureHouse's Robin multi-agent system
+    kind: release
+    status: confirmed
+    summary: Nature published "A multi-agent system for automating scientific discovery" online on 19 May 2026. FutureHouse's preprint came in May 2025. The paper was not read in full here.
+    who: [FutureHouse]
+    sources:
+      - {url: "https://www.nature.com/articles/s41586-026-10652-y", outlet: Nature, date: 2026-05-19, role: primary, checked: partial}
   - date: 2026-11-19
     title: alphaXiv study reports 936 agents writing 936 preprints
     kind: result

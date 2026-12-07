@@ -88,6 +88,10 @@
 - {name: Ravi Vakil, kind: person}
 - {name: Scott Aaronson, kind: person}
 - {name: Math Inc, kind: org}
+- {name: FutureHouse, kind: org}
+- {name: ECMWF, kind: org}
+- {name: University of Warwick, kind: org}
+- {name: Kevin Barreto, kind: person}
 - {name: Maryna Viazovska, kind: person}
 - {name: dots.ai, kind: org, aliases: [Xiaohongshu]}
 - {name: Martin Bridson, kind: person}

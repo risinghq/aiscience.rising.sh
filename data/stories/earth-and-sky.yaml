@@ -10,6 +10,14 @@ entries:
     who: [NSF–DOE Vera C. Rubin Observatory, SLAC]
     sources:
       - {url: "https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring", outlet: SLAC, date: 2026-02-25, role: primary, checked: read}
+  - date: 2026-03-25
+    title: Warwick astronomers report 118 planets validated with AI in TESS data
+    kind: result
+    status: claimed
+    summary: A press report says the RAVEN pipeline statistically validated 118 planets and found over 2,000 candidates, nearly 1,000 of them new, in TESS data. Validation is statistical, not follow-up observation. The paper itself was not found.
+    who: [University of Warwick]
+    sources:
+      - {url: "https://astronomynow.com/2026/03/25/artificial-intelligence-uncovers-more-than-100-new-worlds-in-nasa-data/", outlet: Astronomy Now, date: 2026-03-25, role: press, checked: partial}
   - date: 2026-08-06
     title: Nature paper on operational AI cyclone forecasting
     kind: result
@@ -19,3 +27,11 @@ entries:
     sources:
       - {url: "https://www.nature.com/articles/s41586-026-10953-2", outlet: Nature, date: 2026-08-06, role: primary, checked: read}
       - {url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2-cyclones/", outlet: Google blog, date: 2026-08-06, role: primary, checked: read}
+  - date: 2026-12-04
+    title: ECMWF runs its first machine-learning sub-seasonal model in experimental mode
+    kind: release
+    status: ongoing
+    summary: ECMWF says AIFS-SUBS forecasts up to six weeks ahead and runs in experimental real time, with weights on Hugging Face. It is not yet operational, and the page shows no skill verification.
+    who: [ECMWF]
+    sources:
+      - {url: "https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts", outlet: ECMWF, date: 2026-12-04, role: primary, checked: partial}

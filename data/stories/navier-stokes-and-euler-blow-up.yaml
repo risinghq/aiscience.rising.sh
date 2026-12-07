@@ -9,6 +9,7 @@ entries:
     summary: Tristan Buckmaster (NYU) and Levent Alpöge posted three preprints with Lean formalizations. They show finite-time blow-up with smooth forcing for the IPM equation, the 2D Boussinesq equations and the 3D Euler equations. The dates come from a secondary library post, which says the first blow-up solution came on 15 August and the Lean verification on 22 August.
     who: [Tristan Buckmaster, Levent Alpöge]
     sources:
+      - {url: "https://arxiv.org/abs/2609.16470", outlet: "arXiv (IPM blow-up with smooth forcing)", date: 2026-09-15, role: primary, checked: partial}
       - {url: "https://rits.shanghai.nyu.edu/ai/openai-navier-stokes-proof-credit-dispute/", outlet: NYU Shanghai library, date: 2026-09-09, role: press, checked: read}
   - date: 2026-09-08
     title: OpenAI announces a Navier–Stokes singularity
@@ -42,4 +43,5 @@ entries:
     summary: The GitHub README lists "Finite-time blow-up for the Navier-Stokes equations", 79 pages, version of 2026-11-20. It comes with a Lean package of about 2,270 files and 600,000 lines. The README says the certificate and the interval-arithmetic computation are not in the repository. The README does not make clear whether this is the Clay case (forced, smooth).
     who: [Levent Alpöge, Tristan Buckmaster]
     sources:
+      - {url: "https://arxiv.org/abs/2611.26772", outlet: "arXiv (3D Euler finite-time singularity, Alpöge, Buckmaster, Coiculescu)", date: 2026-11-19, role: primary, checked: partial}
       - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md", outlet: GitHub, date: 2026-11-20, role: primary, checked: read}

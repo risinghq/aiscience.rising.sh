@@ -6,7 +6,7 @@ entries:
     title: A letter on "slop mathematics"; OpenAI withdraws from the Caltech Mathathon
     kind: policy
     status: confirmed
-    summary: An open letter with 771 signatories at publication asked Caltech to suspend the Mathathon. It says Anthropic and OpenAI would supply 2 million dollars in AI credits and names "the creation of slop mathematics" as its first concern. The organizers confirm over 2M in compute credits and dates of 30 October to 1 November. Press reports say OpenAI withdrew and Anthropic stayed. The withdrawal was not found in a primary source. The event was later redesigned without AI-lab sponsors; see the 28 September entry.
+    summary: An open letter with 771 signatories asked Caltech to suspend the Mathathon, naming "the creation of slop mathematics" as its first concern. It says Anthropic and OpenAI would supply 2 million dollars in AI credits, and the organizers confirm over 2M. Press reports say OpenAI withdrew and Anthropic stayed; no primary source was found for the withdrawal. The event was later redesigned without AI-lab sponsors; see the 28 September entry.
     who: [Caltech signatories, OpenAI, Anthropic]
     sources:
       - {url: "https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/", outlet: "Open letter about the Mathathon", date: 2026-09-10, role: primary, checked: read}
@@ -25,7 +25,7 @@ entries:
     title: Caltech students redesign the Mathathon without AI-lab sponsors
     kind: policy
     status: confirmed
-    summary: A coalition of Caltech mathematicians posted a joint statement on Tao's blog. It includes the original Mathathon organizers and two coauthors of the open letter. The new theme is "Old Problems, New Proofs". Participants pick a solved problem with an unintuitive proof and write an alternative proof or exposition. The event no longer takes sponsorship from developers of proprietary AI models. It moves to 13–15 November, co-organized with SAIR, with XTX Markets as lead donor. Proprietary models are allowed, and participants must disclose their use.
+    summary: The original organizers and two coauthors of the open letter posted a joint statement on Tao's blog. The event drops sponsorship from developers of proprietary AI models and moves to 13–15 November, with SAIR and lead donor XTX Markets. Its theme is "Old Problems, New Proofs": write an alternative proof of a solved problem. Proprietary models are allowed, with disclosure.
     who: [Mathathon organizers, Caltech signatories, SAIR, XTX Markets, Terence Tao]
     sources:
       - {url: "https://terrytao.wordpress.com/2026/09/28/joint-statement-about-mathathon/", outlet: "Terence Tao's blog (Joint Statement about Mathathon)", date: 2026-09-28, role: primary, checked: read}

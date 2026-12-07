@@ -6,7 +6,7 @@ entries:
     title: OpenAI releases 372 results on github.com/openai/math
     kind: release
     status: ongoing
-    summary: The release holds 372 results, each averaging about three hours of ChatGPT Pro compute. OpenAI consulted the IAS Advisory Group on Mathematics and AI, which includes Tim Gowers, and did not publish prompts. The repository now lists 736 manuscripts in 376 families, with about 42% of top-line results formalized, under Apache-2.0. The README calls them "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit". Critics say Lean cannot judge relevance.
+    summary: The README calls the release "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit". The release held 372 results at about three hours of ChatGPT Pro compute each. The repository now lists 736 manuscripts in 376 families under Apache-2.0, with about 42% of top-line results formalized. OpenAI consulted the IAS Advisory Group on Mathematics and AI and did not publish prompts. Critics say Lean cannot judge relevance.
     who: [OpenAI, IAS Advisory Group on Mathematics and AI]
     sources:
       - {url: "https://the-decoder.com/openai-dumps-372-ai-generated-math-proofs-on-github-telling-the-academic-world-to-keep-up/", outlet: The Decoder, date: 2026-10-07, role: press, checked: read}

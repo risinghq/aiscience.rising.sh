@@ -111,9 +111,9 @@
 - {name: Russell Impagliazzo, kind: person}
 - {name: Ramamohan Paturi, kind: person}
 - {name: Ryan Williams, kind: person}
-- {name: Sahay, kind: person}
-- {name: Sawin, kind: person}
-- {name: Silberman, kind: person}
-- {name: Bastounis, kind: person}
-- {name: Circelli, kind: person}
-- {name: Hansen, kind: person}
+- {name: Anurag Sahay, kind: person, aliases: [Sahay]}
+- {name: Will Sawin, kind: person, aliases: [Sawin]}
+- {name: Lior Silberman, kind: person, aliases: [Silberman]}
+- {name: Alexander Bastounis, kind: person, aliases: [Bastounis]}
+- {name: Fabian Circelli, kind: person, aliases: [Circelli]}
+- {name: Anders C. Hansen, kind: person, aliases: [Hansen]}

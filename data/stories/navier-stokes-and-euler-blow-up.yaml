@@ -15,7 +15,7 @@ entries:
     title: OpenAI announces a Navier–Stokes singularity
     kind: claim
     status: disputed
-    summary: OpenAI announced a finite-time singularity for the forced version of the Clay problem (smooth force, finite energy). It used an unreleased internal model with about 10,000 agents over about 88 hours, then 17 more hours for the Lean formalization. OpenAI said it would not claim the prize. Quanta reports that Charles Fefferman was thrilled and credited Córdoba and Martínez-Zoroa. It also reports that Buckmaster's statement leaves open whether OpenAI benefited from his use of OpenAI models. OpenAI cedes priority on 3D Euler.
+    summary: OpenAI announced a finite-time singularity for the forced version of the Clay problem (smooth force, finite energy). An unreleased internal model ran about 10,000 agents for about 88 hours, then 17 more for the Lean formalization. OpenAI said it would not claim the prize and cedes priority on 3D Euler. Quanta reports that Fefferman was thrilled and credited Córdoba and Martínez-Zoroa. It says Buckmaster's statement leaves open whether OpenAI benefited from his use of OpenAI models.
     who: [OpenAI, Charles Fefferman, Tristan Buckmaster, Levent Alpöge]
     sources:
       - {url: "https://openai.com/index/navier-stokes-solution/", outlet: OpenAI, date: 2026-09-08, role: primary, checked: read}
@@ -38,14 +38,14 @@ entries:
     kind: critique
     status: disputed
     summary: Bastounis, Circelli and Hansen (King's College London) argue that a Lean-checked autoformalization does not show that the natural-language proof is right. KCL said the paper does not yet establish that OpenAI's original proof is incorrect.
-    who: [Bastounis, Circelli, Hansen]
+    who: [Alexander Bastounis, Fabian Circelli, Anders C. Hansen]
     sources:
       - {url: "https://arxiv.org/abs/2610.08144", outlet: arXiv, date: 2026-10-06, role: primary, checked: partial}
   - date: 2026-11-20
     title: Alpöge and Buckmaster post a 79-page Navier–Stokes blow-up paper with a Lean package
     kind: release
     status: ongoing
-    summary: The GitHub README lists "Finite-time blow-up for the Navier-Stokes equations", 79 pages, version of 2026-11-20. It comes with a Lean package of about 2,270 files and 600,000 lines. The README says the certificate and the interval-arithmetic computation are not in the repository. The paper's abstract says the equations are unforced, with smooth data on R³ and T³, and that this disproves statements (A) and (B) of the Millennium problem as Fefferman formulated it. The authors say they used only Claude models, and the certificate hash is given but the certificate is not yet released. No independent verification is claimed.
+    summary: A 79-page paper claims finite-time blow-up for the unforced Navier–Stokes equations, with no independent verification. The abstract says smooth data on R³ and T³ disprove statements (A) and (B) of the Millennium problem as Fefferman formulated it. A Lean package of about 2,270 files comes with it. The certificate and interval-arithmetic computation are not in the repository. Only its hash is given. The authors say they used only Claude models.
     who: [Levent Alpöge, Tristan Buckmaster]
     sources:
       - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/paper/finite-time-blow-up-navier-stokes.pdf", outlet: "Alpöge and Buckmaster (paper)", date: 2026-11-20, role: primary, checked: partial}

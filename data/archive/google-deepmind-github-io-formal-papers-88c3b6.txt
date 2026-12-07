@@ -1,0 +1,80 @@
+url: https://google-deepmind.github.io/formal-papers/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 501a54ecdd986582f89e5a06383fd6178811f6fb12279b25f697287f3de1187b
+body: full text
+---
+Formal Papers
+Lean 4 Formalization Atlas
+Overview
+Catalog
+PaperLib
+Megatheorems
+References
+Contribute
+Go
+Experimental AI-Generated Corpus (“Expect Mistakes”): Proofs compile under Lean 4 without sorry, while informal-to-formal statement faithfulness, cited megatheorems, and formalization remarks are experimental research outputs requiring human mathematical verification.
+Formal Papers
+
+Explore formalized mathematics and computer science papers in Lean 4 with side-by-side statement correspondence, definition traces, and GitHub source links.
+
+Search Papers
+Browse All (24,205)
+Recently Formalized Papers
+View all papers →
+Capacity-Aware Redistribution Control for Mitigation of Cascading Failures in Networks
+Ujjwal Pratap, Christian A. Hans · arXiv:2611.24628 · 2026-11-18 · math.OC · 208 thms · 3,969 LOC
+Standard Axioms
+A complete classification of isometries of quasihyperbolic domains
+Abhishek Pandey · arXiv:2611.24282 · 2026-11-18 · math.CV · 145 thms · 7,395 LOC
+Standard Axioms
+Statistical robustness and time consistency in risk averse optimization
+Alexander Shapiro, Yan Li · arXiv:2611.23640 · 2026-11-18 · math.OC · 231 thms · 6,001 LOC
+Standard Axioms
+Formalization remarks (4)
+Cutoff on abelian groups
+Guy Blachar, Jonathan Hermon, Justin Salez · arXiv:2611.23180 · 2026-11-17 · math.PR · 310 thms · 14,127 LOC
+Standard Axioms
+Formalization remarks (1)
+New bounds on simplex-avoiding sets in two dimensions
+Domonkos Czifra, Ákos Dúcz, Péter Madarasi, Dániel Varga, Pál Zsámboki · arXiv:2611.23097 · 2026-11-17 · math.CO · 289 thms · 8,674 LOC
+Standard Axioms
+An infinite family of bipartite hypotraceable graphs
+Jorik Jooken · arXiv:2611.23018 · 2026-11-17 · math.CO · 335 thms · 9,460 LOC
+Standard Axioms
+Hadamard inverse mapping theorem for certain continuously Gateaux differentiable mappings
+M. Hamamdjiev, N. Zlateva · arXiv:2611.22939 · 2026-11-17 · math.FA · 78 thms · 3,602 LOC
+Standard Axioms
+Formalization remarks (1)
+Anderson Acceleration of SCF Iteration and Newton's Method for Solving Nonlinear Eigenvector Problems
+Ding Lu, Tom Werner, Zhaojun Bai · arXiv:2611.22819 · 2026-11-17 · math.NA · 250 thms · 10,031 LOC
+Standard Axioms
+Formalization remarks (1)
+On continuous unitriangular matrices on 
+𝑅
+2
+R
+2
+Jürgen Leiterer · arXiv:2611.22213 · 2026-11-17 · math.RA · 197 thms · 4,854 LOC
+Standard Axioms
+Formalization remarks (4)
+Residual-driven lattice Boltzmann equation. Part I: framework and nonlinear solution methods
+Xingzhou Ji, Li-Shi Luo · arXiv:2611.22078 · 2026-11-17 · math.NA · 312 thms · 5,865 LOC
+Standard Axioms
+Formalization remarks (2)
+Decision-Weighted Limit Theorems: Less Conservative Robust Optimization
+Dimitris Bertsimas, Danique de Moor, Dick den Hertog, Federica Donnini · arXiv:2611.21944 · 2026-11-16 · math.OC · 118 thms · 3,370 LOC
+Standard Axioms
+When Is Membership Graded? Identifiability and Resolution Limits of a Graded Gaussian Mixture Model
+Sie Hendrata Dharmawan, Peter Chin · arXiv:2611.21863 · 2026-11-16 · math.ST · 231 thms · 10,734 LOC
+Standard Axioms
+CLICK-THROUGH DEFINITION TRACE
+Definition
+✕
+Experimental AI-Formalized Mathematics Corpus: Formalizations are typechecked by the Lean 4 kernel without sorry, while informal-to-formal statement faithfulness, cited megatheorem formulations, and formalization remarks remain experimental and require human verification. This is not an officially supported Google product.
+Browse All Papers
+Contribute
+CONTRIBUTING.md
+Lake & Git Setup
+Megatheorems Ledger
+Bulk Catalog JSONL

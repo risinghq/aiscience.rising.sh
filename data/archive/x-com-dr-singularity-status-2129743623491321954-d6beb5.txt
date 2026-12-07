@@ -1,0 +1,142 @@
+url: https://x.com/Dr_Singularity/status/2129743623491321954
+fetched: 2026-12-07
+method: cap browser read
+sha256: 41738cf5664c0010335880f49d3e3da5bc909c97be4a7ccab1f3ecb04c5ea5a2
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Dr Singularity en X: "AI math revolution is accelerating China's Tencent reports that its open weight Hy4 model solved 52 previously unsolved mathematical problems, while its multi agent HyProver system solved another 13, bringing the total to 65. The team also released model weights, reasoning traces, and proofs for public scrutiny. Meanwhile, Google DeepMind uploaded a total of 42 repositories to GitHub, ranging from pre 1500 to 2026, containing Lean 4 formalizations covering nearly 28,000 papers in mathematics and computer science With this new data, and still a few weeks left in 2026, we could be on track to achieve the equivalent of 70-100 years of mathematical progress in a single year. More details (previous estimate) in the link in the comments."
+Conversación
+Dr Singularity
+@Dr_Singularity
+Seguir
+Mostrar traducción
+AI math revolution is accelerating
+
+China's Tencent reports that its open weight Hy4 model solved 52 previously unsolved mathematical problems, while its multi agent HyProver system solved another 13, bringing the total to 65.
+
+The team also released model weights, reasoning traces, and proofs for public scrutiny.
+
+Meanwhile, Google DeepMind uploaded a total of 42 repositories to GitHub, ranging from pre 1500 to 2026, containing Lean 4 formalizations covering nearly 28,000 papers in mathematics and computer science
+
+With this new data, and still a few weeks left in 2026, we could be on track to achieve the equivalent of 70-100 years of mathematical progress in a single year.
+
+More details (previous estimate) in the link in the comments.
+20:03 · 6 dic 2026
+·
+18,4 mil
+Vistas
+44
+58
+430
+69
+Relevante
+Ver citas
+En respuesta a @Dr_Singularity
+
+
+Responder
+Dr Singularity
+@Dr_Singularity
+19h
+Dr Singularity
+@Dr_Singularity
+6 dic
+New estimate suggests the past 6 months in math have been the equivalent of 25 years of progress👀
+
+At the current pace, that would amount to 50 years of progress in a single year. But the pace of progress itself is accelerating rapidly, which is why 100 years worth of progress
+1
+1
+18
+1 mil
+Dr Singularity
+@Dr_Singularity
+19h
+Tencent
+hy.tencent.ai/research/hymat…
+5
+1 mil
+sneakyspringbok
+@sneakyspringbok
+18h
+I'm ready for the AI to stop solving a bunch of math problems that nobody knew existed and start increasing our GDP whilst bringing down inflation.
+1
+1
+5
+261
+Dr Singularity
+@Dr_Singularity
+18h
+late 2020s
+4
+310
+Christian Szegedy
+@ChrSzegedy
+12h
+The convex hull is expanding ;)
+3
+295
+0xlukewae
+@0xlukewae
+19h
+releasing the weights is the actual news here
+1
+173
+Jacob Gadikian
+@Senpai_Gideon
+18h
+Soon it will be illegal for a language model to do math.  
+
+We gotta hurry up.
+200
+The Bored Academic 💤
+@boredemic
+16h
+This mistake found by Lean 4 is just embarrassing.
+129
+Personas relevantes
+Dr Singularity
+@Dr_Singularity
+Seguir
+Futurist. AGI/ASI by 2030. Posting about AI,AGI,ASI, Singularity, Post Scarcity, LEV,tech & sci progress. 300 000BC - 2029 = Dark Ages. 2030 - Golden Age Begins
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+Maritere
+Tendencia en Perú
+Palacio
+Tecnología · Tendencia
+Grok
+Tendencia en Perú
+Somos Perú
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

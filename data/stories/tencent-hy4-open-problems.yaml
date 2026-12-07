@@ -1,0 +1,14 @@
+title: Tencent's Hy4 on 140 open problems
+fields: [math]
+summary: An open-weight model and an agent system report proofs of 65 open problems, with the reasoning traces released.
+entries:
+  - date: 2026-12-02
+    title: Tencent reports Hy4 and HyProver solved 65 of 140 open problems
+    kind: claim
+    status: claimed
+    summary: Tencent Hy posted a benchmark of 140 open problems it curated, called HYM140. It says Hy4 solved 52 and HyProver, a multi-agent prover paired with Hy4, solved 13 more. It highlights a 1961 question of Hammer, whether two directed point X-rays determine a planar convex body when the line through the sources misses the body. Hy4 gave a complete proof in one of 8 runs, and HyProver extended it to all dimensions. Tencent released 416 raw Hy4 trajectories, failed runs included, and the HyProver code. Single-attempt pass rates were 59.3% for GPT-6.1 Sol and 26.4% for Hy4, so Tencent's own table shows its model behind GPT-6.1 Sol. Proofs were graded by a GPT model and, in Tencent's words, supplemented by human expert verification. No outside review is cited.
+    who: [Tencent Hunyuan, Hy4, HyProver]
+    sources:
+      - {url: "https://hy.tencent.ai/research/hymath?langVersion=en", outlet: Tencent Hy, date: 2026-12-02, role: primary, checked: read}
+      - {url: "https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md", outlet: Tencent-Hunyuan/Hyra-results, date: 2026-12-02, role: primary, checked: read}
+      - {url: "https://x.com/Dr_Singularity/status/2129743623491321954", outlet: Dr Singularity on X, date: 2026-12-06, role: social, checked: read}

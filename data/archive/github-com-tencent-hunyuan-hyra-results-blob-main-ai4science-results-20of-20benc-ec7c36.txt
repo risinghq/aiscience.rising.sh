@@ -1,0 +1,87 @@
+url: https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md
+fetched: 2026-12-07
+method: cap browser read
+sha256: aaed89ca5fbb9d66be9b61722742816af1ce007530d7bb5a3da0b94164bfcf5f
+body: full text
+---
+Skip to content
+Tencent-Hunyuan
+Hyra-results
+Type / to search
+Repository navigation
+Code
+Issues
+1
+ (1)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+Files
+main
+t
+T
+AI4AI
+AI4Fun
+AI4Science
+3d_blaschke_lebesgue
+Results of benchmark HYM140
+13 more open mathematical problems solved by HyProve
+52 open mathematical problems solved by Hy4
+README.md
+autocorrelation_first
+autocorrelation_second
+beurling_ahlfors_bellman
+commutator_log_cubed
+erdos_min_overlap
+hycell
+hyeeg
+hyff
+hyinv
+hypde
+hyplm_flash
+hyprover
+hyqec
+packing_records
+parp1_docking
+partial_hadamard_counting
+petty_dimension_five
+qubit_routing
+smallest_adder
+sums_diffs
+sunspot_symbolic
+yau_circle_action_conjecture
+README.md
+docs
+.gitignore
+LICENSE
+README.md
+README_zh.md
+Breadcrumbs
+Hyra-results/AI4Science/Results of benchmark HYM140
+/README.md
+Latest commit
+kaiwengyang
+Add Results of benchmark HYM140
+9d64538
+ · 
+History
+History
+File metadata and controls
+Preview
+Code
+Blame
+12 lines (7 loc) · 1020 Bytes
+Raw
+Results of benchmark HYM140
+
+This collection contains results for 65 problems from the HYM140 benchmark.
+
+Hy4 results for 52 problems contain the problem statements and solutions.
+13 additional problems include the problem statements alongside solution papers and research assets by HyProver.
+Hy4 trajectories
+
+The public trajectory archive covers the 52 problems in the Hy4 results above. It includes all eight runs per problem, for a total of 416 runs, and includes unsuccessful runs. After extracting the ZIP, use index.csv to find each run by HYM problem ID and pass number.
+
+Download hymath52-hy4-trajectories-public.zip · GitHub Release and checksum

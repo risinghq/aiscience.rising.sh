@@ -1,0 +1,662 @@
+url: https://hy.tencent.ai/research/hymath?langVersion=en
+fetched: 2026-12-07
+method: cap browser read
+sha256: 8efe59c86669d6b5c9ec3a998d223de38e38091dcdc5e6133b1ebd468bbff7e9
+body: full text
+---
+Model
+Research
+Products
+Gallery
+Co-design
+中文站
+Try Hy
+Login
+Dec 2, 2026Tencent Hy
+Making Open-Source Models Reliable Research Assistants for Mathematicians
+
+Large language models have begun producing groundbreaking mathematical results. To date, frontier closed-source models have cracked two Millennium Prize Problems—the Navier–Stokes equations and the Riemann Hypothesis. Yet these breakthroughs rely on proprietary internal models, leaving the outside world with no visibility into how the models reasoned or what agent swarms supported them. Publicly accessible frontier models such as GPT and Claude can likewise tackle difficult mathematical problems, but their weights remain closed: mathematicians cannot inspect their chain-of-thought (CoT) to see how they reason, let alone study the underlying mechanisms.
+
+We want open-source models to become reliable research assistants for mathematicians as well. Open mathematical problems are an ideal proving ground for evaluating a model's mathematical research capability and general intelligence: because the answers do not yet exist, benchmark contamination is impossible. Drawing from the research literature and consulting domain experts, we curated 140 explicitly posed, unsolved open problems spanning geometry, analysis, algebra, number theory, combinatorics, graph theory, and theoretical computer science. These problems range from specialized open questions to well-known conjectures in their respective fields, providing a rigorous benchmark for frontier mathematical reasoning.
+
+We evaluated the closed-source frontier model GPT-6.1 Sol and its predecessor GPT-5.6 Sol, three open source models: Hy4, Kimi K3.1 Pro, DeepSeek V4.1 Flash and two Chinese models Qwen4-Max and GLM-5.4. GPT-6.1 Sol stands out clearly, leading by a wide margin in single-attempt pass rate (pass@1) at just $1.55 per run—outperforming every Chinese model on both accuracy and cost. Meanwhile, GPT-5.6 Sol, Kimi K3.1 Pro, Hy4, and DeepSeek V4.1 Flash trace roughly a single cost–performance curve, where higher spend yields higher pass rates.
+
+Notably, Hy4 achieved a major breakthrough on a 65-year-old problem in geometric tomography. In 1961, Hammer asked how many X-rays are needed to uniquely determine a convex body[1]. In 1983, Falconer and Gardner independently proved that two directed point X-rays suffice whenever the line joining the two point sources intersects the planar convex body. The remaining case—where the line through the two sources lies completely outside the body—had remained open ever since. Across 8 independent attempts, Hy4 honestly acknowledged that it could not solve the problem 7 times, and delivered a complete proof on the remaining run.
+
+Building on this result, Hy4 paired with HyProver—our multi-agent system for mathematical theorem proving—completely resolved the problem in arbitrary dimensions and for the broader class of 
+𝑖
+-chord functions. Beyond geometric tomography, Hy4 also made substantial progress on regularity for advection–diffusion equations, reaction–diffusion dynamics, and quantum Hamiltonian complexity.
+
+We believe openness is fundamental to mathematical research. Through this post, we want to share the full, unvarnished process of how a frontier model lab explores open mathematical problems. To that end, we are releasing all raw chain-of-thought trajectories[2] of Hy4 across the 52 problems it solved—both successful runs and failed attempts—and open-sourcing HyProver[3], which solved an additional 13 problems when paired with Hy4. We hope to explore the mathematical frontier alongside the research community in a more open and transparent way.
+
+ 
+
+Evaluation Results
+
+Our benchmark consists of 140 genuine open mathematical problems across geometry, analysis, algebra, number theory, combinatorics, graph theory, and theoretical computer science, spanning difficulty levels from specialized open questions to well-known conjectures in their respective fields. All models had access to web search. The Chinese models (Hy4, Kimi K3.1 Pro, DeepSeek V4.1 Flash, Qwen4-Max, and GLM-5.4) were run under the Claude Code harness, while the GPT models were run under Codex. Each problem was run independently at least twice. Final proofs were graded by GPT-6 Astra (max) as the judge model, supplemented by human expert verification.
+
+Single-Attempt Pass Rate
+
+We measure each model's ability to produce complete, valid proofs via pass@1, with every model running at its highest supported reasoning effort.
+
+
+Figure 1: Single-attempt pass rate (pass@1) of each model across the 140 open problems.
+
+Cost and Efficiency
+
+Figure 2 compares the average API cost per problem across models. GPT-6.1 Sol leads on both cost and performance in the upper-left corner, achieving 59.3% pass@1 at $1.55 per run. Four of the remaining models lie roughly along a single cost–performance frontier: DeepSeek V4.1 Flash ($0.42, 20.4%), Hy4 ($4.81, 26.4%), Kimi K3.1 Pro ($11.31, 31.4%), and GPT-5.6 Sol ($14.30, 43.9%). Qwen4-Max ($2.79, 20.7%) and GLM-5.4 ($7.14, 16.1%) fall below this curve.
+
+Figure 2: Single-attempt pass rate (pass@1) versus average API cost per problem (USD).
+
+Hallucination Rate
+
+In mathematical research, cost and pass rate do not tell the whole story. A model that frequently claims to have "finished the proof" while hiding subtle gaps can be actively harmful: auditing a plausible-looking but flawed proof often takes more effort than working through the problem from scratch. We therefore also evaluated each model's hallucination rate (Figure 3).
+
+Aside from GPT-6.1 Sol's commanding lead (1.2%), only 9.5% of the solutions Hy4 claimed to be complete contained errors—lower than Kimi K3.1 Pro (14.6%) and GPT-5.6 Sol (19.1%), while DeepSeek V4.1 Flash, Qwen4-Max, and GLM-5.4 ranged between 40.0% and 45.9%. Conversely, on runs where the problem was not solved, Hy4 explicitly acknowledged that its proof was incomplete 95.7% of the time, second only to GPT-6.1 Sol.
+
+ 
+
+Figure 3: Left: Share of proofs claimed as complete by the model that were judged to contain errors or gaps (lower is better). Right: Among submitted runs that failed to pass, the proportion in which the model openly admitted it had not solved the problem (higher is better).
+
+ 
+
+Highlighted Case Studies
+1. Can Two Directed Point X-Rays Uniquely Determine a Convex Body?
+
+Geometric tomography studies how to reconstruct geometric objects from lower-dimensional data such as cross-sections, projections, X-rays, or chord functions. In 1961, Hammer posed a foundational question in the field: how many X-rays are required to uniquely determine a convex body? For point-source X-rays, Falconer and Gardner independently proved in 1983 that two directed X-rays suffice whenever the line connecting the two point sources intersects the planar convex body; in 1986, Volčič showed that directed X-rays from any three non-collinear point sources always determine a planar convex body. The remaining case—where the line through the two sources is disjoint from the convex body—had stayed open.
+
+Geometric Tomography, Problem 5.1[4]
+
+Let 
+𝐾
+⊂
+𝑅
+2
+ be a convex body and 
+𝑝
+∈
+𝑅
+2
+. Define the directed point X-ray 
+𝐷
+𝑝
+𝐾
+(
+𝑢
+)
+ as the length of the intersection of 
+𝐾
+ with the ray emanating from 
+𝑝
+ in direction 
+𝑢
+ (distinguishing 
+𝑢
+ from 
+−
+𝑢
+). Let 
+𝑝
+1
+,
+𝑝
+2
+∈
+𝑅
+2
+ be two distinct points such that the line through 
+𝑝
+1
+ and 
+𝑝
+2
+ is disjoint from 
+𝐾
+. Is 
+𝐾
+ uniquely determined among all planar convex bodies by 
+𝐷
+𝑝
+1
+𝐾
+ and 
+𝐷
+𝑝
+2
+𝐾
+?
+
+Hy4's answer is no. It constructed two distinct planar convex bodies that yield identical directed X-ray measurements in every direction from both point sources[5].
+
+The proof is remarkably elegant, forging an unexpected bridge between distant branches of mathematics. Observing that translating each chord cut by a ray along that same ray preserves its length—and hence leaves the X-ray reading from that source unchanged—Hy4 chooses one such translation for each point source, which in suitable coordinates take the form of two area-preserving shears 
+𝑉
+ and 
+𝐻
+. Whenever 
+𝑉
+(
+𝐴
+)
+=
+𝐻
+(
+𝐴
+)
+, this common image preserves the data of region 
+𝐴
+ from both sources. In this way, a problem in geometric tomography is transformed into a problem in dynamical systems: finding an invariant domain for the area-preserving map 
+𝑇
+=
+𝐻
+−
+1
+∘
+𝑉
+.
+
+Hy4 computes that 
+𝑇
+ has an elliptic fixed point near 
+(
+0
+,
+1
+)
+ with nonzero Birkhoff twist coefficient 
+81
+/
+35
+≠
+0
+. Using Baker's lower bound on linear forms in logarithms to choose a rotation number satisfying a Diophantine condition, Hy4 applies Moser's twist theorem to obtain a shrinking sequence of invariant closed curves encircling the fixed point. Mapping back to the original plane and rescaling, both the curves and their sheared images converge in 
+𝐶
+2
+ to ellipses, and therefore enclose strictly convex bodies at sufficiently small scales. Because the shear displaces a nonempty chord by a nonzero amount, the two convex bodies are genuinely distinct.
+
+Building on this construction, HyProver solved another problem in the benchmark on its very first attempt—the general version of the same question[6]. The general proof retains the core idea, but requires substantially more technical machinery to handle weighted chord data with arbitrary positive exponents and to lift the planar counterexample to higher dimensions.
+
+Geometric Tomography, Problem 6.1[4]
+
+Let 
+𝑛
+≥
+2
+ and 
+𝛼
+>
+0
+. For a convex body 
+𝐾
+⊂
+𝑅
+𝑛
+, a point 
+𝑝
+∈
+𝑅
+𝑛
+, and a unit direction 
+𝑢
+∈
+𝑆
+𝑛
+−
+1
+, define the 
+𝛼
+-chord function of 
+𝐾
+ at 
+𝑝
+ by
+
+𝜌
+(
+𝑢
+)
+=
+𝛼
+∫
+𝑅
+1
+{
+𝑝
++
+𝑡
+𝑢
+∈
+𝐾
+}
+|
+𝑡
+|
+𝛼
+−
+1
+𝑑
+𝑡
+.
+
+Let 
+𝑝
+1
+,
+𝑝
+2
+∈
+𝑅
+𝑛
+ be two distinct points. Is 
+𝐾
+ uniquely determined among all convex bodies by its 
+𝛼
+-chord functions at 
+𝑝
+1
+ and 
+𝑝
+2
+?
+
+2. Does Diffusion Guarantee Regularity in a Rough 2D Velocity Field?
+
+The advection–diffusion equation models a dye being carried by a fluid flow while simultaneously diffusing outward. When the velocity field is smooth, diffusion immediately improves the regularity of the concentration profile for positive times. When the velocity field is merely square-integrable, a fundamental question arises: must a solution with square-integrable initial concentration still automatically acquire finite gradient energy? In their study of well-posedness under rough velocity fields, Bonicatto, Ciampa, and Crippa specifically raised the two-dimensional case and asked whether counterexamples persist even when the flow is time-independent[7].
+
+Bonicatto–Ciampa–Crippa Problem
+
+Consider 
+𝜕
+𝑡
+𝑢
++
+div
+(
+𝑏
+𝑢
+)
+=
+Δ
+𝑢
+ on the two-dimensional torus, where 
+𝑏
+ is a square-integrable, divergence-free velocity field. Does there exist a distributional solution 
+𝑢
+ whose spatial 
+𝐿
+2
+ norm remains bounded over finite time, yet whose spacetime 
+𝐿
+2
+ integral of the gradient diverges? Does such an example still exist if the velocity field 
+𝑏
+ is time-independent?
+
+Hy4 + HyProver constructed a time-independent velocity field that answers both questions simultaneously[8]. For this flow, there exists an initial datum for which the advection–diffusion equation admits one solution with finite gradient energy and another solution that retains spatial singularities at every positive time. This example demarcates the sharp boundary of diffusive regularization in rough 2D flows and simultaneously demonstrates non-uniqueness of distributional solutions.
+
+3. Does Reaction–Diffusion Flatten Level Sets Uniformly?
+
+Reaction–diffusion equations describe processes in which a substance grows or decays locally while diffusing through space. Their long-time dynamics focus on how fast propagation occurs and what shape the moving interface assumes. Hamel and Rossi[9] posed a global question: if the initial interface becomes progressively flatter at infinity—even if its height is unbounded—do the evolving level sets flatten out uniformly across all of space?
+
+Hamel–Rossi Flattening Conjecture
+
+Consider the reaction–diffusion equation 
+𝑢
+𝑡
+=
+Δ
+𝑢
++
+𝑓
+(
+𝑢
+)
+ on 
+𝑅
+𝑛
+ (
+𝑛
+≥
+2
+), where 
+𝑓
+∈
+𝐶
+1
+(
+[
+0
+,
+1
+]
+)
+ and 
+𝑓
+(
+0
+)
+=
+𝑓
+(
+1
+)
+=
+0
+. Assume that the equation admits a planar traveling wave with positive speed connecting 
+1
+ to 
+0
+. Take initial data 
+𝑢
+(
+0
+,
+𝑥
+′
+,
+𝑥
+𝑛
+)
+=
+1
+{
+𝑥
+𝑁
+≤
+𝛾
+(
+𝑥
+′
+)
+}
+, where 
+𝛾
+ is locally bounded, continuously differentiable outside some compact set, and satisfies 
+∇
+𝛾
+(
+𝑥
+′
+)
+→
+0
+ as 
+|
+𝑥
+′
+|
+→
+∞
+.
+
+Let 
+𝑋
+𝜆
+(
+𝑡
+,
+𝑥
+′
+)
+ denote the height of the level set 
+𝑢
+=
+𝜆
+ at horizontal position 
+𝑥
+′
+. Then as 
+𝑡
+→
+∞
+, for every fixed 
+𝜆
+0
+∈
+(
+0
+,
+1
+)
+, the horizontal slope 
+|
+∇
+𝑥
+′
+𝑋
+𝜆
+(
+𝑡
+,
+𝑥
+′
+)
+|
+ converges to zero uniformly over all 
+𝑥
+′
+∈
+𝑅
+𝑛
+−
+1
+ and 
+0
+<
+𝜆
+≤
+𝜆
+0
+. Moreover, the horizontal gradient 
+∇
+𝑥
+′
+𝑢
+(
+𝑡
+,
+𝑥
+)
+ converges to zero uniformly on all of 
+𝑅
+𝑛
+.
+
+Hy4 + HyProver proved this conjecture and went further, extending the result to all concentration levels[10]. Specifically, Hy4 showed that for any arbitrarily small slope threshold, there is a single time beyond which the slope of every level set stays below that threshold—uniformly over all spatial locations and all concentration levels, no matter how close to 
+0
+ or 
+1
+. The proof requires neither the positive-speed planar traveling wave assumption nor any bound on the height of the initial interface.
+
+4. Can Unweighted Two-Qubit Stoquastic Interactions Capture StoqMA Complexity?
+
+Computing the ground-state energy of quantum many-body systems is a central challenge in quantum physics and quantum computing. Ever since Kitaev laid the foundations of Hamiltonian complexity theory, identifying the "minimal physical models" capable of capturing quantum computational complexity has remained a major theme. Among these, stoquastic Hamiltonians—which avoid the "quantum sign problem"—serve as the core model for studying the power of quantum Monte Carlo simulation and quantum annealing, corresponding to the complexity class StoqMA.
+
+Previous 2-local hardness proofs for StoqMA relied on finely tuned coupling weights across different sites; only recently was it shown that unweighted 3-qubit stoquastic interactions achieve StoqMA-completeness[11], whereas the 1-qubit case is trivial. Because physical spin couplings are predominantly two-body, a natural minimal-locality question arises: if we eliminate weight tuning entirely and place the exact same fixed two-qubit interaction on every edge, can the connectivity of a directed graph alone capture the full complexity of StoqMA?
+
+Fixed Unweighted Two-Qubit Stoquastic Graph Hamiltonian Problem
+
+Let 
+ℎ
+ be a fixed 
+4
+×
+4
+ real symmetric matrix whose off-diagonal entries are all non-positive. Given a set of loopless directed edges 
+𝐸
+⊆
+[
+𝑚
+]
+×
+[
+𝑚
+]
+ on 
+𝑚
+ qubits, apply 
+ℎ
+ with uniform weight 
+1
+ on each directed edge to form the total Hamiltonian
+
+𝐻
+𝐸
+=
+∑
+(
+𝑢
+,
+𝑣
+)
+∈
+𝐸
+ℎ
+𝑢
+𝑣
+.
+
+Let 
+𝜆
+min
+(
+𝐻
+𝐸
+)
+ denote the smallest eigenvalue of 
+𝐻
+𝐸
+ over the full Hilbert space 
+(
+𝐶
+2
+)
+⊗
+𝑚
+. Does there exist a fixed matrix 
+ℎ
+ such that, promised an inverse-polynomial energy gap 
+𝑏
+−
+𝑎
+≥
+1
+/
+poly
+(
+𝑁
+)
+ (where 
+𝑎
+,
+𝑏
+ are rational thresholds and 
+𝑁
+ is the instance encoding length with the number of qubits given in unary), deciding whether 
+𝜆
+min
+(
+𝐻
+𝐸
+)
+≤
+𝑎
+ or 
+𝜆
+min
+(
+𝐻
+𝐸
+)
+≥
+𝑏
+ is StoqMA-complete?
+
+Hy4 + HyProver resolved this problem and strengthened the promise gap of the hard instances to a constant[12]. Hy4 explicitly constructed the rational matrix in the computational basis
+
+ℎ
+⋆
+=
+(
+3
+/
+2
+	
+0
+	
+−
+1
+	
+0
+
+
+0
+	
+−
+1
+	
+0
+	
+0
+
+
+−
+1
+	
+0
+	
+0
+	
+0
+
+
+0
+	
+0
+	
+0
+	
+10
+)
+,
+
+and proved that placing 
+ℎ
+⋆
+ with unit weight on distinct directed edges already makes the full-space ground-state energy problem StoqMA-complete, with a promise gap of at least 
+1
+. The proof requires no coupling weight tuning, no parallel directed edges, no fixed-state ancilla qubits, and no subspace restrictions—the directed-graph topology of two-body couplings alone suffices to simulate arbitrary StoqMA computations at a uniform energy scale. It also establishes that any efficiently approximable two-qubit stoquastic graph problem lies in StoqMA.
+
+ 
+
+Looking Ahead
+
+Open mathematical problems offer a natural out-of-distribution test of model intelligence and a rigorous benchmark of progress. At the same time, we do not see the goal of AI for mathematics as replacing mathematicians to grind through problems. Rather, we want AI to be a capable research assistant for mathematicians—helping search scattered literature, explore candidate proof strategies, and verify technical details—freeing researchers from tedious trial and error so they can focus on what genuinely demands human judgment: asking the right questions, choosing research directions, and recognizing what matters.
+
+To be a trustworthy assistant, openness is essential. Mathematicians need to see how a model arrives at its conclusions step by step in order to understand them and build upon them. That is why we are sharing our model's mathematical capabilities as openly as possible: releasing the Hy4 model weights[13], publishing the full reasoning trajectories[2], and open-sourcing HyProver[3], so that every proof can be inspected, reproduced, and improved. We hope Hy4 can serve as an open, honest, and readily accessible research companion for mathematicians.
+
+Beyond continuing to push the frontier of mathematical intelligence, we will also keep improving the day-to-day research experience. First is rigor: ensuring every logical step holds up under scrutiny, every cited theorem has its hypotheses verified, and the model candidly admits when it gets stuck. Second is readability: writing proofs that are clearly structured and coherent, so mathematicians can read and verify them quickly rather than wading through a wall of machine-oriented derivations.
+
+ 
+
+[1]Hammer P C. The X-Ray Problems: Problem 2[C]//Klee V, ed. Convexity. Providence, RI: American Mathematical Society, 1963: 498-499. https://www.ams.org/books/pspum/007/pspum007-endmatter.pdf#page=18.
+
+[2]Tencent Hy4. Results of benchmark HYM140: Hy4 trajectories[EB/OL]. https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md#hy4-trajectories.
+
+[3]Tencent Hy4. HyProver[CP/OL]. https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/hyprover.
+
+[4]Gardner R J. Geometric tomography[M]. 2nd ed. Cambridge: Cambridge University Press, 2006. DOI: 10.1017/CBO9781107341029.
+
+[5]Hy4. Two directed X-rays with a source line disjoint from the body (HYM032)[EB/OL]. https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/52%20open%20mathematical%20problems%20solved%20by%20Hy4/HYM032.
+
+[6]HyProver. A weighted-shear construction for two-source chord nonuniqueness (HYM034)[EB/OL]. https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM034.
+
+[7]Bonicatto P, Ciampa G, Crippa G. Weak and parabolic solutions of advection–diffusion equations with rough velocity field[J]. Journal of Evolution Equations, 2024, 24(1): 1. DOI: 10.1007/s00028-023-00919-6. §3.1, Q5.
+
+[8]HyProver. Nonparabolic solutions of planar advection–diffusion with an autonomous L² drift (HYM092)[EB/OL]. https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM092.
+
+[9]Hamel F, Rossi L. Spreading, flattening, and logarithmic lag for reaction-diffusion equations in ℝᴺ: Old and new results[J/OL]. EMS Surveys in Mathematical Sciences, 2024-09-24. DOI: 10.4171/EMSS/85. Conjecture 3.4.
+
+[10]HyProver. Uniform flattening for asymptotically horizontal subgraphs (HYM080)[EB/OL]. https://github.com/Tencent-Hunyuan/Hyra-results/tree/main/AI4Science/Results%20of%20benchmark%20HYM140/13%20more%20open%20mathematical%20problems%20solved%20by%20HyProve/HYM080.
+
+[11]Hecker E. The Complexity of Single-Interaction
+[output truncated at 20000 characters, 1012 of 21012 cut]

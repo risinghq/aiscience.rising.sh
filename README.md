@@ -30,6 +30,17 @@ source gives none, the summary says where the date came from.
 X and other social posts are leads. They go in as sources only when a named
 person or lab said something on the record.
 
+### People and groups
+
+`data/entities.yaml` registers every person, org, group, model and tool an
+entry can name. An entity has a `name`, a `kind`, optional `aliases` and
+optional `affiliations` (names of other entities). A story's `who` lists
+names or aliases, and each must resolve to an entity. `bun run check` fails on
+an unknown name, an entity named twice in one entry, a reused alias, a
+dangling affiliation and an entity no entry names. A page for an entity lists
+the entries that name it or anyone affiliated to it, so Google DeepMind's page
+includes its researchers' entries.
+
 ## Site
 
 This repository holds the data and its validator. The site is

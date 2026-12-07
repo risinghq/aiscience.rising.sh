@@ -6,9 +6,10 @@ entries:
     title: Periodic Labs launches with a $300M seed
     kind: release
     status: ongoing
-    summary: Ekin Dogus Cubuk and Liam Fedus launched Periodic Labs to automate science, starting with new superconductors.
+    summary: Ekin Dogus Cubuk and Liam Fedus launched Periodic Labs to automate science, starting with new superconductors. Periodic's site describes autonomous labs in the physical sciences and a goal of higher-temperature superconductors. TechCrunch reports the $300M seed.
     who: [Periodic Labs, Ekin Dogus Cubuk, Liam Fedus]
     sources:
+      - {url: "https://periodic.com/", outlet: Periodic Labs, role: primary, checked: read}
       - {url: "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science", outlet: TechCrunch, date: 2025-09-30, role: press, checked: read}
   - date: 2026-05-12
     title: Isomorphic Labs announces a $2.1 billion Series B
@@ -39,7 +40,7 @@ entries:
     title: STAT reports on Isomorphic Labs, its backing and the Nobel link
     kind: claim
     status: unclear
-    summary: STAT asks whether Isomorphic has what it takes to revolutionize drugmaking. It found little public evidence of drug development, and partners decline to discuss it. Hassabis pledged human testing by the end of 2026. Executives say the work is preclinical and would not say whether the goal will be met. The chief medical officer says one or two development candidates are in late preclinical work. STAT says the company was reportedly raising at a 40 billion dollar valuation, and that its Thrive Capital backing followed an 18-month courtship. Isomorphic claims its IsoDDE system is twice as accurate as AlphaFold at folding small molecules into proteins, and outside reviewers call the technical paper promising. The STAT page is paywalled. The full text was read in the Boston Globe's republication of 21 October.
+    summary: STAT found little public evidence of drug development at Isomorphic, and partners decline to discuss it. Hassabis pledged human testing by the end of 2026. Executives say the work is preclinical and would not say whether the goal will be met. The chief medical officer says one or two development candidates are in late preclinical work. STAT says the company was reportedly raising at a 40 billion dollar valuation. Isomorphic claims its IsoDDE system is twice as accurate as AlphaFold at folding small molecules into proteins, and outside reviewers call the technical paper promising. The Boston Globe republished the article on 21 October.
     who: [Isomorphic Labs, Thrive Capital, Demis Hassabis]
     sources:
       - {url: "https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/", outlet: STAT, date: 2026-10-19, role: press, checked: read}

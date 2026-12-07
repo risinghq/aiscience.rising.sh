@@ -1,0 +1,173 @@
+url: https://periodic.com/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 64f3d57d2d10451ffc462c94961ebd83a53e497727194d6b7e467a177f76bbe9
+body: full text
+---
+NEWS
+
+CAREERS
+
+GET IN TOUCH
+
+NEW: BUILDING LABS THAT LEARN
+
+ACCELERATE SCIENCE
+
+Periodic Labs is an AI research and deployment company creating models and autonomous labs to accelerate science.
+Science works by conjecturing how the world might be, running experiments, and learning from the results.
+Intelligence is necessary, but not sufficient. New knowledge is created when ideas are found to be consistent with reality. And so, at Periodic, we are building AI scientists and the autonomous laboratories for them to operate.
+Until now, scientific AI advances have come from models trained on the internet. But despite its vastness — it’s still finite (estimates are ~10T text tokens where one English word may be 1-2 tokens). And in recent years the best frontier AI models have fully exhausted it.
+Researchers seek better use of this data, but as any scientist knows: though re-reading a textbook may give new insights, they eventually need to try their idea to see if it holds.
+Autonomous labs are central to our strategy. They provide huge amounts of high-quality data (each experiment can produce GBs of data!) that exists nowhere else. They generate valuable negative results which are seldom published. But most importantly, they give our AI systems the tools to act.
+We’re working in the physical sciences.
+
+WHY THE PHYSICAL SCIENCES?
+
+Technological progress is limited by our ability to design the physical world.
+We’re starting here because experiments have high signal-to-noise and are (relatively) fast, physical simulations effectively model many systems, but more broadly, physics is a verifiable environment. AI has progressed fastest in domains with data and verifiable results - for example, in math and code. Here, nature is the RL environment.
+One of our goals is to discover superconductors that work at higher temperatures than today's materials. Significant advances could help us create next-generation transportation and build power grids with minimal losses. But this is just one example — if we can automate materials design, we have the potential to accelerate Moore’s Law, space travel, and nuclear fusion.
+We’re also working to deploy our solutions with industry. As an example, we're helping a semiconductor manufacturer that is facing issues with heat dissipation on their chips. We’re training custom agents for their engineers and researchers to make sense of their experimental data in order to iterate faster.
+
+WHO WE ARE
+
+Our founding team co-created ChatGPT, DeepMind’s GNoME, OpenAI’s Operator (now Agent), the neural attention mechanism, MatterGen; have scaled autonomous physics labs; and have contributed to important materials discoveries of the last decade. We’ve come together to scale up and reimagine how science is done.
+
+Abhijeet Gangan
+
+,
+
+Costa Huang
+
+,
+
+Dogus Cubuk
+
+,
+
+Dzmitry Bahdanau
+
+,
+
+Elsa Cong
+
+,
+
+Emirhan Kurtulus
+
+,
+
+Eric Toberer
+
+,
+
+Gowoon Cheon
+
+,
+
+Janosh Riebesell
+
+,
+
+Joe Checkelsky
+
+,
+
+Kate Lauterbach
+
+,
+
+Killian Sheriff
+
+,
+
+Liam Fedus
+
+,
+
+Mansheej Paul
+
+,
+
+Muratahan Aykol
+
+,
+
+Naveen Menon
+
+,
+
+Reiichiro Nakano
+
+,
+
+Rishabh Agarwal
+
+,
+
+Rohan Pandey
+
+,
+
+Sam Cross
+
+,
+
+Wei Chen
+
+,
+
+Xander Dunn
+
+,
+
+Xiang Fu
+
+OUR BACKERS
+
+We’re fortunate to be backed by investors who share our vision, including a16z, as well as Felicis, DST, NVentures (NVIDIA’s venture capital arm), Accel and individuals including Jeff Bezos, Elad Gil, Eric Schmidt, and Jeff Dean. Their support will help us grow our team, scale our labs, and develop the first generation of AI scientists.
+
+SCIENTIFIC ADVISORY BOARD
+
+Professor Carolyn Bertozzi
+
+Stanford University Department of Chemistry
+
+Bio
+
+Professor Mercouri Kanatzidis
+
+Northwestern University Department of Chemistry
+
+Bio
+
+Professor Steve Kivelson
+
+Stanford University Department of Physics
+
+Bio
+
+Professor Zhi-Xun Shen
+
+Stanford University Department of Physics
+
+Bio
+
+Professor Chris Wolverton
+
+Northwestern University Department of Materials Science and Engineering
+
+Bio
+
+ACADEMIC GRANT PROGRAM
+
+We’re launching a program to support bold thinkers and pioneering research. 
+Connect with us to explore upcoming funding opportunities. 
+
+FOLLOW ON X
+
+FOLLOW ON LINKEDIN
+
+CAREERS
+
+Periodic Labs © 2026

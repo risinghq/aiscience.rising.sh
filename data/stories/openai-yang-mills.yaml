@@ -15,7 +15,7 @@ entries:
     title: The committee releases the Lean code and confirms that a Wightman QFT is constructed, without a mass gap
     kind: release
     status: confirmed
-    summary: The committee judges that the submission constructs a relativistic QFT satisfying the Wightman axioms as a scaling limit of four-dimensional Wilson lattice gauge theory, for any simple compact gauge group. It does not prove that the infinite-volume limit is unique, and it proves no mass gap. A clean rebuild of 9,470 modules, an axiom audit and Comparator passed. The group says it does not yet fully understand the proof. It criticizes the code quality and the odd file names. NYU's Scott Armstrong welcomed the release and said review is faster in the open.
+    summary: The committee judges that the submission constructs a relativistic QFT satisfying the Wightman axioms as a scaling limit of four-dimensional Wilson lattice gauge theory, for any simple compact gauge group. It does not prove that the infinite-volume limit is unique, and it proves no mass gap. A clean rebuild of 9,470 modules, an axiom audit and Comparator passed. The group says it does not yet fully understand the proof and criticizes the code quality. NYU's Scott Armstrong said review is faster in the open.
     who: [Yang–Mills shepherding committee, OpenAI, Scott Armstrong]
     sources:
       - {url: "https://github.com/yang-mills-group/YM/raw/main/docs/assessment-1.pdf", outlet: "Yang–Mills shepherding committee (assessment 1)", date: 2026-11-10, role: primary, checked: read}

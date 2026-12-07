@@ -14,7 +14,7 @@ entries:
     title: A-Lab claims 41 new materials made by a robot
     kind: claim
     status: disputed
-    summary: Berkeley Lab and Google reported an autonomous lab that made 36 of 57 target inorganic compounds in 17 days. A January 2026 author correction notes concerns about identifying the structures by diffraction and about novelty. It says "new" meant new to the prediction platform, not necessarily to science, and that the platform was right in 36 of 40 reported successes, with 4 inconclusive. One compound was removed because it was in the training data. The corrected abstract gives 36 of 57 targets in 17 days. The title keeps the original headline figure of 41.
+    summary: Berkeley Lab and Google reported an autonomous lab that made 36 of 57 target inorganic compounds in 17 days. A January 2026 author correction notes concerns about identifying the structures by diffraction and about novelty. It says "new" meant new to the prediction platform, not necessarily to science, and that the platform was right in 36 of 40 reported successes, with 4 inconclusive. One compound was removed because it was in the training data. The title keeps the original headline figure of 41.
     who: [Berkeley Lab, Ceder group, Google DeepMind]
     sources:
       - {url: "https://www.nature.com/articles/s41586-023-06734-w", outlet: Nature, date: 2023-11-29, role: primary, checked: read}

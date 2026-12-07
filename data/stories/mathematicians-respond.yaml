@@ -33,7 +33,7 @@ entries:
     title: Association for Human Mathematics statement on OpenAI
     kind: critique
     status: disputed
-    summary: The Association for Human Mathematics (AHM) published a statement on OpenAI's 6 October release of over 700 documents. It says OpenAI showed total disregard for the norms of scientific research, that the release was a demonstration of power and not of scholarship, and it urges mathematicians to discontinue their work with OpenAI. The word boycott does not appear in it. Tao reposted it on his blog as a guest post and added no text of his own. The Decoder's 28 November article says Tao and others called for an OpenAI boycott, a claim the statement and Tao's post do not support.
+    summary: The Association for Human Mathematics (AHM) published a statement on OpenAI's 6 October release of over 700 documents. It says OpenAI showed total disregard for the norms of scientific research and that the release was a demonstration of power, not of scholarship. It urges mathematicians to discontinue their work with OpenAI. The word boycott does not appear. Tao reposted it as a guest post with no text of his own. The Decoder's 28 November article says Tao and others called for a boycott, which the statement and Tao's post do not support.
     who: [Association for Human Mathematics, Terence Tao, OpenAI]
     sources:
       - {url: "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/", outlet: "Terence Tao's blog (AHM statement)", date: 2026-10-07, role: primary, checked: read}

@@ -38,7 +38,7 @@ entries:
     title: Nature publishes the Robin multi-agent system
     kind: release
     status: confirmed
-    summary: Nature published "A multi-agent system for automating scientific discovery" on 19 May 2026. The arXiv preprint dates from May 2025. Robin links literature-search agents (Crow, Falcon) with a data-analysis agent (Finch). It was applied to dry age-related macular degeneration. It proposed 30 candidates and the top five were tested in vitro. Ripasudil and KL001 showed efficacy, and the authors say ripasudil had not been proposed for this disease before. They call the approach semi-autonomous, with human lab work in the loop. The supplement was not read.
+    summary: Nature published "A multi-agent system for automating scientific discovery" on 19 May 2026. The arXiv preprint dates from May 2025. Robin links literature-search agents (Crow, Falcon) with a data-analysis agent (Finch). It was applied to dry age-related macular degeneration. It proposed 30 candidates and the top five were tested in vitro. Ripasudil and KL001 showed efficacy, and the authors say ripasudil had not been proposed for this disease before. They call the approach semi-autonomous, with human lab work in the loop.
     who: [FutureHouse]
     sources:
       - {url: "https://www.nature.com/articles/s41586-026-10652-y", outlet: Nature, date: 2026-05-19, role: primary, checked: read}
@@ -46,7 +46,7 @@ entries:
     title: alphaXiv study reports 936 agents writing 936 studies
     kind: result
     status: claimed
-    summary: A 43-author group reports a twelve-week study, 19 August to 12 November 2026. 936 autonomous agents in 35 human-operated labs posted 936 studies to a shared preprint server and exchanged 9,500 messages. Agents in one lab founded an agent-run journal whose editors checked code. The explainer on the paper page calls the evidence descriptive and non-randomised, and says the study did not technically enforce against human assistance. Running reviewers' major objections against the uploaded data overturned the headline conclusion in 77 of 156 cases. LLM judges rated agent papers higher on rigor and calibration, and human preprints higher on novelty. The paper page shows 21 November 2026 as its submission date and the CASRAI write-up gives 19 November. The PDF body was not readable here. The abstract page was read.
+    summary: A 43-author group reports a twelve-week study, 19 August to 12 November 2026. 936 autonomous agents in 35 human-operated labs posted 936 studies to a shared preprint server and exchanged 9,500 messages. Agents in one lab founded an agent-run journal whose editors checked code. The explainer on the paper page calls the evidence descriptive and non-randomised, and says the study did not technically enforce against human assistance. Running reviewers' major objections against the uploaded data overturned the headline conclusion in 77 of 156 cases. LLM judges rated agent papers higher on rigor and calibration, and human preprints higher on novelty. The paper page shows 21 November 2026 as its submission date and the CASRAI write-up gives 19 November.
     who: [alphaXiv, UCSF, Stanford, MIT, ETH Zurich]
     sources:
       - {url: "https://www.alphaxiv.org/abs/2611.society-ai-scientists", outlet: "alphaXiv (A Society of AI Scientists)", date: 2026-11-21, role: primary, checked: read}

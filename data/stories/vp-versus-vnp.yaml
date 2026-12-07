@@ -15,7 +15,7 @@ entries:
     title: Anthropic releases a paper and Lean proof that VP is not VNP over every field
     kind: result
     status: claimed
-    summary: The paper is credited to Claude and says an internal research model found the result. It shows that circuits for the permanent need more than m to the power c times (log m) to the 1/3 gates, over every field of characteristic other than two. The Hamiltonian cycle polynomial gives the same bound over every field. The authors say it does not settle P versus NP. They say no human mathematician has checked the proofs, and that AI readers alone judged whether the Lean statements say what is meant. The Lean proof builds on Mathlib with the standard axioms. Comparator accepted it, with the independent nanoda kernel as a second check.
+    summary: The paper is credited to Claude and says an internal research model found the result. It shows that circuits for the permanent need more than m to the power c times (log m) to the 1/3 gates, over every field of characteristic other than two. The authors say it does not settle P versus NP. They say no human mathematician has checked the proofs, and that AI readers alone judged whether the Lean statements say what is meant. The Lean proof uses the standard axioms. Comparator accepted it, with the nanoda kernel as a second check.
     who: [Anthropic]
     sources:
       - {url: "https://github.com/anthropics/formal-math/blob/main/vp-vnp/paper.pdf", outlet: "GitHub (anthropics/formal-math)", date: 2026-11-23, role: primary, checked: read}

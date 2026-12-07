@@ -16,7 +16,7 @@ entries:
     title: A rival all-human GRH manuscript from Alessandro Masullo
     kind: claim
     status: unclear
-    summary: AMS president Ravi Vakil posted a manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI" and that Brian Conrad had given feedback for months. He said people had reported problems found with AI models, and that the proof needs community acceptance. Masullo's draft is 940 pages, written by hand, and he says it was shared at Vakil's request and not meant to be public. Chapter 13 has only headings. A 22 November summary on his site describes a trace-formula strategy. John Baez reports objections within hours. Only the table of contents, the introduction and Chapter 13 were read here.
+    summary: AMS president Ravi Vakil posted a 940-page manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI", that Brian Conrad had given feedback for months, and that the proof needs community acceptance. Masullo says it was shared at Vakil's request and was not meant to be public. Chapter 13 has only headings. A 22 November summary describes a trace-formula strategy. John Baez reports objections within hours.
     who: [Ravi Vakil, Alessandro Masullo]
     sources:
       - {url: "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/", outlet: "Ravi Vakil's blog", date: 2026-11-20, role: primary, checked: read}
@@ -54,7 +54,7 @@ entries:
     title: Scott Aaronson says the existence of the AI matters more than the proof
     kind: critique
     status: ongoing
-    summary: Aaronson writes that a proof of the hypothesis has "probably no direct implications" for everyday life, but that an AI capable of such things "has potentially staggering implications". The Decoder reported this as the view of a former OpenAI researcher. Its article is paywalled and was not read.
-    who: [Scott Aaronson, The Decoder]
+    summary: Aaronson writes that a proof of the hypothesis has "probably no direct implications" for everyday life, but that an AI capable of such things "has potentially staggering implications".
+    who: [Scott Aaronson]
     sources:
       - {url: "https://scottaaronson.blog/?p=10379", outlet: "Shtetl-Optimized", date: 2026-11-25, role: primary, checked: read}

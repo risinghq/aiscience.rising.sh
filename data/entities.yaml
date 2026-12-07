@@ -46,7 +46,6 @@
 # Sites and outlets that act in an entry
 - {name: erdosproblems.com, kind: org}
 - {name: conjecture.ai, kind: org}
-- {name: The Decoder, kind: org}
 
 # Groups
 - {name: teorth/erdosproblems contributors, kind: group}

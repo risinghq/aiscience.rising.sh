@@ -1,0 +1,166 @@
+url: https://github.com/TheJustinSunPrize/awards/pull/5546
+fetched: 2026-12-07
+method: cap browser read
+sha256: 0fd38baf6315cb820dce13638278a0324f7ef795e73a828eddc63a4eb138bfe6
+body: full text
+---
+Skip to content
+TheJustinSunPrize
+awards
+Type / to search
+Repository navigation
+Code
+Issues
+284
+ (284)
+Pull requests
+493
+ (493)
+Actions
+Security and quality
+Insights
+#5546
+JSP-000452 (Erdős 561): complete Lean formalization of P. Liu’s star-forest theorem
+Merge status
+Submit review
+JSP-000452 (Erdős 561): complete Lean formalization of P. Liu’s star-forest theorem
+- #5546
+Preview
+Open
+shuaoo-create
+opened 
+Base branch:
+TheJustinSunPrize:main
+Head branch:
+shuaoo-create:jsp-000452-lean-formalization
++1
+-1
+Lines changed: 1 addition & 1 deletion
+Pull request navigation
+Overview
+Commits
+1
+ (1)
+Checks
+0
+ (0)
+Files changed
+1
+ (1)
+Approval required
+Request another review before this can merge.
+Merge pull request
+Expand checks
+Checks
+0
+No checks available
+
+No checks available
+
+Expand comments
+Comments
+0
+
+No comments available
+
+Expand approvals
+Approvals
+0/1
+Review required
+1 still required
+
+1 required approval still pending
+
+Description
+Created by shuaoo-create 
+Submission type
+Lean proof or formalization author information
+Problem
+
+JSP-000452, Erdős problem 561. This PR proposes one change to the Lean proof row of the existing catalog entry. The complete mathematical solution was submitted separately by Peilin Liu in #5518. I am submitting the Lean formalization. Liu’s mathematical submission is open and awaiting review.
+
+Formal statement
+
+Mathematical solution. Peilin Liu, Size Ramsey Numbers of Arbitrary Star Forests, v3, 2 November 2026, Theorem 1.1, page 3, equations (1)–(2). Published manuscript · Unmodified source accompanying this formalization
+
+Target. JSP452Audit.StarHost.erdos_561. The declaration uses the same quantifiers, definitions and formula as the fixed Formal Conjectures specification. It quantifies over nonempty nonincreasing lists of positive integer star sizes. The graph on each side is the vertex-disjoint union of those stars. The equality is for the two-colour size Ramsey number, with the antidiagonal maximum summed inclusively from 2 through the sum of the list lengths. Lean’s zero-based indices appear as one-based indices in the antidiagonal test. Exact theorem · Statement alignment
+
+Proof submission
+[{"repository":"https://github.com/shuaoo-create/jsp-000452-lean","branch":"main","commit":"811107919a52ba9bbc6f06b3984209d4d31d5eac"}]
+
+The lower bound eliminates a minimal strict forcing row and the upper bound constructs a host with the stated number of edges. The final gap uses a weighted core deletion and the actual exterior full-degree stage on the same smaller forcing row. Equality proof · Final lower-bound argument
+
+Reproduction
+
+Lean 4.33.1, mathlib 0df444a360eaa60ab8c11dca51a86af692955474. Toolchain · Manifest · Instructions
+
+git clone https://github.com/shuaoo-create/jsp-000452-lean.git
+cd jsp-000452-lean
+git checkout --detach 811107919a52ba9bbc6f06b3984209d4d31d5eac
+lake exe cache get
+lake build JSP452
+lake env lean -R Proof Proof/JSP452.lean
+
+The verification entry assigns the final theorem to both the reference statement and the project statement. Its #print axioms JSP452Audit.StarHost.erdos_561 reports [propext, Classical.choice, Quot.sound]. Verification entry
+
+Pre-submission verification
+
+An anonymous fresh clone of the public commit was checked out with zero project oleans. All pinned dependency revisions were verified. The complete Lake build finished successfully (2765 jobs). The independent assignment to the reference type and terminal axiom check passed on 2026-11-07.
+
+Attribution
+
+Mathematical solution and solver credit: Peilin Liu (P. Liu). Lean formalization: @shuaoo-create, with OpenAI Codex assistance. The source, build instructions and complete theorem are in the submitting account’s original proof repository. The project performed a separate clean-checkout verification. No external human verifier is claimed. Repository attribution
+
+Submission checklist
+The proposed diff changes only the Lean proof information in the JSP-000452 catalog entry.
+The fixed proof establishes the complete original statement. Its terminal axiom report is provided above.
+The mathematical publication and solver attribution are provided separately from the Lean formalization credit.
+The formalization is contributed from the submitting account’s original repository. The named branch contains the selected commit.
+This catalog PR contains a reference to the proof. It contains no proof source, archives, binaries, private identity, contact or payment information.
+Comments
+Skip comments
+All
+Unresolved
+Mine
+Add a comment
+Markdown input: edit mode selected.
+Write
+Preview
+Paste, drop, or click to add files
+Comment
+Link the complete JSP-000452 Lean formalization and credit P. Liu
+·
+7e4b9e3
+
+Looking for an old friend? Try visiting the new homes for merge box and the timeline 
+.
+
+Status and details
+Activity (since this pull request was created)
+No new activity
+View all activity
+Reviewers
+No reviewers
+Assignees
+No one assigned
+Labels
+None yet
+Projects
+None yet
+Milestone
+No milestone
+Development
+None yet
+1 participant
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

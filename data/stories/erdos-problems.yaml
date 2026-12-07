@@ -48,12 +48,24 @@ entries:
       - {url: "https://www.erdosproblems.com/forum/thread/blog:10", outlet: "erdosproblems.com blog", date: 2026-10-08, role: primary, checked: read}
       - {url: "https://www.erdosproblems.com/3", outlet: erdosproblems.com, role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve.com, date: 2026-11-28, role: press, checked: read}
+  - date: 2026-11-07
+    title: Three earlier claims on Erdős problem 561 exist outside erdosproblems.ai
+    kind: claim
+    status: claimed
+    summary: Problem 561 asks for the size Ramsey number of two star forests. A full proof by three authors was withdrawn the next day in June 2026. Three later claims are not on the erdosproblems.ai page. A repository from 14 October presents a paper claiming a complete solution, with 315 numbered statements and an AI-use disclosure. Peilin Liu posted a manuscript on Zenodo on 2 November, and its third version proves the same formula for all star forests. On 7 November the account shuaoo-create published a Lean 4 formalization of Liu's theorem, built with OpenAI Codex, and submitted it to the Justin Sun Prize catalog. Both Liu's submission and the Lean one were still open there on 7 December. The Lean target is the Formal Conjectures statement at a pinned commit. No external verifier is claimed.
+    who: [OpenAI]
+    sources:
+      - {url: "https://github.com/ericjiang18/Erdos-561", outlet: "GitHub (ericjiang18/Erdos-561)", date: 2026-10-14, role: primary, checked: read}
+      - {url: "https://zenodo.org/records/23879458", outlet: Zenodo, date: 2026-11-02, role: primary, checked: read}
+      - {url: "https://github.com/shuaoo-create/jsp-000452-lean", outlet: "GitHub (shuaoo-create/jsp-000452-lean)", date: 2026-11-07, role: primary, checked: read}
+      - {url: "https://github.com/TheJustinSunPrize/awards/pull/5546", outlet: "GitHub (Justin Sun Prize awards)", date: 2026-11-07, role: primary, checked: read}
   - date: 2026-12-04
-    title: Robert Leshner's Lean proof of Erdős problem 561 is accepted
+    title: erdosproblems.ai accepts a Lean proof of Erdős problem 561 that Google Neon and OpenAI Astra wrote
     kind: result
     status: confirmed
-    summary: Problem 561 asks for the size Ramsey number of two star forests. Earlier proofs covered special cases, and a full proof by three authors was withdrawn the next day in June 2026. erdosproblems.ai says Leshner's Lean 4 proof gives the formula for all star forests. On 4 December it rebuilt the proof from its pinned commit, and Comparator accepted it against the Formal Conjectures statement. The site says the acceptance is of the Lean proof only, and the written account was not reviewed. erdosproblems.com lists the problem with the same statement.
-    who: [Robert Leshner, erdosproblems.ai, erdosproblems.com]
+    summary: The proof, in Lean 4, gives the formula for all star forests. Its repository README says the mathematical proofs were completed by Google Neon and OpenAI Astra, and credits Robert Leshner as author, who posted it on 3 December. On 4 December erdosproblems.ai rebuilt the proof from its pinned commit, and Comparator accepted it against the Formal Conjectures statement. The site says the acceptance is of the Lean proof only, and the written account was not reviewed. The page does not list the earlier claims in the entry above. erdosproblems.com lists the problem with the same statement.
+    who: [Google, OpenAI, erdosproblems.ai, erdosproblems.com]
     sources:
       - {url: "https://erdosproblems.ai/problems/561", outlet: erdosproblems.ai, date: 2026-12-04, role: primary, checked: read}
+      - {url: "https://github.com/rleshner/erdos-561", outlet: "GitHub (rleshner/erdos-561)", date: 2026-12-03, role: primary, checked: read}
       - {url: "https://www.erdosproblems.com/561", outlet: erdosproblems.com, role: primary, checked: read}

@@ -1,0 +1,129 @@
+url: https://zenodo.org/records/23879458
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2d21cf72bc6efadd6c435319608d2b1480603e7bcb646356da00bf07b3321c08
+body: full text
+---
+Skip to main
+Communities
+My dashboard
+ Log in  Sign up
+
+Planned intervention: On Thursday, December 10th, 11:00 UTC, Zenodo will be unavailable for 5 minutes to perform a storage cluster upgrade.
+
+Published November 2, 2026 | Version v3
+Preprint  Open
+Size Ramsey Numbers of Arbitrary Star Forests
+Authors/Creators
+Liu, Peilin1
+Show affiliations
+Description
+
+We prove that, for arbitrary non-increasing positive integer sequences n_1,...,n_s and m_1,...,m_t, the size Ramsey number of the corresponding star forests is the sum, over v=2,...,s+t, of max_{i+j=v}(n_i+m_j-1).
+
+The proof uses complete suffix families, a common minimal-counterexample order, matching and factor decompositions, and cost comparisons that retain all original star sizes and unit-star tails. Star multiplicities and host order are unrestricted.
+
+This deposit contains a complete English manuscript, a complete Chinese manuscript, and standalone LaTeX sources for both versions. Each manuscript incorporates the necessary technical appendices.
+
+Problem identifiers: Erdős Problem 561; JSP-000452.
+
+Version 3. This revision provides separate English and Chinese manuscripts, each containing the main text, the necessary technical appendices, and the references. It makes the candidate-survival conditions and barrier-size comparison explicit, restricts unit-axis candidates to existing columns, separates the degree-four argument, and specifies the external-port conventions. It also adds a fully proved local root–core interface and expands the exposure estimates, the degree-ten price argument after the first degree-eleven descent, and the signed regular-completion construction. The affected calls and bibliographic information have been updated. The main theorem and its full parameter range are unchanged.
+
+Files
+JSP452_Complete_Chinese_Publication_Revised_20261102.pdf
+Files (2.5 MB)
+Name	Size	
+
+JSP452_Complete_Chinese_Publication_Revised_20261102.pdf
+md5:5c77091570b8591bc95767fb6ce30d67 	945.4 kB	Preview Download
+
+JSP452_Complete_Chinese_Publication_Revised_20261102.tex
+md5:9a5ae3bb87b74379b5f64261f1d11d5d 	351.9 kB	Download
+
+JSP452_Complete_English_Publication_Revised_20261102.pdf
+md5:578331f275809a04ffac2eff6fcfeb9b 	802.6 kB	Preview Download
+
+JSP452_Complete_English_Publication_Revised_20261102.tex
+md5:3e5b73b3c1702421c8b149e3d12af6c3 	411.8 kB	Download
+Citations
+Show only:
+Literature (0)
+Dataset (0)
+Software (0)
+Unknown (0)
+Citations To This Version
+Search
+
+No citations found
+
+166
+ VIEWS
+282
+ DOWNLOADS
+ Show more details
+Versions
+Version v3
+10.5281/zenodo.23879458
+Nov 2, 2026
+Version v2
+10.5281/zenodo.23858587
+Nov 1, 2026
+Version v1
+10.5281/zenodo.23847780
+Nov 1, 2026
+View all 3 versions
+
+Cite all versions? You can cite all versions by using the DOI 10.5281/zenodo.23847779. This DOI represents all versions, and will always resolve to the latest one. Read more.
+
+External resources
+Indexed in
+OpenAIRE
+Keywords and subjects
+size Ramsey numbers Erdős #561 star forests JSP-000452
+Details
+DOI
+Resource type
+Preprint
+Publisher
+Zenodo
+Languages
+Chinese, English
+Rights
+License
+Creative Commons Attribution 4.0 International
+Citation
+Liu, P. (2026). Size Ramsey Numbers of Arbitrary Star Forests (Version v3). Zenodo. https://doi.org/10.5281/zenodo.23879458
+Style
+APA
+Export
+JSON
+Export
+Technical metadata
+Created November 2, 2026
+Modified November 2, 2026
+Jump up
+About
+About
+Policies
+Infrastructure
+Principles
+Projects
+Roadmap
+Contact
+Blog
+Blog
+Support
+Help
+FAQ
+Developers
+REST API
+OAI-PMH
+Contribute
+ GitHub
+ Donate
+Funded by
+  
+
+Powered by CERN Data Centre & InvenioRDM
+
+Status Privacy policy Cookie policy Terms of Use

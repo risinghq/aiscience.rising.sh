@@ -1,0 +1,294 @@
+url: https://github.com/rleshner/erdos-561
+fetched: 2026-12-07
+method: cap browser read
+sha256: 78f69a66b234de1f77e3e65c75002762ed21a833ed966c43f650d19ad1e66c56
+body: full text
+---
+Skip to content
+rleshner
+erdos-561
+Type / to search
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+erdos-561
+Public
+Watch
+0
+ (0)
+Fork0
+ (0)
+Star2
+ (2)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+rleshner
+Checkpoint
+1abd4cd
+ · 
+History
+3 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+.github/workflows
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+Erdos561
+	
+Checkpoint
+	
+
+
+docs/history
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+proof-search
+	
+Checkpoint
+	
+
+
+scripts
+	
+Proof cleanup
+	
+
+
+tools
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+.gitignore
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+ATTRIBUTION.md
+	
+Checkpoint
+	
+
+
+CITATION.cff
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+Erdos561.lean
+	
+Proof cleanup
+	
+
+
+LICENSE
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+README.md
+	
+Proof cleanup
+	
+
+
+lake-manifest.json
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+lakefile.toml
+	
+Formalize Erdős problem 561 in Lean
+	
+
+
+lean-toolchain
+	
+Formalize Erdős problem 561 in Lean
+	
+Repository files navigation
+README
+MIT license
+Erdős Problem 561 · Size Ramsey Numbers of Star Forests
+
+Author: Robert Leshner
+
+AI assistance: The mathematical proofs were completed by Google Neon and OpenAI Astra.
+
+This repository contains a Lean 4 proof of the size Ramsey formula conjectured by Burr, Erdős, Faudree, Rousseau and Schelp in 1978. Let 
+𝐹
+ and 
+𝐺
+ be disjoint unions of 
+𝑠
+,
+𝑡
+≥
+1
+ stars, with respective leaf counts 
+𝑛
+1
+≥
+⋯
+≥
+𝑛
+𝑠
+≥
+1
+ and 
+𝑚
+1
+≥
+⋯
+≥
+𝑚
+𝑡
+≥
+1
+. Their size Ramsey number is the minimum number of edges in a host graph whose every red–blue edge coloring contains a red copy of 
+𝐹
+ or a blue copy of 
+𝐺
+. The theorem gives its exact value.
+
+𝑅
+^
+(
+𝐹
+,
+𝐺
+)
+=
+∑
+𝑘
+=
+2
+𝑠
++
+𝑡
+max
+1
+≤
+𝑖
+≤
+𝑠
+,
+;
+1
+≤
+𝑗
+≤
+𝑡
+\i
++
+𝑗
+=
+𝑘
+(
+𝑛
+𝑖
++
+𝑚
+𝑗
+−
+1
+)
+.
+
+The exported theorem, Erdos561.erdos_561, has the same statement as problem 561 in Formal Conjectures. Lean proof · Formal Conjectures statement
+
+Build and verify
+
+Install Git, Elan and Python 3.9 or later. Elan selects Lean 4.33.1 from lean-toolchain. Lake fetches Formal Conjectures and its dependencies at the Git revisions in the project's manifest. Elan installation · Lean toolchain · Dependency manifest
+
+git clone https://github.com/rleshner/erdos-561.git
+cd erdos-561
+elan toolchain install leanprover/lean4:v4.33.1
+python3 scripts/verify.py
+
+For a first build, python3 scripts/verify.py --fetch-cache also downloads precompiled dependency artifacts. The verification command builds the proof, checks the theorem against the pinned upstream statement, checks its axioms, and verifies the generated API catalogs. To build just the proof library, run lake build Erdos561. Lean reports exactly [propext, Classical.choice, Quot.sound] for Erdos561.erdos_561. Verification script
+
+Proof map
+Upper bound. Taking one host star for each index 
+𝑘
+, with as many leaves as the corresponding maximum, gives the required coloring property and the stated edge count. Upper-bound construction
+Lower bound. The proof uses strong induction on families of shifted star forests. A matching-number estimate keeps the shift parameter at 
+𝑘
+=
+0
+. The Step 3 dispatcher handles the shift case and sends the two remaining cases to Gap 2 and Gap 3. Matching bound · Lower-bound induction · Step 3 dispatcher
+Gap 2. The pure branch splits according to which layers are trapped. If the first trapped layer is above height one, Case II uses edge bounds from the extracted components and then the fitting-boundary, zero-offset, NoTrig and Triggered arguments. Gap 2 entry point · Case II dispatcher · Case II proof guide
+Gap 3. The non-shift branch uses a Tutte–Berge bound on the vertices of maximum degree and separates the remaining cases by the top-layer witnesses. Gap 3 dispatcher
+
+The generated API catalogs list declaration signatures and source locations. The historical notes preserve earlier proof attempts and handoffs. Core, base cases, engine and Step 3 · Gap 2 · Gap 3 · Historical notes
+
+Citation and license
+
+Please cite Robert Leshner as the author and include the Git commit you verified. Citation metadata
+
+This repository is licensed under the MIT License. License text
+
+About
+No description, website, or topics provided.
+Resources
+Readme
+MIT license
+Cite this repository
+Activity
+Stars
+2 stars
+Watchers
+0 watching
+Forks
+0 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+rleshnerRobert Leshner
+Languages
+Lean
+99.9%
+Python
+0.1%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

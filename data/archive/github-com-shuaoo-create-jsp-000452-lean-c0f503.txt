@@ -1,0 +1,163 @@
+url: https://github.com/shuaoo-create/jsp-000452-lean
+fetched: 2026-12-07
+method: cap browser read
+sha256: d553de4f3b9b497b63f21b175b7833d861ce0d44b912ab1f50d092df2383431a
+body: full text
+---
+Skip to content
+shuaoo-create
+jsp-000452-lean
+Type / to search
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+jsp-000452-lean
+Public
+Watch
+0
+ (0)
+Fork0
+ (0)
+Star1
+ (1)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+shuaoo-create
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+8111079
+ · 
+History
+2 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+Proof
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+licenses
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+solution
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+.gitignore
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+README.md
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+formalization.yaml
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+lake-manifest.json
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+lakefile.toml
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+
+
+lean-toolchain
+	
+Formalize the complete JSP-000452 star-forest theorem following P. Liu
+	
+Repository files navigation
+README
+JSP-000452 · Size Ramsey numbers of two star forests
+
+This Lean 4 project proves the full Erdős problem 561 identity. For every pair of nonempty, nonincreasing lists of positive star sizes, the two-colour size Ramsey number is the sum of the maxima on the antidiagonals indexed from 2 through the sum of the list lengths.
+
+The mathematical solution is by Peilin Liu (P. Liu). Theorem 1.1, page 3, in Size Ramsey Numbers of Arbitrary Star Forests, version 3, November 2, 2026, gives the full formula. The publication and mathematical submission are linked separately. Zenodo v3 · Liu’s submission
+
+The Lean formalization was developed in the shuaoo-create project with OpenAI Codex assistance. The final argument uses one weighted deletion on the whole positive core and applies its bound to the same exterior stage and the same smaller forcing row. The proof covers every allowed degree and both parities.
+
+Theorem and reference
+
+The complete declaration is JSP452Audit.StarHost.erdos_561. Its type reproduces the pinned reference quantifiers, star notation, host edge count and one-based antidiagonal convention. The two assignments in the verification entry check the reference and project formulations. Final theorem · Verification entry · Pinned upstream specification
+
+Reproduce
+
+Check out the full commit SHA cited in the catalog submission. From the repository root, with Git and elan available, run the following commands.
+
+lean --version
+lake exe cache get
+lake build JSP452
+lake env lean -R Proof Proof/JSP452.lean
+
+The pinned compiler is Lean 4.33.1 and the mathlib commit is 0df444a360eaa60ab8c11dca51a86af692955474. The verification entry prints the terminal axiom dependencies propext, Classical.choice and Quot.sound. Toolchain · Dependency manifest · Formalization metadata
+
+The reference statement and SizeRamsey definition carry the Formal Conjectures authors’ Apache 2.0 notices. The mathematical manuscript and its original source are distributed by P. Liu under CC BY 4.0. Upstream license · Mathematical source
+
+About
+
+Lean 4 proof of JSP-000452 (Erdős 561), following the mathematical solution of P. Liu.
+
+Resources
+Readme
+Activity
+Stars
+1 star
+Watchers
+0 watching
+Forks
+0 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+shuaoo-create
+Languages
+Lean
+92.1%
+TeX
+7.9%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

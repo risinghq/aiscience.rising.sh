@@ -49,7 +49,6 @@
 - {name: Tencent Hunyuan, kind: org}
 - {name: Hy4, kind: model, affiliations: [Tencent Hunyuan]}
 - {name: HyProver, kind: tool, affiliations: [Tencent Hunyuan]}
-- {name: Robert Leshner, kind: person}
 - {name: conjecture.ai, kind: org}
 
 # Groups

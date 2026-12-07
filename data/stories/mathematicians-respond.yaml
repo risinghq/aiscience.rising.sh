@@ -26,6 +26,8 @@ entries:
     summary: The Association for Human Mathematics (AHM) said OpenAI violated community norms, and Tao reposted the statement on his blog. The Decoder describes a boycott call. Its 28 November article says Tao and others called for it. Other sources say Tao only reposted the statement. The AHM statement itself was not read.
     who: [Association for Human Mathematics, Terence Tao, OpenAI]
     sources:
+      - {url: "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/", outlet: "Terence Tao's blog (AHM statement)", date: 2026-10-07, role: primary, checked: read}
+      - {url: "https://www.ahmath.org/statements", outlet: "Association for Human Mathematics", role: primary, checked: partial}
       - {url: "https://the-decoder.com/ai-keeps-cracking-unsolved-math-problems-and-mathematicians-have-mixed-feelings/", outlet: The Decoder, date: 2026-10-08, role: press, checked: read}
       - {url: "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/", outlet: The Decoder, date: 2026-11-28, role: press, checked: read}
   - date: 2026-11-09

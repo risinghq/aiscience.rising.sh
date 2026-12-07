@@ -22,7 +22,7 @@ entries:
     title: A Copenhagen researcher disputes the claim
     kind: dispute
     status: disputed
-    summary: Mario Rodriguez Mestre of the University of Copenhagen said his team studied these enzymes for four years and shared key findings, a dissertation draft and a manuscript draft with Claude over about three years. He worries the information was used for training, and says he cannot be sure Anthropic relied on his work. The Times reviewed Slack messages and figures that appear to show extensive AI involvement. Anthropic said it knew of no earlier published work on the system and that Claude was not trained on user transcripts. It says Claude's key contribution was finding the RNA array and a protein tied to the reverse transcriptase. Mestre says his team found that over a year earlier. The Irish Times republished the article.
+    summary: Mario Rodriguez Mestre of the University of Copenhagen said his team studied these enzymes for four years and shared findings and drafts with Claude over about three years. He worries they were used for training but cannot be sure Anthropic relied on his work. Anthropic said it knew of no earlier published work and that Claude was not trained on user transcripts. It says Claude's key contribution was finding the RNA array and a linked protein. Mestre says his team found that over a year earlier.
     who: [Mario Rodriguez Mestre, Anthropic]
     sources:
       - {url: "https://www.nytimes.com/2026/09/27/science/anthropic-biology-enzyme-mestre.html", outlet: "The New York Times (Carl Zimmer)", date: 2026-09-27, role: press, checked: read}

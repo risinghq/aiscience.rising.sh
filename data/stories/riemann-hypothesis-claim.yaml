@@ -34,7 +34,7 @@ entries:
     title: Reactions from Clay, Kontorovich, Glazer and Bloom
     kind: critique
     status: ongoing
-    summary: Clay's statement of 4 December calls it "a moment of enormous historic significance" and says the journey to rigorous human understanding "will undoubtedly be arduous". NPR quotes Clay president Martin Bridson in similar terms. Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formalized statement is in fact the generalized hypothesis and put the chance of a Lean bug under 1%, according to OfficeChai. Thomas Bloom said he is unsure whether the AI proved the hypothesis.
+    summary: Clay's statement of 4 December calls it "a moment of enormous historic significance" and says the path to rigorous human understanding "will undoubtedly be arduous". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formalized statement is the generalized hypothesis and put the chance of a Lean bug under 1%. Thomas Bloom said he is unsure whether the AI proved it.
     who: [Martin Bridson, Alex Kontorovich, Elliot Glazer, Thomas Bloom]
     sources:
       - {url: "https://www.claymath.org/news/millennium-prize-problems-update/", outlet: Clay Mathematics Institute, date: 2026-12-04, role: primary, checked: read}

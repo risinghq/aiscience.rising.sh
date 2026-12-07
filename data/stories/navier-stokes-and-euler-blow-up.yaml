@@ -6,7 +6,7 @@ entries:
     title: Buckmaster and Alpöge make three blow-up results public, with Lean formalizations
     kind: result
     status: claimed
-    summary: Tristan Buckmaster (NYU) and Levent Alpöge made public three results around 7 and 8 September. They show finite-time blow-up with smooth forcing for the IPM equation, the 2D Boussinesq equations and the 3D Euler equations. Each has a Lean formalization in the public repository tristanbuckmaster/fluid_lean. Buckmaster says they found the solutions on 15 August and verified them in Lean on 22 August. Only the IPM paper reached arXiv, on 15 September, with Matei Coiculescu as a third author. It says the Boussinesq and Euler write-ups are forthcoming.
+    summary: Tristan Buckmaster (NYU) and Levent Alpöge made public three results around 7 and 8 September, showing finite-time blow-up with smooth forcing for the IPM equation, 2D Boussinesq and 3D Euler. Each has a Lean formalization in tristanbuckmaster/fluid_lean. Buckmaster says they found the solutions on 15 August and verified them in Lean on 22 August. Only the IPM paper reached arXiv, on 15 September.
     who: [Tristan Buckmaster, Levent Alpöge]
     sources:
       - {url: "https://arxiv.org/abs/2609.16470", outlet: "arXiv (IPM blow-up with smooth forcing)", date: 2026-09-15, role: primary, checked: read}
@@ -28,7 +28,7 @@ entries:
     title: Authorship and credit dispute between NYU and OpenAI
     kind: dispute
     status: disputed
-    summary: Buckmaster's statement says he was offered two proposals and that Bubeck twice asserted he wanted Alpöge removed from authorship. He quotes Bubeck as asking "Why would you ruin your career?". He says he does not know whether his data was used and is not accusing anyone. Bubeck's post of 8 September calls the allegations false and inflammatory, says he followed academic norms and gives no detail. OpenAI says Buckmaster's prompts could not have influenced the system, and that it recognizes the priority of his work on forced Euler.
+    summary: Buckmaster's statement says Bubeck twice asserted he wanted Alpöge removed from authorship, and quotes him asking "Why would you ruin your career?". Buckmaster does not know whether his data was used and accuses no one. Bubeck's post of 8 September calls the allegations false and inflammatory and gives no detail. OpenAI says Buckmaster's prompts could not have influenced the system and recognizes his priority on forced Euler.
     who: [Tristan Buckmaster, Sébastien Bubeck, OpenAI]
     sources:
       - {url: "https://cims.nyu.edu/~tristanb/statement.pdf", outlet: "Tristan Buckmaster, NYU", date: 2026-09-08, role: primary, checked: read}
@@ -47,7 +47,7 @@ entries:
     title: Alpöge and Buckmaster post a 79-page Navier–Stokes blow-up paper with a Lean package
     kind: release
     status: ongoing
-    summary: A 79-page paper claims unforced finite-time blow-up for Navier–Stokes, for smooth compactly supported data on R³ and smooth data on T³. It disproves statements (A) and (B) of the Millennium problem as Fefferman formulated it. The proof rests on a computer-checked certificate that is not yet released, and the paper gives only its hash. A Lean package of about 2,270 files comes with it, but it states an earlier version of the theorems and leaves out the interval-arithmetic step. The authors say they used Claude throughout and no other model. A day earlier, Alpöge, Buckmaster and Coiculescu posted arXiv 2611.26772, an unforced 3D Euler singularity with its own Lean code. No independent verification is reported.
+    summary: A 79-page paper claims unforced finite-time blow-up for Navier–Stokes on R³ and T³, disproving statements (A) and (B) of the Millennium problem. The proof rests on a computer-checked certificate that is not yet released, and the paper gives only its hash. The Lean package of about 2,270 files states an earlier version of the theorems and omits the interval-arithmetic step. The authors say they used Claude throughout. A day earlier they posted arXiv 2611.26772, an unforced 3D Euler singularity. No independent verification is reported.
     who: [Levent Alpöge, Tristan Buckmaster]
     sources:
       - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/paper/finite-time-blow-up-navier-stokes.pdf", outlet: "Alpöge and Buckmaster (paper)", date: 2026-11-20, role: primary, checked: read}

@@ -1,0 +1,5 @@
+url: https://casrai.org/news/alphaxiv-agent-936-ai-generated-preprints-12-weeks-2026
+fetched: 2026-12-07
+method: cap browser read
+sha256: ce5d7a0913a598c773aaf90e93343e4c17b45054ed83c9a046124e668cd8e423
+body: withheld, press text is copyrighted

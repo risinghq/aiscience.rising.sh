@@ -1,0 +1,140 @@
+url: https://www.nobelprize.org/prizes/physics/2026/press-release/
+fetched: 2026-12-07
+method: cap browser read
+sha256: bbf69631adf3fec10a6bfb867c4f588223bff906d5dc63b6fb85f474a0c91b00
+body: full text
+---
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Accept
+View preferences
+Skip to content
+NOBEL PRIZE
+Nobel Prizes & laureates
+About
+Stories
+Educational
+Events & museums
+Nobel Prize in Physics 2026
+Summary
+Laureates
+Francis Halzen
+Prize announcement
+Press release
+Popular information
+Advanced information
+Share this
+Facebook
+X
+LinkedIn
+Email this page
+Press release
+
+English
+English (pdf)
+Swedish
+Swedish (pdf)
+
+6 October 2026
+
+The Royal Swedish Academy of Sciences has decided to award the Nobel Prize in Physics 2026 to
+
+Francis Halzen
+University of Wisconsin–Madison, USA
+
+“for decisive contributions to the IceCube Neutrino Observatory and the discovery of high-energy neutrinos of astrophysical origin”
+
+Elusive particles from the universe captured at the South Pole
+
+Francis Halzen realised that ice at the South Pole could be used to track particles known as neutrinos. His vision and scientific leadership have been fundamental for the IceCube Neutrino Observatory – a cubic kilometre of ice that is equipped with light sensors. Using IceCube, researchers can capture neutrinos from extremely energy-rich processes in the distant universe.
+
+Neutrinos are everywhere, but they do not make themselves known. They pass all the way through the Earth and through our bodies without us noticing. Very rarely, a single neutrino will interact with an atomic nucleus, which makes it possible for someone with the right equipment to discover them.
+
+Scientists have long known that the cosmos contains natural particle accelerators, which fire out particles with energies up to a million times more than can be achieved in laboratories on Earth. Much about these sources is mysterious: what are they, where are they, and what are the main processes inside them?
+
+Neutrinos with extremely high energies are created in the same environments as other types of particles. However, unlike other particles, neutrinos reach us without changing direction or losing energy. This means they can provide information that is not available in any other way.
+
+Francis Halzen first presented his vision for capturing neutrinos at the South Pole in 1988. When a neutrino collides with an atomic nucleus, it produces a flash of light that can be tracked by sensors in the clear glacial ice. The South Pole’s ice has many advantages, as it is free from various types of interference and the area is geologically stable, with no earthquakes. Halzen and his idea soon gained the support of other researchers and, just a few years later, preliminary testing was conducted on sensors in ice.
+
+Cosmic neutrinos with extremely high energies are very rare, so an enormous volume of ice is needed to observe an adequate number of collisions. IceCube covers an entire cubic kilometre and was finished in 2011. Researchers soon discovered the first high-energy neutrinos and, a few years later, could publish their discovery of neutrinos that must originate far outside our solar system. The search for the universe’s neutrino sources could begin in earnest.
+
+“Francis Halzen has led an international team of researchers and engineers who have provided us with a fantastic instrument. His tenacity and scientific vision has paved the way for a new kind of astronomy,” says Mark Pearce, Chair of the Nobel Committee for Physics.
+
+The neutrino interactions that are continuously collected by IceCube will provide researchers with novel knowledge about the violent settings in which high-energy neutrinos can be created – and could even reveal previously unknown cosmic phenomena.
+
+Illustrations
+
+The illustrations are free to use for non-commercial purposes. Attribute © Johan Jarnestad/The Royal Swedish Academy of Sciences
+
+Illustration: Nobel Prize in Physics 2026 (jpg)
+Illustration: An observatory in the ice (jpg)
+Illustration: Messengers from space (jpg)
+
+Read more about this year’s prize
+
+Popular science background: Ice at the South Pole reveals cosmic particle accelerators (pdf)
+Scientific background to the Nobel Prize in Physics 2026 (pdf)
+
+Francis Halzen, born 1944 in Tienen, Belgium. PhD 1969 from KU Leuven, Belgium. Professor at University of Wisconsin–Madison, USA.
+
+Prize amount: 12 million Swedish kronor.
+Further information: www.kva.se and www.nobelprize.org
+Press contact: Eva Nevelius, Press Secretary, +46 70 878 67 63, eva.nevelius@kva.se
+Experts: Ulf Danielsson, +46 70 314 10 86, ulf.danielsson@kva.se and Mark Pearce, +46 70 166 74 86, pearce@kth.se, members of the Nobel Committee for Physics.
+
+The Royal Swedish Academy of Sciences, founded in 1739, is an independent organisation whose overall objective is to promote the sciences and strengthen their influence in society. The Academy takes special responsibility for the natural sciences and mathematics, but endeavours to promote the exchange of ideas between various disciplines.
+
+Nobel Prize® is a registered trademark of the Nobel Foundation.
+
+To cite this section
+MLA style: Press release. NobelPrize.org. Nobel Prize Outreach 2026. Mon. 7 Dec 2026. <https://www.nobelprize.org/prizes/physics/2026/press-release/>
+
+Go to the top of the page
+
+Follow Nobel Week live
+
+Watch the 2026 Nobel Prize Concert, the Nobel Prize lectures, Nobel Week Dialogue, the prize award ceremonies in Oslo and Stockholm and Nobel Peace Prize Forum here at nobelprize.org.
+
+Explore prizes and laureates
+Look for popular awards and laureates in different fields, and discover the history of the Nobel Prize.
+Select the category or categories you would like to filter by
+Physics
+Chemistry
+Medicine
+Literature
+Peace
+Economic Sciences
+-
+Choose a year you would like to search in
++
+Explore
+About the Nobel Prize organisation
+The Nobel Foundation
+
+Tasked with a mission to manage Alfred Nobel's fortune and has ultimate responsibility for fulfilling the intentions of Nobel's will.
+
+The prize-awarding institutions
+
+For more than a century, these academic institutions have worked independently to select Nobel Prize laureates.
+
+Outreach organisations
+
+Several outreach organisations and activities have been developed to inspire generations and disseminate knowledge about the Nobel Prize.
+
+Press
+Contact
+FAQ
+Privacy policy
+Terms of use
+For developers
+Media player
+Careers
+Join us
+Facebook
+Twitter
+Instagram
+Youtube
+LinkedIn
+
+NOBEL PRIZE
+
+Copyright © Nobel Prize Outreach 2026

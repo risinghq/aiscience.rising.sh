@@ -1,0 +1,5 @@
+url: https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai
+fetched: 2026-12-07
+method: cap browser read
+sha256: e145af11c41627e5c423d4c83675e0b1afbd43ce0a25e756b8ffd549b7e18dc3
+body: withheld, press text is copyrighted

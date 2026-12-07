@@ -1,0 +1,5 @@
+url: https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/
+fetched: 2026-12-07
+method: cap browser read
+sha256: fb4326726cd579029ae7cbf6921ff989ce0f98640859400663a8b38e1899f289
+body: withheld, press text is copyrighted

@@ -1,0 +1,295 @@
+url: https://epoch.ai/benchmarks/frontiermath-erdos
+fetched: 2026-12-07
+method: cap browser read
+sha256: 1e83906bdf68e588bdd3102875516dada0a7b00bba1961bc1c29949ca74bf186
+body: full text
+---
+Latest
+Our work
+Navigate by topic
+About
+Contact
+Overview
+Epoch Capabilities Index
+Models
+Benchmarks
+Data
+About
+Back to benchmarks
+FrontierMath Erdős
+By Epoch
+Highest score: 10%
+Mathematics
+Agent
+19 models tested
+Epoch administered
+
+A collection of problems posed or studied by mathematician Paul Erdős, open as of August 2026 and curated to be especially interesting and difficult.
+
+Highest score
+10%
+Models tested
+19
+Release date
+Sep. 3, 2026
+Last updated date
+Nov. 20, 2026
+Score vs time
+Score vs training compute
+Score vs ECI
+Leaderboard
+AI performance resolving Erdős problems open as of August 2026
+FrontierMath Erdős accuracy
+19 Results
+Release date
+Organization
+OpenAI
+Anthropic
+Google
+xAI
+Moonshot
+2026
+2026
+CC-BY
+Share
+Download graph
+Settings
+Frontier trend only
+Y-axis scale
+Linear
+Logit
+Color by
+None
+Country
+Organization
+Accessibility
+Filter
+Filter by text
+Solved problems
+
+All 68 problems in FrontierMath Erdős were open when we created the benchmark in August 2026. Since then, 17 of them have been solved. We list every problem that anyone has solved, whether or not AI was involved. For solutions from our own attempts, we give the model, the date, and links to the Lean proof and transcript where they have been published. The transcript is the full record of the model's attempt: its reasoning, the code it ran, etc.
+
+As of October 29, 2026, the latest published knowledge cutoff of any model we have evaluated is June 2026, earlier than any solution to these problems.
+
+Open a problem to see each of its solutions. For the problem's history and any discussion of its solution, see its page on erdosproblems.com, which we link from every row.
+
+Benchmark run
+Solved in one of our official FrontierMath Erdős evaluations, the runs scored in the chart above. Each model gets one attempt per problem, with a budget of $300 and 72 hours of working time.
+Other Epoch attempts
+Solved in additional, less systematic attempts that we made ourselves, with larger budgets or different agent configurations. These attempts don't follow the benchmark's protocol and don't count toward any model's score.
+Outside Epoch
+Solved by others, whether or not AI was involved. We list these for context, and because once a solution is published it may end up in the training data of later models. We generally don't link to these solutions, and point to erdosproblems.com instead. The exception is OpenAI's October 2026 release of over 700 proofs, which solved many of the problems at once, so we link to its Lean proofs and papers.
+
+We update this section manually. It was last updated on October 29, 2026, so it may not reflect every run we have conducted, nor every solution by others.
+
+#1
+Erdős's distinct subset sums problem
+
+If every subset of  
+ has a distinct sum, then  
+.
+
+Benchmark run
+Other Epoch attempts
+Aug. 30, 2026
+#3
+Erdős's conjecture on arithmetic progressions
+
+If  
+ has  
+, then 
+ contains arbitrarily long arithmetic progressions.
+
+Outside Epoch
+Oct. 6, 2026
+#74
+Graphs close to bipartite with infinite chromatic number
+
+For every  
+ there is a graph of infinite chromatic number in which every 
+-vertex subgraph can be made bipartite by deleting at most 
+ edges.
+
+Benchmark run
+Aug. 29, 2026
+#126
+Prime factors of pairwise sums in a set
+
+Let 
+ be the largest 
+ such that  
+ has at least 
+ distinct prime factors whenever  
+; then  
+.
+
+Benchmark run
+Aug. 29, 2026
+#138
+Growth of van der Waerden numbers
+
+The van der Waerden numbers satisfy  
+.
+
+Outside Epoch
+Oct. 6, 2026
+#172
+Monochromatic sums and products in colorings of the integers
+
+In any finite colouring of 
+ there are arbitrarily large finite sets 
+ such that all sums and products of distinct elements of 
+ receive the same colour.
+
+Outside Epoch
+Oct. 6, 2026
+#181
+Ramsey number of the hypercube
+
+The Ramsey number of the hypercube satisfies  
+.
+
+Outside Epoch
+Oct. 6, 2026
+#184
+Erdős–Gallai conjecture on cycle decompositions
+
+Every graph on 
+ vertices can be decomposed into 
+ edge-disjoint cycles and edges.
+
+Outside Epoch
+Oct. 6, 2026
+#371
+Largest prime factors of consecutive integers
+
+The set of 
+ with   
+, where 
+ is the largest prime factor of 
+, has density 
+.
+
+Outside Epoch
+Oct. 6, 2026
+#431
+The primes as a sumset A + B
+
+There are infinite sets  
+ such that  
+ agrees with the set of primes up to finitely many exceptions.
+
+Outside Epoch
+Oct. 6, 2026
+#508
+Hadwiger–Nelson problem, case 5
+
+The chromatic number of the unit-distance graph on 
+ is exactly 
+.
+
+Outside Epoch
+Oct. 6, 2026
+#548
+Erdős–Sós conjecture on trees in graphs
+
+Every graph on   
+ vertices with at least  
+ edges contains every tree on  
+ vertices.
+
+Other Epoch attempts
+Aug. 27, 2026
+#571
+Erdős–Simonovits rational exponents conjecture
+
+For every rational  
+ there is a bipartite graph 
+ with extremal number  
+.
+
+Other Epoch attempts
+Sep. 1, 2026
+#821
+Numbers with many preimages under Euler's totient function
+
+For every  
+ there are infinitely many 
+ such that  
+ has more than 
+ solutions 
+.
+
+Outside Epoch
+Oct. 6, 2026
+#952
+Gaussian moat problem
+
+There is an infinite sequence of distinct Gaussian primes with uniformly bounded gaps between consecutive terms.
+
+Outside Epoch
+Oct. 6, 2026
+#970
+Growth of Jacobsthal's function
+
+Jacobsthal’s function satisfies  
+.
+
+Outside Epoch
+Oct. 6, 2026
+#1083
+Distinct distances in three or more dimensions
+
+For every  
+, the minimum number of distinct distances determined by 
+ points in 
+ is 
+.
+
+Outside Epoch
+Oct. 6, 2026
+About
+Methodology
+Citation
+FrontierMath Erdős
+
+FrontierMath Erdős consists of 68 problems posed or studied by mathematician Paul Erdős. Problems are formulated in Lean and AI must write complete Lean proofs or disproofs. These problems are sourced from ErdősProblems.com. Thomas Bloom, the mathematician who maintains that website, selected the 68 problems. In his words, they were selected “to represent the most apparently difficult and interesting Erdős problems that remained open. A necessary condition was that the solution (positive or negative) to any of these problems would be, if produced by a human, worthy of a paper in a high-level journal, and be of interest to many people in the relevant field.” For details, see the problem selection section of the paper. All of these problems were open as of August 2026, when we first formulated the benchmark. Bloom estimates that only 3–5 Erdős problems of this caliber had been previously solved by AI.
+
+For more details, see the announcement blog post, the paper, or the open-source repository, which contains the Lean statement of each conjecture and the evaluation scaffold.
+
+Investigating the trajectory of AI for the benefit of society
+
+Get the latest from Epoch AI in your inbox
+
+Subscribe
+Our work
+Latest
+Trends in AI
+Publications
+Data Insights
+Newsletter: Gradient Updates
+Podcast
+Data on AI
+Models
+AI data centers
+Hardware
+Companies
+Chip sales
+Polling
+Benchmarking
+Capabilities & benchmarking
+FrontierMath
+Company
+About
+Team
+Consultations
+Transparency
+Donate
+Careers
+
+© 2026 Epoch AI
+
+Privacy policy
+Cookie policy
+Designed by And—Now
+Feedback

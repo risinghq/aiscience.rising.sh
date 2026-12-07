@@ -1,0 +1,205 @@
+url: https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2785557b6fa11d50e736f18049c488af9880a4336a41f6d65147d7941973e4c8
+body: full text
+---
+Skip to main content
+ABOUT
+RESEARCH
+FACILITIES & CENTERS
+WORK WITH US
+NEWS & EVENTS
+Search 
+Home 
+News and events 
+News center 
+…
+ Share
+ Share
+ Send
+FEBRUARY 25, 2026
+NSF–DOE Vera C. Rubin Observatory launches real-time discovery machine for monitoring the night sky
+
+NSF-DOE Rubin Observatory has issued its first scientific alerts, marking a historic milestone in astrophysics. Expected to increase to 7 million alerts per night, these first alerts start a new era of dynamic, real-time observation of the night sky.
+
+By Aaron Groff and Gaëlle Suter
+
+Subscribe to SLAC Breaking News
+
+Read this release on the Vera C. Rubin Observatory website. 
+
+Key takeaways:
+
+The NSF-DOE Vera C. Rubin Observatory has released its first alerts documenting astronomical events spotted by the observatory.
+Among the first alerts are detections of supernovae, variable stars, active galactic nuclei, and objects such as asteroids whizzing around our solar system.
+The beginning of scientific alerts is one of the last major milestones before Rubin Observatory begins its Legacy Survey of Space and Time later this year. 
+
+The NSF-DOE Vera C. Rubin Observatory, jointly funded by the U.S. National Science Foundation and the U.S. Department of Energy's Office of Science, has released its first alerts documenting astronomical events spotted by the observatory. Rubin issued 800,000 alerts the night of February 24. These alerts called scientists’ attention to new asteroids, exploding stars and other changes in the night sky. This milestone marks the launch of a system expected to eventually produce up to 7 million alerts per night. 
+
+Among the first alerts are detections of supernovae, variable stars, active galactic nuclei, and objects such as asteroids whizzing around our solar system. The beginning of scientific alerts is one of the last major milestones before Rubin Observatory begins its Legacy Survey of Space and Time (LSST) later this year. During the LSST, Rubin will scan the Southern Hemisphere sky nightly for 10 years to precisely capture every visible change using the largest digital camera ever made. These alerts will chronicle the treasure trove of scientific discoveries that Rubin will make through its time-lapse record of the universe. In the first year of the LSST, Rubin is expected to capture images of more objects than all other optical observatories combined in human history.
+
+The scale and speed of the alerts are unprecedented. After generating hundreds of thousands of test alerts in the last few months, we are now able to say, within minutes, with each image, ‘here is everything’ and ‘go.’ 
+
+Hsin-Fang Chiang
+SLAC software developer leading operations for data processing at the USDF
+
+"By connecting scientists to a vast and continuous stream of information, NSF-DOE Rubin Observatory will make it possible to follow the universe’s events as they unfold, from the explosive to the most faint and fleeting," says Luca Rizzi, a program director for research infrastructure at NSF. 
+
+“The discoveries reported in these alerts reflect the power of NSF-DOE Rubin Observatory as a tool for astrophysics and the importance of sustained federal support,” said Kathy Turner, program manager in the High Energy Physics program in the DOE’s Office of Science. “Rubin Observatory’s groundbreaking capabilities are revealing untold astrophysical treasures and expanding scientists’ access to the ever-changing cosmos.”
+
+LSST Camera: World’s largest camera for astrophysics
+
+The Rubin Observatory’s Legacy Survey of Space and Time will make use of images of the entire visible southern sky that will be taken over and over again for a decade. 
+
+Rubin’s alerts will power discoveries in many areas of astronomy, astrophysics, and cosmology. While the night sky seems calm and unchanging to the casual viewer, it’s actually alive with motion and transformation. Each alert signals something that has changed in the sky since Rubin last looked — a new source of light, a star that brightened or dimmed, or an object that moved. With Rubin's alerts, scientists will have a greater ability to catch supernovae in their earliest moments, discover and track asteroids to assess potential threats to Earth, and spot rare interstellar objects as they race through the solar system. Scientists can then use these data to better understand the nature of dark matter, dark energy and other unknown aspects of the universe.
+
+"Rubin's alert system was designed to allow anyone to identify interesting astronomical events with enough notice to rapidly obtain time-critical follow-up observations," says Eric Bellm, lead for the Alert Production Pipeline Group for NSF-DOE Rubin Data Management from NSF NOIRLab and the University of Washington. "Enabling real-time discovery on 10 terabytes of images nightly has required years of technical innovation in image processing algorithms, databases, and data orchestration. We can’t wait to see the exciting science that comes from these data."
+
+The near-real-time, and public, nature of Rubin’s alert system enables scientists using other ground and space-based telescopes around the world to coordinate follow-up observations like never before. This collaboration will enable fast and detailed studies of unfolding phenomena. 
+
+The first alerts
+
+The first Rubin Observatory alerts distributed to researchers around the world were generated the night of February 24th. The alerts contained the flares of new supernovae and the flickers of stars, actively feeding black holes in distant galaxies, and asteroids cruising through our solar system. Examples of individual alerts generated during alert system commissioning are below. 
+
+As new images are taken, Rubin Observatory’s sophisticated software automatically compares each one with a template image. The template image, built by combining Rubin’s previous images of the same area in the same filter, is subtracted from the new image, leaving only the changes. Each change triggers an alert within minutes of image capture. The vast majority of these alerts are supernovae, variable stars, active galactic nuclei and solar system objects, such as asteroids. The individual images above are “postage stamps” of objects observed by Rubin that changed from one visit to the next. The images were captured during commissioning with the LSST Camera. For each of these example alerts, the left shows the template image, the center shows the new image, and the right shows the subtracted, or difference, image. The object of interest for a particular alert is centered in the images. In the case of the supernova above, the bright spots in the upper left corners of the template and new images are the center of the supernova’s host galaxy. The supernova itself — not seen in the template image — is clearly revealed in the center of the difference image. Alert images with classifications provided by ALeRce and Lasair.  (NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA)
+From camera to researchers’ desks in two minutes
+
+Located in Chile, Rubin Observatory is jointly operated by NSF NOIRLab and DOE’s SLAC National Accelerator Laboratory. The telescope is equipped with the LSST Camera, the largest digital camera ever built. With 3,200 megapixels, Rubin is capable of detecting faint and distant objects in the universe.
+
+Every 40 seconds during nighttime observations, Rubin captures a new region of the sky. It then sends the data on a seconds-long journey from Chile to the U.S. Data Facility (USDF) at SLAC in California for initial processing. Rubin’s data management system automatically compares it to a template made from previous images of the same region. This comparison allows it to detect the slightest variations. With every change, such as the appearance of a new point of light, an object’s movement, or a change in brightness, the system generates a public alert within a record 2-minute interval. With such a large and sensitive camera, and the ability to quickly process historic amounts of data, Rubin can produce up to 7 million alerts each night.
+
+“The scale and speed of the alerts are unprecedented,” says Hsin-Fang Chiang, a SLAC software developer leading operations for data processing at the USDF. “After generating hundreds of thousands of test alerts in the last few months, we are now able to say, within minutes, with each image, ‘here is everything’ and ‘go.’” 
+
+Play video
+The video begins with individual Rubin Observatory alerts, shown as sets of three postage stamp images. Then the alerts multiply, revealing the tremendous volume Rubin will generate — up to about 7 million each night — each one capturing a change in the universe. Acknowledgement: Alert images with classifications provided by ALeRce and Lasair (NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA)
+Finding all the needles in all the haystack
+
+To interpret the immense flow of data from the Rubin alert stream, scientists rely on a network of intelligent software platforms known as brokers. These systems use machine learning algorithms to filter, sort and classify the alerts before distributing them to scientific teams and observatories. “The extraordinary number of alerts that Rubin will produce presents an exciting challenge for both astronomers and software engineers,” explains Tom Matheson, interim director of the Community Science and Data Center, a program of NSF NOIRLab, and head of its Time-Domain Services, which developed the ANTARES alert broker. “The broker teams have built systems that operate rapidly at scale so that scientists can find all of the objects of interest to them, as well as things we’ve never seen before.”
+
+Brokers also cross-reference alerts with data from multi-wavelength astronomical catalogs.  Some of them specialize in specific types of objects and events. These events include early identification of supernovae and solar system objects. Identifying these events early allows scientists to provide tailored analysis and respond more quickly.
+
+“What’s revolutionary about Rubin is its ability to capture both rapid changes and long-term evolution in the sky,” explains Rosaria Bonito, researcher at the Italian National Institute for Astrophysics (INAF) in Palermo, Italy, and co-chair of the Rubin LSST Transients and Variable Stars (TVS) science collaboration. “Young stars, for example, are highly dynamic and can experience sudden bursts of brightness caused by infalling matter. These events are often short-lived and scientists can easily miss them without continuous monitoring. Rubin will allow us to detect these changes as they happen right there, right now, and also to track the evolution of stars over a decade.” 
+
+Rubin’s alerts are public to the world, meaning anyone – from professional researchers to students and citizen scientists – can access and explore them. Alerts can be accessed through any of the seven official community brokers, as well as two down stream services. These services form an international network enabling the prompt data exploration in real time from anywhere on Earth. Additionally, through collaborations with platforms like Zooniverse, Rubin will empower the global community to help classify cosmic events and contribute directly to discovery.
+
+Official brokers for Rubin data are: ALeRCE, AMPEL, ANTARES, Babamul, Fink, Lasair, Pitt-Google, SNAPS, POI Broker. Read more about alerts and brokers here. 
+
+For media inquiries, please contact media@slac.stanford.edu. For other questions or comments, contact SLAC Strategic Communications & External Affairs at communications@slac.stanford.edu.
+
+More information
+
+NSF–DOE Vera C. Rubin Observatory, funded by the U.S. National Science Foundation and the U.S. Department of Energy’s Office of Science, is a groundbreaking new astronomy and astrophysics observatory on Cerro Pachón in Chile. It is named after astronomer Vera Rubin, who provided the first convincing evidence for the existence of dark matter. Using the largest camera ever built, Rubin will repeatedly scan the sky for 10 years to create an ultra-wide, ultra-high-definition, time-lapse record of our Universe.
+
+NSF–DOE Vera C. Rubin Observatory is a joint initiative of the U.S. National Science Foundation (NSF) and the U.S. Department of Energy’s Office of Science (DOE/SC). Its primary mission is to carry out the Legacy Survey of Space and Time, providing an unprecedented data set for scientific research supported by both agencies. Rubin is operated jointly by NSF NOIRLab and SLAC National Accelerator Laboratory. NSF NOIRLab is managed by the Association of Universities for Research in Astronomy (AURA) and SLAC is operated by Stanford University for the DOE. France provides key support to the construction and operations of Rubin Observatory through contributions from CNRS/IN2P3. Rubin Observatory is privileged to conduct research in Chile and gratefully acknowledges additional contributions from more than 40 international organizations and teams.
+
+The U.S. National Science Foundation (NSF) is an independent federal agency created by Congress in 1950 to promote the progress of science. NSF supports basic research and people to create knowledge that transforms the future.
+
+The DOE’s Office of Science is the single largest supporter of basic research in the physical sciences in the United States and is working to address some of the most pressing challenges of our time.
+
+NSF NOIRLab, the U.S. National Science Foundation center for ground-based optical-infrared astronomy, operates the International Gemini Observatory (a facility of NSF, NRC–Canada, ANID–Chile, MCTIC–Brazil, MINCyT–Argentina, and KASI–Republic of Korea), NSF Kitt Peak National Observatory (KPNO), NSF Cerro Tololo Inter-American Observatory (CTIO), the Community Science and Data Center (CSDC), and NSF–DOE Vera C. Rubin Observatory (in cooperation with DOE’s SLAC National Accelerator Laboratory). It is managed by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with NSF and is headquartered in Tucson, Arizona. 
+
+The scientific community is honored to have the opportunity to conduct astronomical research on I’oligam Du’ag (Kitt Peak) in Arizona, on Maunakea in Hawai‘i, and on Cerro Tololo and Cerro Pachón in Chile. We recognize and acknowledge the very significant cultural role and reverence of I’oligam Du’ag (Kitt Peak) to the Tohono O’odham Nation, and Maunakea to the Kanaka Maoli (Native Hawaiians) community.
+
+SLAC National Accelerator Laboratory explores how the Universe works at the biggest, smallest and fastest scales and invents powerful tools used by researchers around the globe. As world leaders in ultrafast science and bold explorers of the physics of the Universe, we forge new ground in understanding our origins and building a healthier and more sustainable future. Our discovery and innovation help develop new materials and chemical processes and open unprecedented views of the cosmos and life’s most delicate machinery. Building on more than 60 years of visionary research, we help shape the future by advancing areas such as quantum technology, scientific computing and the development of next-generation accelerators. SLAC is operated by Stanford University for the U.S. Department of Energy’s Office of Science.
+
+NEWS COLLECTION
+NSF-DOE Vera C. Rubin Observatory
+Related topics
+Fundamental physics
+Particle Astrophysics & Cosmology (PAC)
+Rubin Observatory/LSSTCam
+Science news
+Astrophysics and cosmology
+DIG DEEPER
+Related stories
+NEWS RELEASE
+VIA FERMILAB
+Construction begins on massive underground neutrino experiment designed to unlock the secrets of the universe
+
+As members of the DUNE collaboration, SLAC scientists help design detector technologies and machine learning frameworks to process vast amounts of data.
+
+November 10, 2026
+NEWS BRIEF
+SLAC researchers find proof of altermagnetism, a new magnetic phase
+
+The team is the first to directly observe a unique property in an altermagnetic candidate material, key evidence of a new phase of magnetism.
+
+October 29, 2026  ·  5 min read
+NEWS RELEASE
+NSF–DOE Vera C. Rubin Observatory reveals its first dwarf planet candidate in our solar system
+
+The candidate orbits our sun beyond Pluto, and may be among the largest and brightest objects discovered in this region of the solar system.
+
+October 27, 2026  ·  10 min read
+Show more 
+
+SLAC National Accelerator Laboratory 
+2575 Sand Hill Road  
+Menlo Park, CA 94025-7015  
+650.926.3300
+
+Coming to SLAC
+Connect with us
+Contact us
+
+Sign up for our email
+
+Monthly newsletter for cutting-edge science, SLAC milestones and events.
+
+Sign up
+
+BOLD PEOPLE
+VISIONARY SCIENCE
+REAL IMPACT
+
+We explore how the universe works at the biggest, smallest and fastest scales and invent powerful tools used by scientists around the globe.
+
+ABOUT
+Our story
+Our people
+Lab overview
+Visit SLAC
+Resources
+Connect with us
+RESEARCH
+X-ray & ultrafast science
+Advanced accelerators
+New technologies
+Physics of the universe
+Science of life
+SLAC science explained
+FACILITIES & CENTERS
+Scientific facilities
+Joint institutes & centers
+WORK WITH US
+Partner with us
+Become a supplier
+Use our facilities
+Careers at SLAC
+NEWS & EVENTS
+News center
+Symmetry Magazine
+Media resources
+Events
+Educational programs
+Connect with us
+Staff portal
+Privacy policy
+Accessibility
+Vulnerability disclosure
+A–Z index
+Website feedback
+SLAC home
+Maps & directions
+Emergency info
+Careers
+
+© 2026 SLAC National Accelerator Laboratory is operated by Stanford University for the U.S. Department of Energy Office of Science.
+
+Top
+Back to top
+
+Our website uses cookies to enhance your experience. By tapping Accept & Close, you consent to our cookie policy.
+
+ACCEPT & CLOSE

@@ -1,0 +1,78 @@
+url: https://www.erdosproblems.com/3
+fetched: 2026-12-07
+method: cap browser read
+sha256: 037a759917646917ea5986531b24c3fb9222796ff81e6f2b2c1adfd45eb35f5b
+body: full text
+---
+Forum
+Inbox
+Favourites
+Tags
+More
+ Go
+ Go
+Random
+$5000
+If 𝐴 ⊆ℕ
+ has ∑𝑛∈𝐴
+1
+𝑛
+ =∞
+ then must 𝐴
+ contain arbitrarily long arithmetic progressions?
+#3: [Er74b][Er75b][Er77c][ErGr79][Er80,p.92][Er80c][ErGr80,p.11][Er81][Er82e][Er83][Er83c][Er85c][Er90][Er97c][Va99,1.28]
+number theory | additive combinatorics | arithmetic progressions
+This is essentially asking for good bounds on 𝑟𝑘⁡(𝑁)
+, the size of the largest subset of {1,…,𝑁}
+ without a non-trivial 𝑘
+-term arithmetic progression. For example, a bound like
+𝑟𝑘⁡(𝑁)≪𝑘
+𝑁
+(log⁡𝑁)⁢(log⁡log⁡𝑁)2
+would be sufficient.
+
+Even the case 𝑘 =3
+ is non-trivial, but was proved by Bloom and Sisask [BlSi20]. Much better bounds for 𝑟3⁡(𝑁)
+ were subsequently proved by Kelley and Meka [KeMe23]. Green and Tao [GrTa17] proved 𝑟4⁡(𝑁) ≪𝑁/(log⁡𝑁)𝑐
+ for some small constant 𝑐 >0
+. Gowers [Go01] proved
+𝑟𝑘⁡(𝑁)≪
+𝑁
+(log⁡log⁡𝑁)𝑐𝑘
+,
+where 𝑐𝑘 >0
+ is a small constant depending on 𝑘
+. Leng, Sah, and Sawhney [LSS24] improved this to
+𝑟𝑘⁡(𝑁)≪
+𝑁
+exp⁡((log⁡log⁡𝑁)𝑐𝑘)
+for some constant 𝑐𝑘 >0
+ depending on 𝑘
+.
+
+Curiously, Erdős [Er83c] thought this conjecture was the 'only way to approach' the conjecture that there are arbitrarily long arithmetic progressions of prime numbers, now a theorem due to Green and Tao [GrTa08] (see [219]).
+
+In [Er81] Erdős makes the stronger conjecture that
+𝑟𝑘⁡(𝑁)≪𝐶
+𝑁
+(log⁡𝑁)𝐶
+for every 𝐶 >0
+ (now known for all 𝑘 ≥3
+) - see [140].
+
+A formalised proof of the original conjecture of Erdős is available here. A companion PDF claims a proof of a stronger quantitative bound of
+|𝐴|≤exp⁡(−(log⁡𝑁)𝑐𝑘)⁢𝑁
+for some constant 𝑐𝑘 >0
+, for all 𝑘 ≥3
+.
+
+See also [139] and [142].
+
+This is discussed in problem A5 of Guy's collection [Gu04].
+Proof expositions (0)
+Comments (2)
+Proof claims (0)
+More information and links
+Reactions
+Previous
+Next

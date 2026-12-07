@@ -1,0 +1,5 @@
+url: https://www.reuters.com/legal/litigation/ai-drug-developer-isomorphic-raises-5-billion-series-c-round-2026-11-17/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 62570603cc1d5342155f477e602b4067629506276cfaaf27ca2d1ab3f4150b30
+body: withheld, press text is copyrighted

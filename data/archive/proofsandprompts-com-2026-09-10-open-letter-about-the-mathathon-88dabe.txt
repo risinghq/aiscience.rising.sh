@@ -1,0 +1,179 @@
+url: https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 9a1d432d91b49f7e6ec8516200d1218499a8d26d7df7afe093cbee92bbf6d08c
+body: full text
+---
+Skip to content
+
+Proofs and Prompts
+
+Notes from the common room
+
+Start here
+Posts
+Submit
+Newsfeed
+Events
+Forum
+Contributors
+About
+Search
+10 September 2026
+Open Letter about the Mathathon
+
+A coalition of current and former Caltech mathematicians
+
+Note: The Mathathon organizers have published a response, available here.
+
+On October 30th, 2026, Caltech will begin hosting the Caltech Mathathon, a math hackathon in which participants are encouraged to solve open research problems by prompting LLMs. Two prominent AI companies, Anthropic and OpenAI, will supply participants with 2 million dollars in AI credits. This event is likely to have destructive impacts for the mathematical community. 
+
+AI companies see research mathematics as an advertising opportunity. Over the past few months, they have advanced a campaign of scientific misinformation about the goals of mathematical research. Major AI companies are engaged in an arms race to declare themselves the first to prove prominent open conjectures. New announcements of AI-generated results appear on social media on a weekly basis. These results are often poorly communicated, and have diffuse negative impacts on the careers of human mathematicians who are concurrently proving the same results. 
+
+Mathematicians do not only prove theorems: they also take measures to ensure that the future of a field remains healthy after the extraction of a result. They do so by sharing their results and explaining their methods to others at talks and conferences. They mentor students and postdocs so that the next generation can advance research further, and take care not to scoop other mathematicians at the last mile. In announcing new LLM-generated theorems, AI companies have not followed such research practices. The intent is clearly to extract the prestige of newly proven results rather than add value to the community in a way that safeguards its future. 
+
+These companies appear guided by an unhealthy instinct to claim certain results before competitors at all costs, regardless of the collateral damage to mathematical understanding. After the latest result is dropped, research mathematicians are compelled to step in to properly verify, disseminate, and sometimes discredit entirely the claimed results. This labor goes uncompensated, uncredited, and unacknowledged. This benchmark-focused arms race shortcuts the standard peer review process, which necessitates time and effort, while extracting unpaid labor from research mathematicians. To put it bluntly, AI companies are engaging in research misconduct.
+
+The Mathathon is poised to exacerbate the phenomenon above and further harmful market-driven narratives about research mathematics. Participants will quickly create AI-generated mathematics in an accelerated environment, while the real work of verification will then be displaced onto the mathematical community in the weeks and months after. AI companies will take credit for the effort of talented undergrads; the only relevant question to them is whether Claude or ChatGPT proved the most flashy result. Human mathematicians who are simultaneously proving the same results may be forced to abruptly abort these research projects, regardless of the additional insights their unique approaches may bring. The baseline conditions of this event highlight worrying financial inequities in the model of research mathematics promulgated by AI companies. There is no reasonable future model of mathematical research in which every research mathematician receives 20000 USD in AI credits to prove a result.
+
+We, the undersigned, outline below some of our concerns about the broader impacts of the Mathathon.
+
+The creation of slop mathematics and the exacerbation of a market-driven arms race. Undergrad participants may lack the expertise to carefully verify the results they produce. Participants are not required by the rules of the competition to communicate their results on ArXiv after the event is over. It will again fall to the mathematical community to carefully verify hastily-produced AI-generated results.
+Intrusion of corporate interest. Events like these provide further financial and social leverage for AI corporations over mathematics. The goals of these corporations are not necessarily aligned with the aims of scientific research. As an independent scientific community, it is incumbent upon us to engage critically with AI companies and their tools. It is doubtful that such critical engagement will be incubated at the Mathathon.
+Conditions unlikely to foster mathematical understanding. As most mathematical researchers would agree, forty hours is not enough time to deeply understand, solve, and communicate a problem. The industrialized production of AI-generated mathematical content on extremely shortened timescales does not add value to our community. Such activities in fact carry broadly negative impacts.
+Damaging misinformation about research mathematics. This event is likely to feed into detrimental narratives about our research community. As a case in point, the website of the Mathathon explicitly asks “What is the role of a mathematician when AI can solve conjectures faster?”1 The claim that AI can solve conjectures faster than human mathematicians appears both motivated and empirically dubious.
+Failure to care for young mathematicians. The mathematical community is far from a consensus on how to evaluate AI-generated results or how to approach AI companies as a field. Participation in an event so closely associated with Anthropic and OpenAI could plausibly negatively impact the future reputations of participants. Rather than offering an opportunity for fruitful scientific collaboration, this event exploits mathematicians at the very beginning of their careers. 
+
+In view of the concerns above, we call on the organizers to suspend this event. Community members at Caltech and within research mathematics have already raised concerns about this event directly to the organizers. Some of us have offered alternative options to restructure the Mathathon, to unsatisfactory effect. In light of the inadequate and unacceptable responses to those recommendations, we ask that the organizers give up this harmful enterprise entirely.
+
+Footnote (September 10th, 2026): The website of the Mathathon has changed following the circulation of this open letter. Here is a link to a version of the website accessed September 8th, 2026, which included the line “What is the role of a mathematician when AI can solve conjectures faster?” ↩︎
+
+At the time of publication, there are 771 signatories. A full list of signatories is available here.
+
+If you wish to add your name to this open letter, see this form. Signatories must either be members of the Caltech community (including undergraduates, graduate students, faculty, researchers, and affiliates of the Jet Propulsion Laboratory) or members of the mathematical research community (at the PhD level or higher).
+
+Received 8 September 2026.
+
+Filed under Initiatives  ·  Take part
+Community  ·  Initiative  ·  Open letter
+
+New to Proofs and Prompts? Start here →
+
+SHARE
+
+Mastodon
+Bluesky
+X
+Facebook
+←How to welcome LLM use into student research mentorship
+A response from Mathathon→
+20 responses to “Open Letter about the Mathathon”
+A response from Mathathon – Proofs and Prompts
+10 September 2026
+
+[…] recent open letter raised serious concerns about whether the event could incentivize rushed, poorly understood […]
+
+Reply
+WF
+10 September 2026
+
+Thank you for your work in organizing the response to this dangerous and ill-conceived event. If the event goes forward anyway, are there any plans to have an onsite protest?
+
+Reply
+Crowdsourcing a list of general resources on AI and mathematics | What's new
+10 September 2026
+
+[…] Open Letter about the Mathathon, Sep 10 2026 (see also this response from the organizers) […]
+
+Reply
+Yongxi Lin
+11 September 2026
+
+I do not want the mathematical community to allow only one legitimate position on this issue. I therefore strongly oppose calls to cancel the Caltech Mathathon. I’ll respond to several arguments made in this letter.
+
+1. The creation of slop mathematics and the exacerbation of a market-driven arms race.
+To begin with, the open letter does not clearly explain what it means by “slop mathematics.” If the term refers to mathematics that is incorrect, unverified, unreadable, or lacking in value, then the same standard should apply to work produced by humans and work produced with the assistance of AI. Mathematical content should not be classified as “slop” merely because AI contributed to it; likewise, a proof should not automatically be regarded as serious or valuable merely because it was written by a human.
+In discussions of AI’s mathematical capabilities, I repeatedly see the standard being moved. When AI systems solve IMO problems, we are told that this does not count as mathematical research. When AI begins to make progress on certain Erdős problems, we are told that those problems are not particularly important. Even if AI solved on the of the Millennium Prize Problems, we are told that AI does not generate genuine mathematical insight.
+
+Constantly changing the standard in this way does not provide a fair assessment of AI’s mathematical capabilities. Suppose that, in the future, AI-generated proofs become more concise, elegant, transparent, and readily verifiable than typical human-generated proofs. At that point, whose mathematics should properly be called “slop”? The history of mathematics contains no shortage of long, cumbersome, opaque proofs, including proofs that were later found to contain gaps. We may rightly criticize such proofs for their lack of clarity, and we should examine them carefully for errors, but we do not ordinarily deny the legitimacy of their authors as mathematicians merely because their proofs are inelegant. Mathematical work should be evaluated according to its correctness, verifiability, clarity, originality, and explanatory power, not according to whether it was produced by a human or by an AI system.
+
+2. Conditions unlikely to foster mathematical understanding.
+Forty hours may indeed be insufficient to understand, solve, and fully communicate a difficult research problem. But the claim that forty hours is insufficient for mature mathematical research is not equivalent to the claim that no meaningful mathematical understanding can be developed in forty hours. A short event does not need to produce a publication-ready paper by its conclusion. During that time, participants may learn the background of a conjecture, understand relevant literature, discover examples or counterexamples. Even when the original problem remains unsolved, these activities can produce genuine mathematical understanding. Moreover, many people who have worked with frontier models would probably agree with me that AI can function not only as a generator of candidate proofs, but also as an interactive learning tool. It can explain difficult definitions, supply missing background, compare proof strategies, and repeatedly adapt its explanations in response to a user’s questions. Such systems can certainly help people learn mathematics. If an undergraduate or a PhD student spends forty hours seriously studying a frontier conjecture and emerges with a substantially deeper understanding of the mathematics involved, that surely counts as fostering mathematical understanding.
+
+3. Failure to care for young mathematicians.
+At present, only a small number of mathematicians have sustained access to the most advanced frontier models, especially experimental models developed internally by AI companies. Mathathon, by contrast, seeks to provide PhD students and even undergraduates with access to models, computational resources, and collaborative opportunities that they might otherwise be unable to obtain. From the standpoint of access to resources alone, it is difficult to see why this should itself constitute a “failure to care” for young mathematicians.
+If the mathematical community responds to the changes brought about by new tools not by rethinking and reforming existing institutions, but instead by restricting the freedom of younger researchers—and by attempting, through its own authority and prestige, to prohibit, denounce, or condemn their use of these tools—while at the same time some leading mathematicians are already using AI to accelerate their own research, does this not create an inequality of resources and an asymmetry of power? Is using one’s influence to restrict the choices and development of younger mathematicians really what we should call “care” for them?
+
+Reply
+BlaineTheMono
+11 September 2026
+
+Hi Yongxi,
+
+Thanks for caring enough to type out such a long answer. From your message, I get a sense that you might be at an early stage on the path to becoming a mathematician, and so I’ll assume that in my answer. If you’re not, I’m sure that many younger people might lurk in the comment section and appreciate being talked to more directly. I’ll also only address your third point for now, and write more/leave it to other commenters to discuss your first and second points separately.
+
+Creating understanding can be a long and difficult process. Moving through mathematics, I have found the “human” aspects of the job to be the hardest to learn. What do I do when I can’t sleep because exciting math ideas are racing through my head? How do I deal with frustration when the literature doesn’t quite contain the lemmas I need and I’m stuck proving infinitesimal, unexciting variations of known work before moving on to more rewarding tasks? What do I do when a pandemic hits and the lack of interaction with other mathematicians makes me lonely and unmotivated? How do I navigate feeling depressed and guilty when I find out that, yet again, my best idea doesn’t quite work? How do I build my selfworth as a mathematician in a way that won’t just shatter every time I can’t quickly prove what I want?
+
+Dealing with all of these human issues that pop up alongside one own’s research is, in my opinion, a hard and rather unpleasant part of becoming a mathematician. It’s best to start learning to deal with these early on, as an undergraduate or as a PhD student. Having decent mental health and emotional skills becomes critical as a postgraduate on the academic job market, where metrics and performance can make the best of us lose track of how much we love math, and where some of us will sometimes have to either “crank out” that next paper or call it quits with professional mathematics altogether.
+
+All that to say, caring for younger students and mathematicians also means letting them learn all of these “human” aspects of mathematical practice in a safe environment, where failing, recovering, and trying again is totally fine for them. That’s pretty much what graduate programs are for. I don’t want my students to feel that they have to crank out papers or research before they have the mathematical and emotional maturity to do so safely. Burnout is a thing and resilience is much needed for building long-lasting mathematics.
+
+Anyways, I hope this helps you see how the Mathathon and the idea of getting young people hooked on the fast paced AI-powered ways makes many of us worried. We don’t have all the answers, but we really do care.
+
+Reply
+Nicolas Rivera
+11 September 2026
+
+If we learn something from Tao and OpenAI and the infamous promotional video, is that no matter how good your intentions are, AI companies do not care about maths, and they use maths as a measure of intelligence for whatever they do (just look at the final bit of the statement of NS). They will probably put 2MM token + money for organising the mathathon in exchange of 100’s of cameras, interviews, credit for the results, to later create more promotional videos, showing that everyone is using AI to tackle problems, how AI was able to change the field, how they where able to prove thousands of proof in 40 hours, blah blah.
+
+While not against AI, we have to be super against AI-companies, because they are not here to support us.
+
+Additional stuff: this AI psychosis has shown the extend of the damage produced by the Publish and Perish culture in maths.
+
+Reply
+Anonymous Mathematician
+11 September 2026
+
+I am a working junior mathematician.
+
+I have concerns about the Mathathon and agree with some sentiments in this opposing open letter, but I chose not to sign the open letter.
+
+I have some dissenting views on the open letter, shared below.
+
+Below are my comments on all 5 points, but I think point [5] is particularly egregious (see below).
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[1] The creation of slop mathematics and the exacerbation of a market-driven arms race.
+[2] Intrusion of corporate interest.
+
+The first two points of the open letter seem speculative and in partial conflict.
+It is not clear to me what will result from the Mathathon. I would prefer to wait and see what happens.
+
+If the mathematics is “slop” and low quality, then the Mathathon reputation will suffer accordingly, and people will not take the output seriously. In this case, we can and should commensurately criticize.
+In this “low-quality-output” scenario, the Mathathon in fact makes an easier and more visible target to criticize, as opposed to the slow increase of slop papers which are already being generated probably-daily.
+In this scenario, it also seems like the resulting leverage over mathematics will be limited. There is also the usual defense against slop, i.e. that putting your name on slop is bad for your reputation.
+
+On the other hand, if good mathematics comes out of the Mathathon, then we should learn from it. I am interested to see what can and cannot be done in such a format, by whom, and by what kind of AI+Human systems.
+It is important for us to have up-to-date information about capabilities of AI systems and AI+Human systems.
+
+Of course, it is possible that both slop and good will come from the Mathathon. It’s the job of the Mathathon organizers to navigate these tricky but not-necessarily-impossible situations.
+If the outcome will be bad, I would prefer to censure the event afterwards “because they *did* a bad job”, rather than to censure beforehand “because they *might* do a bad job”.
+It should also be acceptable for the organizers to make mistakes and do an imperfect job. It’s great for us to engage critically, but demanding perfection will stunt and paralyze us.
+
+The point about undergrads lacking expertise seems unnecessarily demeaning. Others can also lack the expertise or carefulness to properly verify mathematics, LLM produced or not…
+
+On financials: It seems to me that $20k worth of tokens at API pricing can already be obtained via subscription for maybe ~$300 total, spread out over a month or two.
+So there are already many working mathematicians and plenty of math enthusiasts with access to comparable resources. The capabilities at this given price will probably increase.
+On leverage: There are capable open-weight local LLMs which can be downloaded and run on university hardware or even strong consumer hardware, independently of the big companies, without the familiar subscription or API fees.
+The open-weight models are admittedly not as strong as the latest well-known models, but they are improving and might be better than people expect. And many free AI tools are already quite capable at various tasks.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+[3] Conditions unlikely to foster mathematical understanding.
+
+One could direct similar criticisms at REUs, that in most cases they are too short to do deep mathematics of the highest quality. But I think REUs still have value.
+
+Similarly, I think the participants of the Mathathon have an opportunity to have fun with new tools, to have fun trying mathematics in a new way, and to possibly make some new contributions.
+If people are allowed to bring their own problems to the Mathathon, then they are free 
+[output truncated at 20000 characters, 10610 of 30610 cut]

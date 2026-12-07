@@ -1,0 +1,5 @@
+url: https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/
+fetched: 2026-12-07
+method: cap browser read
+sha256: a9b7e41bf24beb91b5e62f87920f815914e83812319165de77b6df8316060bd5
+body: withheld, press text is copyrighted

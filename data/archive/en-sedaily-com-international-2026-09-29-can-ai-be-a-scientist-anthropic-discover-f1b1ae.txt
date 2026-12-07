@@ -1,0 +1,5 @@
+url: https://en.sedaily.com/international/2026/09/29/can-ai-be-a-scientist-anthropic-discovery-claim-sparks
+fetched: 2026-12-07
+method: cap browser read
+sha256: f6315f016346ff42109cda41ac86a6305d39b4d573b9099ca0f7c78523b7ad2a
+body: withheld, press text is copyrighted

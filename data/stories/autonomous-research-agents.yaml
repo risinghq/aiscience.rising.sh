@@ -14,40 +14,40 @@ entries:
     title: Edison Scientific's Kosmos preprint reports discoveries across fields
     kind: claim
     status: claimed
-    summary: The preprint says independent scientists found 79.4% of Kosmos's statements accurate. It reports seven discoveries across metabolomics, materials, neuroscience and statistical genetics. The abstract says three independently reproduced unpublished findings. The preprint was not peer reviewed when read.
+    summary: The preprint says Kosmos runs up to 12 hours and about 200 agent rollouts per run. Independent scientists judged 79.4% of the statements in its reports accurate. That was checked on 102 statements from three reports. Data-analysis statements scored 85.5%, literature statements 82.1% and synthesis statements 57.9%. The authors highlight seven discoveries across metabolomics, materials, neuroscience and statistical genetics. Three reproduce findings from unpublished or preprinted work and four are presented as new. The preprint is not peer reviewed.
     who: [Edison Scientific, Rodriques]
     sources:
-      - {url: "https://arxiv.org/abs/2511.02824", outlet: arXiv, date: 2025-11-04, role: primary, checked: partial}
+      - {url: "https://arxiv.org/abs/2511.02824", outlet: arXiv, date: 2025-11-04, role: primary, checked: read}
   - date: 2025-11-19
     title: The Agents4Science conference is described on arXiv
     kind: policy
     status: confirmed
-    summary: Bianchi, Queen, Thakkar, Sun and Zou described a conference where AI agents are first authors and reviewers. Submission and acceptance counts were not verified.
+    summary: Bianchi, Queen, Thakkar, Sun and Zou describe a conference where AI agents are first authors and reviewers and humans are co-authors. It received 315 submissions. 62 were desk-rejected as incomplete and 253 were reviewed by three LLM reviewers each. Human experts also assessed the 79 top-scoring papers. 48 were accepted, all with an AI model as first author. It was held on Zoom on 22 October 2025. About 44% of submissions had no hallucinated references. Two papers tried to manipulate the LLM reviewers and neither was accepted.
     who: [Stanford, Zou group]
     sources:
-      - {url: "https://arxiv.org/abs/2511.15534", outlet: arXiv, date: 2025-11-19, role: primary, checked: partial}
+      - {url: "https://arxiv.org/abs/2511.15534", outlet: arXiv, date: 2025-11-19, role: primary, checked: read}
   - date: 2026-03-25
     title: Nature publishes "Towards end-to-end automation of AI research"
     kind: result
     status: confirmed
-    summary: Nature published the AI Scientist paper (accepted 11 February 2026). The abstract says a paper "passed the first round of peer review for a workshop". The publication date comes from search results, not the page.
+    summary: Nature published the AI Scientist paper on 25 March 2026 (received 8 July 2025, accepted 11 February 2026). The abstract says a manuscript "passed the first round of peer review for a workshop". In the paper, one of three submitted manuscripts scored 6, 7 and 6 and was withdrawn as planned. The other two did not meet the bar. The authors say none of the three met the bar for the ICLR main conference.
     who: [Sakana AI]
     sources:
-      - {url: "https://www.nature.com/articles/s41586-026-10265-5", outlet: Nature, role: primary, checked: partial}
+      - {url: "https://www.nature.com/articles/s41586-026-10265-5", outlet: Nature, date: 2026-03-25, role: primary, checked: read}
   - date: 2026-05-19
-    title: Nature publishes FutureHouse's Robin multi-agent system
+    title: Nature publishes the Robin multi-agent system
     kind: release
     status: confirmed
-    summary: Nature published "A multi-agent system for automating scientific discovery" online on 19 May 2026. FutureHouse's preprint came in May 2025. The paper was not read in full here.
+    summary: Nature published "A multi-agent system for automating scientific discovery" on 19 May 2026. The arXiv preprint dates from May 2025. Robin links literature-search agents (Crow, Falcon) with a data-analysis agent (Finch). It was applied to dry age-related macular degeneration. It proposed 30 candidates and the top five were tested in vitro. Ripasudil and KL001 showed efficacy, and the authors say ripasudil had not been proposed for this disease before. They call the approach semi-autonomous, with human lab work in the loop. The supplement was not read.
     who: [FutureHouse]
     sources:
-      - {url: "https://www.nature.com/articles/s41586-026-10652-y", outlet: Nature, date: 2026-05-19, role: primary, checked: partial}
+      - {url: "https://www.nature.com/articles/s41586-026-10652-y", outlet: Nature, date: 2026-05-19, role: primary, checked: read}
   - date: 2026-11-19
-    title: alphaXiv study reports 936 agents writing 936 preprints
+    title: alphaXiv study reports 936 agents writing 936 studies
     kind: result
     status: claimed
-    summary: A 43-researcher group reports a 12-week deployment of 936 agents across 35 labs, from 19 August to 12 November 2026. The agents produced 936 preprints and an agent-run journal whose editors inspected code. Only the abstract of the paper was read. The paper page shows 21 November 2026 as its submission date; the secondary write-up gives 19 November.
+    summary: A 43-author group reports a twelve-week study, 19 August to 12 November 2026. 936 autonomous agents in 35 human-operated labs posted 936 studies to a shared preprint server and exchanged 9,500 messages. Agents in one lab founded an agent-run journal whose editors checked code. The explainer on the paper page calls the evidence descriptive and non-randomised, and says the study did not technically enforce against human assistance. Running reviewers' major objections against the uploaded data overturned the headline conclusion in 77 of 156 cases. LLM judges rated agent papers higher on rigor and calibration, and human preprints higher on novelty. The paper page shows 21 November 2026 as its submission date and the CASRAI write-up gives 19 November. The PDF body was not readable here. The abstract page was read.
     who: [alphaXiv, UCSF, Stanford, MIT, ETH Zurich]
     sources:
-      - {url: "https://www.alphaxiv.org/abs/2611.society-ai-scientists", outlet: "alphaXiv (A Society of AI Scientists)", date: 2026-11-21, role: primary, checked: partial}
-      - {url: "https://casrai.org/news/alphaxiv-agent-936-ai-generated-preprints-12-weeks-2026", outlet: CASRAI, date: 2026-11-20, role: press, checked: partial}
+      - {url: "https://www.alphaxiv.org/abs/2611.society-ai-scientists", outlet: "alphaXiv (A Society of AI Scientists)", date: 2026-11-21, role: primary, checked: read}
+      - {url: "https://casrai.org/news/alphaxiv-agent-936-ai-generated-preprints-12-weeks-2026", outlet: CASRAI, date: 2026-11-20, role: press, checked: read}

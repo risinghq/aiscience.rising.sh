@@ -1,0 +1,5 @@
+url: https://thenextweb.com/news/openai-withdraws-caltech-mathathon-slop-mathematics-fields-medallists
+fetched: 2026-12-07
+method: cap browser read
+sha256: bca724744e81d339aac0651948ba813fecde5ff6e3960fb545c8f55bf02b3450
+body: withheld, press text is copyrighted

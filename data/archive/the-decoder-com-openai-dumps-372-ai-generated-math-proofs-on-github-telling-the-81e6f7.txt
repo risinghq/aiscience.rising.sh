@@ -1,0 +1,5 @@
+url: https://the-decoder.com/openai-dumps-372-ai-generated-math-proofs-on-github-telling-the-academic-world-to-keep-up/
+fetched: 2026-12-07
+method: cap browser read
+sha256: f9afe9dd2fed4b5389d4f30c2fdbf0e5c7e4efa8a2c63edca86d60f3de8ccbab
+body: withheld, press text is copyrighted

@@ -1,0 +1,138 @@
+url: https://x.com/ElliotGlazer/status/2123792743503933774
+fetched: 2026-12-07
+method: cap browser read
+sha256: 9e4234727c92a5d338226568fc7f924ab261e9543689f147fd7ac7720cceb6f2
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Elliot Glazer en X: "1) The formalized statement in Levent's drop is in fact GRH. 2) Still compiling, will take a few hours, but c'mon, it's gonna compile, obv that was checked ahead of time 3) Technically it could be a Lean bug but frontier models virtually never do that on accident. <<1% it's a bug"
+Conversación
+Elliot Glazer
+@ElliotGlazer
+Mostrar traducción
+1) The formalized statement in Levent's drop is in fact GRH.
+2) Still compiling, will take a few hours, but c'mon, it's gonna compile, obv that was checked ahead of time
+3) Technically it could be a Lean bug but frontier models virtually never do that on accident. <<1% it's a bug
+9:57 · 20 nov 2026
+·
+178,5 mil
+Vistas
+48
+132
+2 mil
+279
+Relevante
+Ver citas
+En respuesta a @ElliotGlazer
+
+
+Responder
+Elliot Glazer
+@ElliotGlazer
+20 nov
+(Just getting those out of the way so we don't waste today on that sidetrack)
+1
+1
+258
+23 mil
+Talia Ringer 🕊🪬
+@TaliaRinger
+20 nov
+Which kernels are you checking it with?
+1
+49
+19 mil
+Elliot Glazer
+@ElliotGlazer
+20 nov
+I'm just compiliing it in standard 4.33 for now. idk if it's Con-Leche compatible.
+
+I'll say some more today on the Lean soundness problem.
+4
+133
+19 mil
+Albert Jiang
+@AlbertQJiang
+20 nov
+What about the "it needs 10 conceptual breakthroughs to do RH" claim? Are they in the 17.4M LOC?
+4
+50
+10 mil
+Richa Sharma
+@richa_lq
+20 nov
+This is how 2026 ends, 2 new fully resolved millenium problems ( or maybe even more, who knows)
+2
+44
+6 mil
+Hensen Juang
+@basedjensen
+20 nov
+It's stolen though
+4
+16
+5 mil
+Mikael Brockman
+@meekaale
+20 nov
+~24 hours at least on my machine
+4
+2 mil
+Daniel Colascione
+@dcolascione
+20 nov
+It's a *lot* of code, a kernel bug need appear only once, and these models are great at exploiting the tiniest imperfects in their environments. I'd put odds of a bug somewhat higher.
+2
+526
+Zachary Charles
+@MatharyCharles
+20 nov
+<< 1% a bug - is that normalized by the size of the formalization? Or do you find that this is true at the "main theorem" level?
+1
+2 mil
+Personas relevantes
+Elliot Glazer
+@ElliotGlazer
+Seguir
+Unrestricted comprehension @PrincipiaLabs
+¿Qué está pasando?
+Tendencias del momento
+Política · Tendencia
+Irán
+Entretenimiento · Tendencia
+Avengers
+Tendencias
+Pete
+Comida · Tendencia
+Doritos
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

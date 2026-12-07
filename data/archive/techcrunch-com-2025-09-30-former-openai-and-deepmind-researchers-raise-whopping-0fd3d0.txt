@@ -1,0 +1,5 @@
+url: https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science
+fetched: 2026-12-07
+method: cap browser read
+sha256: 13c623f178a9f2905c4a3c86088ecf7f0f9c6bcdd14cf8ec91ac5a1ff657955d
+body: withheld, press text is copyrighted

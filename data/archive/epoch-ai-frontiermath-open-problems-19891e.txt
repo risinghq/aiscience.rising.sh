@@ -1,0 +1,211 @@
+url: https://epoch.ai/frontiermath/open-problems
+fetched: 2026-12-07
+method: cap browser read
+sha256: 67637f2be07c24d2cbaa408cc291839deefaa4c5d8f2e9a580bb68fbac92f672
+body: full text
+---
+Latest
+Our work
+Navigate by topic
+About
+Contact
+FrontierMath
+Open Problems
+About
+Commentary
+FAQ
+FrontierMath: Open Problems
+A collection of unsolved mathematics problems that have resisted serious attempts by professional mathematicians. AI solutions would meaningfully advance the state of human mathematical knowledge.
+
+This work was supported by Schmidt Sciences.
+
+Interested in purchasing access to solution verifiers? See below.
+
+Recently expanded to 50 problems
+Learn more about the benchmark
+Read the remarks from the editorial board
+Explore the problems below
+Problems solved by AI
+Moderately interesting
+6/22 SOLVED
+Solid result
+2/18 SOLVED
+Major advance
+1/6 SOLVED
+Breakthrough
+1/3 SOLVED
+Filter
+Status
+Solved (AI) (5)
+Solved (human + AI) (5)
+Solved (human)
+Unsolved (39)
+Notability
+Moderately interesting (22)
+Solid result (18)
+Major advance (6)
+Breakthrough (3)
+Type
+Construction - Finite (32)
+Counterexample (12)
+Record Breaking (11)
+Improved Bound (10)
+Construction - Family (5)
+Integer Solution (5)
+Algorithm (4)
+Field
+Number theory (10)
+Diophantine (7)
+Combinatorics (6)
+Graph theory (6)
+Algebraic number theory (3)
+Analysis (3)
+Arithmetic geometry (3)
+Social choice (3)
+Topology/Geometry (3)
+Discrete geometry (2)
+Knot theory (2)
+Spectral geometry (1)
++ More
+49 results
+Solved (AI)
+
+Littlewood Polynomials with Large Normalized Mahler Measure
+
+Moderately interesting
+Analysis
+Construction - Finite
+Improved Bound
+Solved (human + AI)
+
+Apéry-Style Irrationality Proofs via Linear Recurrences
+
+Breakthrough
+Number theory
+Construction - Finite
+Solved (human + AI)
+
+The Core in Approval-Based Committee Elections
+
+Major advance
+Social choice
+Construction - Finite
+Counterexample
+Solved (AI)
+
+Many Rational Points on a Genus-2 Curve
+
+Moderately interesting
+Diophantine
+Construction - Finite
+Record Breaking
+Solved (human + AI)
+
+Elliptic Curves over 
+𝑄
+Q of Large Rank
+
+Moderately interesting
+Arithmetic geometry
+Construction - Finite
+Record Breaking
+Solved (human + AI)
+
+Hadamard Matrix of Order 668
+
+Moderately interesting
+Combinatorics
+Construction - Finite
+Record Breaking
+Solved (human + AI)
+
+The Inverse Galois Problem for the Mathieu Group 
+𝑀
+23
+M
+23
+	​
+
+
+Solid result
+Number theory
+Construction - Finite
+Solved (AI)
+
+A Genus 2 Curve over the Rationals with a Rational Torsion Point of Prime Order at Least 31
+
+Moderately interesting
+Arithmetic geometry
+Construction - Finite
+Record Breaking
+Solved (AI)
+
+Short Superpermutations over 8, 9, and 10
+
+Moderately interesting
+Combinatorics
+Construction - Family
+Improved Bound
+Solved (AI)
+
+A Presentation of the Absolute Galois Group of 
+𝑄
+2
+Q
+2
+	​
+
+
+Solid result
+Number theory
+Construction - Finite
+See more
+Verifier Access
+Changelog
+Downloads
+Verifier Access
+
+Problems in FrontierMath: Open Problems are designed so that, even though no solution is known today, potential solutions can be checked for accuracy by a bespoke computer program, which we call a verifier.
+
+Access to the verifiers is available for purchase by any party. Proceeds help fund the expansion of the benchmark. Our main cost is compensation to mathematicians, as the problems and verifiers are labor-intensive to formulate and implement.
+
+At present, OpenAI is the only entity to have purchased access to the verifiers. OpenAI funded the creation of the original FrontierMath: Tiers 1-4, but Open Problems is developed independently and owned solely by Epoch.
+
+Contact us with inquiries about purchasing access to the verifiers.
+
+Investigating the trajectory of AI for the benefit of society
+
+Get the latest from Epoch AI in your inbox
+
+Subscribe
+Our work
+Latest
+Trends in AI
+Publications
+Data Insights
+Newsletter: Gradient Updates
+Podcast
+Data on AI
+Models
+AI data centers
+Hardware
+Companies
+Chip sales
+Polling
+Benchmarking
+Capabilities & benchmarking
+FrontierMath
+Company
+About
+Team
+Consultations
+Transparency
+Donate
+Careers
+
+© 2026 Epoch AI
+
+Privacy policy
+Cookie policy
+Designed by And—Now
+Feedback

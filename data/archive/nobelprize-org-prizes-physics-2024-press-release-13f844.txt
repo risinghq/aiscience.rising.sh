@@ -1,0 +1,143 @@
+url: https://www.nobelprize.org/prizes/physics/2024/press-release/
+fetched: 2026-12-07
+method: cap browser read
+sha256: dfb9a97cc51bc71f9d9dbe274064fd4501520c6a238720d878d4c898f673a620
+body: full text
+---
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Accept
+View preferences
+Skip to content
+NOBEL PRIZE
+Nobel Prizes & laureates
+About
+Stories
+Educational
+Events & museums
+Nobel Prize in Physics 2024
+Summary
+Laureates
+John J. Hopfield
+Geoffrey Hinton
+Prize announcement
+Press release
+Popular information
+Advanced information
+Award ceremony speech
+Award ceremony video
+Share this
+Facebook
+X
+LinkedIn
+Email this page
+Press release
+
+English
+English (pdf)
+Swedish
+Swedish (pdf)
+
+8 October 2024
+
+The Royal Swedish Academy of Sciences has decided to award the Nobel Prize in Physics 2024 to
+
+John J. Hopfield
+Princeton University, NJ, USA
+
+Geoffrey Hinton
+University of Toronto, Canada
+
+“for foundational discoveries and inventions that enable machine learning with artificial neural networks”
+
+They trained artificial neural networks using physics
+
+This year’s two Nobel Laureates in Physics have used tools from physics to develop methods that are the foundation of today’s powerful machine learning. John Hopfield created an associative memory that can store and reconstruct images and other types of patterns in data. Geoffrey Hinton invented a method that can autonomously find properties in data, and so perform tasks such as identifying specific elements in pictures.
+
+When we talk about artificial intelligence, we often mean machine learning using artificial neural networks. This technology was originally inspired by the structure of the brain. In an artificial neural network, the brain’s neurons are represented by nodes that have different values. These nodes influence each other through con­nections that can be likened to synapses and which can be made stronger or weaker. The network is trained, for example by developing stronger connections between nodes with simultaneously high values. This year’s laureates have conducted important work with artificial neural networks from the 1980s onward.
+
+John Hopfield invented a network that uses a method for saving and recreating patterns. We can imagine the nodes as pixels. The Hopfield network utilises physics that describes a material’s characteristics due to its atomic spin – a property that makes each atom a tiny magnet. The network as a whole is described in a manner equivalent to the energy in the spin system found in physics, and is trained by finding values for the connections between the nodes so that the saved images have low energy. When the Hopfield network is fed a distorted or incomplete image, it methodically works through the nodes and updates their values so the network’s energy falls. The network thus works stepwise to find the saved image that is most like the imperfect one it was fed with.
+
+Geoffrey Hinton used the Hopfield network as the foundation for a new network that uses a different method: the Boltzmann machine. This can learn to recognise characteristic elements in a given type of data. Hinton used tools from statistical physics, the science of systems built from many similar components. The machine is trained by feeding it examples that are very likely to arise when the machine is run. The Boltzmann machine can be used to classify images or create new examples of the type of pattern on which it was trained. Hinton has built upon this work, helping initiate the current explosive development of machine learning.
+
+“The laureates’ work has already been of the greatest benefit. In physics we use artificial neural networks in a vast range of areas, such as developing new materials with specific properties,” says Ellen Moons, Chair of the Nobel Committee for Physics.
+
+Illustrations
+
+The illustrations are free to use for non-commercial purposes. Attribute ”©Johan Jarnestad/The Royal Swedish Academy of Sciences”.
+
+Illustration: The Nobel Prize in Physics 2024 (pdf)
+Illustration: Natural and artificial neurons (pdf)
+Illustration: Memories are stored in a landscape (pdf)
+Illustration: Different types of network (pdf)
+
+Read more about this year’s prize
+
+Popular science background: They used physics to find patterns in information (pdf)
+Scientific background: “For foundational discoveries and inventions that enable machine learning with artificial neural networks” (pdf)
+
+John J. Hopfield, born 1933 in Chicago, IL, USA. PhD 1958 from Cornell University, Ithaca, NY, USA. Professor at Princeton University, NJ, USA.
+
+Geoffrey Hinton, born 1947 in London, UK. PhD 1978 from The University of Edinburgh, UK. Professor at University of Toronto, Canada.
+
+Prize amount: 11 million Swedish kronor, to be shared equally between the laureates.
+Further information: www.kva.se and www.nobelprize.org
+Press contact: Eva Nevelius, Press Secretary, +46 70 878 67 63, eva.nevelius@kva.se
+Experts: Olle Eriksson, +46 18 471 36 25, olle.eriksson@physics.uu.se and Anders Irbäck, +46 46 222 34 93, anders.irback@cec.lu.se, members of the Nobel Committee for Physics.
+
+The Royal Swedish Academy of Sciences, founded in 1739, is an independent organisation whose overall objective is to promote the sciences and strengthen their influence in society. The Academy takes special responsibility for the natural sciences and mathematics, but endeavours to promote the exchange of ideas between various disciplines.
+
+Nobel Prize® is a registered trademark of the Nobel Foundation.
+
+To cite this section
+MLA style: Press release. NobelPrize.org. Nobel Prize Outreach 2026. Mon. 7 Dec 2026. <https://www.nobelprize.org/prizes/physics/2024/press-release/>
+
+Go to the top of the page
+
+Follow Nobel Week live
+
+Watch the 2026 Nobel Prize Concert, the Nobel Prize lectures, Nobel Week Dialogue, the prize award ceremonies in Oslo and Stockholm and Nobel Peace Prize Forum here at nobelprize.org.
+
+Explore prizes and laureates
+Look for popular awards and laureates in different fields, and discover the history of the Nobel Prize.
+Select the category or categories you would like to filter by
+Physics
+Chemistry
+Medicine
+Literature
+Peace
+Economic Sciences
+-
+Choose a year you would like to search in
++
+Explore
+About the Nobel Prize organisation
+The Nobel Foundation
+
+Tasked with a mission to manage Alfred Nobel's fortune and has ultimate responsibility for fulfilling the intentions of Nobel's will.
+
+The prize-awarding institutions
+
+For more than a century, these academic institutions have worked independently to select Nobel Prize laureates.
+
+Outreach organisations
+
+Several outreach organisations and activities have been developed to inspire generations and disseminate knowledge about the Nobel Prize.
+
+Press
+Contact
+FAQ
+Privacy policy
+Terms of use
+For developers
+Media player
+Careers
+Join us
+Facebook
+Twitter
+Instagram
+Youtube
+LinkedIn
+
+NOBEL PRIZE
+
+Copyright © Nobel Prize Outreach 2026

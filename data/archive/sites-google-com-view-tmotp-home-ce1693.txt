@@ -1,0 +1,23 @@
+url: https://sites.google.com/view/tmotp/home
+fetched: 2026-12-07
+method: cap browser read
+sha256: 56a0b2cb9292f0fa8c78a23ecc084f8d911b015e6123efd2e32981a6f463d8bb
+body: full text
+---
+Skip to main content
+Skip to navigation
+TMOTP	
+HomeStatementsOriginal post
+	
+The Music of the Primes
+Alessandro Maria Masullo
+
+The paper shared on November 20, 2026 in the original blog post by Ravi Vakil is linked, untouched, under the heading "Original post". No modifications will be made to it. It was never meant to be seen by the public in its current state, with revisions being due in the forthcoming months. It will be kept therein for the record.
+
+Updates and further information will be posted here.
+
+An executive summary can be found in the "Statements" section.
+
+Page updated
+Google Sites
+Report abuse

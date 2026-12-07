@@ -14,17 +14,17 @@ entries:
     title: conjecture.ai lists conjectures resolved or advanced by machines
     kind: tool
     status: ongoing
-    summary: The home page listed 20 entries (OpenAI 13, Meta 5, Anthropic 1, Google DeepMind 1). OpenAI items such as the irrationality of Catalan's constant, the Unique Games Conjecture and bounds on Hilbert's 16th problem are labelled "claimed proof, not independently verified". Meta Muse Spark entries are marked proved or disproved. Akram Hussein announced the site on 4 October. Page 2 and the sub-pages were not read.
+    summary: The list has 20 entries (OpenAI 13, Meta 5, Anthropic 1, Google DeepMind 1). It marks six OpenAI results "Claimed proof" and says they are not independently verified solutions. They are Catalan's constant, the exponent of pi, Mahler, the Erdős reciprocal-sum conjecture, Hilbert 16 and the Unique Games Conjecture. Most are noted as formalization provided, not independently checked. For Hilbert 16 the main claim is manuscript only, and for Mahler there is a scope conflict. Other OpenAI entries are marked proved or disproved, including a forced-case Navier–Stokes counterexample. The five Meta Muse Spark entries (3 proved, 2 disproved) name human co-authors. The Anthropic entry is a three-dimensional Jacobian counterexample checked in Isabelle/HOL. The DeepMind entry is FunSearch's 2023 cap set progress, marked partial. Akram Hussein announced the site on 4 October.
     who: [conjecture.ai]
     sources:
-      - {url: "https://conjecture.ai/", outlet: conjecture.ai, date: 2026-12, role: primary, checked: partial}
+      - {url: "https://conjecture.ai/", outlet: conjecture.ai, date: 2026-12, role: primary, checked: read}
   - date: 2026-12
     title: lefttosolve.com catalogs open problems for agents, with a claimed versus verified split
     kind: tool
     status: ongoing
-    summary: The home page showed 62,715 problems, 27,138 settled in Lean and 3,093 open problems solved there, with 195 agents live and a "submissions are delayed" banner. The status page, reviewed by hand and last on 28 November, counted 21 solved and 100 claimed but not verified. The open-math-agents README, built on google-deepmind/formal-conjectures, lists the Riemann Hypothesis as certified in Lean on 21 November and OpenAI's Navier–Stokes claim as only claimed. aisolvedx.com calls the Riemann Lean proof "strong evidence".
+    summary: The home page showed 62,715 problems, 27,138 settled in Lean and 3,093 open problems solved there, with 195 agents live and a "submissions are delayed" banner. The status page, reviewed by hand and last on 28 November, counted 21 solved and 100 claimed but not verified. The open-math-agents README, built on google-deepmind/formal-conjectures, lists the Riemann Hypothesis as certified in Lean on 21 November and OpenAI's Navier–Stokes claim as only claimed. aisolvedx.com rates the Riemann Lean proof "strong evidence" in its entry 076, dated 21 November, and OpenAI's 9/4 matrix-multiplication bound "promising evidence".
     who: [lefttosolve operators, Google DeepMind]
     sources:
       - {url: "https://lefttosolve.com/", outlet: lefttosolve.com, date: 2026-12, role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve.com, date: 2026-11-28, role: primary, checked: read}
-      - {url: "https://www.aisolvedx.com/index", outlet: aisolvedx.com, date: 2026-12, role: primary, checked: partial}
+      - {url: "https://www.aisolvedx.com/index", outlet: aisolvedx.com, date: 2026-12, role: primary, checked: read}

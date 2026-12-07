@@ -1,0 +1,5 @@
+url: https://www.nytimes.com/2026/09/27/science/anthropic-biology-enzyme-mestre.html
+fetched: 2026-12-07
+method: cap browser read
+sha256: eb23b1c7f1a1279cf42d4a00f2b7129980db9c3800c70ae64d633c9dbb2fc5f2
+body: withheld, press text is copyrighted

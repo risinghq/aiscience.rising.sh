@@ -1,0 +1,1829 @@
+url: https://github.com/yang-mills-group/YM/raw/main/docs/assessment-1.pdf
+fetched: 2026-12-07
+method: curl + pdftotext
+sha256: d81e14a4456347ad234d0f3bb7fa9502924519182d6552a898f3701fdaea679e
+body: full text
+---
+OpenAI Yang–Mills construction                                         Nov 10, 2026 release companion
+
+
+
+                           Validation of the OpenAI
+                           Yang–Mills construction
+                       Based on Lean code submitted October 28, 2026
+                       Summary of results and independent validation
+                              Yang–Mills group Nov 10, 2026 release
+
+Initial assessment. This validation covers the first OpenAI Lean submission which formalizes
+the continuum pure Yang–Mills theory. In our judgment the submission proves that a relativistic
+quantum field theory satisfying the Wightman axioms can be constructed as a scaling limit of
+four-dimensional Wilson lattice gauge theory for any simple compact gauge group. It does not prove
+that the infinite-volume limit is unique or that there is a mass gap.
+The proof constructs continuum correlation functions as a scaling limit of four-dimensional Wilson
+lattice gauge theory correlation functions at a fixed physical volume. Subsequential convergence to
+an infinite-volume limit is then proven using compactness, and this limit is not proven to be unique.
+Any chosen subsequential limit admits a decomposition into component theories (pure phases), each
+proven to satisfy the Osterwalder–Schrader axioms. Then, through the OS reconstruction theorem
+(also proven in the submission) this defines a QFT satisfying the Wightman axioms. Its lattice origin,
+local fields, normalized stress tensor, leading short-distance laws and operator product expansion
+provide substantial evidence that the construction describes Yang–Mills theory. We believe that the
+failure to prove uniqueness of the large volume limit and of the vacuum is not inconsistent with the
+general expectation that the infinite-volume limit and the true Yang–Mills vacuum are unique.
+Part I of this assessment compares the theorem statements of OpenAI’s Yang–Mills theory con-
+struction to the desired properties of the construction including those discussed in Jaffe–Witten’s
+statement of the Yang–Mills Millennium Prize Problem, while Part II directly examines and checks
+the Lean code. OpenAI’s construction does not certify the full Jaffe–Witten problem: no mass
+gap is claimed. Uniqueness across volume subsequences and agreement of the component theories
+are also unresolved. Under the existence criterion adopted here, we are not requiring a precise
+characterization of the vacuum state.
+Validation. A clean rebuild, axiom audit, and Comparator check passed. Our additional Lean
+checks establish that the submitted construction satisfies the independently formulated requirements
+described below, using the submission’s proved results. Human review of the definitions is also
+documented below. The repository yang-mills-group/YM contains this assessment, a copy of the
+submission, the additional Lean checks, verification records, and instructions for reproducing the
+checks.
+Sources and attribution. This assessment uses the Lean sources submitted by OpenAI on Oct 28,
+2026 and available in the repository yang-mills-group/OpenAI-YM-20261028. It does not draw
+on the separate informal proof manuscript. We used OpenAI’s Astra to assist with the digestion
+of the supplied Lean code. We do not claim to fully understand the proof yet. We also drew on
+previous formalizations of the OS axioms and of lattice gauge theory, cited in [DMY, LGT].
+The OpenAI work rests on prior work by many physicists and mathematicians. A full review with
+careful attribution will be provided in later releases by the Yang–Mills group.
+Our group’s only connection to OpenAI (besides accepting their submissions) is the use of their
+Astra model to help with analysis. Our group has no present connection to the Clay Mathematics
+Institute.
+
+                                                  1
+OpenAI Yang–Mills construction                                                     Nov 10, 2026 release companion
+
+
+Contents
+
+I    The construction and its results                                                                                3
+1 The problem requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          3
+2 What the construction provides . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          3
+3 Continuum Yang–Mills theory and conventions . . . . . . . . . . . . . . . . . . . . . . . . . . . . .               4
+4 Wilson lattice gauge theory and the ultraviolet limit . . . . . . . . . . . . . . . . . . . . . . . . . .           5
+  4.1 Labels and lattice representatives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          5
+  4.2 Renormalized observables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            5
+  4.3 The continuum limit at fixed volume . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             6
+5 The infinite-volume limit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       7
+6 Reconstruction and the component theories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .             7
+  6.1 Phase decomposition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           8
+  6.2 Relation between component and mixed theories . . . . . . . . . . . . . . . . . . . . . . . . .                 9
+  6.3 Euclidean invariance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          9
+7 Evidence that the theory is Yang–Mills . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .            9
+  7.1 The stress tensor and its Ward identity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           9
+  7.2 A nonzero trace and its short-distance law . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           10
+  7.3 What is excluded about free fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           11
+  7.4 Asymptotic freedom and perturbative agreement . . . . . . . . . . . . . . . . . . . . . . . . .                11
+  7.5 The operator product expansion and contact extensions . . . . . . . . . . . . . . . . . . . . .                12
+8 Open Questions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       13
+
+
+II    Independent validation and review status                                                                       14
+9  How the formal proof was checked . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          14
+   9.1 Clean rebuild, inventory, and kernel check . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          14
+   9.2 Comparator results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        15
+   9.3 Additional review after the Lean kernel check . . . . . . . . . . . . . . . . . . . . . . . . . . .           16
+   9.4 Identifying the constructed theory as Yang–Mills . . . . . . . . . . . . . . . . . . . . . . . . .            16
+10 Independent verification of the OS axioms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         17
+   10.1 Independence and scope of the check . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .          17
+11 Other independent checks and their implications . . . . . . . . . . . . . . . . . . . . . . . . . . . .           18
+12 Verification records and reproduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       19
+   12.1 Versions and repository layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       19
+   12.2 Checks and their records . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       19
+   12.3 Reproducing the checks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         21
+Acknowledgements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       22
+References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   22
+A Lean statement glossary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        23
+
+
+
+
+                                                          2
+OpenAI Yang–Mills construction                                          Nov 10, 2026 release companion
+
+
+Part I
+
+The construction and its results
+1    The problem requirements
+
+Four features of a constructed Yang–Mills theory are required in the problem statement by Jaffe–
+Witten. [JW]
+
+ 1. A nontrivial theory satisfying QFT axioms. Positivity, spacetime symmetry, locality,
+    regularity and a vacuum representation must hold at the strength of the Wightman or OS
+    frameworks with genuine local observables.
+ 2. Yang–Mills local fields. The space of operators must correspond to gauge-invariant polyno-
+    mials in the curvature F and its covariant derivatives.
+ 3. The predicted short-distance behavior. This includes asymptotic freedom and perturbative
+    renormalization theory, a stress tensor, and an operator product expansion with the predicted
+    singularities.
+ 4. A positive mass gap. For the nonnegative Hamiltonian H, one requires σ(H) ⊂ {0} ∪ [∆, ∞)
+    for some ∆ > 0, with a finite supremum of such gaps.
+
+
+2    What the construction provides
+
+ 1. The construction starts with the Wilson definition of lattice gauge theory, associates renormalized
+    lattice observables to gauge-invariant polynomials in the curvature F and its covariant derivatives,
+    and shows that their correlations converge to limiting correlations defining a Euclidean QFT.
+    OS Reconstruction is then used to build a relativistic QFT that satisfies their own version of
+    the Wightman axioms YangMills.Hierarchy.Reconstructed.axioms. They show that the
+    theory is non-trivial in YangMills.Hierarchy.Properties.nonfree.
+ 2. Renormalized local operators corresponding to gauge-invariant polynomials in F and its covariant
+    derivatives are defined, including a conserved stress-tensor. Some short-distance checks are
+    made; see, for example, Theorem 7.1.
+ 3. The construction provides an operator product expansion YangMills.Hierarchy.Proper
+    ties.ope with bounds on the error but does not show that it matches the predictions of a
+    perturbative expansion. The construction also provides the scaling for β in YangMills.Wils
+    onRegularity.running required in asymptotic freedom. The construction defines the trace
+    of the stress tensor YangMills.Hierarchy.centeredTrace and proves a number of properties
+    about it in YangMills.Hierarchy.Properties.nonfree.
+ 4. The construction provides no evidence for or against a mass gap in the theory.
+
+
+
+
+                                                   3
+OpenAI Yang–Mills construction                                                 Nov 10, 2026 release companion
+
+
+3    Continuum Yang–Mills theory and conventions
+
+We briefly review the definitions used in continuum Yang–Mills theory. These will be used to
+define the local fields associated with gauge-invariant polynomials in the curvature and covariant
+derivatives.
+The submitted theorem takes as input a closed matrix subgroup G ⊂ U (m) with nonabelian simple
+real Lie algebra g. For a smooth g-valued connection A on R4 , its curvature and covariant derivative
+are defined as
+                     Fµν = ∂µ Aν − ∂ν Aµ + [Aµ , Aν ],  Dµ X = ∂µ X + [Aµ , X].                   (1)
+Use the invariant inner product ⟨X, Y ⟩g = −m−1 Re Tr(XY ). In these conventions Euclidean
+Yang–Mills theory has the formal expression
+                                                                         
+                                           1
+                                                 Z
+                             Z −1 exp−
+                                                      X
+                                                            ∥Fµν (x)∥2g d4 x DA.                         (2)
+                                          2g 2   R4   µ<ν
+
+There are many reasons such an expression is ill-defined, but one may still hope to rigorously define
+a probability measure corresponding to (2) on a suitable state space. This is not what is asserted
+by the submission. Instead, the continuum objects constructed in the submission are correlation
+functions of local observables and their reconstructed quantum fields. The constructed correlation
+functions of the submission relate to (2) as they are defined through scaling limits of correlation
+functions of Wilson lattice gauge theory.
+The local observables considered in the submission are gauge-invariant polynomials in the curvature
+and covariant derivatives at one point. Instead of directly defining gauge-invariant polynomials as
+functions or distributions on R4 , the submission defines them as abstract field labels belonging to
+a vector space and provides correlation functions associated to collections of labels. Each label is
+assigned a weight (degree): curvature has weight two, a derivative promotes the weight by one, and
+the weight of a product of labels is the sum of the weights of the labels. The labels of weight ≤ d
+form a finite-dimensional complex vector space Vd . For example,
+                                                                               
+                       − Tr(Fµν Fρσ ) ∈ V4 ,          − Tr (Dλ Fµν )(Dκ Fρσ ) ∈ V6 .
+
+See YangMills.WilsonFamily.Token and YangMills.Hierarchy.Field.
+The correlations of local observables constructed in the proof will be defined by testing against
+functions f ∈ Cc∞ ({(x1 , . . . , xn ) ∈ (R4 )n : xi ̸= xj for i ̸= j}) avoiding collisions.
+The set of all finite degree labels is linearly dependent, for instance satisfying relations following
+from the Bianchi identities. Equalities of labels in these relations are formulated rigorously in terms
+of correlation functions. The quantum correlation functions obey similar linear relations, which
+imply that certain observables vanish. The main theorem statement concerns labels in the union
+over all degrees of the quotient spaces Fd = Vd /Nd where Nd is the space spanned by all the linear
+relations among the labels.
+The submission also proves that, for each degree d, the quotient space Fd is linearly isomorphic to
+a space of gauge-invariant polynomials coming from classical Maxwell theory. These polynomials
+have weighted degree at most d in a free curvature and its derivatives, with polynomial expressions
+identified whenever they agree on formal curvature data satisfying the source-free Maxwell equations
+and Bianchi identities. Every phase in the decomposition introduced in Section 6.1 has the same
+correlation-null spaces, so the same comparison holds in each phase.
+
+                                                       4
+OpenAI Yang–Mills construction                                                           Nov 10, 2026 release companion
+
+
+4     Wilson lattice gauge theory and the ultraviolet limit
+
+The continuum Yang–Mills theory is constructed as a scaling limit of Wilson lattice gauge theory on
+the discrete torus of side length Lp and lattice spacing aN , indexed by N, p ∈ N. The construction
+chooses both sequences, and thus the UV convergence theorem does not assert convergence over all
+possible sequences of spacings.
+Recall that Wilson action lattice gauge theory is a probability measure on configurations assigning
+Ue ∈ G to each positively oriented edge and Ue−1 to its reverse. With U□ the ordered plaquette
+product, the law of the theory is
+                                            "                                      # Y
+                                 −1
+                                                       X            1
+                   dµN,p (U ) = ZN,p exp −βN,p                    1 − Re Tr U□                dh(Ue ),              (3)
+                                                          □
+                                                                     m                    e
+
+where h is normalized Haar measure, ZN,p normalizes the law, and each positively oriented plaquette
+is counted once. The coefficient βN,p is also adjusted with the volume and lattice spacing. With the
+convention in equation (2), β should be interpreted as β = 1/g02 , where g0 is the cutoff coupling.
+See YangMills.WilsonFamily.
+
+
+4.1    Labels and lattice representatives
+
+The UV convergence theorem asserts the convergence of correlation functions of certain sequences of
+gauge-invariant lattice observables. More precisely, for any list of labels, there is a sequence of lists of
+lattice observables such that their lattice correlations converge to a continuum correlation function
+indexed by the list of labels as the lattice spacing shrinks to 0. See YangMills.WilsonFamily.Token,
+YangMills.Hierarchy.Field, and YangMills.Hierarchy.labels.
+For v ∈ Vd the construction chooses a gauge-invariant local lattice polynomial Lv , complex linear in
+v, depending on a fixed finite pattern of edges through their matrix entries and conjugates. The
+lattice polynomial is constructed by first supposing that U arises as the parallel transport of a
+smooth connection A. Then the requirement of the map is that the Taylor expansion (up to order
+d) in the lattice spacing a of Lv matches the continuum observable labeled by v after rescaling by
+the appropriate power of a.
+For example, on smooth links, Uµν = Im + a2 Fµν (0) + O(a3 ), so
+                                         1                                1
+                                                         
+                             −4
+                                                                            Tr Fµν (0)2 ,
+                                                                                       
+                            a         1 − Re Tr Uµν               −→ −                                              (4)
+                                         m                               2m
+                                      1      2 , then 1 − 1 Re Tr U
+                                                      
+or with the label notation, if v = − 2m Tr Fµν              m       µν has the correct expansion to
+be a candidate for Lv (0; U ). The precise construction of the proof requires additional symmetry
+                                      1
+and does not assign Lv (0; U ) = 1 − m  Re Tr Uµν in this example.
+
+
+4.2    Renormalized observables
+
+The true assignment of labels to lattice observables involves renormalization. Suppose a label v ∈ Vd
+has weight d. Then with respect to a basis of labels v1 , . . . , vM ∈ Vd , the UV convergence statement
+associates to v a renormalized lattice observable
+                                                      M
+                                                      X
+                                  IN,p (v, x; U ) =           cj (N, p; v)Lvj (x; U ),                              (5)
+                                                      j=1
+
+
+                                                              5
+OpenAI Yang–Mills construction                                                            Nov 10, 2026 release companion
+
+
+where coefficients depend linearly on v. The coefficients include powers of the spacing and thus
+may diverge in the limit. The UV convergence theorem asserts the existence of renormalization
+coefficients cj (N, p; v) that lead to convergence of correlation functions. The submission provides a
+formula for them in terms of the lattice RG transformations used in the proof, but they are not
+explicitly expressed in terms of sums or integrals. See YangMills.WilsonFamily.insertion.
+
+
+4.3    The continuum limit at fixed volume
+
+For a label list v = (v1 , . . . , vn ) and a smooth compactly supported joint test function f on (R4 )n ,
+the convergence statement involves smeared correlation functions defined by
+                                                                                                               
+                                       X                                                 n
+                                                                                         Y
+             CN,p (v; f ) = a4n
+                             N                       f (aN x1 , . . . , aN xn )EµN,p         IN,p (vj , xj ; U ) .   (6)
+                                  x1 ,...,xn ∈ΛN,p                                      j=1
+
+Here ΛN,p := (Z/a−1              4
+                       N Lp Z) . Allowed test functions have support away from all coincidences (i.e.
+supp(f ) ⊂ {(x1 , . . . , xn ) : xi ̸= xj for i ̸= j}) and strictly inside ((−Lp /2, Lp /2)4 )n . The joint test
+function f is also not restricted to be a product of one-point test functions.
+Theorem 4.1 (Fixed-volume ultraviolet limit). For every closed matrix subgroup G ⊂ U (m) with
+corresponding simple real Lie algebra g with Casimir constant Cg , the construction supplies a
+sequence of lattice spacings (aN )N ≥1 , physical side-lengths (Lp )p≥1 , and inverse squared couplings
+(βN,p )N,p≥1 such that aN → 0 as N → ∞, and
+                                                         βN,p    11Cg
+                                        lim sup             −1 − 24π 2 = 0,                                            (7)
+                                       N →∞ p          log(aN )
+and for any volume index p, there exist coefficients cj (N, p, vi ) defining the operators appearing in
+CN,p (v; f ) such that, for every fixed label list v and allowed test function f in that volume,
+                                           Sp (v; f ) = lim CN,p (v; f )                                               (8)
+                                                            N →∞
+
+exists along the entire chosen spacing sequence. Moreover, for every volume index p and finite label list
+v, there exists a correlation kernel Sp (v; x) that is C ∞ away from coincidences modulo Lp , meaning
+wherever xi − xj ∈ / Lp Z4 for all i ̸= j. For every allowed test function f on ((−Lp /2, Lp /2)4 )n ,
+                                                       Z
+                                      Sp (v; f ) =                f (x) Sp (v; x) dx.                                  (9)
+                                                         (R4 )n
+
+See YangMills.WilsonRegularity.running and YangMills.Hierarchy.Properties.wilson.
+The proof compares CN,p (v; f ) at sufficiently fine cutoffs using the proof’s RG normalization and
+shows that the sequence CN,p (v; f ) is Cauchy in N . The proof defines an explicit RG map for the
+leading (marginal) terms in the action, following the general approach of Balaban but with many
+improvements such as a gauge fixing invariant under discrete lattice symmetries. This agrees with
+the standard one-loop RG, and bounds on the irrelevant terms are shown to propagate through this
+map. This leads to parametric bounds on the irrelevant terms in the UV and control of the RG
+trajectory.
+Convergence holds along the entire sequence of lattice spacings aN used in the proof YangMills.Wi
+lsonFamily.denominator, but there is no universality result for the types of sequences of spacings
+aN → 0. Also, the convergence is only proven for test functions in Cc∞ ({(x1 , . . . , xn ) ∈ (R4 )n : xi ̸=
+xj for i ̸= j}).
+
+                                                              6
+OpenAI Yang–Mills construction                                                    Nov 10, 2026 release companion
+
+
+5    The infinite-volume limit
+
+After removing the UV cutoff at fixed volume, the construction sends the physical side length Lp
+to infinity. This infinite-volume limit is only taken subsequentially. However, it is proven that
+one subsequence works for all correlation functions simultaneously. We write its limit as S mix ,
+anticipating the phase decomposition explained in Section 6.1.
+
+Theorem 5.1 (Subsequential infinite-volume limit). With the notation of Theorem 4.1, for every
+strictly increasing sequence p : N → N of volume indices, there exists a strictly increasing q : N → N
+and kernels S mix (v; x), smooth on {(x1 , . . . , xn ) ∈ (R4 )n : xi ̸= xj for i ̸= j}, such that
+                                                        Z
+                               lim Sp(q(k)) (v; f ) =            f (x)S mix (v; x) dx                       (10)
+                               k→∞                      (R4 )n
+
+for every finite label list v and every f ∈ Cc∞ ({(x1 , . . . , xn ) ∈ (R4 )n : xi ̸= xj for i ̸= j}).
+
+See YangMills.Hierarchy.Properties.wilson, YangMills.Hierarchy.correlation, and
+YangMills.Hierarchy.Reconstructed.smooth.
+The subsequential infinite-volume limit is obtained via compactness through an Arzelà–Ascoli
+argument. Specifically, for fixed local labels and every fixed compact set K of distinct-point
+configurations in (R4 )n , the construction proves that there is p0 (K) such that
+
+                  sup    sup |Sp (v; x)| ≤ MK ,         |Sp (v; x) − Sp (v; y)| ≤ ωK (|x − y|),             (11)
+                p≥p0 (K) x∈K
+
+where the second bound holds for p ≥ p0 (K) and x, y ∈ K, and ωK (r) → 0 as r ↓ 0. Both bounds
+hold in fixed boxes uniformly in the volume. Taking as input prior estimates obtained through
+proving the UV convergence, the proof derives local boundedness and equicontinuity through general
+arguments based on reflection positivity, chessboard estimates, transfer-operator representation, and
+Cauchy estimates. These general mechanisms are not specific to Yang–Mills; the construction-specific
+input is control of the renormalized lattice observables, uniformly in the spacing.
+The conclusion is subsequential infinite-volume existence, and it remains unresolved whether the
+limiting correlations depend on the chosen subsequence. Jaffe–Witten’s formulation of the Millennium
+Prize Problem regards a subsequential limit obtained via compactness as insufficient, unless additional
+arguments establish the requisite properties of the limit. The OpenAI reconstruction and local-field
+theorems supply substantial information beyond compactness. Section 7 explains this further
+evidence supporting the identification of the theory as Yang–Mills. [JW]
+
+
+6    Reconstruction and the component theories
+
+The classical reconstruction framework is described in [OS]. Throughout this section, fix one infinite-
+volume theory extracted from Theorem 5.1. Reflection positivity defines a positive semidefinite
+form on products of fields at positive Euclidean times. Quotienting its null space and taking the
+completion with respect to this inner product gives the OS Hilbert space. The OS reconstruction
+theorem is not initially applied to this Euclidean theory as it is not proven to satisfy clustering. The
+workaround involves decomposing the Euclidean theory into components which satisfy clustering,
+and applying OS reconstruction to the component theories.
+
+
+                                                            7
+OpenAI Yang–Mills construction                                                             Nov 10, 2026 release companion
+
+
+6.1    Phase decomposition
+
+The submission proves that the correlation function arising from a subsequential infinite-volume
+limit has a phase decomposition into component correlations S ξ (v, f ),
+                                                              Z
+                                        S   mix
+                                                  (v; f ) =           S ξ (v; f ) dν(ξ),                             (12)
+                                                              X
+
+for ν a probability measure on a compact metric space X , and any list of labels v and allowed
+test function f . This decomposition is proven by applying the Gelfand representation theorem for
+commutative C ∗ -algebras, together with the Riesz–Markov representation theorem. The C ∗ -algebra
+of operators fed into the theorem is generated by time translated field words restricted to the
+subspace of the OS Hilbert space spanned by vacuum states with output projected back to this
+subspace. The key point is that these component theories are proven to obey the variants of the OS
+axioms including clustering. For more details see YangMills.Hierarchy.Character.
+The submission states and proves its own version of the Osterwalder–Schrader reconstruction
+theorem and applies it to each component S ξ . The S ξ are analytically continued to complex times,
+and the limits as the imaginary part of time tends to zero (taken after integration against Schwartz
+test functions) give the real-time Wightman distributions W ξ . Let P be the vector space of finite
+complex linear combinations of formal products (v1 , f1 ) · · · (vn , fn ), where each vi is a field label and
+each fi ∈ S(R4 ; C) is a Schwartz test function. The empty product is also included. On P, define
+                   ⟨u, v⟩ξ = W ξ (u∗ v),             Nξ = {u : ⟨u, u⟩ξ = 0},               Hξ = P/Nξ .
+Here ∗ reverses words, adjoints labels, and conjugates test functions and coefficients. The quotient
+P/Nξ , viewed as a dense subspace Dξ of its completion Hξ , is the common domain of the smeared
+field operators. The empty word defines Ωξ and Φξv (f )[w] := [(v, f )w]. Consequently,
+                          Wnξ (v1 , f1 ; . . . ; vn , fn ) = ⟨Ωξ , Φξv1 (f1 ) · · · Φξvn (fn )Ωξ ⟩.
+See Hierarchy.H and Hierarchy.theory. The reconstruction establishes the following Wightman
+axioms and correlation correspondence for the relativistic QFT.
+Theorem 6.1 (Reconstruction of the component theories). For every character ξ ∈ X , the
+component correlations S ξ reconstruct to a Wightman theory on Hξ , with vacuum Ωξ and fields Φξ
+on Dξ . The reconstructed theory satisfies the following properties, with their precise formulations
+given in the linked glossary entries:
+
+ 1. Translation spectrum, positive energy, and vacuum uniqueness.
+ 2. Common domain, regularity, adjoints, and cyclicity.
+ 3. Poincaré covariance.
+ 4. Local commutativity.
+ 5. Analytic continuation and recovery of correlations.
+ 6. Faithfulness of the fields.
+
+See YangMills.Hierarchy.Reconstructed.axioms, YangMills.Hierarchy.Reconstructed.an
+alytic, YangMills.Hierarchy.Reconstructed.root, YangMills.Hierarchy.Reconstructe
+d.boundary, and YangMills.Hierarchy.Reconstructed.faithful for the definitions of these
+properties as they appear in the formalization.
+
+                                                                  8
+OpenAI Yang–Mills construction                                                     Nov 10, 2026 release companion
+
+
+6.2    Relation between component and mixed theories
+
+The source proves that an OS reconstruction theorem can also be applied to the original infinite-
+volume theory corresponding to any particular subsequential limit; however, the reconstructed
+Wightman theory is not proven to have a unique vacuum state. Clustering of the Euclidean theory
+would imply uniqueness of the vacuum state.
+On the Euclidean side, each component theory correlation function S ξ clusters, but this does
+not imply clustering of S mix .R If the original correlation function S mix satisfied clustering, then a
+short calculation shows that |S ξ (A) − S mix (A)|2 dν = 0. Continuity and full support would then
+identify every component. Even though clustering would show all component theories of a particular
+subsequential limit are equal, it does not provide sufficient infrared control to imply uniqueness of
+the infinite-volume limit.
+
+
+6.3    Euclidean invariance
+
+Proving Euclidean invariance in the continuum infinite-volume limit is difficult because the lattice
+regularization breaks Euclidean symmetry, leaving a finite group of symmetries of the lattice. The
+OpenAI proof has three main parts. The first is that the gauge fixing preserves the lattice symmetries,
+which would not have been the case for (say) axial gauge fixing. This is done by averaging over
+symmetry breaking choices. The second part is to show that there exists a divergence-free stress
+tensor field, and to use it to establish local Ward identities. Finally, one must show that the
+Euclidean invariance is not spontaneously broken in the limiting state. This follows if the flux of
+stress-energy falls off sufficiently rapidly at infinity. This is shown by an intricate argument using
+reflection positivity in multiple orthogonal planes.
+
+
+7     Evidence that the theory is Yang–Mills
+
+We now turn from the general field-theoretic structure to the properties that identify this construction
+as Yang–Mills. This includes the existence of a normalized stress tensor and corresponding Ward
+identity, specific short-distance laws, non-triviality, asymptotic freedom, and an OPE. Throughout
+the section we use Svs (·) and S s (v; ·) interchangeably, where s refers either to a particular phase or
+the mixed theory.
+
+
+7.1    The stress tensor and its Ward identity
+
+In the classical setting, the Yang–Mills stress tensor is defined through variation of the Yang–Mills
+action with respect to the metric. In the quantum setting of the submission, the stress tensor
+is uniquely identified as follows. The symmetric tensors with components in the quotient space
+of labels F4 that are fixed by field conjugation, centered with respect to S mix , and transform as
+rank-two tensors under coordinate permutations and sign changes, whose divergence vanishes in
+F5 , form a one-dimensional real vector space. The stress tensor is a vector in this one-dimensional
+space with normalization fixed by the Ward identity described in the next paragraph.
+For local field labels v0 , v1 , . . . , vn and distinct points x0 , x1 , . . . , xn , let χ be a real smooth, compactly
+supported function, equal to one in a neighborhood of x0 and supported away from the other points.
+
+
+
+                                                           9
+OpenAI Yang–Mills construction                                                                    Nov 10, 2026 release companion
+
+
+The Ward identity reads
+                   3 Z
+                            d4 y ∂µ χ(y) STξ µν ,v0 ,...,vn (y, x0 , . . . , xn ) = ∂xν0 Svξ0 ,...,vn (x0 , . . . , xn ) .
+                   X
+               −                                                                                                                    (13)
+                   µ=0
+
+In plain English, the stress flux around a point generates coordinate translation. Since ∂χ vanishes
+in neighborhoods of x0 , x1 , . . . , xn , the integrand in (13) avoids coincidences of points.
+
+
+7.2   A nonzero trace and its short-distance law
+
+In the selected component theory indexed by a phase ξ∗ , define the label (local field)
+                                                                                     
+                                                     3
+                                                     X                       3
+                                                                             X
+                                            Θ :=          Tµµ − S ξ∗              Tµµ  1.                                         (14)
+                                                    µ=0                      µ=0
+
+More precisely, the above formula asserts that for any list of labels v1 , ..., vn and insertion points
+x0 , x1 , . . . , xn , writing v0 := 3µ=0 Tµµ ,
+                                    P
+
+          ξ∗
+         SΘ,v 1 ,...,vn
+                        (x0 , x1 , ..., xn ) = Svξ0∗,v1 ,...,vn (x0 , x1 , ..., xn ) − Svξ0∗ (x0 ) Svξ1∗,...,vn (x1 , ..., xn ) .   (15)
+
+The following theorem asserts non-triviality of the Yang–Mills two-point correlation function
+associated to the trace of the stress tensor as defined in the preceding paragraph.
+
+Theorem 7.1 (Original trace asymptotic). With the centered trace Θ defined above,
+                                                 ξ∗
+                              lim r8 log2 (1/r) SΘ,Θ (−re0 /2, re0 /2) = 3 dimR g/π 4 .                                             (16)
+                              r↓0
+
+Lengths are measured in the fixed units of the construction.
+
+See YangMills.Hierarchy.Properties.nonfree.
+In particular, this two-point function is nonzero for sufficiently small r, and some smeared ΦΘ (f ) is
+nonzero. This result may seem absurd since for a smooth connection, the stress tensor has zero
+trace; however, Θ is in general nonzero as a result of renormalization. This fact is sometimes known
+as the trace anomaly.
+                                                                                      ξ∗
+Euclidean covariance gives the equivalent all-directions leading law for KΘ (x) = Re SΘ,Θ (x, 0):
+
+                         |x|8 log2 (1/|x|)KΘ (x) −→ 3 dimR g/π 4                        (x → 0, x ̸= 0).                            (17)
+
+The coefficient in (17) agrees with the perturbative prediction. The normalization calculation and its
+supporting references are given in Section 5 of the worked example LeadingTrace-20261028.lean.
+The numerical one-loop beta-function coefficient cancels from this leading trace amplitude; the
+separate running-coupling result in Section 7.4 specifies its Yang–Mills value. The Lean adapter
+checks that the constructed trace satisfies the law with this explicit coefficient. [A4]
+
+
+
+
+                                                                   10
+OpenAI Yang–Mills construction                                             Nov 10, 2026 release companion
+
+
+7.3    What is excluded about free fields
+
+The submission excludes a precise class of free-field descriptions. For m ≥ 0 and an integer q ≥ 0,
+consider
+                                 Em (p)q h(p) −rEm (p)
+                             Z                                          q
+                Km,q,h (r) =                 e         dp,     Em (p) = m2 + |p|2 ,              (18)
+                              R3   2Em (p)
+where h is continuous, real-valued, and homogeneous with nonnegative integer degree. No finite
+complex linear combination of finite products of these kernels equals the trace correlation on any
+interval 0 < r < δ. This includes suitable polynomial observables and derivatives in free fields with
+finitely many masses. The inverse-square logarithm in Theorem 7.1 obstructs those descriptions.
+See YangMills.Hierarchy.TraceTest.excludes.
+The theorem excludes the specified finite free-field descriptions but does not rule out every description
+in terms of composites of Gaussian fields.
+
+
+7.4    Asymptotic freedom and perturbative agreement
+
+Integrating out fluctuations below a length r changes the coefficient of the curvature-squared term
+in the effective action. Its inverse square root, with fixed normalization, is a running coupling.
+Asymptotic freedom means that it tends to zero as r ↓ 0.
+More precisely, the submission starts with the family of lattice Wilson theories whose bare couplings
+are supplied by Theorem 4.1 and performs RG blocking to the first lattice spacing below r. It
+defines gW (r) as the inverse square root of the resulting normalized action coefficient, after taking
+the initial lattice cutoff to zero and a subsequential infinite-volume limit. The submission does not
+prove gW (r) is independent of the subsequential infinite-volume limit. Set b0 = 11Cg /(48π 2 ) where
+Cg is the Casimir constant associated to the Lie algebra g.
+Theorem 7.2 (Effective coupling at short distances). For small r and any selected subsequential
+infinite-volume limit, gW (r) > 0, and
+                                                         1
+                                 log(1/r)gW (r)2 −→             (r ↓ 0).                             (19)
+                                                        2b0
+A second coupling is defined through separated continuum correlations. The construction normalizes
+a scalar two-point derivative and an integrated tensor–scalar–scalar correlation to their free values,
+then uses a derivative of a tensor–scalar correlation to measure the coupling. The submission then
+proves that the ratio of this coupling to gW tends to one as the scale r ↓ 0. Thus the running law is
+visible in continuum observables as well as in the effective action.
+There is further evidence for free-field agreement at small scales. The submission proves that along
+one common sequence rk ↓ 0, averaged n-point stress tensor correlations multiplied by rk4n and
+evaluated at rk x1 , . . . , rk xn converge to those of dim g independent free Maxwell fields. Convergence
+holds with every fixed number of derivatives, uniformly on compact sets avoiding collisions. Maxwell
+fields here mean the curvature is a Gaussian two-form obtained as the exterior derivative of a
+g-valued 1-form Gaussian free field. The submission includes additional comparisons with fields
+that are not the stress tensor.
+The free field comparison just described holds for the mixed theory along a particular scaling
+sequence approaching zero, while Theorems 7.1 and 7.2 hold as r tends to zero arbitrarily and
+Theorem 7.1 applies to a selected phase. Together they provide substantial leading short-distance
+evidence.
+
+                                                   11
+OpenAI Yang–Mills construction                                                Nov 10, 2026 release companion
+
+
+7.5   The operator product expansion and contact extensions
+                                                                                                      P
+Let vi and uj be local field labels, each vi having degree di , and define the total degree w = i di .
+The OPE supplies labels oα ∈ Fdα , finitely many per degree, such that for every D ≥ 0 and ε > 0,
+                                X
+                s
+               Sv,u (rx, y) =           cα (v; rx) Sosα ,u (0, y) + RD
+                                                                     s
+                                                                       ,     s
+                                                                           |RD | ≤ rD+1−w−ε ,           (20)
+                                dα ≤D
+
+where s denotes the mixed theory or a component theory. For fixed labels, D and ε, the bound
+holds for sufficiently small r > 0. The estimate holds uniformly in s and on any fixed compact set
+of configurations where the xi are distinct and the yi are distinct and nonzero.
+The coefficients are independent of uj , yj , s and D. Their independence of choice of subsequential
+infinite-volume limit is not proved. Common coefficients of two expansions do not by themselves
+imply equal correlations as can be seen when the collection of uj is empty.
+The cutoff D counts local observable label degrees, not loop orders. Perturbative agreement to all
+orders remains unproved.
+The submission also proves nested OPE expansions hold under additional separation and scale
+conditions. Using the OPE, the submission is also able to extend the definition of correlations to
+allow for test functions with support overlapping with the collision set i<j {xi = xj }. However,
+                                                                           S
+
+uniqueness, the full OS axioms for these extensions, and lattice convergence are not proven for these
+extensions.
+
+
+
+
+                                                        12
+OpenAI Yang–Mills construction                                        Nov 10, 2026 release companion
+
+
+8    Open Questions
+
+Here we reiterate some of the major aspects of the construction of Yang–Mills that are not addressed
+in the current OpenAI work.
+
+1. Establish convergence (rather than finding convergent subsequences) and uniqueness of the
+   infinite-volume limit.
+2. Define a probability measure for the continuum theory on an appropriate space, leading to the
+   Schwinger functions of the OpenAI construction.
+3. Establish a uniform mass gap, giving exponential decay of corresponding correlations and a
+   spectral gap in the Osterwalder–Schrader Hamiltonian.
+4. Construct Wilson loop observables and relate them to the local observables in the OpenAI
+   construction. Establish the area law for Wilson loops.
+5. Construct single-particle states and analyze their energy-momentum spectrum. Such an analysis
+   has been carried out for many constructive models in 2 and 3 space-time dimensions.
+
+
+
+
+                                                13
+OpenAI Yang–Mills construction                                         Nov 10, 2026 release companion
+
+
+Part II
+
+Independent validation and review status
+9     How the formal proof was checked
+
+We start by explaining the process: verification, validation, and additional checks that the tests are
+sufficient and not being subverted in some way.
+Formal verification checks that a proof establishes a stated mathematical claim from its definitions
+and permitted axioms. In Lean, proofs are represented by terms that a small kernel checks against
+the inference rules. Automated proof tactics must produce terms that pass this check.
+Validation asks the further question of whether the formal claim correctly expresses the intended
+Yang–Mills construction described in Part I. We address this through review of the definitions
+and through independent adapters—Lean proofs showing that the constructed objects satisfy
+requirements from previous formalizations. We also traced the fields and correlations from the
+specified Wilson lattice theory through the UV and large-volume limits, the phase decomposition,
+and the relativistic reconstruction. Section 9.4 explains how we checked these connections.
+Lean is highly flexible: users define the mathematical objects and theorem statements they work
+with. This flexibility also makes unwanted changes possible. A submitted development can, in
+the process of verification, change the problem statement or one of its underlying definitions and
+get an invalid proof to appear to verify. This is why a separate comparison with a fixed reference
+specification is needed, and this is done by the tool Comparator.
+Comparator checks a submitted solution against a separately fixed reference statement. It compares
+the target statements and their underlying definitions, audits the proof’s axiom dependencies,
+and rechecks the exported proof with a Lean kernel. This checks that the solution proves the
+prescribed formal claim using only the permitted assumptions. The precise targets and verification
+configurations used in our review are recorded below.
+After their original submission, OpenAI subsequently informed us that its original public Comparator
+target YangMills.jointExistence omitted some of the connections to the lattice construction
+established by its proof. This weakness of the original target does not undermine our review:
+our combined target, YMReview.Acceptance.combined_acceptance, requires those connections
+by retaining the native construction certificates for the lattice observables, limits, phases and
+reconstructed fields. Our assessment of these connections therefore rests on that stronger target
+and the checks described below, rather than on the public existence statement alone.
+
+
+9.1   Clean rebuild, inventory, and kernel check
+
+The recorded clean build used Lean 4.32.0 on Apple Silicon, with the pinned official Mathlib
+dependency cache and no pre-existing project build artifacts. It rebuilt 9,470 project modules,
+completed in about 184 minutes, and reported zero errors. A subsequent incremental confirmation
+also passed. All 9,477 supplied Lean source files matched the submission manifest. [M1]
+The inventory inspected all 250,319 project declarations imported by the construction, including
+generated declarations. It found no project axiom declarations, no direct references to Lean’s
+placeholder axiom sorryAx, and no declarations marked unsafe. The 302 generated ._unsafe_rec
+
+
+                                                 14
+OpenAI Yang–Mills construction                                          Nov 10, 2026 release companion
+
+
+declarations are partial recursion helpers; none occurs among the dependencies of the audited
+principal results. The sole source-level sorry belongs to the reference statement in Challenge.lean,
+which is loaded separately from the solution. The solution supplies a proof without importing that
+placeholder.
+The submission’s verifier VerifyJoint.lean compared the target statement and its reachable
+shared definitions in the reference and solution environments. It then rechecked the 100,168 project
+declarations on which 17 principal results depend, using a fresh kernel environment initialized
+with the pinned external libraries. It also audited 14,364 external declarations referenced at the
+boundary of those project dependencies. The principal proofs use only the permitted foundational
+axioms propext, Classical.choice, and Quot.sound. The inventory covers all imported project
+declarations, and the kernel check covers the dependencies of the 17 principal results. This submitted
+verifier is separate from the upstream Comparator used for the three runs reported next.
+The clean build emitted 2,453 warnings in 1,063 files:
+
+        Warning group                                                                    Count
+        Unused variables, section variables, or simp arguments                           1,955
+        Unused/unreachable tactics, unnecessary focus or simpa                             403
+        Deprecated declarations                                                             66
+        Other linter messages and tactic suggestions                                        26
+        Exponentiation left unevaluated at a configured threshold                            2
+        Challenge.lean sorry                                                                 1
+        Total                                                                            2,453
+
+Most warnings concern proof-script cleanup or deprecated syntax. The placeholder warning is the
+separate reference stub described above; the audited solution proofs have no dependency on it.
+At this point we would also like to express some concerns with the quality of the code in the Lean
+repository. There are 250,319 project declarations (including auto-generated auxiliary declarations),
+but only 100,168 (including auxiliary declarations) are used in the dependency tree of the main
+theorems. The difference is less drastic for source declarations (not including auxiliary declarations),
+but is still significant. We also remark that the OpenAI submission used unconventional naming
+for its declarations and files, such as Farewell.dead in TicketsChart.lean, Cake and cookie in
+Kitchen.lean, and anxiety in Parade.lean.
+
+
+9.2   Comparator results
+
+Comparator passed on 30 October 2026 for the submitted public theorem YangMills.jointExisten
+ce, and on 3 November for our independent combined theorem YMReview.Acceptance.combined_a
+cceptance. The 3 November verification record preserves the checked target’s identity, configuration,
+source-file hashes and logs. The corresponding Lean files in this release are identified by the review
+source manifest. The run passed statement and definition comparison, the permitted-axiom check,
+and the built-in Lean kernel. Four controls behaved as expected: a valid proof was accepted, while
+a changed statement, a forbidden axiom and a changed definition were rejected. [M2]
+The combined run rebuilt its 40 required review modules in a new project and reused the previously
+built submission artifacts and dependency cache. The separate clean rebuild of the submission is
+documented above. All three runs used pinned, unmodified upstream Comparator and exporter
+revisions and Comparator’s built-in Lean kernel. The project and exporter used Lean 4.32.0; the
+
+                                                  15
+OpenAI Yang–Mills construction                                        Nov 10, 2026 release companion
+
+
+Comparator kernel used Lean 4.34.0. On macOS, the runs used the upstream development launcher
+fake-landrun.sh, which runs the checks without Linux Landrun’s process isolation. They therefore
+record the statement, definition, axiom and kernel checks, but do not test isolation of potentially
+hostile build code. An additional external kernel implementation was not used. Each verification
+record identifies the exact target, inputs and configuration that passed.
+A further Comparator run on 5 November passed for the OPE statement-alignment theorem
+YMReview.OPE.constructed.
+
+
+9.3   Additional review after the Lean kernel check
+
+Lean kernel acceptance determines whether the proof follows from its formal definitions and permitted
+axioms. It does not settle whether those definitions express the intended natural language problem.
+For that reason, we did extensive (but not exhaustive) human review of the Lean definitions in the
+glossary below, checking them for alignment with the problem statement and with our expectations
+based on the discussion above.
+We also compared the definitions with previous formalizations. In particular, we proved that the
+Schwinger functions of the centered stress trace in the selected phase satisfy the OS axioms and E0′
+growth condition in the formulation of [DMY]. Section 10 describes the comparison of test spaces
+and axiom statements.
+The scalar OS, lattice, field-content, translation Ward, leading trace and common-scale checks
+are assembled in YMReview.Acceptance.combined_acceptance, which compiled and passed a
+Comparator check. This theorem retains the stronger construction data supplied by YangMills.co
+nstructed, as well as the public existence conclusions. The retained data connect all the additional
+properties to the same construction. The OPE statement-alignment check in Section 11 is a separate
+endpoint, with its own Comparator run. [A7][A8][M2]
+
+
+9.4   Identifying the constructed theory as Yang–Mills
+
+The combined target retains the construction certificates C.Makes and Spec.Final, connecting the
+Wilson lattice fields to the continuum correlations, phase decomposition and reconstructed QFT
+described in Sections 4–6. These data fix the lattice fields’ classical curvature-polynomial meaning
+and renormalization, identify continuum field words across both limits, and connect the selected
+phase’s boundary distributions to reconstructed vacuum expectations. The comparison with the
+independent Wilson law is described in Section 11. [A2][A3][A7]
+For each group and positive construction parameter, one Wilson family is fixed before the extraction
+order is chosen; one refinement, correlation table and final witness then satisfy all the combined
+checks. In particular, the Ward identity, scalar OS axioms and leading trace law concern the same
+stress tensor and selected phase. [A1][A4][A6] Together with the field-content and short-distance
+results of Section 7, these connections support identification with Yang–Mills theory. Universality,
+infrared uniqueness and full perturbative agreement remain open (Section 8).
+
+
+Worked construction-chain audit. The commented OctoberChain.lean proves seven conse-
+quences of the retained construction data, without adding hypotheses or auditing the submitted
+proof’s individual steps. Its boundary-uniqueness lemma concerns a fixed analytic continuation, not
+
+
+
+                                                 16
+OpenAI Yang–Mills construction                                              Nov 10, 2026 release companion
+
+
+uniqueness of the infrared limit. The compilation record and reproduction instructions document
+this supplementary Lean check, separate from the three Comparator runs. [A7][M2]
+
+
+10     Independent verification of the OS axioms
+
+The OS comparison uses the centered trace of the stress tensor Θ defined in equation (14), in the
+selected component ξ∗ . The adapter between the two formalizations changes coordinates to match
+the [DMY] choice of time axis and proves the corresponding identities for kernels and measures. It
+preserves the field, the state, and the complex correlations at every order.
+The domain of test functions for this check is ZeroDiagonalSchwartz, defined as
+
+                  S0 ((R4 )n ) = {f ∈ S ((R4 )n ) : ∂ α f |∆ij = 0 for all α and i ̸= j},             (21)
+
+where ∆ij = {x : xi = xj }. These Schwartz tests vanish to every order on the coincidence
+diagonals, but need not vanish in a neighborhood of them or have compact support. They include
+the compactly supported smooth tests away from coincidences used in the lattice-to-continuum
+convergence statement. The Schwinger functional used in this independent verification is
+                                               Z
+                                                         ξ∗
+                                   Sn (f ) =            KΘ,n (x)f (x) dx,                             (22)
+                                               (R4 )n
+
+       ξ∗          ξ∗
+where KΘ,n (x) := SΘ,...,Θ (x).
+The adapter proves that this integral is absolutely convergent and defines a continuous linear
+functional in the inherited Schwartz topology. It also proves the E0′ bound controlling growth with
+the number of insertions. [A1]
+Several distinct distributional statements enter the construction. Lattice convergence first determines
+correlations away from coincidences. The independent OS comparison integrates the selected stress-
+trace kernels against joint Schwartz tests flat to all orders on every coincidence diagonal; these
+tests cannot detect contact terms supported on those diagonals. The submission’s reconstruction
+separately supplies tempered Wightman distributions on unrestricted joint Schwartz tests. Euclidean
+contact extensions are additional constructions. The diagonal-flat OS comparison does not establish
+the uniqueness of these extensions or their satisfaction of OS positivity on unrestricted Euclidean
+test spaces.
+
+
+10.1    Independence and scope of the check
+
+The target definitions come from the formulation in the repo xiyin137/OSreconstruction [DMY],
+which is also in the Palomar registry. Its OS axioms and the corresponding Wightman axioms
+were formulated independently and before we learned of the OpenAI Yang–Mills construction. The
+adapter proves that this selected scalar hierarchy satisfies those target OS axioms and the associated
+growth condition, using the submission’s analytic estimates and reconstruction theorems. This is a
+check against independently specified axioms; its analytic input comes from the submitted proof.
+The extracted target declarations were checked against the pinned upstream definitions, and the
+adapters compiled in the submission’s Lean 4.32.0 environment. This comparison concerns the
+centered-trace hierarchy, rather than a separate translation of every tensor field into the upstream
+formalization.
+
+
+                                                        17
+OpenAI Yang–Mills construction                                             Nov 10, 2026 release companion
+
+
+11     Other independent checks and their implications
+
+The independent lattice definitions come from mrdouglasny/lgt, at the pinned revision identified
+in reference [LGT]. The checked adapter reindexes sites, links, and plaquettes and proves equality of
+the normalized finite Wilson laws. In the conventions of that repository, βsubmission = m βlgt , where
+m is the matrix representation dimension. With that conversion, the action, partition function,
+probability measure, and integrals of integrable observables agree. The proof also matches the gauge
+actions and plaquette orientations. This comparison was done on Lean 4.32.0. [A3]
+Our Ward-identity adapter derives equation (13) from the charge and differentiation laws in the
+OpenAI submission. It covers every local field label and every component, and proves existence of
+admissible support for the bump function χ, integrability, and independence of this support. This
+checks the formulation and translation normalization of the OpenAI submission’s Ward identity.
+[A6]
+One needs to ensure that different lattice cutoffs and box sizes use the same reference units and
+field normalizations:
+
+ 1. The reference RG spacing is a(0) = 1 to fix a common unit of length.
+ 2. For every cutoff N and volume index p, the RG trajectory reaches
+
+                                            βN,p (0) = βref > 0.
+
+     In other words, the RG flow starting at smaller lattice spacings (with coupling βN,p (N )) results
+     in the same reference coupling at lattice spacing 1.
+ 3. Kinetic normalization: the quadratic term in the expansion of the effective action is normalized
+    to have identity matrix coefficients.
+ 4. Insertion normalization: for a degree-d label v, its normalized coefficient at the fixed reference
+    level r(d) equals v, independently of cutoff and volume, whenever N ≥ r(d).
+
+Our adapters extract these identities for the same family, establishing a common normalization
+convention across volumes. [A5]
+A second check connects this calibration to a nonzero observable in the mixed theory. One can
+choose a fixed separated trace two-point test function f such that
+
+                      lim lim |CN,p(q(k)) (Θ, Θ; f )|1/8 = |S2mix (Θ, Θ; f )|1/8 > 0.                (23)
+                      k→∞ N →∞
+
+Here the lattice insertion uses the renormalized lattice representative of Θ, which is centered by
+subtracting the selected component’s expectation. Once chosen, the test and centering remain fixed
+at every cutoff and volume. [A5]
+Our short-distance adapter expresses the OpenAI submission’s trace asymptotic in equation (17),
+for approaches to the origin in all directions. It identifies the same centered trace used in the scalar
+OS check and the same stress tensor tested by the translation Ward identity. [A4]
+We also check that the submitted OPE theorem implies the finite asymptotic expansion in Eq. (20),
+with explicit geometric conditions and bounds uniform over the phases. Its purpose is to check the
+meaning and scope of the formal statement. It does not compute the coefficients independently or
+compare their values with Yang–Mills perturbation theory. The analytic estimates are supplied by
+OpenAI’s proof. [A8]
+
+                                                   18
+OpenAI Yang–Mills construction                                        Nov 10, 2026 release companion
+
+
+The review target YMReview.OPE.CommonOPE states two bounds directly, without invoking the
+source’s OperatorProductExpansion predicate. For nearby fields of total degree w, it requires
+
+                             |cα | ≤ rdα −w−ε ,    |RD,s | ≤ rD+1−w−ε .
+
+Here RD,s is the difference between the actual correlation and its finite OPE sum through degree D,
+evaluated in state s. The coefficients are independent of spectators, phases, and truncation orders.
+Our check still uses the OpenAI submission’s definitions of fields, coefficients and correlations.
+We perform additional checks on the consistency of the field decomposition. The two review modules
+compile without warnings, and all five audited declarations use only the permitted standard axioms.
+A separate Comparator run for constructed passed on 5 November. [A8]
+
+
+12     Verification records and reproduction
+
+The mathematical statements and their source definitions are collected in the Lean statement
+glossary. This section records which additional checks were proved, which versions were checked,
+and where the build and Comparator results can be inspected.
+
+
+12.1    Versions and repository layout
+
+The verification material is in yang-mills-group/YM. The October package is under submissi
+ons/openai-20261028/. Within that package, the submitted source is under submission/, the
+group’s additional Lean code under checks/, the commented examples under docs/examples/,
+and the dated records under evidence/. Source and evidence links use this package layout; the
+assessment PDF is at the repository-level path docs/assessment-1.pdf.
+The submitted files are preserved byte for byte. The provenance directory records their hashes,
+the imported review sources, and the upstream definition snapshots. The review source manifest
+identifies the included copies of the review files and their hashes, linking the recorded Comparator
+runs to the sources in this release.
+
+
+12.2    Checks and their records
+
+The identifiers M1–M2 are mechanical verification records, and A1–A8 are the group’s additional
+checks. Their mathematical meaning is explained in Sections 9.4, 10 and 11. The table links each
+check to its specification, proof and verification record. Each A-entry also links a commented
+Lean example explaining its definitions, hypotheses and scope. Where a check uses a specific
+numerical coefficient or another result from the literature, the corresponding worked example gives
+the supporting references and explains the conventions used in the comparison. These references
+support particular checks; they are not a general bibliography of the construction. The examples
+distinguish informal literature comparisons from the statements verified in Lean.
+
+
+
+
+                                                  19
+OpenAI Yang–Mills construction                                               Nov 10, 2026 release companion
+
+
+
+ Check             Specification, proof and worked example      Recorded verification
+
+                   The submitted project, its declaration       29 October clean build; axiom and declaration
+ M1: Build and     inventory and the principal proof            audit; kernel replay; warning summary. The 5
+ audits            dependencies.                                November packaged build reused the verified
+                                                                source build cache.
+                   The public existence, combined acceptance Passed: public theorem, 30 October; combined
+ M2:               and OPE theorems, each checked against its theorem, 3 November; OPE theorem, 5
+ Comparator        own frozen reference.                        November. See also the four control results
+                                                                and tool revisions.
+                   CompleteOS.lean and ArityGrowth.lean         Included in the combined theorem and the 5
+ A1: Scalar OS     prove the selected trace’s target OS axioms November review audit. The upstream
+ axioms            and E0′ .                                    declarations and import provenance identify
+                   Worked example: OSAxioms-20261028.lean. the independent definitions.
+                   CompletenessAudit.lean: field labels,        Included in the combined theorem; the module
+ A2: Field         bounded degree spaces, phase retention,      and its printed axiom dependencies are covered
+ content           density and faithfulness. This holds for the by the 5 November review audit.
+                   individual phases.
+                   Worked example:
+                   OperatorContent-20261028.lean.
+                   LGTWilsonBridge.lean compares the actual The interface provenance records the compared
+ A3: Finite        finite Wilson measures.                  revision of mrdouglasny/lgt [LGT]. Included
+ lattice law                                                in the combined theorem and the 5 November
+                   Worked example:
+                   LatticeAndScale-20261028.lean.           review audit.
+                   AFSourceBridge.lean proves the leading       Frozen in the combined theorem’s
+ A4: Leading       short-distance behavior for the same         dependencies; compilation and axiom evidence
+ trace law         centered trace.                              are in the combined build record and the 5
+                   Worked example:                              November review audit.
+                   LeadingTrace-20261028.lean.
+                   CommonScaleAudit.lean and                    Included in the 5 November review audit.
+ A5: Common        TwoPointPhysicalObservable.lean.
+ scale and probe
+                   Worked example:
+                   LatticeAndScale-20261028.lean.
+                   WardFormulationAudit.lean: the fixed sign Included in the combined theorem and the 5
+ A6: Translation   and coefficient, shell integrability, and November review audit.
+ Ward identity     window independence.
+                   Worked example:
+                   TranslationWard-20261028.lean.
+                   AcceptanceSpec.lean and                      2 November build and axiom audit; 3
+ A7: Combined      CombinedAcceptance.lean bind the checks      November Comparator pass. The imported
+ acceptance        to one family and final witness, retaining   source versions are retained in the review
+                   C.Makes and Spec.Final and the               manifest.
+                   connections explained in Section 9.4.
+                   Worked example: OctoberChain.lean.
+                   OPESpec.lean and OPECheck.lean:              Initial two-module audit; fresh review
+ A8: OPE           Explicit-radius bounds uniform over phases   compilation; 5 November Comparator pass.
+ statement         derived from the submission’s OPE and        This is a separate endpoint from the previously
+                   algebraic consistency checks. No             checked combined theorem.
+                   perturbative coefficient comparison.
+                   Worked example:
+                   CommonOPE-20261028.lean.
+
+
+
+The commented examples explain the existing checks without changing their targets. The initial
+compilation record covers OctoberChain.lean and LeadingTrace-20261028.lean; the additional
+
+                                                     20
+OpenAI Yang–Mills construction                                     Nov 10, 2026 release companion
+
+
+record covers the other five examples. All compiled without errors or warnings using only the
+permitted standard axioms. These ordinary Lean compilations are supplementary to the historical
+Comparator runs.
+
+
+12.3    Reproducing the checks
+
+The reproduction instructions explain how to reproduce the checks. From the release repository
+root, run
+
+       cd submissions/openai-20261028
+       python3 scripts/verify.py integrity
+       python3 scripts/verify.py all
+
+The runner checks the imported files and OS-definition correspondence, builds the submission and
+review modules, audits axioms, builds the pinned tools, runs the controls, and checks all three
+Comparator endpoints. It writes a new dated record under runs/. The source and review use Lean
+4.32.0 and Mathlib revision 81a5d257c8e410db227a6665ed08f64fea08e997, and the pinned
+Comparator kernel uses Lean 4.34.0. A fresh source rebuild requires a checkout without existing
+submission build artifacts. A run that reuses those artifacts is recorded as incremental.
+
+
+
+
+                                              21
+OpenAI Yang–Mills construction                                     Nov 10, 2026 release companion
+
+
+Acknowledgements
+
+This document was prepared by Michael R. Douglas, Arthur Jaffe, Ron Nissim and Fred Rajasekaran,
+with contributions from other group members and consultants, and approved by the entire group.
+We used OpenAI’s Astra to help translate the Lean to informal mathematics and to develop the
+additional tests of Part II. We used Anthropic’s Fable to give feedback on this document.
+
+
+References
+
+[JW]   Arthur Jaffe and Edward Witten, Quantum Yang–Mills Theory, official Millennium Prize
+       Problem statement. Also J. Carlson, A. Jaffe, and A. Wiles, eds., The Millennium Prize
+       Problems, American Mathematical Society, Providence, RI; Clay Mathematics Institute,
+       Cambridge, MA, 2006.
+
+[OS]   Konrad Osterwalder and Robert Schrader, Axioms for Euclidean Green’s Functions, Com-
+       munications in Mathematical Physics 31 (1973), 83–112; and Axioms for Euclidean Green’s
+       Functions II, 42 (1975), 281–305.
+
+[DMY] Douglas–Mei–Yin OS axioms and reconstruction formalization, xiyin137/OSreconstruct
+      ion and in the Palomar registry.
+
+[LGT] Lattice gauge theory formalization, mrdouglasny/lgt, revision b8793ccf6a51e00e9e2b16
+      85ba191b8626e37137.
+
+
+
+
+                                              22
+OpenAI Yang–Mills construction                                          Nov 10, 2026 release companion
+
+
+A     Lean statement glossary
+The construction theorem YangMills.constructed supplies the data used to prove the public
+statement YangMills.JointExistence, displayed below. The 30 October Comparator run checked
+the proof of this public statement.
+def JointExistence : Prop := ∀ g : GaugeGroup, g.IsSimple → ∃ C : WilsonFamily g,
+  WilsonRegularity C ∧ ∀ p : N → N, StrictMono p → ∃ q : N → N, StrictMono q ∧
+    ∃ T : Hierarchy C, T.Properties (p ◦ q)
+
+YangMills.constructed; YangMills.jointExistence.
+The purpose of this appendix is to explain each declaration that JointExistence depends on
+and how it appears in the construction. Each entry links to the submitted definitions or proofs.
+The ordering of entries displayed in this glossary is based on how they appear in the Lean code.
+The definitions of GaugeGroup and IsSimple can be found in PublicTheory.lean, but we do not
+provide extra descriptions of them here beyond the fact that IsSimple requires the Lie algebra to
+be noncommutative and have no proper nonzero ideals.
+The mathematical notation below follows the main text. We write S s when a statement applies
+to either the mixture (s = mix) or a component (s = ξ ∈ X ). The selected Wightman theory has
+Hilbert space Hξ∗ , domain Dξ∗ , vacuum Ωξ∗ , and fields Φξv∗ , as in Section 6.1.
+
+
+YangMills.WilsonFamily
+
+Fix a closed matrix gauge group G ⊆ U (m). The construction supplies these fields through
+YangMills.wilsonFamily.
+YangMills.WilsonFamily.period Positive integers Lp giving the physical side lengths. The
+construction uses Lp = 4(M + p + 1), where M ∈ N is fixed sufficiently large to satisfy some
+minimum-size and initial volume bounds.
+YM.RG.Supply.Program.book; YM.RG.Supply.Wait.engine.
+                                                                                                    −1
+YangMills.WilsonFamily.denominator Positive integers DN giving lattice spacing aN = DN                 .
+The construction sets DN = k<N bk , where bN ≥ 3 is odd and bN +1 ≥ bN . It also ensures
+                                Q
+
+log bN / log DN → 0. The lattice spacing ratios bk are chosen in order to satisfy a rather complicated
+but explicit inequality in terms of constants appearing in the RG transformation.
+YangMills.WilsonFamily.periodStrict Requires Lp to be strictly increasing. In the construc-
+tion this is clear from the definition of Lp .
+YangMills.WilsonFamily.denominatorStrict Requires DN to be strictly increasing. In the
+construction this is clear from the definition of DN .
+YM.Schedule; YM.Schedule.denominator; YM.Schedule.den_strict; YM.Schedule.Gentle; YM.RG.Calendar.Fits.
+YangMills.WilsonFamily.beta The coupling multiplying the Wilson energy in e−βN,p E(U ) . For
+each cutoff N and volume p, the construction chooses the bare coupling βN,p so that, after N RG
+steps, the resulting coupling equals a fixed reference value β̄.
+YangMills.wilsonLaw; YM.Family.beta.
+YangMills.WilsonFamily.haar A measure h on G. The construction uses the normalized Haar
+measure.
+
+
+
+
+                                                   23
+OpenAI Yang–Mills construction                                                      Nov 10, 2026 release companion
+
+
+YangMills.WilsonFamily.probability Requires h(G) = 1 (satisfied by the normalized Haar
+measure).
+YangMills.WilsonFamily.invariantHaar Requires h to be a Haar measure, in particular invari-
+ant under left translation (satisfied by the construction’s Haar measure).
+YM.Gauge.probHaar; YM.Gauge.probHaar_isProbability; YM.Gauge.probHaar_isHaar.
+YangMills.WilsonFamily.Token An abstract common set of labels for lattice observables at all
+spacings and volumes. The construction uses pairs (d, c). Here, c is a coordinate vector in a chosen
+basis of Vd of a gauge-invariant polynomial in the curvature and its covariant derivatives at a point.
+The pair (d, c) records the degree bound and the polynomial before passing to the quotient Fd ,
+defined below.
+YM.Register.Token; YM.Labels.Frame.coords.
+YangMills.WilsonFamily.insertion Assigns a complex value IN,p ((d, c), x; U ) to a token (d, c),
+a site x ∈ ΛN,p = (Z/(Lp DN )Z)4 , and a configuration U (Uy,µ ∈ G for each positively oriented edge
+(y, y + eµ ), µ = 0, 1, 2, 3).
+For each degree bound d, the construction chooses a finite set of offsets Sd ⊂ Z4 , shared by all
+labels in Vd and independent of N, p. It also chooses lattice polynomials Pd,1 , . . . , Pd,k representing
+the chosen basis v1 , . . . , vk of Vd . Each polynomial depends only on the matrix entries (and their
+complex conjugates) of the links whose endpoints lie in Sd .
+The lattice polynomial Pd,j is chosen to reproduce the continuum label vj in the following sense.
+On link matrices obtained by parallel transport of polynomial test gauge potentials, its Taylor
+expansion in the lattice spacing agrees, through order d, with the corresponding scaled continuum
+polynomial vj .
+The construction also adjusts the token’s coefficient vector c. For sufficiently fine lattice spacings,
+RG transport gives an invertible linear map from coefficients at lattice spacing aN to coefficients at
+a fixed reference spacing ar(d) , where r(d) ≤ N and only depends on d. The construction applies its
+inverse to c, so that the transported coefficients equal c, and then applies coordinate-dependent
+rescaling factors. Write ceN,p,j for the resulting coefficients. The code defines this map and proves
+its invertibility, but does not provide explicit formulas for the inverse’s matrix entries.
+Writing Pd,j (x; U ) for the polynomial translated to x, the insertion is
+                                                           k
+                              IN,p ((d, c), x; U ) = a−d
+                                                           X
+                                                      N          ceN,p,j Pd,j (x; U ).
+                                                           j=1
+
+It therefore depends only on links with endpoints in x + Sd . For the token representing v, this is
+the insertion IN,p (v, x; U ) in equation (5), where the spacing and normalization factors are included
+in the coefficients cj (N, p; v).
+YM.Family.seen; YM.Family.O; YM.Source.SectionData; YM.Source.TransferData.cylinder.
+
+
+YangMills.WilsonRegularity
+
+This predicate imposes the following four conditions on a Wilson family. YangMills.regular proves
+them for the constructed family when G is simple.
+
+
+
+
+                                                     24
+OpenAI Yang–Mills construction                                                             Nov 10, 2026 release companion
+
+
+YangMills.WilsonRegularity.running There is a positive slope b∗ such that the normalized
+couplings converge to b∗ uniformly over all volume indices:
+                                                                                      βN,p
+                     ∃b∗ > 0 ∀ε > 0 ∃N0 ∈ N ∀N ≥ N0 ∀p ∈ N,                                  − b∗ < ε.
+                                                                                    log(a−1
+                                                                                         N )
+
+The construction uses b∗ = 2b0 = 11Cg /(24π 2 ), where Cg is the adjoint Casimir constant as above
+in the main text.
+YM.Pert.Asymptotics.b0; YM.Gauge.casimir.
+
+YangMills.WilsonRegularity.continuous For every N, p, v, x, the function U 7→ IN,p (v, x; U )
+is continuous in the product topology on configurations. The construction proves this for its
+polynomial insertions.
+YM.Family.continuousO.
+
+YangMills.WilsonRegularity.invariant For every N, p, v, x, configuration U , and sitewise
+gauge transformation t : ΛN,p → G,
+                        IN,p (v, x; U t ) = IN,p (v, x; U ),         t
+                                                                    Uy,µ = t(y) Uy,µ t(y + eµ )−1 .
+The construction obtains this from the gauge-invariant local sections.
+YM.Family.invariant.
+
+YangMills.WilsonRegularity.localSupport Each token v has a finite set Sv ⊂ Z4 , independent
+of N, p, x, such that the insertion depends only on links with both endpoints in the translated,
+periodically wrapped set S = x + Sv :
+                 h                                                           i
+     ∀U, V,       ∀y, µ, y ∈ S ∧ y + eµ ∈ S =⇒ Uy,µ = Vy,µ                       =⇒ IN,p (v, x; U ) = IN,p (v, x; V ).
+
+For a constructed token (d, c), Sv is the fixed neighborhood chosen for the polynomials Pd,j .
+YM.Family.localO.
+
+
+YangMills.Hierarchy
+
+Further requirements for some of these fields are in YangMills.Hierarchy.Properties. The
+construction fills its fields through YangMills.hierarchy. Below, S mix denotes the continuum
+Euclidean correlations obtained from the lattice limit, before selecting a phase.
+
+YangMills.Hierarchy.H The complex Hilbert space Hξ∗ of the selected phase. The construction
+takes finite linear combinations of words of smeared fields, uses the selected phase’s reconstructed
+Wightman functions to define their inner products, quotients by vectors with norm zero, and then
+takes the completion.
+YM.Boundary.harvest; YM.Kernel.host.
+
+YangMills.Hierarchy.labels The complex vector space V labeling the fields in the Wightman
+theory. The construction uses the following vector space. Given a token t = (d, c), associate the
+function Rt (n, b1 , . . . , bn ; x0 , . . . , xn ) = S mix (t, x0 ; b1 , x1 ; . . . ; bn , xn ). Specifically, the input to Rt is
+n ∈ N, n tokens b1 , . . . , bn , and n + 1 distinct points x0 , . . . , xn . Then V = spanC {R(d,c) : d ∈ N, c ∈
+Vd }.
+YangMills.labelsOf; YM.Table.Union.
+
+
+
+                                                               25
+OpenAI Yang–Mills construction                                          Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.theory A bundled structure containing the field operators Φξv∗ , their com-
+mon domain Dξ∗ and vacuum Ωξ∗ , adjoint operation on labels, translations, an energy–momentum
+measure, and Poincaré action. The construction uses the selected phase’s reconstructed word
+representation: the empty word is the vacuum and each smeared field acts by prepending that field
+to a word, with the reconstructed symmetry actions and energy–momentum measure.
+YangMills.view; YM.Boundary.Soil.starter.
+
+YangMills.Hierarchy.Field A finite dimensional complex normed vector space Fd of fields for
+each degree bound d ∈ N. The construction sets Fd = Vd /Nd , where Vd is the space of classical
+gauge-invariant polynomials of engineering degree at most d. Using a chosen basis of Vd , each
+polynomial is represented by a coefficient vector c, as used in the token (d, c). Here Nd consists
+of the token coefficient vectors c such that R(d,c) defined above is identically zero. We denote the
+equivalence class of c as [c]. The norm on Fd is the quotient norm inherited from the supremum
+norm on the coefficients of the basis of Vd , so ||c|| = maxi |ci |.
+YM.Table.null; YM.Table.Field.
+
+YangMills.Hierarchy.toLabel A complex-linear map from Fd to the label space V defined above.
+The construction sends [c] to R(d,c) . This map is injective because Nd is precisely the kernel of the
+prequotient map c 7→ R(d,c) .
+YM.Table.spectra; YM.Table.pin.
+
+YangMills.Hierarchy.project Sends a Token to a Field. The construction uses just the quotient
+map by Nd : (d, c) 7→ (d, [c]).
+YM.Table.classTokens.
+
+YangMills.Hierarchy.Character The space X indexing the phases. It is required to be a compact
+metric space, equipped with its Borel σ-algebra. Let HOS be the Hilbert space reconstructed from
+the mixed Euclidean correlations S mix , with time semigroup E(t) = e−tH . Let H0 = ker H be
+its zero-energy subspace, and let P0 be the orthogonal projection onto H0 . A word is a finite list
+of observable labels and their insertion points. For each word A with distinct points in a time
+slab 0 < t < s, the construction supplies a bounded operator Bs,A : on vectors represented by
+positive-time words, it shifts the existing insertions forward by s and prepends the insertions in A.
+In the notation of Section 6.1, define
+
+              MA = P0 Bs,A H0 ,       A = C ∗ (MA : s > 0, A contained in 0 < t < s) ,
+
+where MA : H0 → H0 , and C ∗ (· · · ) denotes the norm-closed unital algebra generated by these
+operators and their adjoints. The construction proves that A is commutative and takes its Gelfand
+spectrum as the phase space X , so A ∼  = C(X ). Its points are the characters ξ : A → C. Each
+character determines the phase’s correlations by
+
+                                            S ξ (A) = ξ(MA ),
+
+after translating the entire word A into a positive-time slab. The result is independent of the
+translation and the slab width.
+YM.OS.Semigroup.ground; YM.OS.Spread; YM.OS.Spread.algebra; YM.OS.Ground.at_any;
+YM.OS.Spread.Resolution.receives; YM.OS.Ground.Theta; YM.OS.Ground.resolution.
+
+
+
+
+                                                   26
+OpenAI Yang–Mills construction                                                   Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.phaseMeasure A measure ν on X . The construction uses the probability
+measure representing the vacuum state of the mixed theory (via the Gelfand representation of A
+and the Riesz-Markov-Kakutani representation theorem), satisfying
+                                 Z
+                                      ξ(a) dν(ξ) = ⟨Ω0 , aΩ0 ⟩        (a ∈ A),
+                                  X
+
+where Ω0 is the vacuum vector in the ground-state subspace H0 of the mixed theory.
+YM.OS.Spread.Resolution.Out; YM.OS.Ground.resolution.
+
+YangMills.Hierarchy.selected A distinguished phase ξ∗ ∈ X . The construction selects a phase
+with a one-dimensional ground-state subspace in which the shifted trace of the stress tensor defined
+below satisfies the two-point limit (also defined below). Then the quantum theory is reconstructed
+from that selected phase’s Euclidean correlations. Write τ = 3ν=0 Tνν and τe = τ − e1 where e ∈ R
+                                                              P
+
+is arbitrary, and let Gξ denote the ground-state space of phase ξ. The construction takes a sequence
+of distances rn > 0, rn → 0 and shows that there are strictly increasing indices nk such that the set
+                                                                  8    ξ
+                  n                                                                             o
+             E = ξ ∈ X : dim Gξ = 1, and ∀e ∈ R, k→∞
+                                                  lim rnk S (τe (0)τe (rnk e0 )) = 0
+
+satisfies ν(E) = 1.
+Here e0 = (1, 0, 0, 0) is the Euclidean time unit vector. The same subsequence works for every ξ ∈ E
+and every e ∈ R. The construction chooses a ξ∗ ∈ E.
+YM.OS.Cluster.lifts; YM.Trace.submits; YM.Trace.Echo.retreats; YM.Trace.echo_tab.
+
+YangMills.Hierarchy.correlation Euclidean n-point functions of fields (di , vi ) at positions
+xi ∈ R4 , with either no phase specified (none) or a character ξ (some ξ). These are written
+S mix (v; x) and S ξ (v; x) in the main text above, respectively.
+YM.OPE.spectator; YM.Table.useAt; YM.OS.Spread.Resolution.receives.
+
+YangMills.Hierarchy.continuation A function that takes in n field labels, n complex times zi ,
+and n real spatial positions xi ∈ R3 and outputs a complex number, written as Fnξ∗ (v; z, x). The
+construction uses the analytic continuation of S ξ∗ , so that
+
+                            S ξ∗ (v; τ , x) = Fnξ∗ (v; iτ , x),   τ1 < · · · < τn .
+
+YM.Boundary.Waves.Region; YangMills.hierarchy.
+
+YangMills.Hierarchy.Channel An index set for the degree-d fields on the RHS of the operator
+product expansion (OPE). The construction uses the following set. Decompose Fd as Fd−1 ⊕ Ed .
+Then the index set is {0, . . . , nd − 1} indexing a basis of Ed (the basis is chosen so each basis vector
+is invariant under conjugation), so nd = dim Ed . To match equation (20), combine a degree d and a
+channel i ∈ {0, . . . , nd − 1} into one summation index α = (d, i), and set dα = d. The associated
+output field (defined below in actor) is Oα ∈ Fdα .
+YM.OPE.Orbits.Reader.cutTest; YM.OPE.Orbits.Reader.stratum; YM.OPE.Orbits.Reader.channels.
+
+YangMills.Hierarchy.actor Assigns a field in Fd to each degree-d Channel. The construction
+uses the corresponding basis vector of Ed that is indexed by the Channel, so actor(d,i) gives the
+i-th basis element of Ed ⊆ Fd .
+YM.OPE.Orbits.Reader.basis; YM.OPE.Orbits.Reader.actor.
+
+
+
+
+                                                       27
+OpenAI Yang–Mills construction                                                          Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.coefficient For input fields Ak = (dk , vk ) at positions xk and an ex-
+pansion point o, coefficient gives the complex coefficient of each channel α = (d, i), written
+cα (A; x, o), appearing on the RHS of the OPE. The construction uses finitely many correlations
+of the input fields with additional test insertions to form a field in Fd . It then averages over O(4),
+symmetrizes under conjugation, removes lower-degree components, and takes the coordinates in
+the basis O(d,i) . In equation (20), the inputs are Ai and rxi , and o = 0, so the coefficients are
+abbreviated to cα (rx).
+YM.OPE.Prescription.ope; YM.OPE.shadow; YM.OPE.Orbits.averageV; YM.OPE.Orbits.checkReal;
+YM.OPE.Orbits.Reader.fresh; YM.OPE.Orbits.Reader.coef.
+
+YangMills.Hierarchy.centeredTrace An element of F4 . The construction takes this element to
+be the trace of the Euclidean stress tensor and subtracts the one-point expectation in the selected
+phase:                                                      
+                                          3
+                                          X                         3
+                                                                    X
+                                     Θ=          Tµµ − S ξ∗            Tµµ  1,
+                                          µ=0                    µ=0
+
+where 1 ∈ F4   is the identity field. Thus S ξ∗ (Θ) = 0 as in equation (14).
+YM.TraceExtension.center; YM.TraceExtension.stressTrace; YM.TraceExtension.theta.
+
+
+YangMills.Hierarchy.Properties
+
+These structure fields are for the same hierarchy T as above and the selected volume indices
+p(q(k)) as in Theorem 5.1. We use S mix and S ξ for its correlations. The construction gives the
+proofs together in YangMills.constructed. The fields reconstruction and nonfree depend on
+structures that are further explained.
+
+YangMills.Hierarchy.Properties.wilson Requires the full UV limit of the smeared Wilson
+correlations at every fixed volume, followed by the infinite-volume limit along p(q(k)):
+                                                                Z
+                           lim lim CN,p(q(k)) (v; f ) =              f (x) S mix (v; x) dx.
+                           k→∞ N →∞
+Here vi is a lattice token representing a classical label, and v̄i = T.project(vi ). The main text
+suppresses the bar when passing from a label to its continuum field. The limit holds for every number
+of insertions, token list v, and smooth test f ∈ Cc∞ ({(x1 , . . . , xn ) ∈ (R4 )n : xi ̸= xj for i ̸= j}). At
+fixed k, the support of f must lie strictly inside the finite-volume box (which for a given f holds for
+all sufficiently large k). In the notation of equation (6), Lean’s smear is
+                                                      X
+                            CN,p (v; f ) = a4n
+                                            N                       f (aN x1 , . . . , aN xn )
+                                                 x1 ,...,xn ∈ΛN,p
+                                                  Z Y   n
+                                             ×             IN,p (vi , xi ; U ) dµN,p (U ).
+                                                     i=1
+                                   −1
+Here ΛN,p = (Z/(Lp DN )Z)4 , aN = DN  , and µN,p is the normalized Wilson measure of equation (3).
+The sum runs over all ordered n-tuples of lattice sites. The construction obtains S mix by these
+ordered limits and shows that if two tokens are equivalent under project then their limiting
+correlations are equal.
+YangMills.WilsonFamily.smear; YangMills.WilsonFamily.finiteMoment; YangMills.WilsonFamily.place;
+YangMills.wilsonLaw; YangMills.WilsonFamily.Converges; YangMills.wilsonLimit.
+
+
+
+                                                         28
+OpenAI Yang–Mills construction                                                    Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.Properties.ope Requires bounds on the OPE coefficients and the error
+after truncating at any degree D. For input fields Ai ∈ Fdi at positions xi , set w = i di . Let Bℓ
+                                                                                     P
+                                                           Q
+denote the spectator fields at positions yℓ , and write B = ℓ Bℓ (yℓ ).
+The expansion point o ∈ R4 is freely chosen. For fixed constants M ≥ 0 and η, c > 0, the allowed
+configurations at scale r > 0 satisfy
+                                          ∥xi − o∥ ≤ M r for every i,
+                                         ∥xi − xj ∥ ≥ ηr     for i ̸= j,
+                                          ∥yℓ − o∥ ≥ c       for every ℓ,
+                                     ∥yℓ − ym ∥ ≥ c          for ℓ ̸= m.
+Thus the input fields form a cluster near o, while the other fields remain separated from o and from
+one another. The theorem applies uniformly over all positions and expansion points satisfying these
+inequalities.
+YangMills.Hierarchy.Within; YangMills.Hierarchy.Clear.
+For each degree d and channel i ∈ T.Channel(d), write α = (d, i) and dα = d. Then
+                                           Oα := T.actor(d, i) ∈ Fd ,
+                              cα (A; x, o) := T.coefficient(A, d, i, x, o).
+Each OPE term replaces the input cluster by the field Oα inserted at o, multiplied by its complex
+coefficient cα (A; x, o).
+YangMills.Hierarchy.actor; YangMills.Hierarchy.coefficient.
+For s = mix or s = ξ ∈ X , define
+                                                  !
+                                     Y                   X
+                                 s
+                     RD,s = S             Ai (xi )B −            cα (A; x, o) S s (Oα (o)B).
+                                     i                   dα ≤D
+
+The bounds are
+                          |cα (A; x, o)| ≤ rdα −w−ε ,            |RD,s | ≤ rD+1−w−ε .
+For every ε > 0, each bound holds for all sufficiently small r. The coefficient bound requires only
+the first two conditions above, and the remainder bound requires all four and holds uniformly over
+all states s ∈ {mix} ⊔ X . The coefficients are independent of the spectators, state, and truncation
+degree. Setting o = 0 and the positions of the input fields as rxi gives the notation of equation (20).
+YangMills.Hierarchy.OperatorProductExpansion; YM.OPE.Orbits.coefficient_separated;
+YM.OPE.Orbits.quantitative_separated; YangMills.publicOPE.
+
+
+YangMills.Hierarchy.Properties.nonfree
+
+Requires the following four conditions on the degree-four field Θ = T.centeredTrace. The recon-
+structed vacuum is Ωξ∗ and its smeared trace field is ΦξΘ∗ (f ). In this section we abbreviate the
+correlation in equation (16) by
+
+                                     GΘ (r) = S ξ∗ Θ − 2r e0 Θ 2r e0
+                                                                          
+
+
+in the selected phase ξ∗ = T.selected, where e0 = (1, 0, 0, 0) is the unit time direction. The
+construction proves these conditions together in YangMills.publicTrace.
+YangMills.Hierarchy.TraceTest; YangMills.Hierarchy.traceTwo.
+
+
+
+                                                        29
+OpenAI Yang–Mills construction                                                    Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.TraceTest.centered Requires the vacuum expectation to be zero for
+every complex Schwartz test function:
+
+                              ⟨Ωξ∗ , ΦξΘ∗ (f )Ωξ∗ ⟩ = 0            ∀f ∈ S (R4 ; C).
+
+The construction uses the fact that by definition the Euclidean one-point function of Θ is zero. The
+construction then uses analytic continuation to get zero on the Minkowski side.
+YM.TraceExtension.theta; YM.TraceExtension.vev_boundary; YM.TraceExtension.pinned_centered.
+
+YangMills.Hierarchy.TraceTest.amplitudePositive Requires the short-distance coefficient to
+be strictly positive:
+                                              3 dimR g
+                                      AG :=            > 0.
+                                                 π4
+The purpose is to make the proof of this constant being positive explicitly available to downstream
+proofs.
+YM.Trace.Verse.award; YM.Trace.Over.force_b; YM.Trace.Verse.award_pos; YangMills.publicTrace.
+
+YangMills.Hierarchy.TraceTest.shortDistance Requires the complex-valued correlation to
+satisfy                                     2
+                             lim r8 log(1/r) GΘ (r) = AG .
+                                     r↓0
+
+Writing c(r) = r8 log2 (1/r), the construction first shows the limit at approximated positions, using
+grid points on the lattice. The ultraviolet comparison, logarithmic normalization, and free two-point
+calculation give
+                            c(rn )GΘ (rn δn (s)) −→ AG /s8 ,   δn (s) −→ s.
+The factors δn (s) arise from approximating the physical points separated by distance rn s by nearby
+lattice points (where s is a fixed number close to 1) which it then removes. The positive spectral
+representation makes GΘ real-valued and nonincreasing. Choose s− < 1 < s+ . Eventually,
+
+                              GΘ (rn δn (s+ )) ≤ GΘ (rn ) ≤ GΘ (rn δn (s− )),
+
+and then multiply by c(rn ), take n → ∞, and let s± → 1.
+YM.Trace.Verse.tagline; YM.Trace.Verse.monotone_axis; YM.Trace.Verse.border; YM.Trace.Verse.outside;
+YangMills.publicTrace.
+
+YangMills.Hierarchy.TraceTest.excludes Requires GΘ to disagree near zero with every finite
+function of the form
+                                                   N
+                                                   X          na
+                                                              Y
+                                       W (r) =           ca         Kab (r),
+                                                   a=1        b=1
+
+where Kab = Kmab ,qab ,hab is the kernel in equation (18); explicitly,
+
+                                              Eab (p)qab hab (p) −rEab (p) 3
+                                           Z
+                              Kab (r) =                         e         d p,
+                                           R3     2Eab (p)
+                                           q
+                              Eab (p) =         2 + ∥p∥2 .
+                                               mab
+
+Here N, na are arbitrary nonnegative integers, ca ∈ C, mab ≥ 0, and qab ∈ N0 . Each hab : R3 → R is
+continuous and homogeneous of some degree jab ∈ N0 :
+
+                              hab (λp) = λjab hab (p)           (p ∈ R3 , λ > 0).
+
+                                                      30
+OpenAI Yang–Mills construction                                                      Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.Mode; YangMills.Hierarchy.Track; YangMills.Hierarchy.wickProfile.
+Precisely, the condition is
+
+                    ∀W of this form,        ∀δ > 0,       ∃r ∈ (0, δ) :     GΘ (r) ̸= W (r).
+
+The construction proves that the real part of each W admits an expansion around 0:
+                                 M
+                                 X
+                   Re W (r) =          aν rαν (log r)kν + O(1),           αν ∈ Z,     kν ∈ N0 .
+                                 ν=1
+
+It then proves that any finite limit of
+                                                          2
+                                           r8 log(1/r)         Re W (r)
+
+must be zero. From YangMills.Hierarchy.TraceTest.shortDistance, if it equaled GΘ near zero
+this instead would give the strictly positive limit AG , a contradiction.
+YM.TraceExtension.Wick.real_profile; YM.TraceExtension.Wick.AtOrder;
+YM.TraceExtension.Wick.no_powerlog; YM.TraceExtension.Wick.euclidean_excludes.
+
+
+YangMills.Hierarchy.Properties.reconstruction
+
+Requires the following fifteen conditions on the hierarchy T. The selected phase has fields Φξv∗ (f ),
+vacuum Ωξ∗ , and analytic continuation of Schwinger functions Fnξ∗ , and the measure on phases is
+denoted by ν. Labels v ∈ V are the images of quotient fields under toLabel. The construction
+proves these conditions together in YangMills.publicReconstruction.
+YangMills.Hierarchy.Reconstructed.
+
+YangMills.Hierarchy.Reconstructed.axioms Requires the hierarchy’s QFT to satisfy the fol-
+lowing Wightman axioms. Write Hξ∗ for its complex Hilbert space, V for its complex vector space of
+field labels, Dξ∗ ⊆ Hξ∗ for the common field domain, and Ωξ∗ ∈ Dξ∗ for the vacuum. The smeared
+fields are complex-linear operators
+
+                         Φξv∗ (f ) : Dξ∗ −→ Dξ∗ ,            v ∈ V,    f ∈ S (R4 ; C),
+
+depending complex-linearly on both v and f .
+
+1. W0: Translation spectrum and uniqueness of the vacuum. This axiom requires the
+   following three conditions.
+  (a) Spacetime translations a ∈ R4 act through a strongly continuous unitary representation U (a).
+      Spectral theory provides a projection-valued energy–momentum measure E representing
+      these translations, so that for every ψ ∈ Hξ∗ , the finite positive measure
+
+                                     µψ (B) = ⟨ψ, E(B)ψ⟩           ∀ Borel B ⊆ R4
+
+       satisfies
+                                              Z                                     3
+                                                                                    X
+                              ⟨ψ, U (a)ψ⟩ =          e ip·a dµψ (p),      p·a=            pν aν .
+                                                R4                                  ν=0
+
+  (b) The energy–momentum measure is supported in the closed forward light cone:
+
+                                 E(V+c ) = 0,          V+ = {p : ptime ≥ ∥pspace ∥}.
+
+                                                        31
+OpenAI Yang–Mills construction                                                      Nov 10, 2026 release companion
+
+
+   (c) Every vector invariant under all spacetime translations is a complex multiple of the vacuum:
+
+                         U (a)ψ = ψ for every a ∈ R4
+                                                          
+                                                                =⇒      ψ = cΩξ∗     for some c ∈ C.
+
+2. W1: Common domain, regularity, adjoints, and cyclicity. The domain Dξ∗ is dense in
+   Hξ∗ , contains the normalized vacuum ∥Ωξ∗ ∥ = 1, and is preserved by every smeared field. For
+   each fixed label v and vector ψ ∈ Dξ∗ , the map
+
+                                                     f 7−→ Φξv∗ (f )ψ
+
+   is continuous from the Schwartz topology to the Hilbert norm topology. Write v 7→ v ∗ for the
+   theory’s conjugate-linear adjoint map on labels. Then
+
+                                   ⟨Φξv∗ (f )ψ, χ⟩ = ⟨ψ, Φξv∗∗ (f )χ⟩    (ψ, χ ∈ Dξ∗ ).
+
+   Moreover, the common domain is exactly the span of the field words applied to the vacuum:
+                               n                                                                    o
+              Dξ∗ = spanC Φξv∗1 (f1 ) · · · Φξv∗n (fn )Ωξ∗ : n ≥ 0,       vj ∈ V,    fj ∈ S (R4 ; C) ,
+
+  where the empty word is Ωξ∗ .
+
+3. W2: Poincaré covariance. The proper orthochronous Poincaré group acts on Hξ∗ through
+   a strongly continuous unitary representation U (g), whose restriction to translations is the
+   representation in W0. It also acts on labels by complex-linear bijections ρ(g), satisfying
+
+                                          ρ(1) = id,        ρ(gh) = ρ(g)ρ(h).
+
+  The state action preserves the common domain and fixes the vacuum:
+
+                                        U (g)Dξ∗ = Dξ∗ ,         U (g)Ωξ∗ = Ωξ∗ .
+
+   For gx = Λx + a, where Λ is a Lorentz transformation, define
+
+                                                fg (x) = f Λ−1 (x − a) .
+                                                                         
+
+
+  The fields transform according to
+
+                                U (g)Φξv∗ (f )ψ = Φξρ(g)v
+                                                     ∗
+                                                          (fg ) U (g)ψ       (ψ ∈ Dξ∗ ).
+
+4. W3: Local commutativity. If every point in the closed support of f is spacelike separated
+   from every point in the closed support of h, then
+
+                          Φξv∗ (f )Φξw∗ (h)ψ = Φξw∗ (h)Φξv∗ (f )ψ       (v, w ∈ V, ψ ∈ Dξ∗ ).
+
+   Here spacelike separation means
+
+                                        (xtime − ytime )2 < ∥xspace − yspace ∥2 .
+
+YangMills.FieldSystem; YangMills.WightmanTheory.Axioms.
+The construction establishes these properties in the selected phase ξ∗ . The Wightman boundary
+values of the analytically continued correlations define an inner product on finite words of smeared
+fields (after quotienting out by vectors with norm zero), and then taking the completion gives Hξ∗ .
+
+                                                           32
+OpenAI Yang–Mills construction                                            Nov 10, 2026 release companion
+
+
+Dξ∗ is the subspace of finite linear combinations of images of words, and Ωξ∗ is the empty word.
+Each smeared field can be seen as an operator Φv (f ) : Dξ∗ → Dξ∗ by prepending its label and test
+function, so
+                    Φv (f ) [(v1 , f1 ), . . . , (vn , fn )] = [(v, f ), (v1 , f1 ), . . . , (vn , fn )].
+This proves the invariant domain and cyclicity conditions. Continuity of f 7−→ Φξv∗ (f )ψ follows
+from continuity of the correlations with respect to the test function. The adjoint identity is done
+using the definition of the adjoint map on labels, reversing words, and conjugating test functions.
+YM.Kernel.host; YM.Boundary.Soil.starter; YM.Boundary.Soil.sharp; YM.Boundary.Soil.usable;
+YM.Boundary.Soil.regional.
+Poincaré transformations act by transforming every label and test function in a word. Invariance and
+continuity of the word inner products allow this action to extend to a strongly continuous unitary
+representation on Hξ∗ , preserving Dξ∗ , fixing the empty word, and satisfying field covariance.
+YM.Boundary.Soil.mobilize; YM.Boundary.Soil.cultivates; YangMills.view.
+The construction proved the existence of the energy-momentum measure and an isometric map
+from Hξ∗ into the selected phase’s Osterwalder–Schrader Hilbert space. This isometric map sends
+the vacuum vector on the Wightman side to the OS vacuum vector and it intertwines translations.
+Next, nonnegative energy in the OS Hilbert space and Lorentz covariance are used to prove the
+forward light cone spectrum condition. The construction then proves that any translation-invariant
+vector on the Wightman side gets sent to a vector in the vacuum subspace on the OS side under the
+isometric map above. Injectivity of the isometric map means that this translation-invariant vector
+must also be in the vacuum subspace on the Wightman side in Hξ∗ . These results supply the four
+public axioms through YangMills.view_axioms.
+YM.Boundary.Outfield.daylight; YM.Boundary.harvest; YM.Boundary.Action.spectrum;
+YM.Boundary.Action.only.
+
+YangMills.Hierarchy.Reconstructed.faithful Every nonzero label v has a test f with
+Φξv∗ (f ) ̸= 0. In the construction, if all smeared Wightman correlations containing a label vanish,
+then all Euclidean correlations containing a representative of that label vanish, for arbitrary
+spectator insertions at pairwise distinct points. Euclidean correlations with this vanishing property
+correspond to exactly the labels that are quotiented out.
+YangMills.FieldSystem.Faithful; YM.Work.C26.answer; YM.Boundary.Soil.sees.
+
+YangMills.Hierarchy.Reconstructed.injective For each d, distinct fields in Fd have distinct
+images under toLabel. Again the quotient by the null set in the construction gives this.
+YM.Table.faithfully; YM.Table.pin_inj.
+
+YangMills.Hierarchy.Reconstructed.acts Some field in some Fd has a nonzero smeared op-
+erator. The construction applies faithful to the nonzero label of the identity field in F0 . The
+purpose of acts is to exclude models where faithful holds vacuously.
+YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.covers Every label in V is T.toLabel(d, v) for some d
+and v ∈ Fd . In the construction, this is by the definition of V.
+YM.DiffPlan.covered.
+
+
+
+
+                                                   33
+OpenAI Yang–Mills construction                                                Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.Reconstructed.represents Every pair (d, v) with v ∈ Fd is the image
+of a lattice token under project. This is clear in the construction since project is a quotient map.
+YM.Table.representative; YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.normalized The phase measure has total mass one. The
+construction’s representing measure has mass ∥Ω0 ∥2 = 1 because the unselected vacuum Ω0 is
+normalized.
+YM.OS.Ground.resolution.
+
+YangMills.Hierarchy.Reconstructed.fullSupport Every nonempty open subset of X has pos-
+itive ν-measure. The construction proves that no nonzero element of the commutative ground-state
+algebra annihilates Ω0 . This implies that ν assigns positive measure to every nonempty open subset
+of X .
+YM.OS.Ground.attains; YM.OS.Ground.supports.
+
+YangMills.Hierarchy.Reconstructed.permutation Correlations (for both the mixed phase and
+individual phases) are invariant under simultaneously permuting fields and insertion points. The
+construction uses the fact that lattice correlations are integrals of products of complex-valued
+observables                          Z n        Y
+                                                      Ovi (xi ; U ) dµ(U ),
+                                                i=1
+
+which is invariant under permuting vi and xi together. It then passes this symmetry to the continuum
+limit and then to each individual phase through the character construction.
+YM.Table.class_perm; YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.smooth Correlations (for both                    the mixed phase and indi-
+vidual phases) are in C ∞ {(x1 , . . . , xn ) ∈ (R4 )n : xi ̸= xj for i ̸= j}, C .
+                                                                                
+
+YM.Table.class_smooth; YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.characterContinuity For fixed fields at distinct points,
+correlations are continuous with respect to ξ ∈ X . The construction writes each as S ξ (A) = ξ(MA )
+for a fixed field word A, and character evaluation is continuous.
+YM.OS.Spread.Resolution.Out; YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.mixture Averaging the phase correlations recovers the
+mixed correlations at distinct points:
+                                    Z
+                                          S ξ (v; x) dν(ξ) = S mix (v; x).
+                                      X
+                                            R
+The construction applies the identity X ξ(MA ) dν(ξ) = ⟨Ω0 , MA Ω0 ⟩ to MA , where A is the word
+associated to (v; x) and ⟨Ω0 , MA Ω0 ⟩ = ⟨Ω0 , P0 Bs,A Ω0 ⟩ = ⟨Ω0 , Bs,A Ω0 ⟩ = S mix (A).
+YM.OS.Spread.Resolution.barycenter; YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.analytic For each fixed list of fields and spatial positions,
+the continuation Fnξ∗ (v; z, x) is holomorphic in z on Im z1 < · · · < Im zn .
+YM.Work.C03.defined_exists; YM.Work.C03.defined_region.
+
+
+
+
+                                                           34
+OpenAI Yang–Mills construction                                                       Nov 10, 2026 release companion
+
+
+YangMills.Hierarchy.Reconstructed.root At purely imaginary times, the analytic continua-
+tion equals the selected-phase Euclidean correlation: for τ1 < · · · < τn ,
+
+                                   Fnξ∗ (v; iτ , x) = Snξ∗ v; (τi , xi )ni=1 .
+                                                                               
+
+
+YM.Work.C02.answer; YangMills.publicReconstruction.
+
+YangMills.Hierarchy.Reconstructed.boundary Approaching real times from any fixed strictly
+ordered imaginary direction recovers the smeared Wightman vacuum expectation. For h1 < · · · < hn ,
+Schwartz tests fi , and quotient fields vi ∈ Fdi , write vbi = T.toLabel(di , vi ) for their images in V.
+Then                           Z                      n      Y
+                             lim    Fnξ∗ (v; t + iεh, x)         fi (ti , xi ) d4n (t, x)
+                             ε↓0
+                                                                i=1
+                                   = ⟨Ωξ∗ , Φvb (f1 ) · · · Φξvb∗ (fn )Ωξ∗ ⟩
+                                              ξ∗
+                                                1                   n
+
+                                   = Wnξ∗ (vb1 , f1 ; . . . ; vbn , fn ).
+YM.Boundary.Waves.Opens; YM.Boundary.Soil.relishes; YangMills.publicMoment;
+YangMills.publicReconstruction.
+
+
+
+
+                                                        35
+

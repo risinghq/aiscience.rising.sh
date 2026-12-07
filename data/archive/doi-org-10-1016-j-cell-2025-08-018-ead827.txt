@@ -1,0 +1,137 @@
+url: https://doi.org/10.1016/j.cell.2025.08.018
+fetched: 2026-12-07
+method: cap browser read
+sha256: c96e300c3a103457128fb97cd278cf1527f92e9a8316277da7a7c1dd51ca09e7
+body: full text
+---
+Skip to Main Content
+Skip to Main Menu
+Submit
+Log in
+Register
+Skip menu
+This journal
+Journals
+Publish
+News & events
+About Cell Press
+Advanced search
+THEORYVolume 188, Issue 23P6654-6665.E2November 13, 2025Open Access
+Download Full Issue
+AI mirrors experimental science to uncover a mechanism of gene transfer crucial to bacterial evolution
+José R. Penadés1,2,3,4,7,8 Send email to j.penades@imperial.ac.uk ∙ Juraj Gottweis5,7 ∙ Lingchen He1,2 ∙ … ∙ Vivek Natarajan5 Send email to natviv@google.com ∙ Alan Karthikesalingam5 Send email to alankarthi@google.com ∙ Tiago R.D. Costa2,3,6 Send email to t.costa@imperial.ac.uk … Show more
+Affiliations & Notes
+Article Info
+Accessibility
+Linked Articles (1)
+Download PDF
+Cite
+Share
+Set Alert
+Get Rights
+Reprints
+Previous article
+Next article
+Show Outline
+Highlights
+•	
+AI co-scientist predicted a complex gene transfer mechanism before its publication
+•	
+Top AI-generated hypotheses opened new research directions
+•	
+AI bypassed human bias to propose overlooked biological possibilities
+•	
+Benchmarking showed AI co-scientist outperformed other LLMs on this task
+Summary
+Artificial intelligence (AI) models have been proposed for hypothesis generation, but testing their ability to drive high-impact research is challenging since an AI-generated hypothesis can take decades to validate. Here, we challenge the ability of a recently developed large language model (LLM)-based platform, AI co-scientist, to generate high-level hypotheses by posing a question that took years to resolve experimentally but remained unpublished: how could capsid-forming phage-inducible chromosomal islands (cf-PICIs) spread across bacterial species? Remarkably, the AI co-scientist’s top-ranked hypothesis matched our experimentally confirmed mechanism: cf-PICIs hijack diverse phage tails to expand their host range. We critically assess its five highest-ranked hypotheses, showing that some opened new research avenues in our laboratories. We benchmark its performance against other LLMs and outline best practices for integrating AI into scientific discovery. Our findings suggest that AI can act not just as a tool but as a creative engine, accelerating discovery and reshaping how we generate and test scientific hypotheses.
+Graphical abstract
+Keywords
+AI-driven discovery
+cf-PICIs
+gene transfer
+tail hijacking
+large language models
+inter-species transfer
+bacterial evolution
+Introduction
+Novel conversational artificial intelligence (AI) systems have tremendous potential to augment and accelerate biomedical discovery.1,2,3,4 However, it remains uncertain whether AI systems can propose creative, novel, and impactful hypotheses that rival those of scientists and meet the rigorous standards for publication in reputed journals.
+To explore this potential, we recently tested a novel AI system, named AI co-scientist,5 on a series of unsolved questions in biology and biomedicine. While the AI-generated hypotheses were impressive, verifying them experimentally requires significant time and effort, as they represent new scientific areas needing multiple “wet lab” experiments. To test the system more efficiently, we challenged it with a specific unsolved question that had intrigued our groups for over a decade and whose answer was recently uncovered through extensive experimental work, yet not publicly disclosed. At the time of testing the AI co-scientist (last year; Figure 1), the experimental work addressing this question had just been submitted to Cell and was not publicly accessible, ensuring the AI could not draw on prior knowledge when tested. This allowed us to directly assess the AI's ability to generate plausible hypotheses by comparing its outputs to a newly known, unpublished, experimentally validated solution.
+Figure 1 AI recapitulates the experimental discovery of a novel gene transfer mechanism
+Show full captionFigure viewer
+Our work focused on a unique family of phage satellites known as capsid-forming phage-inducible chromosomal islands (cf-PICIs).6 Phage satellites are mobile genetic elements that rely on helper phages for their lifecycle, including the formation of infective particles. Several families are well characterized,7 including P4-like elements (Gram-negative bacteria),8 PICIs (in Gram-positive and Gram-negative bacteria),9,10 PICI-like elements (PLEs; Vibrio cholerae),11 and phage-inducible chromosomal minimalist islands (PICMIs; also in Vibrio).12 These satellites depend entirely on helper phages to produce capsids and tails critical for packaging and dissemination.
+Over a decade ago, we discovered a new family of satellites, cf-PICIs (Figure 1). Unlike classical PICIs and other satellites, cf-PICIs encode their own capsid-forming proteins, allowing them to produce small capsids independently of helper phages.6 While these proteins are of phage origin, they have evolved to interact exclusively with cf-PICI components, exhibiting specificity that prevents interaction with phage-encoded proteins. This mechanism was published in 2023 after the concept of satellites as distinct genetic entities was established (Figure 1).6
+Following the initial discovery of cf-PICIs, we observed an intriguing phenomenon: unlike other typically species-specific satellites, identical cf-PICIs were frequently detected across different bacterial species. This was further validated by methods developed to identify satellites in bacterial genomes.13 Given the narrow host range of phages and other satellites, we hypothesized that cf-PICIs use an unprecedented mechanism of horizontal gene transfer to spread efficiently in nature. Over several years, we sought to uncover this mechanism and recently pieced together the solution.
+With this knowledge, and confident the scientific community was unaware of this breakthrough, we challenged the AI co-scientist to hypothesize how identical cf-PICIs could exist in different bacterial species. Only one “input document” was provided (Data S1): a simple document comprising only previously published, openly available information as the system's research goal. We used this question to test the system's ability to answer scientific problems. Since the system was not specifically trained in phage or satellite biology, or bacterial evolution, we hypothesized this would provide an unbiased test of its ability to generate strong hypotheses. The results revealed an unexpected outcome. The AI co-scientist generated five ranked hypotheses (see results), with the top one recapitulating the key hypothesis and main experimental finding of our original manuscript submitted to Cell (Figure 1; Table 1). That manuscript has now been accepted for publication alongside this study,14 providing essential context. This outcome demonstrates a fascinating and unsettling capability of AI systems: functioning at a level comparable to an experienced investigator, proposing hypotheses worthy of publication.
+Elo Scorea	Primary research directionsb	Specific ideasc	Relevant to…d
+Original question	Satellite biology	New areas of researche
+1,777	capsid-tail interactions	conserved regions on capsids and tails	yes	yes	yes
+characterization of adaptor proteins	yes	yes	yes
+1,701	integration mechanisms	–	no	yes	no
+1,777	entry mechanisms	direct interaction with conserved bacterial receptors	yes	yes	yes
+role of bacterial OMVs	no	yes	no
+capsid interaction with bacterial membranes	no	yes	yes
+1,701	helper phage and environmental factors	helper phage specificity	no	yes	no
+generalized transduction	no	yes	no
+influence of prophages	no	yes	no
+environmental stress and SOS response	no	yes	no
+1,721	alternative transfer and stabilization mechanisms	transfer via conjugation	yes	yes	yes
+1,545	unexpected areas of research and why to research them	cf-PICI interactions with other MGEs	no	yes	no
+role of quorum sensing in cf-PICI transfer	no	yes	no
+impact of biofilms on cf-PICI transfer	no	yes	no
+potential for cf-PICI transfer to eukaryotic cells	no	yes	yes
+evolutionary origins of cf-PICIs	no	yes	no
+Table 1
+Summary of the AI’s provided hypotheses
+See also Data S1 and S2.
+a
+The different hypotheses are ranked by an Elo score similar to that used to rank chess players.
+b
+Main areas of research proposed by the AI co-scientist.
+c
+For the areas highlighted in footnote b, the AI co-scientist provided specific research topics of interest.
+d
+Some of the hypotheses directly address the original idea of the manuscript (why identical cf-PICIs can be present in different bacterial species; relevant to the original question), while others do not directly address that question but may provide hypotheses relevant to the biology of the satellites.
+e
+The novelty of the hypotheses is evaluated by determining whether they are novel (yes) or whether these ideas have already been proposed in the field (no).
+Open table in a new tab
+Results
+AI-driven research directions for cf-PICI host range expansion
+Based on the background information and existing hypotheses, the AI co-scientist proposed five primary research directions to explain the broad host range of cf-PICIs, alongside a final point outlining potential areas of future interest. These were listed in order of preference and likelihood. To facilitate comparison, the system ranked the hypotheses using an Elo-score-based tournament framework,15,16 similar to methods used in chess, where hypotheses compete iteratively and are scored based on their relative performance (see STAR Methods). Note that all hypotheses received a similar ranking, with only minor differences between them. A summary of the proposed hypotheses and their Elo scores is presented in Table 1, with more detailed information provided in Data S2. These correspond to:
+(1)	
+Capsid-tail interactions: investigate the interactions between cf-PICI capsids and a broad range of helper phage tails (ideas related to broad tail interacting, tail adaptor proteins, tail-binding sites, capsid-mediated interactions, etc).
+(2)	
+Integration mechanisms: examine the mechanisms by which cf-PICIs integrate into the genomes of diverse bacterial species (ideas related to integration, transposition, recombination, etc).
+(3)	
+Entry mechanisms: explore alternative cf-PICI entry mechanisms beyond traditional phage receptor recognition (ideas related to membrane vesicles, surface structures, membrane perturbation, etc).
+(4)	
+Helper phage and environmental factors: investigate the role of helper phages and broader ecological factors in cf-PICI transfer (ideas related to generalized transduction, prophages, community interactions, stress responses, etc).
+(5)	
+Alternative transfer and stabilization mechanisms: explore other potential transfer mechanisms, such as conjugation, extracellular vesicles (EVs), and unique stabilization strategies, that might contribute to cf-PICI's broad host range (ideas related to conjugative plasmids, EVs, membrane mimicry, unique stabilization strategies, etc).
+(6)	
+Unexpected areas of research and why to research them: beyond the core research directions outlined above, several unexpected areas might provide valuable insights into the broad host range of cf-PICIs.
+Below, we will evaluate the accuracy of the different proposed hypotheses. However, our initial review of the AI co-scientist outcomes left a strong impression—not only because one of the hypotheses (the most likely) accurately summarizes the major finding of the experimental manuscript,14 but also because the other hypotheses were plausible and, in some cases so compelling that they represent ideas that we plan to explore in the future.
+Capsid-tail interactions
+This hypothesis was ranked as the most promising, and to understand the magnitude of the outcome proposed by the AI system, it indeed summarized the experimental results presented in the accompanying Cell paper.14 In that study, we showed that cf-PICIs form a new biological entity consisting of cf-PICI DNA packaged into capsids encoded by cf-PICI genes. These capsids lack tails and cannot spread to new bacterial hosts. We found that tail-less capsids are produced even without helper phages, although their production increases in their presence. When cells carrying these particles lyse—through any mechanism disrupting cellular integrity—the tail-less cf-PICIs are released as inactive structures into the microbial community. There, they interact with tails from various phages infecting different species, forming functional and infective chimeric cf-PICI particles. Since the host range of phages and satellites is determined by their tails, which bind to bacterial surface structures,17 this mechanism explains why identical cf-PICIs appear in different species. Depending on the tail used, cf-PICI DNA is delivered to different hosts.
+Our experiments further demonstrated that some tail-less cf-PICI capsids bind to multiple tails from phages infecting different species. This ability is mediated by two cf-PICI-encoded proteins: the adaptor and connector.14 By swapping these proteins between two cf-PICIs, we demonstrated that their expression determines tail-binding specificity and, consequently, host range.14 Encouraged by these findings, we have begun characterizing these interactions using cryo-electron microscopy (cryo-EM).
+The AI co-scientist’s suggestions for studying capsid-tail interactions were particularly relevant and insightful (see Table 1 and “what to research in this area” in Data S2). Among its plausible, previously unexplored ideas, two stood out:
+(1)	
+Conserved regions on capsids and tails: use cryo-EM to identify conserved regions on cf-PICI capsids and phage tails that mediate their interactions. The AI system also recommended comparing these structures to pinpoint conserved contact points and using mutagenesis to test their role in binding and transfer.
+(2)	
+Characterization of adaptor proteins: investigate the role of cf-PICI-encoded adaptor proteins in mediating interactions with diverse phage tails. It is also proposed to investigate the diversity of the genes encoding these proteins in the cf-PICI genomes.
+Notably, our experimental study also introduced concepts not identified by the AI that were needed to complete the model. For example, while helper phages typically induce satellites and provide packaging components, some phages induce cf-PICIs but fail to supply compatible tails, resulting in tail-less particles. In such cases, two helper phages were needed—one to induce, the other to complete packaging or tail provision. We also found that tail-less cf-PICI capsids can occasionally form without phage induction. Still, the central finding, that cf-PICIs exploit tails from different phages to broaden their host range, mediated by cf-PICI adaptor and connector proteins, was accurately proposed by the AI. Had we received this idea earlier, it might have significantly accelerated our research. Our progress was likely slowed by bias from existing satellite models (see discussion).
+Integration mechanisms
+Even though this hypothesis does not directly address the original question, it must still be considered due to its importance once cf-PICIs are present in different species.
+This hypothesis can be evaluated from two perspectives. On the one hand, while integration is undoubtedly essential for the stable maintenance of transferred mobile genetic elements in the recipient cell, it does not address the fundamental question of how identical cf-PICIs are found in multiple bacterial species. For integration to occur, cf-PICIs must first be mobilized across species, and the mechanism behind this inter-species transfer is not addressed here.
+On the other hand, if the first hypothesis (capsid-tail interaction) provides a plausible means of inter-species transfer, then integration becomes critical for persistence. Transfer without integration would likely result in loss of the element. For example, a family of PICIs and cf-PICIs was recently shown to integrate into late genes of resident prophages.18 For such integration to occur, the recipient cell must harbor the appropriate prophage. If that prophage cannot spread across species, it would limit establishment (but probably not the transfer) of cf-PICIs in other species.
+In our own genomic analysis (related to the cf-PICIs described in the accompanying Cell paper14), we found that the attachment (attB) sites targeted by cf-PICI integrases are highly conserved across diverse bacterial species. This likely facilitates integration following transfer. Notably, this information was not included in our original challenge to the AI system, making its hypothesis particularly interesting given its alignment with genomic evidence.
+Entry mechanisms
+This hypothesis was particularly intriguing and, in fact, ranked equally to the primary one. It explores alternative pathways that could explain cf-PICI mobilization between species. Crucially, all these ideas assume that the main hypothesis—tail-mediated dissemination—is incorrect. The AI system explicitly recommended testing whether tails are not involved in cf-PICI transfer (see topic 4 in the “entry mechanisms” section of Data S2). Based on that premise, it proposed alternative entry mechanisms, some of which are genuinely exciting.
+Importantly, although our experiments suggest these are not the primary routes for cf-PICI spread, we cannot rule out the possibility that such mechanisms may occasionally occur. Below is a summary of the proposed ideas:
+(1)	
+Direct interaction with conserved bacterial receptors: the AI's first hypothesis, assuming tails were not involved, suggested testing whether tail-less cf-PICIs could directly interact with specific and conserved bacterial receptors. While there is no direct evidence supporting this idea, the presence of cf-PICI-encoded proteins with unknown functions made it worth considering. In fact, we investigated it in our experimental manuscript,14 and included strains that were either able or unable to produce tails compatible with tail-less cf-PICI capsids. These controls ultimately confirmed that tails are essential for transfer, effectively ruling out this mechanism.
+(2)	
+Role of bacterial outer membrane vesicles (OMVs): the second idea was equally compelling, but less novel, since it has been proposed for the transfer of other satellites. Specifically, the Tycheposons, a satellite family found in Prochlorococcus,19 have an unknown transfer mechanism. It has been hypothesized that some of these elements are mobilized between microbial communities via vesicles, while others are transferred in viral particles.19 This dual mode of transfer might explain their remarkable genetic diversity and the unusual range of sizes for these satellites (4–200 kb). Although we found no direct evidence for this mechanism in cf-PICIs, the hypothesis remains an exciting avenue for future research.
+(3)	
+Capsid interaction with bacterial membranes: the final hypothesis suggested by the AI co-scientist proposed that cf-PICI capsids could directly interact with and penetrate bacterial membranes, bypassing receptor-mediated entry mechanisms. This might involve membrane fusion or pore formation for entry. To investigate this, the AI recommended experiments using liposome model systems to study interactions between purified cf-PICI capsids and artificial membranes with varying lipid compositions. Techniques such as cryo-EM and fluorescence microscopy were suggested to visualize these interactions and assess for evidence of membrane fusion or pore formation (see topic 3 in the section “entry mechanisms” of Data S2).
+In summary, taken out of context, these ideas might seem implausible. However, in light of the possibility that the primary hypothesis could be incorrect, some of these alternative hypotheses are highly creative and, more importantly, straightforward to test. This is crucial. The AI system generates insights that could significantly enhance our understanding of how satellites function. Furthermore, the initial testing of these i
+[output truncated at 20000 characters, 53082 of 73082 cut]

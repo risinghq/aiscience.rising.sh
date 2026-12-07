@@ -1,0 +1,5 @@
+url: https://gigazine.net/gsc_news/en/20260305-gpt-ai-new-result-quantum-gravity/
+fetched: 2026-12-07
+method: cap browser read
+sha256: af703fe3b2c26ee9b25c680401300b6885e741f9a79031295c10de9e6a8b9307
+body: withheld, press text is copyrighted

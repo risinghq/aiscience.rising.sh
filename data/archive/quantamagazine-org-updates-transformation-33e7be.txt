@@ -1,0 +1,5 @@
+url: https://www.quantamagazine.org/updates/transformation/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 556665e8938ef40993716884dc826858f57b80e2fc0988e5675c55e15dcbaaab
+body: withheld, press text is copyrighted

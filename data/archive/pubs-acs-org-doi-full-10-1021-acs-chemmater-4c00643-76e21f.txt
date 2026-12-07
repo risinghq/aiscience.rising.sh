@@ -1,0 +1,55 @@
+url: https://pubs.acs.org/doi/full/10.1021/acs.chemmater.4c00643
+fetched: 2026-12-07
+method: cap browser read
+sha256: 41c8a30c570fe2919f20fd563a2c1a431fc68f11df88ca9a0356c461d3f4c575
+body: full text
+---
+Skip to Main Content
+ACS
+Open External Link
+ACS Publications
+C&EN
+Open External Link
+CAS
+Open External Link
+Access through Institution
+|
+Sign In
+header search
+Search input auto suggest
+filter your search
+All Content
+Journals
+Chemistry of Materials
+Search
+Advanced Search
+Read
+Open Menu
+Publish
+Open Menu
+Subscribe
+Open Menu
+Help
+Open Menu
+Chemistry of Materials
+Journal Home
+Articles & Issues
+Open Menu
+Submit
+Open Menu
+About
+Open Menu
+Volume 36, Issue 8
+April 23, 2024
+Article Contents
+Abstract
+Perspective| April 08, 2024 
+Artificial Intelligence Driving Materials Discovery? Perspective on the Article: Scaling Deep Learning for Materials Discovery
+In Special Collection: Highlights from 2024
+Anthony K. Cheetham ; Ram Seshadri
+Author & Article Information
+Chem. Mater. (2024) 36 (8): 3490–3495.
+https://doi.org/10.1021/acs.chemmater.4c00643
+Article history
+PDF Link
+Open PDF

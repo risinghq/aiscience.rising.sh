@@ -1,0 +1,233 @@
+url: https://scottaaronson.blog/?p=10379
+fetched: 2026-12-07
+method: cap browser read
+sha256: c3ff480d61a94563110fc7721de1442aad5324c7ec0f06ede4d61f173053fb58
+body: full text
+---
+Shtetl-Optimized
+The Blog of Scott Aaronson
+
+If you take nothing else from this blog: quantum computers won't
+solve hard problems instantly by just trying all solutions in parallel.
+« I’ve been drinking wine in my kitchen
+Every call »
+HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT
+
+I feel like my previous posts (and post titles), and podcasts, and talks, have failed to do full justice to the magnitude of what’s now happening, so I’m trying again.
+
+Last night, we had friends and colleagues over for dinner. We were still trying to process OpenAI’s and Anthropic’s proofs of VP ≠ VNP—hot on the heels, obviously, of the Alpöge/Anthropic proof of the Riemann Hypothesis, which already feels like last week’s news. But then before dessert was served, we saw that OpenAI claims to prove that ω, the exponent of matrix multiplication, is exactly 9/4—a lower bound (!!), matching the upper bound that OpenAI proved in the great Mathocalypse drop of October 6.
+
+There are two separate shocks here. The first shock is that we now, finally, know the right answer to this central mystery of algorithms going back to the late 1960s, when Volker Strassen first showed that ω<3 (he got ω≤log27) … and that the true answer is actually a rational number (!). But the even bigger shock is that the AI was able to prove any lower bound of the form ω>2. I never expected this challenge to be all that much easier than P ≠ NP.
+
+Over the decades, I often heard colleagues express extreme confidence that ω=2, and I expressed skepticism whenever this came up—not because I had any strong argument for ω>2, but just because I saw that there was no strong argument for ω=2 either. So, I’m glad to have been vindicated about that!
+
+But wait, there was more. During dessert, we saw another OpenAI release proving that the true number of linear gates needed to compute the Fourier Transform is N (log N)1/2+o(1). The upper bound here improves, not only over the O(N log N) that stood since the 1960s (i.e., the Fast Fourier Transform or FFT), but also over the O(N log0.9999999999999 N) (give or take some 9’s) that OpenAI published back in the October 6 Mathocalypse. Again, though, the real shock here is that there’s also a matching lower bound (!!). All these questions from the ancient days are now just getting … straight-up answered, rather than slowly illuminated with a drip-drip-drip of clues.
+
+To give an idea of how much things have changed, the other day Yupan Liu put a preprint on the arXiv proving that QIP(2) = PSPACE—that is, quantum interactive protocols with only two messages have the full power of those with three, or any polynomial number. As recently as 2025, this would’ve considered been one of the top complexity results of the year, and the fact that Yupan had used AI to help achieve it would’ve been strange and wonderful. These days, I had to remind myself it had even happened, and the use of AI was so standard that it didn’t even raise an eyebrow.
+
+It’s now obvious that we’ll be getting, not one-off solutions to this or that complexity question, but a whole new continent of mathematical truth, one that we’d previously only glimpsed through fog. Picture van Leeuwenhoek first training a microscope on pondwater, or Galileo first training his telescope on the stars. That might give you some idea of how our resolution into the complexity-theoretic universe, and the whole universe of mathematical truth beyond it, has now improved.
+
+All through last night, as OpenAI and Anthropic uploaded more files to their GitHub repositories—because that’s what they’re doing now, they don’t even bother to issue press releases anymore, they just upload papers—my guests and I sat at the dinner table with phones out and a laptop, wondering which shoe was going to drop next. It was as though the clouds had parted above Mount Sinai, and we were waiting for the next sentence uttered by the Holy One Himself.
+
+I now feel in my bones, for the first time ever, that a proof of P ≠ NP is not far.
+
+For all I care, despise the AI companies for bulldozing our garden. Or love them for opening a new vista, or anything in between. Just please don’t deny what’s happening. Now that the companies have repeatedly shown that they can back up their claims with Lean certificates, don’t be a raging doofus who seizes on some triviality (e.g., a minor discrepancy between the Lean and informal proofs, or unused sections of the Lean proof) to pretend that dozens of great open problems of math and theoretical computer science are not, in fact, getting solved. Because they are getting solved. It might take us years to understand the solutions, but my working assumption by this point is that any proof that comes directly from OpenAI or Anthropic is correct barring information to the contrary.
+
+I can’t possibly put the matter better than one of my friends on Facebook:
+
+After years of crackpot “solutions” claiming Millennium Problems are solved, now that we have actual solutions, we have crackpot “refutations” claiming Millennium Problems are not solved. It is really poetic, in a way.
+
+Along the way to so many lower bounds that we wondered whether ever we’d live to see, there will also, of course, be further shocking upper bounds: that is, ultimate barriers to lower bounds, also known as “algorithms.” And yes, some of those algorithms will break currently deployed cryptosystems.
+
+Because people have been hounding me about it: yes, I’m virtually certain, from multiple reliable sources, that the AI labs are now sitting on one or more bombshells in that area. However, until I either see details or hear directly from someone at a lab, I feel much, much less confident about the specific nature of those bombshells. I do not wish to be responsible for spreading unverified rumors. And I worry that exact statements of what was done may have been mangled in a game of Telephone.
+
+I also, crucially, don’t want the cryptography part of the story to overshadow the intellectual enormity of what’s happening. If, in these days of long-prophesied revelation and wonders and terrors, your main worry is your Bitcoin wallet, then go somewhere else for rumors about whether or not ECDSA is broken or whatever. I don’t have what you’re looking for here.
+
+Let me be clear: for those of my readers who celebrate, I believe that tomorrow would be a superb Thanksgiving to spend some quality time with your kids and parents and siblings and old friends.
+
+Right now—this past week—is very much like I would’ve always imagined the beginning of an AI singularity to look and feel like. I just hope we’ll get lucky, and it will “merely” be a singularity for our little corner of the world that involves hard math problems.
+
+At some point at dinner last night, Dana had a sneezing fit. So I said to her, I hope it isn’t a swarm of nanobots that’s come to infect us! But if it is, then I hope it’s the friendly kind, the kind that will usher us all into an AI utopia.
+
+Now, of course, another morning has dawned, and we’re still here. May we find a world where we and our children will be happy to live at the bottom of this rollercoaster. May we work to make it so.
+
+Updates (Nov. 26):
+
+(1) Many commenters thought it was inappropriate and unnecessary of me to warn people to stop being “raging doofuses” who, fingers in their ears and seizing on the flimsiest of pretexts, just flat-out denied the reality of AI solving our longstanding open math problems. Surely no one was doing that?! And then, of course, tons of other people did exactly that. Gary Marcus, to his eternal shame (because he knows better), signal-boosted to his 260,000 Twitter followers Jenny Nielsen’s crackpot claim that the existence of unused sections of Alpöge’s Lean proof of the Riemann hypothesis somehow invalidated the proof—while, in the spirit of Tucker Carlson, never quite endorsing the crackpot claim. [ADDED: After an email exchange with Gary, I wish to clarify that he now essentially accepts the proof of RH as valid, and rejects Jenny Nielsen’s continuing claims to the contrary as invalid—even if he won’t say it in so many words.]
+
+Meanwhile, in my moderation queue, I have someone angrily accuse me of “sucking off the AI companies,” patronizingly explaining to me that, if I myself say it will take years for experts fully to understand these proofs, then obviously it must take years to verify them as well! The entire concept of Lean verification just sails entirely over his head. So I say one more time: either give evidence of bugs in Lean that would actually matter here, for example by showing how the “con-leche” verifier can accept a proof of 0=1. Or else stop being a raging doofus.
+
+(2) Many other people said some version of, “so computers are solving a bunch of super-hard math problems. Whoop-de-doo. Either explain to me why this matters for my everyday life, or shut up and go away.”
+
+Very well then: there are probably no direct implications of a proof of the Riemann Hypothesis or of VP≠VNP for your everyday life. The vast new ideas that AI introduced to prove such theorems might well have indirect implications, eventually leading to new fields of mathematics with scientific and technological applications, but right now we can only speculate.
+
+In the meantime, however, the fact that AI now exists that’s capable of such things has potentially staggering implications for everyday life, which could be “merely” a transformation of the world’s economy, or could range all the way up (down?) to the destruction of all life on earth in a matter of years in a cataclysmic technological singularity. Opinions differ. But if you want to be part of the serious conversation on such matters, you’ll first need to set aside your “ooga booga, me only care about Riemann proof if it help me make sharper spear” caveman act.
+
+(3) Finally, moving on to better questions, someone asked why I titled a blog post “HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT” only now, and not earlier. Of course, I could’ve used that title at any time since May, if not before! In my mind, though, even after the AI Mathocalypse began in earnest, there remained two interesting hypotheses: (a) that AI was picking off problems “in the convex hull of existing techniques” (like, I dunno, just the friggin’ Riemann Hypothesis) while P≠NP remained serenely untouched and would still take a human conceptual leap, or (b) that AI had really, actually started climbing the mountain that leads to P≠NP. Even after VP≠VNP, you could wonder if that was just a bizarre one-off. But with the determination of the matrix multiplication exponent and all the other breakthroughs of the past couple days, option (a) has become much less tenable. Yes, I do now think that AI is climbing the mountain that leads to P≠NP.
+
+ Follow
+
+This entry was posted on Wednesday, November 25th, 2026 at 1:01 pm and is filed under AI, Complexity, The Fate of Humanity. You can follow any responses to this entry through the RSS 2.0 feed. You can leave a response, or trackback from your own site.
+
+275 Responses to “HOLY SHIT HOLY SHIT HOLY SHIT HOLY SHIT”
+MD Says:
+
+Comment #1 November 25th, 2026 at 1:09 pm
+
+I also saw multiple comments on this recent wave of papers that this most recent wave of papers is becoming actually readable, as opposed to the messy AI slop of the previous waves. This would seem to me like a not-much-less-incredible kind of progress, can anybody expert in TCS weigh in on this?
+
+Scott Says:
+
+Comment #2 November 25th, 2026 at 1:15 pm
+
+MD #1: The most recent papers did have quite readable introductions, but I haven’t yet made it far into any of them.
+
+Mike Says:
+
+Comment #3 November 25th, 2026 at 1:19 pm
+
+Scott. Everybody is talking about this article. Talk about it?
+
+https://www.verysane.ai/p/ai-safety-is-mostly-a-sex-cult-in-berkeley-california
+
+Amir Says:
+
+Comment #4 November 25th, 2026 at 1:25 pm
+
+Any thoughts on the subexp factoring that dropped _today_ (1/6 papers)?
+https://github.com/google-research/google-research/tree/4a7bc8ab0bc7/cogentic_research_papers
+
+Ernest Davis Says:
+
+Comment #5 November 25th, 2026 at 1:33 pm
+
+” It might take us years to understand the solutions,” So far, that doesn’t seem to be happening. It’s less than a week since Alpoge posted about his proof of the GRH, and already I’ve seen three expositions of the general structure of the proof, two of which have been posted on Github (links below). These are not, of course, validations of every detail, but broadly speaking, the experts seem to understand how the proofs work. The proofs don’t seem to be beyond human ken, validated by Lean but utterly mysterious, as some of the early reactions breathlessly claimed. Needless to say, I can’t at all myself vouch for the quality of these.
+https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/main/manuscript/main.pdf
+https://github.com/sahibzada-allahyar/math/blob/main/preprint/alpoge-riemann/reconstruction.pdf
+
+Aaron Rotenberg Says:
+
+Comment #6 November 25th, 2026 at 1:35 pm
+
+MD #1:
+[The new papers](https://github.com/google-research/google-research/tree/master/cogentic_research_papers) from Google (including the deterministic subexponential integer factoring algorithm) are apparently reviewed by human experts before publication. See the Cogentic paper linked in the repo readme there, which describes the process. I don’t think they come with Lean formalizations, though.
+
+OTOH, the OpenAI papers still look like “proofslop” to me at this point. But apparently they proved the sunflower conjecture and strongly polynomial time linear programming?!
+
+Philip Says:
+
+Comment #7 November 25th, 2026 at 1:36 pm
+
+Scott, do you have any thoughts on “Euclidean geometry in the asymptotic spectrum of tensors” https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
+
+Apparently this framework is used to get ω = 9/4 (!), superpolynomial arithmetic circuit lower bounds for the permanent, AND the Erdős–Rado sunflower conjecture. Which makes me think there’s a pretty powerful new tool here!
+
+Jake A Says:
+
+Comment #8 November 25th, 2026 at 1:38 pm
+
+There have been a lot of cybersecurity bugs discovered in Lean recently though. So consider the supply chain about this for transitive trust.
+
+Humphrey Drummond Says:
+
+Comment #9 November 25th, 2026 at 1:40 pm
+
+(my website is irrelevant) Just wanted to say thank you in a moment of before the deluge.
+
+asdf Says:
+
+Comment #10 November 25th, 2026 at 1:44 pm
+
+Happy Thanksgiving! Gene Spafford has a good update (https://infosec.exchange/@spaf/117677450567835967):
+
+President Trump issued a partial Thanksgiving turkey pardon earlier this week.
+
+At Stephen Miller’s direction, he pardoned only the white meat.
+
+Harald Says:
+
+Comment #11 November 25th, 2026 at 1:46 pm
+
+I must be the millionth person to ask this, and a friend ask this first in my presence, but: surely the fact that the true value is a very nice rational number means that’s there likely to be a nice proof (one that a number theorist could read for pleasure)?
+
+Jack Says:
+
+Comment #12 November 25th, 2026 at 1:49 pm
+
+I just want to say, thank you for continually sharing your thoughts and personal reactions to this vortex that has been swallowing up the world in the past few months. Seeing someone of real intellectual rigor react in this way helps me reassure myself that I am not crazy.
+
+I Says:
+
+Comment #13 November 25th, 2026 at 1:50 pm
+
+Scott, isn’t this merely (“merely”!) a proof that the complexity is at least O(n^{9/4}) and at most O_{\epsilon}(n^{9/4+\epsilon})? So doesn’t this leave room for the best matrix multiplication algorithm to have running time depends on \epsilon like c(\epsilon) n^{9/4+\epsilon}?
+
+Separately, why are are you freaking out so much about this result, when, comparatively speaking, you weren’t about RH, or ETH or VP ≠ VNP?
+
+MG Says:
+
+Comment #14 November 25th, 2026 at 1:50 pm
+
+The matrix multiplication paper also obtained super linear Boolean circuit lower bounds for an explicit, polynomial time computable function! It showed that element distinctness requires circuit size at least n (log n)^c for some c > 0.
+
+Matt Reed Says:
+
+Comment #15 November 25th, 2026 at 1:56 pm
+
+> I believe that tomorrow would be a superb Thanksgiving to spend some quality time with your kids and parents and siblings and old friends
+
+This is where my mind keeps going in navigating the situation we’re living through right now. Enjoy the pleasures of human life now, both because it’s how a good life is always lived, and also because we don’t know where things are headed, (hopefully) good or (possibly very) bad.
+
+PG Says:
+
+Comment #16 November 25th, 2026 at 1:58 pm
+
+So the issues that remain: the current plan is basically boiling the oceans when used for all kinds of trivial stuff (as compared to super-computing, which for science was always an important part of computing); we’re at most one stock majority change away from handing all that power to unfriendly actors; these companies solve all these nifty math problems but not the ones they created themselves.
+
+Let’s see if/how they approach the problems of their own making.
+
+asdf Says:
+
+Comment #17 November 25th, 2026 at 2:06 pm
+
+Any predictions about NP =? co-NP?
+
+SeniorMars Says:
+
+Comment #18 November 25th, 2026 at 2:07 pm
+
+Hello, I have to ask…do you still think one should I apply to graduate schools for TCS? I love the field, and I’m willing to accept that it will be unexplored territory. Today you can use AI to get results for superlinear circuits…this used to be impossible a few days before.
+
+I know it’s going to be different, but maybe that’s okay? I don’t know. 3-sum now has a lower bound of Ω(N log^ε N), APSP has a similar result. I loved reading about fine grained complexity and now I don’t know what the field will look like at all. Circuit complexity might be pushed even further with explicit bounds. It’s exciting but frankly a bit dreadful. I was hoping you would give some advice since grad applications are due so soon.
+
+These tensors they developed are so powerful.
+
+Thank you.
+
+P3S6P9 Says:
+
+Comment #19 November 25th, 2026 at 2:10 pm
+
+As u mentioned Galileo, I remembered (ofc being very pessimistic) this opening line in Lovecraft’s The Call of Cthulhu:
+
+The most merciful thing in the world, I think, is the inability of the human mind to correlate all its contents. We live on a placid island of ignorance in the midst of black seas of infinity, and it was not meant that we should voyage far.
+
+What do you make of that last line right now? Someone mentioned to me (i think as a joke) “humanity wasn’t meant to get this far.” Is it because they just assume that now because we got here? Do you think there are things humanity might genuinely be better off never finding out, even in math/cs/XYZ? Because so much of what matters to me comes down to the people I love, people we love. I wonder what it would take for us to get better at caring about people we’ll never meet, too. Kind of summing up: if you could choose where humanity made its biggest leaps (by now), would you pick what we know? or how we live with each other? or some other part of being human?
+
+Sorry didn’t mean to be this pessimistic but I think it’s worth talking about both what’s exciting here and what’s unsettling. And Happy Thanksgiving; thanks for all the communication and/or comments you have made to this day/time. Helped me a lot, as I followed, for sure!
+
+asdf Says:
+
+Comment #20 November 25th, 2026 at 2:16 pm
+
+Amir #4, from the intro of the factoring paper, it looks like the deterministic algorithm is slower than the average case of the well known Number Field Sieve (NFS). It doesn’t break RSA cryptography or anything like that. The NFS is sub-exponential so the mere existence of a sub-exponential algorithm is not news.
+
+Scott Says:
+
+Comment #21 November 25th, 2026 at 2:18 pm
+
+Mike #3:
+
+Scott. Everybody is talking about this article. Talk about it?
+https://www.verysane.ai/p/ai-s
+[output truncated at 20000 characters, 163968 of 183968 cut]

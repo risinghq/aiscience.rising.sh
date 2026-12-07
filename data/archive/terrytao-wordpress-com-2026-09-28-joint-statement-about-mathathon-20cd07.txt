@@ -1,0 +1,580 @@
+url: https://terrytao.wordpress.com/2026/09/28/joint-statement-about-mathathon/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 6cd2dc5642df51eae9edcb2df4241abd8f33f7986812a1263993379f4ddcb449
+body: full text
+---
+What's new
+
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics. By Terence Tao
+
+Home About Career advice On writing Books Mastodon+ Applets
+Subscribe to feed
+Joint Statement about Mathathon
+
+28 September, 2026 in advertising, guest blog, math.GM | Tags: AI, Caltech, Mathathon, SAIR | by Terence Tao
+
+[This is a guest post by a coalition of Caltech mathematicians: the original organizers of Mathathon (Alvan Arulandu, Andrea Li, Avni Garg, Brian Zhao, Caiman Moreno-Earle, Sathvik Redrouthu), two coauthors of the Open Letter about the Mathathon (Dylan King, Tasmin Chu), and other members of the Caltech community (Mayla Ward, Merrick Hua, Robert Joseph George, Sergei Gukov, Shaowu Zhang, Tony Yue Yu, Vihaan Dheer). This blog post was initially written in a different file format and converted using AI. It is also crossposted at Proofs and Prompts— T.]
+
+Mathathon is centered around one question: how can we use AI to augment human understanding of mathematics?
+
+This past week, the original organizers of Mathathon, two coauthors of an open letter about the mathathon, and other members of the Caltech community engaged in a conversation to redesign this event. We quickly reached a consensus: problem solving is but one component of mathematics; mathematical understanding and exposition are similarly meaningful. But these components have often been overlooked by grantmakers and hiring committees. We want to celebrate human mathematicians who undertake this work.
+
+Thus the new theme of Mathathon is Old Problems, New Proofs.
+
+Consider the four color theorem, the ABC conjecture, or the Navier-Stokes problem. Many mathematicians find their proofs—or claimed proofs—difficult to understand or unsatisfying. We invite our participants to pick a problem with an unintuitive solution, learn as much as possible in 40 hours, and present their findings to their peers. Then, they will take two months to develop an alternative proof or exposition. Afterward, they’ll submit an explainer and a GitHub repository. The explainer can take any form: a paper, a blog post, a video, an interactive game, et cetera. The repository will store whatever was used to produce the explainer—LLM chat histories, code used to produce visualizations, and more—so the mathematics community can examine the ideas behind the finished product.
+
+By shifting the focus from open problems, we want to encourage Mathathon participants to explore everything else we do to make sense of mathematics: generalizations, new notations and techniques, connections to other problems. These innovations can be more exciting than solving individual problems.
+
+Mathathon treats AI as one of many tools available to mathematicians. We no longer receive sponsorships from developers of proprietary AI models. Participants are given a cash grant to purchase any tool they need, whether that be LLM credits, HPC access, or pen and paper. Proprietary models are allowed, but we encourage the use of open-source tools. Our goal is to empower each participant to make their own decision about the tools used at Mathathon and in their own work.
+
+The new event will take place on November 13–15. It is co-organized with the Foundation for Science and AI Research (SAIR), which will provide compute, host workshops, and offer prizes to teams that use open-source models. SAIR is also administering travel grants for participants. Our lead donor is XTX Markets, an algorithmic trading firm and a major supporter of academic research, open-source infrastructure, and community-led initiatives in AI-for-math.
+
+The organizers and advisors of Mathathon range from AI proponents to critics, from undergraduates to well-established mathematicians. Working with this group has been a learning experience for everyone involved. We hope that it will bring together a similarly diverse set of judges and participants.
+
+If you want to deepen your understanding of math, we hope to see you at Mathathon. Our mission is for you to learn from and teach your peers.
+
+If you want to have fun, we hope to see you at Mathathon. It’s still a student-led event, run with the same playfulness that first inspired it.
+
+If you are curious about AI capabilities, we hope to see you at Mathathon. Finding alternative proofs to solved problems and presenting them in human-oriented ways is a novel challenge for LLMs.
+
+If you are concerned about AI’s impact on mathematics, we hope to see you at Mathathon. It celebrates human-oriented expositions. Mathathon requires participants to fully disclose and justify LLM usage and asks them to consider whether smaller-scale open-source tools would suffice.
+
+Finally, Mathathon isn’t a conclusive guide to AI in mathematics. The organizers hold different opinions about AI-assisted problem solving, open-source versus proprietary models, and more. But we all believe that mathematicians can use AI to advance human understanding. Mathathon is a first experiment. We want to pave the way for future initiatives that explore AI’s roles in learning, teaching, review, and research, while placing human understanding and community building at the forefront. Mathematics is undergoing its biggest change in decades, and we must work together to adapt.
+
+Acknowledgements. We are grateful to Terence Tao and Andrew Wu for reviewing this statement and leaving comments, as well as to countless others who offered feedback about Mathathon. All of the views above are solely our own and do not reflect those of Caltech or any other organizations we belong to.
+
+SHARE THIS:
+ Print EmailMore
+RECENT COMMENTS
+	twinheterodox on More posts, letters, talks, pe…
+	bengreen on More posts, letters, talks, pe…
+	Gurmeet Bagga on New SAIR competition: the Unde…
+	Anonymous on New SAIR competition: the Unde…
+	twinheterodox on New SAIR competition: the Unde…
+	twinheterodox on More posts, letters, talks, pe…
+	Anonymous on New SAIR competition: the Unde…
+	Sebastian Welk on Gilbreath’s conjecture:…
+	just different on New SAIR competition: the Unde…
+	Kęstutis on More posts, letters, talks, pe…
+	Andrey Tsvetkov on A digestion of unit distance…
+	Anonymous on New SAIR competition: the Unde…
+	Grigori Avramidi on New SAIR competition: the Unde…
+	Anonymous on New SAIR competition: the Unde…
+	Anonymous on Who owns the embedding of your…
+TOP POSTS
+New SAIR competition: the Understanding challenge
+Who owns the embedding of your mathematics?
+More posts, letters, talks, petitions, resources
+A Severe Misalignment of AI in Mathematics
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+Career advice
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Books
+Mathematics has changed. Let's act like it
+ARCHIVES
+December 2026 (4)
+November 2026 (19)
+October 2026 (43)
+September 2026 (39)
+August 2026 (6)
+July 2026 (9)
+June 2026 (3)
+May 2026 (1)
+March 2026 (4)
+February 2026 (3)
+January 2026 (4)
+December 2025 (5)
+November 2025 (5)
+September 2025 (1)
+August 2025 (3)
+July 2025 (1)
+June 2025 (2)
+May 2025 (5)
+April 2025 (2)
+March 2025 (1)
+February 2025 (3)
+January 2025 (1)
+December 2024 (3)
+November 2024 (4)
+October 2024 (1)
+September 2024 (4)
+August 2024 (3)
+July 2024 (3)
+June 2024 (1)
+May 2024 (1)
+April 2024 (5)
+March 2024 (1)
+December 2023 (2)
+November 2023 (2)
+October 2023 (1)
+September 2023 (3)
+August 2023 (3)
+June 2023 (8)
+May 2023 (1)
+April 2023 (1)
+March 2023 (2)
+February 2023 (1)
+January 2023 (2)
+December 2022 (3)
+November 2022 (3)
+October 2022 (3)
+September 2022 (1)
+July 2022 (3)
+June 2022 (1)
+May 2022 (2)
+April 2022 (2)
+March 2022 (5)
+February 2022 (3)
+January 2022 (1)
+December 2021 (2)
+November 2021 (2)
+October 2021 (1)
+September 2021 (2)
+August 2021 (1)
+July 2021 (3)
+June 2021 (1)
+May 2021 (2)
+February 2021 (6)
+January 2021 (2)
+December 2020 (4)
+November 2020 (2)
+October 2020 (4)
+September 2020 (5)
+August 2020 (2)
+July 2020 (2)
+June 2020 (1)
+May 2020 (2)
+April 2020 (3)
+March 2020 (9)
+February 2020 (1)
+January 2020 (3)
+December 2019 (4)
+November 2019 (2)
+September 2019 (2)
+August 2019 (3)
+July 2019 (2)
+June 2019 (4)
+May 2019 (6)
+April 2019 (4)
+March 2019 (2)
+February 2019 (5)
+January 2019 (1)
+December 2018 (6)
+November 2018 (2)
+October 2018 (2)
+September 2018 (5)
+August 2018 (3)
+July 2018 (3)
+June 2018 (1)
+May 2018 (4)
+April 2018 (4)
+March 2018 (5)
+February 2018 (4)
+January 2018 (5)
+December 2017 (5)
+November 2017 (3)
+October 2017 (4)
+September 2017 (4)
+August 2017 (5)
+July 2017 (5)
+June 2017 (1)
+May 2017 (3)
+April 2017 (2)
+March 2017 (3)
+February 2017 (1)
+January 2017 (2)
+December 2016 (2)
+November 2016 (2)
+October 2016 (5)
+September 2016 (4)
+August 2016 (4)
+July 2016 (1)
+June 2016 (3)
+May 2016 (5)
+April 2016 (2)
+March 2016 (6)
+February 2016 (2)
+January 2016 (1)
+December 2015 (4)
+November 2015 (6)
+October 2015 (5)
+September 2015 (5)
+August 2015 (4)
+July 2015 (7)
+June 2015 (1)
+May 2015 (5)
+April 2015 (4)
+March 2015 (3)
+February 2015 (4)
+January 2015 (4)
+December 2014 (6)
+November 2014 (5)
+October 2014 (4)
+September 2014 (3)
+August 2014 (4)
+July 2014 (5)
+June 2014 (5)
+May 2014 (5)
+April 2014 (2)
+March 2014 (4)
+February 2014 (5)
+January 2014 (4)
+December 2013 (4)
+November 2013 (5)
+October 2013 (4)
+September 2013 (5)
+August 2013 (1)
+July 2013 (7)
+June 2013 (12)
+May 2013 (4)
+April 2013 (2)
+March 2013 (2)
+February 2013 (6)
+January 2013 (1)
+December 2012 (4)
+November 2012 (7)
+October 2012 (6)
+September 2012 (4)
+August 2012 (3)
+July 2012 (4)
+June 2012 (3)
+May 2012 (3)
+April 2012 (4)
+March 2012 (5)
+February 2012 (5)
+January 2012 (4)
+December 2011 (8)
+November 2011 (8)
+October 2011 (7)
+September 2011 (6)
+August 2011 (8)
+July 2011 (9)
+June 2011 (8)
+May 2011 (11)
+April 2011 (3)
+March 2011 (10)
+February 2011 (3)
+January 2011 (5)
+December 2010 (5)
+November 2010 (6)
+October 2010 (9)
+September 2010 (9)
+August 2010 (3)
+July 2010 (4)
+June 2010 (8)
+May 2010 (8)
+April 2010 (8)
+March 2010 (8)
+February 2010 (10)
+January 2010 (12)
+December 2009 (11)
+November 2009 (8)
+October 2009 (15)
+September 2009 (6)
+August 2009 (13)
+July 2009 (10)
+June 2009 (11)
+May 2009 (9)
+April 2009 (11)
+March 2009 (14)
+February 2009 (13)
+January 2009 (18)
+December 2008 (8)
+November 2008 (9)
+October 2008 (10)
+September 2008 (5)
+August 2008 (6)
+July 2008 (7)
+June 2008 (8)
+May 2008 (11)
+April 2008 (12)
+March 2008 (12)
+February 2008 (13)
+January 2008 (17)
+December 2007 (10)
+November 2007 (9)
+October 2007 (9)
+September 2007 (7)
+August 2007 (9)
+July 2007 (9)
+June 2007 (6)
+May 2007 (10)
+April 2007 (11)
+March 2007 (9)
+February 2007 (4)
+CATEGORIES
+expository (334)
+tricks (13)
+guest blog (71)
+Mathematics (989)
+math.AC (9)
+math.AG (45)
+math.AP (123)
+math.AT (17)
+math.CA (203)
+math.CO (208)
+math.CT (9)
+math.CV (40)
+math.DG (37)
+math.DS (90)
+math.FA (24)
+math.GM (53)
+math.GN (21)
+math.GR (92)
+math.GT (17)
+math.HO (17)
+math.IT (13)
+math.LO (55)
+math.MG (48)
+math.MP (32)
+math.NA (27)
+math.NT (220)
+math.OA (22)
+math.PR (114)
+math.QA (6)
+math.RA (49)
+math.RT (21)
+math.SG (4)
+math.SP (48)
+math.ST (11)
+non-technical (252)
+admin (49)
+advertising (110)
+diversions (8)
+media (26)
+journals (5)
+obituary (15)
+opinion (75)
+paper (278)
+book (24)
+Companion (13)
+update (27)
+question (130)
+polymath (89)
+talk (73)
+DLS (20)
+teaching (194)
+245A – Real analysis (11)
+245B – Real analysis (22)
+245C – Real analysis (6)
+246A – complex analysis (11)
+246B – complex analysis (5)
+246C – complex analysis (5)
+247A – Classical Fourier Analysis (4)
+247B – Classical Fourier Analysis (5)
+254A – analytic prime number theory (19)
+254A – ergodic theory (18)
+254A – Hilbert's fifth problem (12)
+254A – Incompressible fluid equations (5)
+254A – random matrices (14)
+254B – expansion in groups (8)
+254B – Higher order Fourier analysis (9)
+255B – incompressible Euler equations (2)
+275A – probability theory (6)
+285G – poincare conjecture (20)
+Logic reading seminar (8)
+The sciences (1)
+travel (26)
+Uncategorized (1)
+additive combinatorics AI approximate groups arithmetic progressions Artificial Intelligence Ben Green Cauchy-Schwarz central limit theorem Chowla conjecture compressed sensing correspondence principle distributions divisor function eigenvalues Elias Stein Emmanuel Breuillard entropy equidistribution Erdos ergodic theory Euler equations exponential sums finite fields Fourier transform Freiman's theorem Gowers uniformity norm Gowers uniformity norms graph theory Gromov's theorem GUE Hilbert's fifth problem ICM incompressible Euler equations inverse conjecture Joni Teravainen Kaisa Matomaki Kakeya conjecture Lie algebras Lie groups Liouville function Littlewood-Offord problem Maksym Radziwill Mobius function Navier-Stokes equations nilpotent groups nilsequences nonstandard analysis Paul Erdos politics polymath1 polymath8 Polymath15 polynomial method polynomials prime gaps prime numbers prime number theorem random matrices randomness Ratner's theorem regularity lemma Ricci flow Riemann zeta function SAIR Schrodinger equation Shannon entropy sieve theory structure Szemeredi's theorem Tamar Ziegler UCLA ultrafilters universality Van Vu Yitang Zhang
+ THE POLYMATH BLOG
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+36 comments
+
+Comments feed for this article
+
+28 September, 2026 at 12:02 pm
+
+old-bielefelder
+
+An interesting initiative. If I understand correctly the November event will be the second Mathathon. Where can I find reports on the first one?
+
+By the way: The tentative initiatives to find out the best ways to use AI tools in math, resemble what happened in the 1990’s when chess programs conquered the world of human chess. One example, after Kasparov lost against Deep Blue II, he initiated an experiment called “Advanced Chess”. An exhibition match was played between Kasparov and strong grandmaster Topalov (in 1998). Each player was given access to one chess program on a fast desktop PC. The match ended 3-3 – and Kasparov’s interest in Advanced Chess vanished after that: He had hoped that also with computer help he would be stronger than Topalov. But it turned out that the computer use helped his weaker opponent at least as much as himself.
+
+Regards, Ingo Althöfer.
+
+9
+23
+Rate This
+
+Reply
+
+28 September, 2026 at 3:19 pm
+
+Anonymous
+
+I think many people would disagree with the analogy that is being drawn in many online spaces between Chess and Mathematics.
+Chess by itself is a competitive game. Mathematics **in principle** is not competitive.
+Chess by itself is **in principle** finite. Mathematics is definitely not.
+
+34
+2
+Rate This
+
+Reply
+
+29 September, 2026 at 12:07 am
+
+Anonymous
+
+if the finiteness of chess turned out to be even remotely relevant in any practical consideration (such as hitting the combinatorial limits and making the game an epsilon less challenging), it can be in no time in many natural ways extended to an infinite game (e.g., playing on an nxn grid). Hence, this is ** in principle ** a non-argument. Vice versa, for any practical consideration mathematics could be seen as as finite as the current chess.
+Mathematics is of course highly competitive, it is just done (and “played”) in a very different way than chess
+
+5
+16
+Rate This
+
+Reply
+
+4 October, 2026 at 10:26 am
+
+jibalt
+
+There are on average 30 legal moves in a chess position. (With no previous promotions it’s at most 144.) There is no such limit in mathematics.
+
+0
+0
+Rate This
+
+Reply
+
+29 September, 2026 at 11:59 pm
+
+old-bielefelder
+
+I am not proclaiming “full” analogy of the developments in Chess and Mathematics. What I wanted and want to say: In Chess (in the 90’s) suddenly strong computer programs were there and changed almost everything. That also led to an in-between phase where many new approaches were tried.
+
+And in this year (in particular from July 2026 on) the AI tools (in particular ChatGPT 5.6 and Astra 6.0) are changing almost everything in the math scene. And we already see a phase where many mathematicans try many different ways to handle the new situation.
+
+One reading hint: “From London to Elista” by chess grandmaster Evgenij Bareev and a co-author (old book from 2007). Bareev was assistant of Vladimir Kramnik in the World Chess Championship match 2000, where Kasparov was dethrowned. Kramnik was not really better in that year, but he used computer help (for preparation) more creatively than the title defender.
+
+The book described what happened behind the curtains – including the problem with burn-outs because of using computer help too intensively (partly more than 20 hours per day). And then Kramnik motivated his assistants by simply commenting “you could do better”.
+
+To switch to the math scene. That might be like a prof whose phd students are going for a proof of Riemann’s hypotheses. They report their findings to the boss, but he only says: “You could do better.” That would be terrible!
+
+1
+0
+Rate This
+
+Reply
+
+28 September, 2026 at 2:31 pm
+
+old-bielefelder
+
+A second comment already, with a proposal for an ambitious project (perhaps a level too big for Mathathon): Create with AI-help a “nice” version of Mochizuki’s ABC-proof – or show that it has gaps or errors.
+
+Ingo Althöfer.
+
+0
+24
+Rate This
+
+Reply
+
+28 September, 2026 at 3:55 pm
+
+Anonymous
+
+Since Mochizuki’s paper is wrong, that would be a waste of everyone’s time.
+
+31
+1
+Rate This
+
+Reply
+
+29 September, 2026 at 1:54 am
+
+old-bielefelder
+
+It is not that clear. Mochizuki is unwilling to give a better presentation of his “construction”. But Scholze and Stix are also not too detailed in their criticism. It would help to get better explanations “in between”.
+
+1
+11
+Rate This
+
+Reply
+
+29 September, 2026 at 2:39 am
+
+Anonymous
+
+Mochizuki’s paper is not even wrong. It is incomplete. There appears to be some workable ideas in his paper that should in principle be added to the pantheon of standard techniques in Diophantine geometry, but his cryptic writing has hardly helped his case.
+
+6
+0
+Rate This
+
+Reply
+
+29 September, 2026 at 8:00 am
+
+Anonymous
+
+There is already an ambitious project ongoing with a rather similar goal (writing a formal proof in Lean):
+https://zen.ac.jp/news/zmcpostevent0717e
+
+3
+0
+Rate This
+
+Reply
+
+29 September, 2026 at 11:47 pm
+
+old-bielefelder
+
+Thanks for the very interesting link. In particular the transcontinental character of the project: Utrecht (NL), University of Alberta (Canada) and Zen University (online, but with strong connections to Japan) looks promising. It would be nice to have also a chinese institution envolved, for simpler use of Chinese AI tools.
+
+Are you in one of the partners involved? Feel free to conatct me via email.
+
+Ingo Althöfer
+
+1
+1
+Rate This
+
+Reply
+
+28 September, 2026 at 2:34 pm
+
+Paata Ivanishvili
+
+Very nice. I think there are many ridiculously long proofs where we all had the feeling that there must be a cleaner and much better way to do it, but never had the time to sit down and play with the argument. With the help of AI, this kind of mathematical tinkering is now becoming much easier.
+
+18
+0
+Rate This
+
+Reply
+
+28 September, 2026 at 4:57 pm
+
+gershb
+
+Could we ask what proof would be easiest for a particular person to understand given their current knowledge and abilities? Could we ask what proofs might most useful to study to understand a group of theorems for a particular person? Could we ask what proofs would be useful for a particular person to contribute to study to contribute meaningfully to a particular field?
+
+0
+0
+Rate This
+
+Reply
+
+28 September, 2026 at 5:13 pm
+
+Anonymous
+
+I hope, this really helps for Maths community. Its hard to read so many published research papers on open problems by prompters. Proof is a way to reach a goal. If you reached a goal or not, it is not important but how you reached is most im
+[output truncated at 20000 characters, 12292 of 32292 cut]

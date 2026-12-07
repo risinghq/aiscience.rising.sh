@@ -1,0 +1,156 @@
+url: https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts
+fetched: 2026-12-07
+method: cap browser read
+sha256: b1ed3ffec8a9fc6a981d1890a3741196896815c8d64fff4715c0f1c7abdfd836
+body: full text
+---
+Skip to main content
+help_outline
+Help
+login
+Log in
+About
+ 
+Forecasts
+ 
+Computing
+ 
+Research
+ 
+Learning
+ 
+Publications
+Who we are
+ 
+What we do
+ 
+Jobs
+ 
+Media centre
+ 
+Suppliers
+ 
+Grants
+ 
+Location
+AIFS-SUBS: ECMWF’s first machine-learning model for sub-seasonal forecasts
+4 December 2026
+
+ECMWF has started running AIFS-SUBS, a machine-learning model based on the Artificial Intelligence Forecasting System (AIFS) for sub-seasonal forecasts up to six weeks ahead, in an experimental real-time mode.
+
+It is the first version of a sub-seasonal forecasting system at ECMWF built on the AIFS.
+
+Forecast charts are now available on the ECMWF website, and the model weights have been openly released on Hugging Face.
+
+Sub-seasonal forecasts cover the range from two to six weeks ahead, which is challenging to predict. The atmosphere is chaotic, and most of the information from the initial state is lost after about two weeks, while the slow influence of the ocean and the land surface, which contributes to forecast skill on longer timescales, is still weak.
+
+At sub-seasonal timescales, predictability is to a large extent determined by the representation of large-scale modes of variability such as the Madden–Julian Oscillation (MJO) and sudden stratospheric warmings (SSWs).
+
+Forecasts at this range are valuable for decisions in agriculture, energy supply and water management, which are taken weeks in advance. 
+
+Christmas week 2026 (21–28 December) forecast of 2-metre temperature (top) and total precipitation (bottom) anomalies from AIFS-SUBS, initialised on 29 November 2026. Anomalies are shown relative to the model’s own 20-year reforecast climatology. The forecast leans towards a mild Christmas week for most of Europe. Temperatures are forecast to be about 1 °C above normal, with somewhat wetter conditions than usual across much of the continent. More snow than normal is likely only in the far north. Week 4 forecasts in general are highly uncertain, so the above plots indicate a shift in likelihood relative to climatology, rather than a precise forecast.
+
+From the medium range to the sub-seasonal range 
+
+AIFS-SUBS is adapted from AIFS-ENS, ECMWF’s medium-range operational AI ensemble forecasting system. Like all AIFS models, it is built with Anemoi, the open-source framework for machine-learning weather forecasting developed jointly by ECMWF and many national meteorological services in Member and Co-operating States.  
+
+AIFS-SUBS advances the atmosphere in 24-hour steps instead of 6-hour steps, which cuts the number of autoregressive steps to reach week 6 from around 240 to around 40 and limits the accumulation of errors.
+
+It includes additional stratospheric levels compared with AIFS-ENS, so that it can represent the coupling between the stratosphere and the troposphere that drives events such as SSWs. The resolution is about 1 degree, on an octahedral O96 grid, instead of 0.25 degrees in AIFS-ENS.
+
+It also adds top-of-atmosphere thermal radiation to the model variables, which is used to track the tropical convection associated with the MJO. The architecture and the probabilistic training approach follow those of AIFS-ENS.  
+
+AIFS-SUBS was first trained on the ERA5 reanalysis, produced by ECMWF in the framework of the Copernicus Climate Change Service (C3S), for the period 1979 to 2015, and then fine-tuned on a mixture of ECMWF's operational analyses and ERA5 for the period 2015 to 2024.
+
+Testing such a model also requires a different approach from that used in the medium range. Skill at these lead times comes largely from events like SSWs and MJO episodes that occur only a few times a year.
+
+Therefore, a single year of forecasts is not enough to fully assess its performance. The years 2007 to 2011 were therefore excluded from training entirely and kept for independent verification. 
+
+The change in the longitudinal average of zonal wind at 10 hPa at 60°N indicate a sudden stratospheric warming (SSW). (a) AIFS-SUBS predicted the recent SSW event on 10 November 17 days in advance in 45 ensemble members (b) a 30-day forecast initialised on 19 January 2010 shows the Madden–Julian Oscillation (MJO). The diagram shows where the MJO is located (labelled sectors) and how strong it is (distance from the centre; inside the grey circle the MJO is weak). In the IFS forecast the MJO weakens too quickly, whereas AIFS-SUBS maintains its strength and follows the observed path (black line) from the western Pacific towards Africa more closely.
+
+How does it compare with the IFS?
+
+AIFS-SUBS matches the probabilistic skill of the Integrated Forecasting System (IFS) extended-range ensemble from week 2 to week 6, and its systematic biases are markedly smaller.
+
+It produces skilful forecasts of the convective part of the MJO the outgoing longwave radiation (OLR) component of the real-time multivariate MJO (RMM) index) about eight days longer than the IFS, and it reproduces both how often SSW events occur and how they affect the weather at the surface in the weeks that follow.
+
+For instance, in real-time forecasts issued since July 2025, its precipitation forecasts at a lead time of around four weeks ahead are close to those of the IFS and better than those of the other models in the Sub-seasonal-to-Seasonal (S2S) Prediction database.
+
+A variant of the model trained only on ERA5 has also taken part in the AI Weather Quest, the international competition for machine-learning sub-seasonal forecasts led by ECMWF, where its week-3 and week-4 forecasts for the last year were comparable in skill to those of the IFS and it was among the best data-driven models. A 46-day forecast with AIFS-SUBS uses about 200 times less energy than the corresponding IFS run. 
+
+ 
+
+Continuous ranked probability score (CRPS) of real-time forecasts of global 2-metre temperature (top) and total precipitation (bottom) anomalies at around four weeks ahead (600 to 768 hours) for AIFS-SUBS, the IFS and the other models in the S2S database, shown by calendar month over the period July 2025 to July 2026. Lower values are better.
+
+An open model, with data to follow 
+
+AIFS-SUBS currently runs in the same configuration as the extended range of the IFS, with 101 ensemble members initialised every day at 00 UTC in real time and 20-year reforecasts of 11 members initialised every odd day.
+
+Real-time AIFS-SUBS forecasts are now available as charts on the ECMWF website, and the model weights are openly available on Hugging Face.
+
+The model and its evaluation are described in a arXiv paper. Reforecasts produced as part of a separate research experiment will also be made available.
+
+As with AIFS-ENS for medium-range forecasts, more frequent model updates are anticipated during this experimental period. Two known limitations will be addressed in future updates.
+
+First, the 24-hour time step means that the model predicts a single instantaneous field per day, valid at 00 UTC. It therefore does not represent the diurnal cycle, and its weekly means are averages of seven snapshots taken at the same time of day. That makes them harder to compare with IFS weekly means, which are computed from 6-hourly output.
+
+Second, AIFS-SUBS predicts cooler temperatures than the IFS in weeks 5 and 6, which we attribute to the forecast drifting towards the climate of the 1979 to 2024 period it was trained on. An updated model is planned for the coming months, and the data will be made available as the system matures. 
+
+Further information 
+
+AIFS-SUBS: Extending Data-Driven Forecasting to Sub-Seasonal Timescales (arXiv) 
+
+AIFS-SUBS model weights on Hugging Face 
+
+AIFS-SUB charts 
+
+News
+In focus
+AIFS blog
+Science blog
+Key facts and figures
+Media resources
+Videos
+expand_less
+expand_more
+About
+Who we are
+What we do
+Jobs
+Media centre
+Suppliers
+Grants
+Location
+Forecasts
+Charts
+Datasets
+Quality of our forecasts
+About our forecasts
+Access to forecasts
+Computing
+Our facilities
+Access to computing facilities
+Software
+Service status
+Research
+Data assimilation
+Modelling and Prediction
+Climate reanalysis
+Projects
+EMI R&D Projects
+Learning
+Training
+Workshops
+Seminars
+Publications
+Newsletter
+Technical memoranda
+Reports
+IFS documentation
+
+© European Centre for Medium-Range Weather Forecasts
+
+Accessibility 
+Privacy 
+Terms of use 
+Contact

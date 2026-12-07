@@ -1,0 +1,187 @@
+url: https://doi.org/10.1093/mnras/stag512
+fetched: 2026-12-07
+method: cap browser read
+sha256: eae95bc6906bc397a470f5490cbb981114e3149757f05da22d4f8f708fd09a86
+body: full text
+---
+Skip to Main Content
+Sign in through your institution
+Remember my
+institution
+	
+Issues 
+Advance Access
+More content 
+Submit 
+Alerts
+About 
+Navbar Search Filter
+Monthly Notices of the Royal Astronomical Society
+This issue
+RAS Journals
+Astronomy and Astrophysics
+Books
+Journals
+Oxford Academic
+ 
+Enter search term
+Search
+AI Discovery Assistant
+Volume 548Issue 3
+May 2026
+Article Contents
+ABSTRACT
+1 INTRODUCTION
+2 DATA
+3 CANDIDATE IDENTIFICATION, CLASSIFICATION, AND RANKING
+4 TRANSITING PLANET CANDIDATE SAMPLES
+5 DISCUSSION
+6 CONCLUSION
+ACKNOWLEDGEMENTS
+DATA AVAILABILITY
+Footnotes
+REFERENCES
+APPENDIX A: SUMMARY PLOT EXAMPLE
+APPENDIX B: ADDITIONAL TABLES
+APPENDIX C: PHASE-FOLDED LIGHT CURVES OF NEW VALIDATED CANDIDATES
+APPENDIX D: VETTED CANDIDATES IN STARS WITH KNOWN TOI/CTOI THAT PARTIALLY MATCH/DO NOT MATCH THE REPORTED PARAMETERS
+Supplementary data
+< Previous
+Next >
+JOURNAL ARTICLE
+Automatic search for transiting planets in TESS–SPOC FFIs with RAVEN: over 100 newly validated planets and over 2000 vetted candidates 
+M Lafarga , D J Armstrong , K Cui , A Hadjigeorghiou , V Kunovac , L Doyle , E M Bryant , R F Díaz , L A Nieto , A Osborn
+Monthly Notices of the Royal Astronomical Society, Volume 548, Issue 3, May 2026, stag512, https://doi.org/10.1093/mnras/stag512
+Published: 25 March 2026 Article history
+PDF
+ Split View
+ Cite
+Permissions Icon
+ Permissions
+Share Icon
+ Share 
+ABSTRACT
+
+Space-based missions such as TESS are identifying a wealth of short-period (⁠
+≲
+30
+ d) transiting planets. Despite the growing number of confirmed and candidate planets, the sample is still incomplete and highly biased, challenging demographic studies. Moreover, there are still a large number of unconfirmed candidates that can end up being false positives. We use the new pipeline RAVEN (RAnking and Validation of ExoplaNets) to perform a uniform search and validation of transiting planet candidates in TESS data. We focus on a magnitude-limited sample of over 2.2 million main-sequence stars well characterized by Gaia and observed by TESS in its full-frame images during its first 4 yr of operations (sectors 1–55). We aim to detect candidates with periods within 
+0.5
+−
+16
+ d. RAVEN detects candidates with a box least-squares algorithm, classifies them into transiting planets and false positives using machine-learning models trained with realistic simulations, and performs statistical validation. We present several samples of candidates with different levels of vetting and validation. We newly validate 118 planets, including 31 newly detected here. We also present a sample of over 2000 candidates not validated but with high probability of being planets, including 
+∼
+1000
+ new candidates, a small sample of newly identified mono- and duo-transiting candidates, and a sample of large radii (⁠
+>
+8
+R
+⊕
+⁠) candidates with high planet probability suited for further follow-up. Our samples of vetted and validated transiting planet candidates represent a major effort towards improving the candidate sample from TESS.
+
+methods: data analysis, methods: observational, techniques: photometric, exoplanets, planets and satellites: detection, planets and satellites: fundamental parameters
+Issue Section: Paper
+Collection: RAS Journals
+1 INTRODUCTION
+
+Space-based missions such as Kepler/K2 (W. J. Borucki et al. 2010; S. B. Howell et al. 2014) and TESS (G. R. Ricker et al. 2015) have significantly increased the number of confirmed and candidate transiting planets in the last two decades. Kepler found over 4700 transiting planet candidates by continuously monitoring over 110 000 stars for four years, of which over 2700 are confirmed or validated.1 After being re-purposed into the K2 mission, the telescope performed twenty 80-d long campaigns targeting different pointings along the ecliptic, and detected over 1500 candidates, about 500 of them confirmed or validated. TESS has been performing a nearly all-sky survey in the form of 27-d sectors for the past seven years. It has found over 7000 candidates and confirmed or validated as true exoplanets almost 700. Transiting exoplanets from these three missions make up over two-thirds of all known exoplanets, which highlights the importance of large space-based surveys.
+
+This large number of confirmed exoplanets has enabled the first exoplanet demographic studies, which have uncovered interesting features such as the hot Jupiter pile-up (a clustering of giant planets at short periods, see e.g. A. Cumming et al. 2008; J. T. Wright et al. 2012), the Neptunian desert (a lack of Neptune-size planets at short periods, 
+≲
+3
+ d, e.g. T. Mazeh, T. Holczer & S. Faigler 2016; M. S. Lundkvist et al. 2016), and the radius valley (a lack of planets between 1.5 and 2 Earth radii at periods 
+<
+100
+ d, e.g. B. J. Fulton et al. 2017; V. Van Eylen et al. 2018). Transiting planets allow for direct measurement of radii, which can be combined with masses derived from spectroscopic observations to obtain bulk density estimates. These planets are also high-priority targets for follow-up atmospheric surveys. Demographic studies, densities, and atmospheric constraints are all key to improving our understanding of planet formation and evolution theories, and to uncover underlying exoplanet occurrence rates.
+
+Despite the large number of confirmed exoplanets, there is an even higher number of candidates yet to be confirmed. One of the main challenges in the confirmation of candidate transiting planets is the numerous false positives (FPs) common in these kinds of searches. These FPs include eclipsing binaries (EBs), hierarchical systems producing transits in background or nearby stars to the target star, and signals due to stellar variability or instrument systematics, which can appear as transiting planets and are detected by processing pipelines. Hence, searches for transiting planets tend to include some sort of FP vetting. Generally, most pipelines perform (a subset of) the following steps: extracting light curves from photometric observations, detrending the extracted light curves to remove instrument systematics and stellar variability while preserving the transit signals, searching for periodic transit-like signals (threshold-crossing events, TCEs), and applying a diverse range of vetting (and validation) procedures to distinguish between true transiting planets and FPs.
+
+There are many different pipelines that provide different levels of candidate vetting from TESS light curves. TESS TCEs are identified by the Science Processing Operations Center (SPOC) pipeline (J. M. Jenkins et al. 2016) and the Quick Look Pipeline (QLP, C. X. Huang et al. 2020a, b). The SPOC search is based on a wavelet, adaptive matched filter, and is applied to both short cadence data of the primary mission (target pixel files) and longer cadence full-frame images (FFIs), while QLP uses a box least-squares algorithm (BLS; G. Kovács, S. Zucker & T. Mazeh 2002) and is applied to FFIs. These pipelines use several diagnostics to provide vetting of the TCEs and flag FPs, some of which were originally developed for Kepler data (e.g. F. Mullally et al. 2015; S. D. McCauliff et al. 2015; J. L. Coughlin et al. 2016; S. E. Thompson et al. 2018; V. B. Kostov et al. 2019; N. M. Guerrero et al. 2021). Due to the large amount of data provided by these missions, pipelines based on machine-learning methods such as random forest classifiers, Gaussian process (GP) classifiers, self-organizing maps (SOMs), or neural networks have also gained popularity to vet and classify candidates (e.g. S. D. McCauliff et al. 2015; D. J. Armstrong, D. Pollacco & A. Santerne 2017; C. J. Shallue & A. Vanderburg 2018; M. Ansdell et al. 2018; A. Dattilo et al. 2019; L. Yu et al. 2019; G. A. Caceres et al. 2019a; H. P. Osborn et al. 2020; M. Montalto et al. 2020; H. Valizadegan et al. 2022, 2023, 2025; H. Salinas et al. 2023; E. Tey et al. 2023; E. J. Melton et al. 2024a, b; V. Tardugno Poleo, N. Eisner & D. W. Hogg 2024; K. Wang et al. 2024; S. Fiscale et al. 2025; À. Hernàndez-Carnerero, M. Sànchez-Marrè & J. C. Morales 2025). Vetting procedures are key to rank and prioritize candidates for further characterization. Promising TESS candidates are released to the community as TESS Objects of Interest (TOI, N. M. Guerrero et al. 2021) and Community TOIs (CTOIs) for further follow-up and confirmation.
+
+Once a likely transiting planet candidate is identified, confirmation of its planetary origin is ideally provided by time-series radial velocity (RV) measurements from high-resolution spectroscopy, from which the mass of the candidate can be derived. If these are not available, some FPs can be ruled out with different kinds of follow-up observations, mainly: reconnaissance spectroscopy can identify multiple sets of stellar spectral lines and/or large RV shifts due to a stellar-mass companion, multiband transit photometry can identify wavelength-dependent transit depths due to unresolved stars, and high-resolution imaging can identify close (within fractions of an arcsecond) unresolved stars.
+
+A different approach is to use statistical validation, which relies on probabilistic models to estimate the likelihood of a candidate being a true transiting planet compared to FP scenarios. Candidates that achieve a high probability (with a typical threshold of 
+≥
+0.99
+ probability) are considered validated, that is, they have a high degree of certainty, close to that of planets with a mass measurement. Validation-based methods are useful and efficient because they do not rely on follow-up observations, which are generally expensive (requiring relatively large amounts of time in oversubscribed observatories) and might not be possible for all candidates, and can be efficiently applied to the large number of candidates provided by large space-based missions. There are several pipelines that can provide validation of Kepler/K2 candidates such as BLENDER (G. Torres et al. 2010), VESPA (T. D. Morton 2012; T. D. Morton et al. 2016), PASTIS (R. F. Díaz et al. 2014; A. Santerne et al. 2015), a combination of several machine-learning models (D. J. Armstrong, J. Gamper & T. Damoulas 2021), or EXOMINER (H. Valizadegan et al. 2022). A common pipeline to vet and validate TESS TOIs is TRICERATOPS (S. Giacalone et al. 2021). TRICERATOPS computes the probability of a given candidate being due to a true transiting planet and several FPs, incorporating prior knowledge of the host and nearby stars, and current understanding of planet and stellar rates. TRICERATOPS was originally used to validate 12 TOIs and has since then been used as a validation tool by other searches (e.g. S. Giacalone et al. 2022; M. Dévora-Pajares et al. 2024). An extended version of the pipeline also incorporates the usage of ground-based multicolour photometry commonly used for vetting (J. Gomez Barrientos et al. 2025).
+
+Other than the official TESS TCE and TOI/CTOI releases, there are alternative catalogues of candidates at different stages of vetting and validation detected using a range of different pipelines. These exploit the vast amounts of TESS data using different light curve extractions, TCE finding methods, vetting checks with a range of thresholds, and/or validation. By using alternative approaches, these works can find new candidates missed by the main pipelines. Another motivation for these searches is to use end-to-end pipelines to be able to quantify each step of the process, understand biases, and learn about the underlying distribution of exoplanets from well-characterized samples of stars and candidates.
+
+For instance, the TESS Faint Star Search (Kunimoto et al. 2022) uses the LEO-VETTER pipeline (Kunimoto et al. 2025) to regularly vet QLP candidates in faint stars. It currently accounts for almost half of the reported TOIs, over 3700 candidates.
+
+R. Cloutier (2019) presented an early search for candidates on low-mass stars with the ORION pipeline on TESS SPOC 2-min cadence data of sectors 1 and 2. The pipeline performs its own transit search, several vetting checks, and validates candidates with VESPA. It detected seven new candidates.
+
+D. L. Feliz et al. (2021) focused on close-in planets orbiting a sample of 33 000 nearby (⁠
+<
+100
+ pc) M dwarfs and applied the NEMESIS pipeline to TESS FFIs (sectors 1–5) to extract detrended photometry, search for transits in single sectors, and perform vetting checks. This work detected 29 candidate planets amongst 183 TCEs, 24 of which are new.
+
+S. Rao et al. (2021) identified 38 new candidates in seven sectors of TESS data with the NIGRAHA pipeline, which performs its own search for TCEs with the transit least-squares algorithm (TLS, M. Hippke & R. Heller 2019, a BLS alternative) and uses the pipeline DAVE (V. B. Kostov et al. 2019) and several vetting steps, including its own neural network, to rank candidates.
+
+In the citizen science project, Planet Hunters TESS (N. L. Eisner et al. 2021), citizen scientists identified TCEs in Year 1 of TESS data (sectors 1–26) and detected 90 new candidates. TCEs were ranked by a clustering algorithm and visual vetting was performed to the highest ranked candidates.
+
+G. Olmschenk et al. (2021) used a neural network for transit identification in ELEANOR FFI light curves (an alternative extraction to the SPOC and QLP pipelines, A. D. Feinstein et al. 2019) of the first two years of TESS data, together with the pipeline DAVE and manual inspection for vetting. This process identified 181 new vetted transiting planet candidates.
+
+D. Nardiello et al. (2020) looked for candidates in stellar clusters and young associations in Year 1 of TESS data and found 33 new candidates by performing its custom light curve extraction and TLS search. R. B. Fernandes et al. (2022) present the PTERODACTYLS pipeline, which is also focused on the detection of planets around young stars and uses ELEANOR FFI light curves, applies several vetting checks, and relies on TRICERATOPS for validation.
+
+M. Dévora-Pajares et al. (2024) applied another end-to-end pipeline, SHERLOCK, to find new candidates in TOIs. SHERLOCK can use different light-curve extractions, searches for planets with a TLS, applies several vetting checks, and performs validation with TRICERATOPS. The authors applied the pipeline on stars hosting TOIs and detected four new candidates, and presented future plans for an end-to-end search on nearby (⁠
+<
+50
+ pc) K and M dwarfs to detect small exoplanets.
+
+M. Montalto et al. (2020) and M. Montalto (2023) used the DIAMANTE pipeline to search for candidates in a sample of 1.4 million FGKM stars in Years 1 and 2 of TESS FFIs (sectors 1–26). DIAMANTE extracts custom photometry from the FFIs, identifies signals with a BLS, and vets transiting planets from FPs with a random forest classifier trained on simulations injected on TESS light curves. This search resulted in 1160 candidates, 842 of which are newly discovered. These include 612 (516 new) candidates in the Neptunian desert (as defined by T. Mazeh et al. 2016), and several ultra-short period (USP, 
+<
+1
+ d) super-Earths.
+
+The same DIAMANTE-extracted light curves (TESS Year 1 FFIs of 
+∼
+0.9 million FGKM stars, M. Montalto et al. 2020) were used together with an update of the ARPS pipeline (G. A. Caceres et al. 2019a, b, originally developed for Kepler) in the DTARPS (DIAmante TESS AutoRegressive Planet Search) project presented in E. J. Melton et al. (2024a, b, c). ARPS detrends light curves with a differencing algorithm, further removes autocorrelated noise with ARIMA (AutoRegressive Integrated Moving Average) models, identifies candidates with a transit comb filter, and uses a random forest classifier trained with simulations of transiting planets and FPs injected on light curves. Further vetting of the over 7000 candidates found is applied to reduce the number of FPs. This search resulted in a catalogue of 772 candidates (about 60 per cent new) with several vetting flags. A range of validation tests, including TRICERATOPS and limited reconnaissance spectroscopy, estimated the FP rate of the sample to be 
+∼
+50
+ per cent. Similarly to M. Montalto (2023), the DTARPS search found hundreds of candidates (about half of the sample, 387 candidates) in the Neptunian desert, as well as several USP candidates.
+
+Recently, H. Salinas et al. (2025) employed a neural network to identify transits in light curves without the need of assuming a periodicity or phase-folding them. This model was applied to Year 1 of TESS FFIs and identified 214 new candidate systems.
+
+In this work, we apply the new vetting and validation pipeline RAVEN (RAnking and Validation of ExoplaNets; A. Hadjigeorghiou, D. J. Armstrong & K. Cui 2025, hereafter H25) to a sample of 
+∼
+2.26
+ million TESS FFI stars (observed during the first four years of TESS, sectors 1–55) well characterized by Gaia (see L. Doyle et al. 2024). RAVEN identifies transiting planet candidates, classifies them into likely planets and a range of FP scenarios, and can perform statistical validation. To perform the classification, RAVEN uses machine-learning models trained with realistic simulations. We limit our search to candidates with periods from 0.5 up to 16 d (as longer periods would require multiple sectors to be detected and the instrumental FPs are likely to be different than those of short period) and radii up to 16 
+R
+⊕
+⁠. These limits allow us to uniformly detect candidate transiting planets and study the demographics of short-period planets, covering the Neptunian desert and surrounding regions. We present several samples of vetted and validated transiting planet candidates, including hundreds of new vetted candidates and 
+∼
+100
+ newly validated planets. This article is structured as follows. In Section 2, we describe the stellar sample and TESS data used. Section 3 summarizes the methodology of the RAVEN pipeline and its application to our sample of stars. In Section 4, we present the different samples of transiting planet candidates that we identified, and in Section 5, we discuss our main results. We conclude in Section 6.
+
+2 DATA
+
+Our stellar sample consists of all main sequence stars present in the TESS FFI light curves of sectors 1–55 well characterized by Gaia, presented in L. Doyle et al. (2024). L. Doyle et al. (2024) performed a cross-match between all stars in the FFI light curves produced by TESS SPOC (J. M. Jenkins et al. 2016; D. A. Caldwell et al. 2020) for sectors 1–55 (corresponding to TESS cycles 1–4) and all stars in Gaia Data Release 3 (DR3, Gaia Collaboration 2016, 2023) brighter than G magnitude 14 and with relative parallax uncertainty better than 20 per cent (i.e. parameter parallax_over_error > 5). These constraints allow for reliable stellar parameters. This cross-match resulted in 
+∼
+2.75 million targets. Additional FFI targets that failed the original cross-match were added to the sample by performing a radius search within the Gaia DR3 catalogue, resulting in a final sample of 
+∼
+2.9 million targets. The main sequence targets were subsequently isolated by performing a cut at 
+log
+⁡
+𝑔
+>
+3.5
+⁠, resulting in a sample with 
+∼
+2.3 million main-sequence targets. Some of the targets added by the radius search after the original cross-match do not meet the criteria of brightness 
+𝐺
+<
+14
+ and relative parallax precision 
+<
+20
+ per cent. To have a uniform sample, we removed targets not meeting the criteria of the original cross-match from the main-sequence sample presented in L. Doyle et al. (2024). After removing those targets, we are left with a sample of 2 259 830 main-sequence targets brighter than G magnitude 14 and relative parallax uncertainty better than 20 per cent.
+
+We obtained the FFI light curves of our 
+∼
+2.26 million targets for sectors 1–55 reduced with the SPOC pipeline2 (J. M. Jenkins et al. 2016; D. A. Caldwell et al. 2020) from the Mikulski Archive for Space Telescopes (MAST3). FFIs from sectors 
+1
+−
+26
+ (cycles 1 and 2) have an observational cadence of 30 min, and tho
+[output truncated at 20000 characters, 135393 of 155393 cut]

@@ -1,0 +1,805 @@
+url: https://www.aisolvedx.com/index
+fetched: 2026-12-07
+method: cap browser read
+sha256: 939770d641381f70e694b273e3976221c512bac09a537887daf590613677ebee
+body: full text
+---
+AI
+Solved X
+
+What does this actually change for me?
+
+TOPICS
+SOURCE INDEX
+HOW WE WORK
+Subscribe
+FOR YOUR LIFE
+Health
+Fun
+Shopping
+Work
+Math
+
+THE SOURCE INDEX
+
+Every claim should leave a trail.
+
+Here is the trail: every primary source cited on AI Solved X, the databases we scout, and the rules that keep a promising headline from becoming a misleading one.
+
+01.
+Discovery is not evidence.
+
+Press releases, news coverage, newsletters, and social posts can point us toward a story. They cannot carry the claim by themselves.
+
+02.
+Primary beats popular.
+
+We link the paper, registry, public dataset, technical report, or official evaluation that readers can inspect directly.
+
+03.
+Limits travel with the result.
+
+Study design, sample, setting, conflicts, missing data, and real-world distance stay attached to every conclusion.
+
+WHERE WE LOOK FIRST
+
+Ground truth before buzz.
+
+This is a working map, not a claim that every record inside these systems is correct. Each candidate still has to survive our evidence score and independent fact check.
+
+00
+Mathematics and theoretical computing
+
+We distinguish a proof from a conjecture, a finite computation from a universal result, and a public preprint from work that has completed expert review.
+
+arXiv Mathematics ↗
+Public preprints, version histories, and author-submitted proofs
+AMS MathSciNet ↗
+Reviewed mathematical literature and bibliographic records
+Clay Mathematics Institute ↗
+Official status and descriptions of the Millennium Prize Problems
+zbMATH Open ↗
+Open reviews and publication records across mathematics
+01
+Health and clinical evidence
+
+We start with the published paper, then check trial registration and outcomes when human health claims are involved.
+
+PubMed ↗
+Biomedical papers and publication records
+ClinicalTrials.gov ↗
+Trial registrations, protocols, and reported results
+WHO ICTRP ↗
+Clinical-trial records from registries around the world
+CDC Data ↗
+Public-health surveillance and official datasets
+02
+Research records and reproducibility
+
+These sources help us find early work, verify citations, and locate the code or data behind a claim. A preprint is a lead, not proof.
+
+arXiv ↗
+Early research signals before peer review
+Crossref ↗
+DOIs, publication metadata, and citation verification
+Zenodo ↗
+Citable research datasets, software, and supporting files
+OSF ↗
+Study materials, preregistrations, data, and analysis plans
+03
+Climate, Earth, and infrastructure
+
+For forecasts, hazards, water, weather, and environmental claims, we look for observations and operational data—not a screenshot of a model demo.
+
+NOAA NCEI ↗
+Weather, climate, ocean, coastal, and geophysical archives
+NASA Earthdata ↗
+Satellite and Earth-observation datasets
+USGS Data ↗
+Water, geology, hazards, ecosystems, and mapping data
+Data.gov ↗
+U.S. government datasets across public services
+04
+Energy, transport, and engineering
+
+We favor public test data, technical reports, standards work, and field results over product announcements.
+
+DOE OSTI ↗
+Energy, computing, physics, and engineering research results
+NHTSA Data ↗
+Vehicle safety tests, recalls, investigations, and crash data
+NIST Data ↗
+Measurement science, standards, benchmarks, and reference data
+NASA Science Data ↗
+Open scientific data across NASA research programs
+
+CURRENTLY CITED
+
+The live source ledger.
+
+This section grows automatically with the directory. Each published brief links to its primary source. Product updates describe announced features, not independently measured outcomes.
+
+090
+
+MATH · PROMISING EVIDENCE
+
+AI Solved Proving a 9/4 Bound for Matrix Multiplication.
+An Upper Bound of 9/4 for the Matrix Multiplication Exponent
+OpenAI research manuscript · 2026
+View source ↗
+089
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Looking Up a Plant in a Photo.
+Look up what is in a photo with your iPhone or iPad
+Official Apple documentation · Checked 2026
+View source ↗
+088
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Finding a Phrase in a Recording.
+Create, edit and search Recorder transcripts
+Official Google Pixel documentation · Checked 2026
+View source ↗
+087
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Previewing a Shirt on Your Photo.
+Google Try-On: shopper instructions and image controls
+Official Google Shopping documentation · Checked 2026
+View source ↗
+086
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Grouping Similar Photos.
+Organize your Photos view — Android
+Official Google Photos documentation · Checked 2026
+View source ↗
+085
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Typing a Draft by Voice.
+Use voice typing to talk instead of type on your PC
+Official Microsoft documentation · Checked 2026
+View source ↗
+084
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Putting Product Specs Side by Side.
+Tab compare: eligibility and data handling
+Official Google documentation · Checked 2026
+View source ↗
+083
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Reading a Web Article Aloud.
+Use Reading mode in Microsoft Edge
+Official Microsoft documentation · Checked 2026
+View source ↗
+082
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Finding a File Without Its Exact Name.
+Find your files and apps in Windows
+Official Microsoft documentation · Checked 2026
+View source ↗
+081
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Isolating a Bass Part for Practice.
+Using BandLab Splitter
+Official BandLab documentation · Checked 2026
+View source ↗
+080
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Starting a Secondhand Listing Description.
+eBay AI description generator
+Official eBay documentation · Checked 2026
+View source ↗
+079
+
+MATH · PROMISING EVIDENCE
+
+AI Solved the Komlós Vector-Balancing Problem.
+Vector Balancing via Directional Total Variation
+arXiv research preprint · 2026
+View source ↗
+078
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Starting a Playlist from a Mood.
+Prompted Playlists
+Spotify Support · Checked November 25, 2026
+View source ↗
+077
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Looking Up Laundry Symbols in a Photo.
+Identify objects in your photos and videos on iPhone
+Apple iPhone User Guide · iOS 27; checked November 24, 2026
+View source ↗
+076
+
+MATH · STRONG EVIDENCE
+
+AI Solved Proving the Riemann Hypothesis in Lean.
+Lean verification of the Riemann Hypothesis
+Lean and Mathlib communities · November 21, 2026
+View source ↗
+075
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Turning a Recipe into a Grocery Checklist.
+Create reminders on iPhone
+Apple iPhone User Guide · iOS 27; checked November 22, 2026
+View source ↗
+074
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Watching a Web Page for a Specific Update.
+Create tasks in Smart Window
+Mozilla Support · Checked November 21, 2026
+View source ↗
+073
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Finding Similar Furniture from a Photo.
+Search with an image on Google
+Google Search Help · Undated; checked November 20, 2026
+View source ↗
+072
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Finding Related Tabs for a Browser Group.
+How to use AI-enhanced tab groups
+Mozilla Support · Updated October 11, 2026; checked November 19, 2026
+View source ↗
+071
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Translating Web Pages on Your Device.
+Firefox translations
+Mozilla Support · Updated October 13, 2026; checked November 18, 2026
+View source ↗
+070
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Reading Spoken Audio as Live Captions.
+Use live captions to better understand audio
+Microsoft Support · Undated documentation; checked November 17, 2026
+View source ↗
+069
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Finding a Photo from a Description.
+Search for photos and videos on Mac
+Apple Photos User Guide · macOS 27 documentation; checked November 16, 2026
+View source ↗
+068
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Translating Text in a Photo.
+Translate images on a computer
+Google Translate Help · Undated documentation; checked November 14, 2026
+View source ↗
+067
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Removing a Distraction from a Personal Photo.
+Remove distractions and imperfections from your photos on Mac
+Apple Support · Current macOS 27 guide; checked November 14, 2026
+View source ↗
+066
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Finding Long Pauses in a Personal Video.
+How to use silence removal
+Microsoft Support · Undated documentation; checked November 13, 2026
+View source ↗
+065
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Narrating a Personal Video Without a Microphone.
+How to use the text to speech feature
+Microsoft Support · Undated documentation; checked November 12, 2026
+View source ↗
+064
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Lifting a Subject Out of a Photo.
+How to remove background from your photos and images
+Microsoft Support · Undated documentation; checked November 11, 2026
+View source ↗
+063
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Adding Captions to a Personal Video.
+How to use autocaptions in Clipchamp
+Microsoft Support · Undated documentation; checked November 10, 2026
+View source ↗
+062
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Fitting a Photo Into a Wider Frame.
+How to expand images with generative AI in Photoshop
+Adobe Learn · December 17, 2025; checked November 9, 2026
+View source ↗
+061
+
+MATH · STRONG EVIDENCE
+
+AI Solved Formalizing a Proof of Fermat’s Last Theorem.
+Formalizing Fermat’s Last Theorem
+Anthropic research announcement · September 4, 2026
+View source ↗
+60
+
+WORK · PRODUCT UPDATE
+
+AI Solved Separating Mixed Sound for Editing.
+Now in Beta: Enhance Audio in Premiere
+Adobe Premiere product-team announcement · September 2, 2026
+View source ↗
+59
+
+WORK · PRODUCT UPDATE
+
+AI Solved Adding Layered Sound to Silent Video.
+Now in Beta: Generate Soundscape in Premiere
+Adobe Premiere community announcement · August 28, 2026
+View source ↗
+58
+
+WORK · PRODUCT UPDATE
+
+AI Solved Building an Editable Spreadsheet App.
+Use Sheets canvas to visualize data in custom, interactive mini-apps
+Google Workspace Updates · August 13, 2026
+View source ↗
+57
+
+WORK · PRODUCT UPDATE
+
+AI Solved Editing Two Overlapping Voices.
+Separate Crosstalk public beta announcement
+Adobe Premiere team · July 27, 2026
+View source ↗
+56
+
+WORK · PRODUCT UPDATE
+
+AI Solved Generic Translation Voices.
+DeepL: Voice preservation release
+DeepL product release · September 15, 2026
+View source ↗
+55
+
+WORK · PRODUCT UPDATE
+
+AI Solved Background Clutter.
+Microsoft: Add a background or video filter to your Microsoft Teams for personal use meeting
+Official product documentation · Undated help; checked September 2026
+View source ↗
+54
+
+FUN · PRODUCT UPDATE
+
+AI Solved Forgotten Song Titles.
+Google Search Help: Find out what song plays near you (Android)
+Official product documentation · 2026 access check; not a new release
+View source ↗
+53
+
+WORK · PRODUCT UPDATE
+
+AI Solved Retyping from Photos.
+Google Photos: Get info about your photos and surroundings
+Official product documentation · Undated help; checked September 2026
+View source ↗
+52
+
+FUN · PRODUCT UPDATE
+
+AI Solved Blurry Photos.
+Google Pixel: Edit a photo or video
+Official product documentation · 2026 access check; not a new release
+View source ↗
+51
+
+WORK · PRODUCT UPDATE
+
+AI Solved Noisy Recordings.
+Adobe: Remove noise and improve voice quality
+Official product documentation · 2026 access check; not a new release
+View source ↗
+50
+
+WORK · PRODUCT UPDATE
+
+AI Solved Scattered Thoughts.
+Use your voice to get more done in Gmail, Docs, and Keep
+Google Workspace product announcement · 2026
+View source ↗
+49
+
+WORK · PRODUCT UPDATE
+
+AI Solved Study Prep.
+Sharpen your study routine with new Gemini Notebook tools
+Google Gemini Notebook product announcement · 2026
+View source ↗
+48
+
+FUN · PRODUCT UPDATE
+
+AI Solved Misplaced Things.
+September Android Drop: Remember where you put things, ease motion sickness, and more
+Google Android product announcement · 2026
+View source ↗
+47
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Email Overload.
+Shifting Work Patterns with Generative AI
+NBER Working Paper 33795 · 2025
+DOI 10.3386/w33795
+View source ↗
+46
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Itinerary Planning.
+Persuasive or Neutral? A Field Experiment on Generative AI in Online Travel Planning
+arXiv preprint · 2025
+DOI 10.48550/arXiv.2509.14259
+View source ↗
+45
+
+WORK · STRONG EVIDENCE
+
+AI Solved Grocery Picking.
+Human-Algorithm Collaboration in Gig Work: The Role of Experience, Skill Level, and Task Complexity
+Information Systems Research · 2026
+DOI 10.1287/isre.2024.1664
+View source ↗
+44
+
+WORK · STRONG EVIDENCE
+
+AI Solved the Cost of Chatbot Transparency.
+More Than a Bot? The Impact of Disclosing Human Involvement on Customer Interactions with Hybrid Service Agents
+Information Systems Research · 2024
+DOI 10.1287/isre.2022.0152
+View source ↗
+43
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Voice Shopping.
+The Effect of Voice AI on Digital Commerce
+Information Systems Research · 2025
+DOI 10.1287/isre.2022.0140
+View source ↗
+42
+
+FUN · PROMISING EVIDENCE
+
+AI Solved Why Sleep Reminders Backfire.
+Unintended Consequences of Recommender System Interventions: Evidence from a Field Experiment
+arXiv · 2026
+DOI 10.48550/arXiv.2606.08265
+View source ↗
+41
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Online Returns.
+Smart Green Nudging: Reducing Product Returns Through Digital Footprints and Causal Machine Learning
+Marketing Science · 2024
+DOI 10.1287/mksc.2022.0393
+View source ↗
+40
+
+WORK · STRONG EVIDENCE
+
+AI Solved More Developer Tasks.
+The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers
+Management Science · 2026
+DOI 10.1287/mnsc.2025.00535
+View source ↗
+39
+
+WORK · STRONG EVIDENCE
+
+AI Solved Oversize Shipping Boxes.
+Predicting Human Discretion to Adjust Algorithmic Prescription: A Large-Scale Field Experiment in Warehouse Operations
+Management Science · 2022
+DOI 10.1287/mnsc.2021.3990
+View source ↗
+38
+
+WORK · STRONG EVIDENCE
+
+AI Solved Chatbot Misunderstandings.
+Overcoming Breakdowns in Customer-Chatbot Interaction: Design and Impact of Collaborative Repair Strategies
+MIS Quarterly · 2026
+DOI 10.25300/MISQ/2025/18742
+View source ↗
+M03
+
+MATH · PROMISING EVIDENCE
+
+Math Got Better at Checking the Riemann Hypothesis.
+A method for verifying the generalized Riemann hypothesis
+arXiv preprint · 2024
+DOI 10.48550/arXiv.2408.00187
+View source ↗
+M02
+
+MATH · PROMISING EVIDENCE
+
+Math Solved the Three-Dimensional Kakeya Conjecture.
+Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions
+arXiv preprint · 2025
+DOI 10.48550/arXiv.2502.17655
+View source ↗
+M01
+
+MATH · PROMISING EVIDENCE
+
+AI Found Better Algorithms by Evolving Code.
+AlphaEvolve: A coding agent for scientific and algorithmic discovery
+arXiv preprint · 2025
+DOI 10.48550/arXiv.2506.13131
+View source ↗
+37
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Shopping in Your Language.
+Language translation effects in Chatbots: Evidence from a randomized field experiment on a mobile commerce platform
+Journal of Business Research · 2025
+DOI 10.1016/j.jbusres.2024.115158
+View source ↗
+36
+
+WORK · STRONG EVIDENCE
+
+AI Solved Online Sales Chats.
+How effective is AI augmentation in human-AI collaboration? Evidence from a field experiment
+Information Technology & People · 2024
+DOI 10.1108/ITP-11-2022-0859
+View source ↗
+35
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Creative Teamwork.
+Collaborating with AI Agents: Field Experiments on Teamwork, Productivity, and Performance
+arXiv preprint · 2026
+DOI 10.48550/arXiv.2503.18238
+View source ↗
+34
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Shopping Questions.
+Generative AI and Sales Productivity: Field Experiments in Online Retail
+arXiv preprint · 2026
+DOI 10.48550/arXiv.2510.12049
+View source ↗
+33
+
+SHOPPING · PROMISING EVIDENCE
+
+AI Solved Vending Overstock.
+A Simple Solution to Improving Human Supervision of Algorithms: Evidence from Smart Vending
+arXiv preprint · 2026
+DOI 10.48550/arXiv.2607.00420
+View source ↗
+32
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Product Search.
+Prepopulating Search Bars with Keywords: Impacts on Search and Sales in Digital Markets
+Marketing Science · 2025
+DOI 10.1287/mksc.2024.0793
+View source ↗
+31
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Retail Demand Forecasts.
+Human-Artificial Intelligence Collaboration in Prediction: A Field Experiment in the Retail Industry
+Journal of Management Information Systems · 2023
+DOI 10.1080/07421222.2023.2267317
+View source ↗
+30
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Slow Customer Support.
+Engaging Customers with AI in Online Chats: Evidence from a Randomized Field Experiment
+Management Science · 2026
+DOI 10.1287/mnsc.2022.03920
+View source ↗
+29
+
+WORK · STRONG EVIDENCE
+
+AI Solved Creative Block at Work.
+How and for whom using generative AI affects creativity: A field experiment
+Journal of Applied Psychology · 2025
+DOI 10.1037/apl0001296
+View source ↗
+28
+
+WORK · STRONG EVIDENCE
+
+AI Solved Finding Taxi Riders.
+AI, Skill, and Productivity: The Case of Taxi Drivers
+Management Science · 2025
+DOI 10.1287/mnsc.2023.01631
+View source ↗
+27
+
+WORK · STRONG EVIDENCE
+
+AI Solved Dispatch Calls.
+Identity Disclosure and Anthropomorphism in Voice Chatbot Design: A Field Experiment
+Management Science · 2026
+DOI 10.1287/mnsc.2022.03833
+View source ↗
+26
+
+WORK · STRONG EVIDENCE
+
+AI Solved Peak-Power Bills.
+Practice Paper—AI-Driven Behavioral Nudges for Organizations: An Integrative System for Sustainable Resource Management
+Marketing Science · 2025
+DOI 10.1287/mksc.2024.1154
+View source ↗
+25
+
+SHOPPING · STRONG EVIDENCE
+
+AI Solved Live Shopping Returns.
+Artificial Intelligence (AI) Assistant in Online Shopping: A Randomized Field Experiment on a Livestream Selling Platform
+Information Systems Research · 2025
+DOI 10.1287/isre.2023.0103
+View source ↗
+24
+
+WORK · STRONG EVIDENCE
+
+AI Solved Shipping Code.
+The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers
+Management Science · 2026
+DOI 10.1287/mnsc.2025.00535
+View source ↗
+23
+
+WORK · STRONG EVIDENCE
+
+AI Solved the Customer-Support Learning Curve.
+Generative AI at Work
+The Quarterly Journal of Economics · 2025
+DOI 10.1093/qje/qjae044
+View source ↗
+22
+
+WORK · STRONG EVIDENCE
+
+AI Solved Working Across Silos.
+The Cybernetic Teammate: A Field Experiment on Generative AI and Teamwork
+Organization Science · 2026
+DOI 10.1287/orsc.2025.20702
+View source ↗
+21
+
+WORK · STRONG EVIDENCE
+
+AI Solved Knowledge Work.
+Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality
+Organization Science · 2026
+DOI 10.1287/orsc.2025.21838
+View source ↗
+20
+
+WORK · STRONG EVIDENCE
+
+AI Solved Making AI Fit the Worker.
+Human-Centered Artificial Intelligence: A Field Experiment
+Management Science · 2026
+DOI 10.1287/mnsc.2022.03849
+View source ↗
+19
+
+WORK · STRONG EVIDENCE
+
+AI Solved How to Work With AI.
+Relying on AI at work reduces self-efficacy, ownership, and meaning while active collaboration mitigates the effects
+Scientific Reports · 2026
+DOI 10.1038/s41598-026-42312-6
+View source ↗
+18
+
+FUN · STRONG EVIDENCE
+
+AI Solved a Better Burger.
+Generative artificial intelligence creates delicious, sustainable, and nutritious burgers
+npj Science of Food · 2026
+DOI 10.1038/s41538-026-00953-x
+View source ↗
+17
+
+WORK · STRONG EVIDENCE
+
+AI Solved City Traffic.
+Urban congestion relief experiments through routing-app interventions
+Nature Cities · 2026
+DOI 10.1038/s44284-026-00443-x
+View source ↗
+01
+
+HEALTH · STRONG EVIDENCE
+
+AI Solved Breast Cancer Screening.
+Interval cancer, sensitivity, and specificity comparing AI-supported mammography screening with standard double reading without AI in the MASAI study
+The Lancet · 2026
+DOI 10.1016/S0140-6736(25)02464-X
+View source ↗
+02
+
+HEALTH · STRONG EVIDENCE
+
+AI Solved Hidden Heart Trouble in Pregnancy.
+Artificial intelligence guided screening for cardiomyopathies in an obstetric population: a pragmatic randomized clinical trial
+Nature Medicine · 2024
+DOI 10.1038/s41591-024-03243-9
+View source ↗
+03
+
+WORK · STRONG EVIDENCE
+
+AI Solved Five-Day Flood Warnings.
+Global prediction of extreme floods in ungauged watersheds
+Nature · 2024
+DOI 10.1038/s41586-024-07145-1
+View source ↗
+04
+
+WORK · PROMISING EVIDENCE
+
+AI Solved Battery Lifespan Predictions.
+Battery life
+[output truncated at 20000 characters, 4884 of 24884 cut]

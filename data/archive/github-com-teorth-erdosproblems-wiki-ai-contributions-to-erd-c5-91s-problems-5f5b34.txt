@@ -1,0 +1,317 @@
+url: https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems
+fetched: 2026-12-07
+method: cap browser read
+sha256: 10daccc783a06c56d03f229abc6d79c80524b772d873289be0a8afd6c69a4ae6
+body: full text
+---
+Skip to content
+teorth
+erdosproblems
+Type / to search
+Repository navigation
+Code
+Issues
+10
+ (10)
+Pull requests
+17
+ (17)
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+AI contributions to Erdős problems
+Nat Sothanaphan edited this page  · 962 revisions
+
+The wiki is no longer updated. The latest data is as of Jun 30, 2026.
+
+This AI Wiki collects contributions of AI systems to the understanding of Erdős problems.
+
+If you are interested in getting started with using AI for research mathematics, we have some free advice.
+
+If you are looking for famous solutions, we have information on some notable cases.
+
+Introduction
+Color indicators
+🟢: Full resolution.
+🟡: Partial progress.
+🔴: Incorrect work.
+⚪: Unverified.
+Section placement
+
+Full details are found here.
+
+1. Primary contributions
+
+1(a). AI standalone
+
+1(b). AI alongside literature
+
+1(c). AI building on literature
+
+1(d). AI collaborating with humans
+
+2. Secondary contributions
+
+2(a). Literature search
+
+2(b). Formalization
+
+2(c). Rewriting
+
+2(d). Computation
+
+Disclaimers
+
+We have collected some disclaimers:
+
+This page is not a benchmark
+Many problems on the site lack a thorough literature review
+Keep selection bias in mind when drawing conclusions about success rates of AI systems
+In some cases, Erdős himself or the problem site stated the problem incorrectly
+Absence of past progress may reflect obscurity rather than difficulty
+Contributions should be evaluated holistically
+A solution to an Erdős problem does not automatically qualify as publishable paper in a journal
+We encourage formalizations of AI proofs in a formal language such as Lean
+This wiki is only a superficial reference and is not definitive verdict or assessment
+The information provided on this wiki is provisional rather than final
+Problem solving is only one component of mathematical research
+Frequently asked questions
+How have AI companies been invested in Erdős problems?
+What to do when I think I managed to get AI to solve an Erdős problem?
+External links
+
+Sorted by the author's last name alphabetically.
+
+Blog post "Formalization of Erdős problems" by Boris Alexeev, 5 Dec, 2025.
+Webpage by Przemek Chojecki, collecting AI attempts on Erdős problems.
+Webpage by Mehmet Mars Seven, collecting AI attempts on Erdős problems.
+Webpage by Neel Somani, collecting AI attempts on Erdős problems.
+
+1. Primary contributions
+
+Notice. Sections 1(a)-1(d) are equally important. We do not intend section 1(a) to be more important than other sections.
+
+1(a). AI standalone
+
+Literature presence: comparable literature unknown.
+Human involvement: non-significant.
+
+Problem	AI systems	Date	Outcome
+[11]	Aristotle, GPT	24 Jan, 2026	🔴 Incorrect claim made
+[36]	GPT-5.5 Pro	29 Jun, 2026	⚪ Candidate partial result
+[38]	GPT-5.5 Pro	25 Apr, 2026	🟢 Full solution
+[42]	Codex, GPT-5.2, GPT-5.2 Pro	19 Jan, 2026	🟡 Partial result (Lean)
+[51]	ChatGPT free version	11 Jan, 2026	🔴 Incorrect proof found
+[52]	Claude Mythos	3 Jun, 2026	🟡 Solution to variant problem
+[75]	Aletheia	1 Feb, 2026	🟡 Solution to variant problem (implicit in literature)
+[90]	OpenAI internal model	20 May, 2026	🟢 Full solution
+[90]	Claude Mythos	26 May, 2026	🟢 Full solution
+[124]	Aristotle	29 Nov, 2025	🟡 Partial result (Lean)
+[125]	DeepMind prover agent	21 Feb, 2026	🟡 Solution to variant problem (Lean)
+[125]	DeepMind prover agent	30 Mar, 2026	🟢 Full solution (Lean)
+[138]	DeepMind prover agent	10 Apr, 2026	🟡 Partial result (Lean)
+[176]	Codex, GPT-5.5 Pro	23 Jun, 2026	⚪ Candidate partial result (Lean)
+[205]	Aristotle, GPT-5.2 Thinking	10 Jan, 2026	🟢 Full solution (Lean)
+[233]	GPT-5.2 Pro	18 Jan, 2026	🔴 Incorrect (conditional) proof found
+[251]	GPT-5.4 Pro	15 Apr, 2026	🟡 Solution to variant problem
+[263]	Aristotle, Claude Opus 4.7, GPT-5.5 Pro	9 May, 2026	🟡 Partial result (Lean) (solution to second part)
+[358]	GPT-5.2 Pro	11 Feb, 2026	🔴 Argument with major gaps made
+[457]	Aristotle, GPT-5.2 Pro	2 Mar, 2026	🟢 Full solution (Lean)
+[477]	AlphaProof	7 Jan, 2026	🟡 Solution to variant problem (Lean)
+[536]	Codex, GPT-5.5 Pro	22 Jun, 2026	🟡 Partial result (Lean)
+[539]	Codex, GPT-5.5, ProofCouncil	10 Jun, 2026	🟡 Partial result (Lean)
+[550]	GPT	22 Jun, 2026	⚪ Candidate full solution
+[616]	Claude Sonnet 4.5, Gemini 3 Pro, GPT-5.2 Pro	18 Jan, 2026	🔴 Incorrect proof found
+[619]	Claude Fable 5, Codex, GPT-5.5	9 Jun, 2026	🟢 Full solution (Lean)
+[647]	ChatGPT Deep research, DeepSeek DeepThink, Gemini	28 Jan, 2026	🔴 Incorrect proof found
+[654]	Aletheia	1 Feb, 2026	🟡 Partial result
+[671]	Codex, GPT-5.5 Pro	22 Jun, 2026	⚪ Candidate full solution (Lean)
+[684]	OpenAI internal model	31 Mar, 2026	🟡 Partial result
+[694]	GPT-5.5 Pro	1 May, 2026	🟢 Full solution
+[730]	GPT-5.5 Pro	24 Jun, 2026	⚪ Candidate full solution
+[741]	DeepMind prover agent	31 Mar, 2026	🟡 Partial result (Lean) (solution to variant of first part; solution to second part)
+[741]	OpenAI internal model	31 Mar, 2026	🟡 Partial result (solution to second part)
+[741]	DeepMind prover agent	16 Apr, 2026	🟢 Full solution (Lean)
+[783]	GPT-5.2	23 Jan, 2026	🟡 Partial result
+[836]	GPT-5.5 Pro	27 Apr, 2026	⚪ Candidate partial result (solution to second part)
+[872]	GPT-5.2 Pro	16 Feb, 2026	🟡 Partial result
+[888]	Claude Opus 4.5, Gemini 3 Pro, GPT-5.2 Thinking	18 Jan, 2026	🔴 Incorrect proof found
+[949]	AlphaProof	7 Jan, 2026	🟡 Solution to variant problem (Lean)
+[951]	GPT-5.2 Pro	27 Jan, 2026	🟡 Solution to variant problem
+[960]	OpenAI internal model	9 Apr, 2026	🟢 Full solution
+[963]	Gemini 3 Pro	22 Jan, 2026	🔴 Argument with major gaps made
+[987]	OpenAI internal model	9 Apr, 2026	🟢 Full solution
+[990]	OpenAI internal model	9 Apr, 2026	🟢 Full solution
+[1014]	OpenAI internal model	23 Apr, 2026	🟢 Full solution
+[1033]	GPT-5.5 Pro	27 Jun, 2026	⚪ Candidate partial result
+[1039]	GPT-5.5 Pro	7 May, 2026	🟡 Partial result
+[1040]	Aletheia	1 Feb, 2026	🟡 Solution to one part of problem; 🔴 incorrect solution to other part
+[1041]	GPT-5.4 Thinking	22 Apr, 2026	🔴 Argument with major gaps made
+[1044]	GPT-5.2 Pro	5 Jan, 2026	🔴 Incorrect claim made
+[1051]	Aletheia	29 Jan, 2026	🟢 Full solution (Lean)
+[1054]	Claude Opus 4.8, GPT-5.5 Pro, Principia Math	22-23 Jun, 2026	🟡 Partial result (Lean)
+[1091]	OpenAI internal model	9 Apr, 2026	🟢 Full solution
+[1101]	GPT-5.5 Pro	27 Apr, 2026	⚪ Candidate partial result (solution to second part)
+[1131]	GPT-5.5 Pro	26 Apr, 2026	⚪ Candidate partial result
+[1141]	OpenAI internal model	9 Apr, 2026	🟢 Full solution
+[1194]	GPT-5.4 Pro	23 Apr, 2026	🟡 Partial result
+[1196]	GPT-5.4 Pro	13 Apr, 2026	🟢 Full solution
+[1202]	GPT-5.4 Pro	1 Apr, 2026	🟢 Full solution
+[1217]	GPT-5.4 Pro	16 Apr, 2026	🟢 Full solution
+
+1(b). AI alongside literature
+
+Literature presence: comparable literature discovered afterwards.
+Human involvement: non-significant.
+
+Problem	AI systems	Date	Outcome	Literature	Literature found on	Similar?
+[120]	DeepMind prover agent	14 Mar, 2026	🟡 Solution to variant problem (Lean)	🟡 de Reyna (1983)	14 Mar, 2026	No
+[152]	DeepMind prover agent	3 Apr, 2026	🟢 Full solution (Lean)	🟡 Erdős, Sárközy, and Sós (1994)	3 Apr, 2026	Yes
+[176]	Codex, GPT-5.5 Pro	21 Jun, 2026	🟡 Partial result (Lean)	🟡 Hunter (2026)	21 Jun, 2026	Yes
+[218]	GPT	28 Jan, 2026	🟡 Conditional solution	🟡 Banks (2023)	28 Jan, 2026	Yes
+[281]	GPT-5.2 Pro	17 Jan, 2026	🟢 Full solution	🟢 Davenport and Erdős (1936) + Rogers (in Halberstam-Roth (1966))	18 Jan, 2026	No
+[333]	Claude Opus 4.5, GPT-5.2 Pro	25 Dec, 2025	🟢 Full solution (Lean)	🟢 Erdős and Newman (1977)	25 Dec, 2025	Yes
+[346]	Codex, GPT-5.5 Pro	19 Jun, 2026	🟡 Solution to variant problem (Lean)	🟡 Burr and Erdős (1981)	20 Jun, 2026	Yes
+[366]	Automated research pipeline	14 Apr, 2026	🟡 Conditional partial result	🟡 Aktaş and Murty (2017)	15 Apr, 2026	Yes
+[397]	Aristotle, GPT-5.2 Pro	10 Jan, 2026	🟢 Full solution (Lean)	🟢 China TST competition (2012)	14 Jan, 2026	Yes
+[397]	Aletheia	2 Feb, 2026	🟢 Full solution	🟢 China TST competition (2012)	2 Feb, 2026	Yes
+[543]	GPT-5.2 Pro	21 Jan, 2026	🟢 Full solution	🟡 Erdős and Hall (1977)	26 Jan, 2026	Yes
+[629]	Gemini 3.1 Pro, GPT-5.4 Thinking	4 Apr, 2026	🟡 Partial result	🟡 Erdős (1964) + Erdős, Rubin, and Taylor (1980)	4 Apr, 2026	Yes
+[635]	Aristotle, GPT-5.2 Pro	30 Jan, 2026	🟡 Solution to one part of problem (Lean)	🟡 Elliott (1979) (reduces one part of problem to a much simpler one)	30 Jan, 2026	Yes (for a large portion of the proof)
+[650]	GPT-5.4 Pro	6-7 Mar, 2026	🟢 Full solution (stronger than literature)	🟢 Erdős and Selfridge (1978)	7 Mar, 2026	No
+[659]	Aletheia	2 Feb, 2026	🟢 Full solution	🟡 Sheffer and Lund (2014); 🟢 Grayzel (2026)	2 Feb, 2026; 14 Jan, 2026	Yes
+[728]	Aristotle, GPT-5.2 Pro	6 Jan, 2026	🟢 Full solution (Lean)	🟡 Pomerance (2014)	5-6 Jan, 2026	Yes
+[846]	DeepMind prover agent; OpenAI internal model (independently)	21-25 Feb, 2026	🟢 Full solution (Lean); 🟢 Full solution	🟡 Reiher, Rödl, and Sales (2024)	25 Feb, 2026	No
+[851]	GPT-5.2 Pro	Feb 5, 2026	🟢 Full solution (building upon 🟡 Romanoff (1934))	Matthews (1982); 🟢 Green and Sawhney (unpublished)	6 Feb, 2026	Yes
+[897]	Archivara, Aristotle	26 Dec, 2025	🟢 Full solution (Lean)	🟢 Wirsing (1981)	26 Dec, 2025	Yes
+[935]	Aletheia	1 Feb, 2026	🟡 Solution to one part of problem	🟡 van Doorn (2025) (solution to one part of [367])	2 Feb, 2026	Yes
+[983]	GPT-5.5 Pro	30 Apr, 2026	🟡 Partial result (solution to first part)	🟡 Erdős (1970)	19 May, 2026	Yes
+[997]	OpenAI internal model	31 Mar, 2026	🟢 Full solution	🟡 Benatar (2014)	1 Apr, 2026	Yes
+[1026]	Aristotle	7 Dec, 2025	🟢 Full solution (Lean)	🟢 Tidor, Wang, and Yang (2016)	8 Dec, 2025	Only after applying an argument from Seidenberg (1959)
+[1082]	DeepMind prover agent	14 Feb, 2026	🟡 Counterexample to one part (Lean)	🟡 Fishburn (2002)	25 Feb, 2026	Yes
+[1089]	Aletheia	1 Feb, 2026	🟢 Full solution found	🟢 Bannai and Bannai (1981)	1 Feb, 2026	Yes
+
+1(c). AI building on literature
+
+Literature presence: comparable literature known beforehand and not discovered afterwards.
+Human involvement: non-significant.
+
+Problem	AI systems	Date	Literature	Outcome
+[12]	DeepMind prover agent	7 Apr, 2026	🟡 Erdős and Sárközy (1970)	🟡 Partial result (Lean) (solutions to first part and second part)
+[26]	DeepMind prover agent	6 Apr, 2026	🟢 Ruzsa	🟢 Solution to stronger problem
+[36]	AlphaEvolve	3 Nov, 2025	🟡 Haugland (2016)	🟡 Slight improvement to past construction
+[43]	Aristotle	4 Dec, 2025	🟡 Barreto (2025)	🟡 New proof of partial result (Lean)
+[75]	GPT-5.4 Pro	12 Apr, 2026	🟡 Erdős, Hajnal, and Szemerédi (1982)	🟡 Partial result
+[198]	AlphaProof	2025	🟢 Baumgartner (1975)	🟢 New proof found
+[224]	Codex, GPT-5.2 Thinking	14 Jan, 2026	🟢 Danzer and Grünbaum (1962)	🟢 New proof found (Lean)
+[258]	GPT-5.4 Pro	14 Apr, 2026	🟡 Tao and Teräväinen (2025)	🟢 Full solution
+[264]	Aristotle	18 Dec, 2025	🟡 Kovač and Tao (2024)	🟡 New proof of partial result (Lean)
+[349]	GPT-5.2 Thinking	9 Mar, 2026	🟡 van Doorn (2026)	🟡 Improved partial result
+[379]	Seed Prover 1.5	21 Dec, 2025	🟢 Cambie, Kovač, and Tao (2025)	🟢 New proof found
+[488]	Aristotle	27 Nov, 2025	🟡 Cambie (2025)	🟡 New solution to variant problem (Lean)
+[493]	Aristotle, GPT, Seed Prover	2025	🟢 Seamans (2025)	🟢 New or existing proof found (Lean)
+[507]	AlphaEvolve	3 Nov, 2025	🟡 Friedman (2015)	🟡 Surpassed some past constructions
+[513]	GPT-5.2 Thinking	1 Mar, 2026	🟡 He and Tang (2026)	🟡 Slight improvement to past construction
+[524]	Gemini, GPT-5.2, Grok	30 Jan, 2026	🟡 Sawhney (2025)	🟡 Improved partial result
+[679]	Aristotle	12 Jan, 2026	🟡 DottedCalculator (2025)	🟡 Improved proof by reducing dependence on prime number theorem
+[729]	Aristotle, GPT-5.2 Pro	8-10 Jan, 2026	🟡 Aristotle, Barreto, and GPT-5.2 Pro (2026) (full solution to [728])	🟢 Full solution (Lean)
+[788]	GPT-5.2 Pro	20 Jan, 2026	🟡 Hunter (2025)	🟡 New partial result
+[848]	Gemini 3.1 Pro, GPT-5.2 Thinking, GPT-5.4 Thinking	5-23 Mar, 2026	🟢 Sawhney (2025)	🟢 Derived explicit bound; 🟡 Partial result of variant problem
+[868]	GPT-5.2 multi-agent system	13 Jan, 2026	🟡 Erdős and Nathanson (1989)	🟡 New partial result
+[871]	Claude Opus 4.5, Gemini 3 Pro	5 Jan, 2026	🟡 Erdős and Nathanson (1989)	🟢 Existing partial result upgraded to full solution (Lean)
+[942]	Gemini	23 Nov, 2025	🟡 Erdős (unpublished, 1976)	🟡 New proof found
+[948]	Aristotle, GPT-5.5 Pro	21 Jun, 2026	🟡 Erdős and Galvin (1991)	🟢 Full solution (Lean)
+[951]	AlphaEvolve	28 Jan, 2026	🟡 Barreto, GPT-5.2 Pro, and Price (2026) + GPT-5.2 Thinking and Sothanaphan (2026) (solution to variant problem)	🟡 New solution to variant problem
+[958]	Aristotle	27 Dec, 2025	🟢 Clemen, Dumitrescu, and Liu (2025)	🟢 New proof found (Lean)
+[966]	Aristotle	25 Feb, 2026	🟢 Spencer (unpublished)	🟢 Full solution (Lean)
+[1004]	GPT-5.5 Pro	29 Apr, 2026	🟡 Pollack, Pomerance, and Treviño (2013)	🟡 Partial result (implicit in literature)
+[1007]	Aristotle	19 Jan, 2026	🟢 House (2013); 🟢 Chaffee and Noble (2016)	🟢 New proof found (Lean)
+[1032]	Codex, GPT-5.5 Pro	7 May, 2026	🟡 Luo, Ma, and Yang (2023)	🟡 Improved partial result (Lean)
+[1043]	Aristotle	28 Dec, 2025	🟢 Pommerenke (1961)	🟢 New proof found (Lean)
+[1043]	GPT	30 Dec, 2025	🟢 Pommerenke (1961); Aristotle	🟢 New proof found
+[1047]	Aristotle	21 Jan, 2026	🟢 Goodman (1966)	🟢 New proof found (Lean)
+[1048]	Aristotle	28 Jan, 2026	🟢 Pommerenke (1961)	🟢 Proof found (Lean), which is a specific case of Pommerenke
+[1090]	Aristotle, Gemini 3 Flash	27 Feb, 2026	🟢 Graham and Selfridge (unpublished, ~1975)	🟢 Proof found (Lean)
+[1095]	Aristotle	30 Dec, 2025	🟡 Ecklund, Erdős, and Selfridge (1975)	🟡 New proof of (slightly weaker) partial result (Lean)
+[1097]	AlphaEvolve	3 Nov, 2025	🟡 Lemm (2015)	🟡 Slight improvement to past construction
+[1197]	Aristotle, Claude Opus 4.7, GPT-5.4 Pro	13 Apr-21 Jun, 2026	🟡 Buczolich and Mauldin (1999)	🟢 Full solution (Lean)
+
+1(d). AI collaborating with humans
+
+Literature presence: any.
+Human involvement: significant.
+
+Problem	Humans	AI systems	Date	Outcome
+[7]	Jinook Lee	Aristotle	2 May, 2026	🔴 Incorrect proof found
+[12]	Nat Sothanaphan, Terence Tao	GPT-5.4 Thinking	7 Apr, 2026	🟡 Partial result
+[21]	Varun Sivashankar	Aristotle, GPT-5.5 Pro	23 Jun, 2026	🟡 Partial result (Lean)
+[25]	Przemek Chojecki	GPT-5.4 Pro	19 Mar, 2026	🟡 Partial result
+[42]	Harjas Sandhu	GPT-5.5 Pro	27 Apr, 2026	🟢 Full solution
+[52]	Thomas Bloom, Will Sawin, Carl Schildkraut, Dmitrii Zhelezov	GPT-5.5 Pro	28 May, 2026	🟡 Solution to variant problem
+[52]	Ingo Althöfer	GPT-5.5	28 May, 2026	🟡 Improved bound to variant problem
+[52]	Boris Alexeev	GPT-5.5	4 Jun, 2026	⚪ Candidate solution to variant problem
+[81]	Wouter van Doorn	Aristotle, GPT-5.5 Pro	19 Jun, 2026	🟡 Partial result (Lean)
+[90]	Ingo Althöfer, Michael Emmerich, Paata Ivanisvili, Tomasz Kania, leloy, mlewko, Eric Naslund, norxornor, Will Sawin, Carl Schildkraut, spiderduckpig, Tseng	GPT-5.5 Pro	21 May-9 Jun, 2026	🟢 Improved explicit bound
+[138]	Nat Sothanaphan	GPT-5.4 Thinking	10 Apr, 2026	🟡 Partial result of variant problem
+[202]	Boon Suan Ho	GPT-5.4 Pro	23 Apr, 2026	🟢 Full solution
+[202]	Przemek Chojecki	GPT-5.5 Pro	30 Apr, 2026	⚪ Candidate full solution
+[283]	Kevin Barreto, Liam Price	GPT-5.5 Pro	3 May, 2026	🟢 Full solution
+[288]	Ritvik Nayak	GPT-5.5 Thinking	3 May, 2026	⚪ Candidate partial result
+[306]	Shisheng Li	Claude, Claude Code	17 Jun, 2026	🟡 Partial result (Lean)
+[306]	Yuren Tang	Unspecified	19 Jun, 2026	⚪ Candidate full solution (Lean)
+[326]	Aron Bhalla	Aristotle, Codex, GPT-5.5	20 May-14 Jun, 2026	🟢 Full solution (Lean)
+[327]	Yu Leon Liu	GPT-5.5, Rethlas	13 May, 2026	⚪ Candidate partial result
+[330]	David Turturean	GPT-5.5 Pro	24 Apr, 2026	🟢 Full solution
+[342]	Przemek Chojecki	GPT-5.2 Pro, GPT-5.4 Pro	20 Jan-23 Mar, 2026	🟡 Partial result
+[345]	Wouter van Doorn	Aristotle, GPT	16 May, 2026	🟡 Partial result (Lean)
+[346]	Kenta Kitamura	Codex, GPT	21 Jun, 2026	🟢 Full solution (Lean)
+[347]	Enrique Barschkis, Wouter van Doorn, jbbaehr22, Bartosz Naskrecki, Terence Tao	Aristotle, Claude Opus, Codex, GPT	25 Oct, 2025-4 Feb, 2026	🟢 Full solution (Lean)
+[351]	Kevin Barreto, Liam Price	GPT-5.5 Pro	3 May, 2026	🟢 Full solution
+[352]	Aleksandar Bulj, Vjekoslav Kovač	GPT-5.4 Pro, GPT-5.5 Pro	29 May, 2026	🟡 Partial result of variant problem
+[358]	Nat Sothanaphan	GPT-5.2 Thinking	13-20 Feb, 2026	🔴 Argument with major gaps made
+[367]	Boris Alexeev, Wouter van Doorn, Terence Tao	Aristotle, Gemini Deep Think	20-22 Nov, 2025	🟡 Partial result
+[369]	Sky Yang	GPT	26 Mar, 2026	🟢 Full solution
+[374]	Terence Tao	GPT-5.4 Pro	31 Mar, 2026	🟡 Partial result
+[380]	Terence Tao	GPT-5.4 Pro	31 Mar, 2026	🟢 Full solution
+[388]	Malek Zribi	Claude, Gemini, GPT-5.4	12-15 Mar, 2026	🔴 Incorrect proof found
+[390]	Samuel Mausberg	GPT-5.5 Pro	2 May, 2026	⚪ Candidate partial result
+[393]	David Turturean	GPT-5.5 Pro	3 May, 2026	🟡 Conditional partial result
+[396]	Malek Zribi	Claude, Codex, GPT	15 Mar, 2026	🟡 Partial result
+[396]	Justin Dehorty, Nat Sothanaphan	GPT-5.4 Pro, GPT-5.4 Thinking	5-7 Apr, 2026	🟡 Related result
+[400]	Eric Li	GPT	22 Jun, 2026	⚪ Candidate partial result
+[401]	Boris Alexeev, Kevin Barreto, Liam Price, Nat Sothanaphan	Aristotle, GPT-5.2 Pro	10-11 Jan, 2026	🟢 Full solution (Lean); solution to variant problem
+[411]	hoodieuser	Claude	3 Apr, 2026	🔴 Incorrect proof found
+[415]	Przemek Chojecki	GPT-5.4 Pro	19 Apr, 2026	🟡 Partial result
+[423]	Quanyu Tang, Nat Sothanaphan	GPT-5.2 Thinking, GPT-5.4 Thinking	11-12 Mar, 2026	🟡 Partial result
+[432]	Sungchul Lee	GPT-5.5 Pro	23 Jun, 2026	⚪ Candidate partial result
+[451]	Wouter van Doorn, Quanyu Tang	Aristotle, GPT-5.5 Pro	26 Apr-19 Jun, 2026	🟡 Partial result (Lean)
+[456]	David Turturean	GPT-5.5 Pro	4 May, 2026	⚪ Candidate partial result (solutions to first part and second part; conditional solution to third part)
+[460]	Przemek Chojecki	GPT-5.2	13 Jan, 2026	🟡 Reduction to a simpler problem
+[488]	Przemek Chojecki	Aristotle, GPT-5.4	20 Mar, 2026	🟡 Partial result
+[501]	Sungchul Lee	GPT-5.5 Pro	29 May-1 Jun, 2026	⚪ Candidate conditional partial result (conditional solution to first part)
+[503]	Przemek Chojecki	Aristotle, GPT-5.4 Pro	22 Apr, 2026	🔴 Argument with major gaps made
+[503]	Przemek Chojecki, Junnosuke Koizumi, RealBelgian	GPT-5.5 Pro	27-28 May, 2026	🟡 Partial result
+[514]	Przemek Chojecki	GPT-5.4 Pro	20 Apr, 2026	🟡 Partial result (solutions to first part and second part)
+[514]	Yuta Oriike	GPT-5.5 Pro	28 Apr, 2026	🟡 Partial result (Lean) (solution to third part)
+[521]	Vjekoslav Kovač	GPT-5.5 Pro	25 Apr, 2026	🟡 Solution to variant problem
+[521]	Vjekoslav Kovač	GPT-5.5 Pro	30 Apr, 2026	⚪ Candidate full solution
+[524]	Brayden Letwin, Mehtaab Sawhney	GPT-5.4 Pro	21 Apr, 2026	🟡 Partial result
+[535]	Kireet Cheri, Sourish Kumrawat, Hrishi Sunder	GPT-5.5 Thinking	27 Apr, 2026	🟡 Partial result (implicit in literature)
+[593]	Eric Li	GPT	23 Jun, 2026	⚪ Candidate full solution
+[598]	Przemek Chojecki	Aristotle, GPT-5.4 Pro	22 Apr, 2026	⚪ Candidate partial result
+[603]	Przemek Chojecki	GPT-5.4 Pro	21 Apr, 2026	🟢 Full solution
+[610]	Przemek Chojecki	Aristotle, GPT-5.4 Pro	21 Apr, 2026	🟢 Full solution (Lean) (implicit in literature)
+[623]	Sungchul Lee	GPT-5.5 Pro	4 Jun, 2026	⚪ Candidate full solution
+[659]	Benjamin Grayzel	Gemini 3	13 Jan, 2026	🟢 Full solution
+[675]	Boon Suan Ho	GPT-5.4 Pro	18 Apr, 2026	🟡 Partial result
+[684]	Quanyu Tang	GPT-5.2 Thinking	19 Jan, 2026	🟡 Partial result
+[684]	Nat Sothanaphan	GPT-5.4 Thinking	2 Apr, 2026	🟡 Partial result
+[686]	Adenwalla, Stijn Cambie, Wouter van Doorn, Vjekoslav Kovač, Miklos, Nat Sothanaphan, Quanyu Tang, Terence Tao, vilc, Malek Zribi	AlphaProof, Claude, Gemini Deep Think, GPT-5.2 Thinking, GPT-5.4 Thinking, Seed 2.0 Pro	9 Aug, 2025-15 Mar, 2026	🟡 Various partial results
+[689]	Boris Alexeev, Przemek Chojecki, Dogmachine, jleng01, Mehtaab Sawhney, Terence Tao, Malek Zribi	Codex, GPT-5.2, GPT-5.5 Pro	29 Oct, 2025-2 Jun, 2026	⚪ Candidate full solution
+[690]	Davide Crapis, Shouqiao Wang	Multiscalar Fields System	8 May, 2026	🟢 Full solution
+[696]	Jake Mallen, David Turturean	Aristotle, Claude Code, Claude Opus 4.7, GPT-5.5 Pro	26 Apr-5 Jun, 2026	🟢 Full solution (Lean)
+[731]	Eric Li	GPT	27 Jun, 2026	⚪ Candidate full solution
+[749]	Aron Bhalla	GPT-5.4 Thinking	4-6 Apr, 2026	🟡 Partial r
+[output truncated at 20000 characters, 23216 of 43216 cut]

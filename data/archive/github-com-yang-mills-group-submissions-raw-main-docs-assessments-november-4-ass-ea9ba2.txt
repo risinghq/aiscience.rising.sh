@@ -1,0 +1,60 @@
+url: https://github.com/yang-mills-group/submissions/raw/main/docs/assessments/november-4-assessment.pdf
+fetched: 2026-12-07
+method: curl + pdftotext
+sha256: 8a6bfab4acbb2e0181820fa935bf80f450bf7a082753b4de562ce807182d0a30
+body: full text
+---
+                       OpenAI Yang–Mills: November assessment
+                             4 November 2026 submission            •       Yang–Mills group
+                                                     25 November 2026
+
+This supplements our October assessment. OpenAI’s November submission strengthens the checks that
+the construction has the intended Yang–Mills fields and short-distance behavior. Its principal addition
+is matching to a specified perturbative reference at every finite order. Agreement of that reference with
+conventional Yang–Mills perturbation theory remains under review; human review so far is limited.
+1. Existence and completed checks. Both releases construct a Wightman theory from four-dimensional
+Wilson lattice gauge theory for the stated simple groups, taking a full ultraviolet limit at fixed volume
+and then a subsequential infinite-volume limit. OpenAI also clarifies the lattice-field identification and
+normalization, extends the free-Maxwell comparison to every phase and all sufficiently small scales, and
+adds OPE consistency. Our additional checks transfer the October requirements to the same November
+witness: Wilson origin, OS axioms with growth on diagonal-flat joint Schwartz tests, Ward and stress
+identities, field coverage and OPE bounds. Both combined targets passed Comparator with standard Lean
+axioms only. Neither release establishes a mass gap or a unique infinite-volume limit.
+2. Perturbative matching: statement and evidence. One Wilson construction and perturbative
+reference are chosen before the volume sequence. Each selected continuum hierarchy has one calibrated field
+frame Jr and measured coupling gX (r) → 0, common to all orders. Set Sσ,r (v; x, o) = Sσ (Jr v1 , . . . , Jr vn ; o +
+rx1 , . . . , o + rxn ) for local gauge-invariant fields. For every finite order N , derivative order j, field-degree
+cutoffs and compact set K of separated shapes,
+                                      N
+                  "                                           #
+                                      X                                Y
+               Dxℓ Sσ,r (v; x, o) −         gX (r)k Cn,k
+                                                     X
+                                                         (v; x)   ≤A       ∥vi ∥coeff |gX (r)|N +1 ,   ℓ ≤ j.
+                                      k=0                              i
+
+for sufficiently small r > 0, uniformly in x ∈ K, center, phase and fields. The constant and radius threshold
+may depend on N, j, K and the cutoffs. Analogous bounds control the full OPE output at each finite output
+cutoff. The C X come from the submitted graph reference, intended as Landau-gauge MS with a fixed
+field/coupling conversion. The proof compares the continuum limit of lattice coefficients with continuum
+flow solutions, matching sums at each order. It does not assert convergence of the series.
+The supplied Existence and Matching targets passed Comparator; our Lean restatement checks the
+quantifiers and common witnesses. Independent finite ghost- and gluon-bubble identities also passed Lean
+and Comparator, including the finite 1/3 polarization-trace term. The four-leg ghost box has analytic,
+structural Lean and numerical checks; its final evaluator equality remains unproved in Lean.
+3. Subtleties still requiring comparison at all orders.
+• Renormalization. Compare recursive scale-sector counterterms with forest subtraction, including
+  overlapping subdivergences, finite terms, the MS scale and conversion to the measured scheme.
+• Dimensional continuation. Keep open tensor indices and evanescent terms through pole subtraction:
+  they can leave finite contributions. Check the order of subtraction and infrared-cutoff removal.
+• Composite operators. Specify interacting completions of free curvature labels, operator mixing,
+  equation-of-motion and BRST-exact terms, evanescent lifts and normalization. The label F02 alone does
+  not identify [F 2 ]MS .
+• Flow and uniqueness. Identify graph multiplicities, graded signs, classical input and boundary data
+  before using uniqueness to identify the intended perturbative coefficients.
+• OPE and scope. Check the common field conversion and its inverse on OPE outputs, compatibility
+  across cutoffs and control against arbitrary exterior insertions. Separated-point bounds do not establish
+  contact identities or an off-shell operator algebra.
+Supporting initial draft reports (AI-generated): Existence comparison; matching statement; detailed matching
+review; ghost check; gluon calculation. Repository links require group access.
+

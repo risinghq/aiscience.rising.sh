@@ -1,0 +1,32 @@
+url: https://www.kitp.ucsb.edu/sites/default/files/3rd-Statement-About-Quantum-YangMills-Theory_Nov-9.pdf
+fetched: 2026-12-07
+method: curl + pdftotext
+sha256: c7fdfecd93d21276e5069b8ed706ea3d9c23f1e44eebea571f4bb21b962e0354
+body: full text
+---
+       Proof by OpenAI of the existence of Quantum Yang-Mills Theory
+      3rd Statement by the Shepherding Committee, Nov. 9, 2026
+Michael R. Douglas
+
+David J. Gross (Chair)
+
+Arthur Jaffe
+
+Igor R. Klebanov
+
+Nikita Nekrasov
+
+We update the progress of our committee in shepherding the LLM produced result on the
+existence of quantum Yang-Mills theory to the community of scientists.
+
+Tomorrow, Tuesday November 10, we will publish two GitHub repos:
+
+Full Lean code submitted by OpenAI to the group on Oct 28, 2026,
+https://github.com/yang-mills-group/OpenAI-YM-20261028
+Validation of the OpenAI Yang–Mills construction (Lean proof),
+which summarizes the results and our checks of this submission, specifically that it
+proves the existence of pure Yang-Mills theory according to the problem statements
+which are standard in physics and mathematics.
+https://github.com/yang-mills-group/YM/blob/main/docs/assessment-1.pdf
+We thank Ron Nissim and Fred Rajasekaran for contributions to this assessment.
+

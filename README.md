@@ -41,6 +41,15 @@ dangling affiliation and an entity no entry names. A page for an entity lists
 the entries that name it or anyone affiliated to it, so Google DeepMind's page
 includes its researchers' entries.
 
+### Archive
+
+`data/archive/` holds one text copy of every source, named from the URL. The
+header gives the URL, the fetch date, the method and a SHA-256 of the text. A
+copy keeps an entry checkable after an author edits a page or post, and spares
+the original site a second fetch. Primary and social sources keep the full
+text. Press sources keep the header and hash only, because press text is
+copyrighted. `bun run check` fails on a source with no copy.
+
 ## Site
 
 This repository holds the data and its validator. The site is
@@ -52,6 +61,7 @@ the Open Graph cards, the JSON export, the feed and the sitemap.
 ## Commands
 
 ```sh
-bun run check   # validate every story file
+bun run check   # validate every story file and its archive copies
+bun scripts/archive.ts   # save copies of sources that have none (needs cap browser)
 bun run test    # validator tests
 ```

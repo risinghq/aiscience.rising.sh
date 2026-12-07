@@ -1,0 +1,154 @@
+url: https://www.nature.com/articles/s41586-026-10953-2
+fetched: 2026-12-07
+method: cap browser read
+sha256: ba483de0487f7a112beb6bc9e33ee71675e247eecfda7c531862e53d2f34fe48
+body: full text
+---
+Skip to main content
+
+Advertisement
+
+View all journals
+Saved research
+Search
+Log in
+Explore content
+About the journal
+Publish with us
+Sign up for alerts
+RSS feed
+nature  articles  article
+Operational tropical cyclone forecasting with AI
+Download PDF
+Article
+Open access
+Published: 06 August 2026
+Operational tropical cyclone forecasting with AI
+Ferran Alet, Tom R. Andersson, Ilan Price, Stratis Markou, Andrew El-Kadi, Dominic Masters, Amy Li, Samier Merchant, Natalie Williams, Gregory Thornton, Ken MacKay, Olivia Graham, Akib Uddin, Ben Gaiarin, Devaja Shah, Elinor Kruse, Wallace Hogsett, David Zelinsky, John Cangialosi, Jonathan Martinez, James Franklin, Mark DeMaria, Kate Musgrave, Caroline L. Bain, …Peter Battaglia Show authors
+
+Nature 
+volume
+ 657, 
+pages
+680–688 (2026) Cite this article
+
+Save article
+
+102k Accesses
+
+9 Citations
+
+336 Altmetric
+
+Metrics
+details
+
+Abstract
+
+Tropical cyclones are among the most dangerous and costly weather phenomena, but forecasting them remains challenging. Here we introduce WeatherNext Cyclones (WN-C), an artificial intelligence (AI)-based operational weather model that produces state-of-the-art ensemble forecasts of the track, intensity and size of tropical cyclones worldwide. Trained on a combination of global analysis data1 and a global database of historical tropical cyclones2,3, WN-C generates large ensembles of possible global weather and cyclone scenarios extending 15 days into the future. When evaluated on tropical cyclones from 2023 to 2025, the track, intensity and wind-radius predictions from WN-C offer an average lead-time advantage of 1 day or more over leading operational models—an improvement in accuracy comparable to the progress seen in the last decade of operational development. We achieved these results using inputs that are orders of magnitude coarser than regional models, suggesting that high resolution is not a strict prerequisite for state-of-the-art intensity forecasting and that these coarse atmospheric data contain more intensity signal than has been previously recognized. Including predictions from WN-C in a weighted-average consensus ensemble improves its skill substantially. The scalability of WN-C enables ensembles of up to 1,000 members, which are better at capturing rare events than conventional 50-member ensembles. By providing advanced operational ensemble guidance to human forecasters, this work represents a step change towards more reliable and timely forecasts and warnings that can help to protect lives and to mitigate the devastating effects of tropical cyclones.
+
+Similar content being viewed by others
+Benchmark dataset and deep learning method for global tropical cyclone forecasting
+Article Open access
+01 July 2025
+Forecasts of strong tropical cyclones improved by incorporating ocean waves at air–sea interface
+Article Open access
+12 June 2026
+FuXi-TC: a generative framework integrating deep learning and physics-based models for improved tropical cyclone forecasts
+Article Open access
+08 September 2026
+Explore related subjects
+Discover the latest articles and news in related subjects.
+Atmospheric dynamics
+Natural hazards
+Tropical Cyclone Dynamics and Intensity Forecasting
+Main
+
+Tropical cyclones, sometimes referred to as hurricanes or typhoons, are powerful rotating storms that form over warm ocean waters and can cause widespread devastation when they make landfall. In the past 50 years, they have been responsible for more than 700,000 deaths and US$1.4 trillion in economic losses globally4. Accurate and timely forecasts are crucial for issuing effective warnings, enabling evacuations and preparing emergency responses. Three principal factors influence the downstream effects of a tropical cyclone: its track (where a cyclone forms and where it goes), its intensity (its maximum wind speed) and its structure (its size and shape). For decades, public forecasting agencies such as the US National Hurricane Center (NHC) have provided forecasts of these parameters and associated tropical cyclone hazards several days into the future, to forewarn about incoming impacts.
+
+Forecasting these complex systems is notoriously difficult. The track of a cyclone is governed mainly by large-scale atmospheric steering currents and cyclone–environment interactions, and its intensity is thought to also be strongly dictated by fine-scale thermodynamic processes within and around its core5,6. This has led to a long-standing scale dilemma in operational forecasting, because numerical weather prediction (NWP) models must simulate the atmosphere at high spatial resolutions to capture intensity changes, but this is too expensive to do over a very large domain7,8. Global NWP models, such as the European Centre for Medium-Range Weather Forecasts (ECMWF)’s ensemble system (ENS)9, excel at capturing this large-scale atmospheric flow and thus generally produce the most skilful track forecasts, but lack the resolution to accurately forecast intensity. Conversely, specialized and deterministic high-resolution regional models, such as the US National Oceanic and Atmospheric Administration (NOAA)’s Hurricane Analysis and Forecast System (HAFS)10, better capture intensity, but at the expense of track accuracy.
+
+In recent years, AI has emerged as a powerful new paradigm for weather prediction, and models have achieved superior forecast accuracies and speeds, compared with NWP systems, for core atmospheric state variables11,12,13,14. These models show state-of-the-art track prediction for tropical cyclones14, but inherit the low-intensity bias of 0.25° global analysis owing to low resolution (around 28 km). Poor intensity skill has been noted as a major limitation of AI weather models15. Several works have combined AI with NWP16,17, and show improved track forecasts compared with NWP models and improved intensities compared with AI models, whereas other approaches have explored end-to-end approaches based on observational data18,19,20. However, these approaches have not achieved state-of-the-art results in operational tropical cyclone forecasting.
+
+Here we introduce WeatherNext Cyclones (WN-C), an AI system that excels at both track and intensity forecasting. WN-C is a probabilistic system that generates an ensemble of 50 (or more) forecasts of possible scenarios to quantify uncertainty. It is jointly trained on a combination of two data sources (a process we refer to as co-training): decades of global atmospheric analysis data from the ECMWF1, capturing global weather dynamics, and cyclone data from the International Best Track Archive for Climate Stewardship (IBTrACS)2,3, a specialized, expert-curated database of nearly 5,000 observed tropical cyclones, which provides detailed information on their track, intensity and wind radii (Fig. 1).
+
+Fig. 1: Schematic of a WN-C ensemble forecast.
+Full size image
+
+This forecast is initialized on 7 October 2024, 00:00 UTC, during Hurricane Milton. a, Each WN-C ensemble member is initialized with operational ECMWF analysis, and produces iterative 6-h forecasts of (1) the atmospheric state (comprising 84 weather variables) and (2) tropical cyclone trajectories out to 15 days, by autoregressively feeding its atmospheric state prediction as input to the next model step (green arrows). WN-C is trained to produce additional target-only gridded channels for cyclone trajectory variables, from which an inference-time tracking algorithm extracts tabular trajectories of tropical cyclone position, intensity and the greatest extents of 34 kt, 50 kt and 64 kt maximum 1-min sustained wind speeds in four quadrants (blue arrows; see ‘End-to-end cyclone forecasting’). A WN-C ensemble of size N is generated by a stochastic sampling process (see ‘Probabilistic joint modelling with FGNs’). The ensemble member in the panel was chosen for illustrative purposes only. b–d, Gridded fields showing the cumulative probability of tropical cyclone winds reaching 34 kt (b), 50 kt (c) and 64 kt (d) at any time within a 4-day forecast window, derived from the wind radii of an N = 1,000-member ensemble from WN-C, predicting the threat of cyclone-induced winds to specific geographical locations.
+
+We evaluated WN-C on historical data from 2023–2025, and have been releasing real-time predictions publicly on Google’s Weather Lab (https://deepmind.google.com/science/weatherlab) since June 2025. Our verification shows that WN-C’s ensemble mean is significantly more accurate than the ENS ensemble mean on track, and than the specialized HAFS model on intensity and quadrant wind radii. WN-C’s improvements in track and intensity accuracy represent a gain of 1 day or more in forecast lead-time advantage, an advancement comparable with the last decade’s worth of progress in NWP forecast accuracy (Extended Data Figs. 8 and 9 and Supplementary Information section 2.7). Furthermore, as an ensemble model, WN-C generates what are to our knowledge the most skilful, and best calibrated, intensity forecasts and wind-speed probabilities so far. This work shows that AI has the potential to be used to provide forecasters at weather agencies with more accurate and reliable guidance, ultimately leading to better-informed decisions that could save lives and protect communities.
+
+An ensemble weather and cyclone model
+Problem formulation
+
+We formulate the forecasting task as joint prediction over two data modalities to capture the multi-scale nature of tropical cyclones: (1) the dense, global atmospheric state X, a gridded representation of large-scale weather; and (2) a sparse, tabular description of cyclone trajectories C, capturing properties that the coarse grid cannot resolve.
+
+At any time step t, the state of all active cyclones is given by \({C}^{t}=\{({{\bf{p}}}_{i}^{t},{{\bf{s}}}_{i}^{t}){\}}_{i=1}^{{N}_{t}}\), where \({N}_{t}\) is the number of active storms, \({{\bf{p}}}_{i}^{t}=({\phi }_{i}^{t},{\lambda }_{i}^{t})\) denotes position (latitude, longitude) and \({{\bf{s}}}_{i}^{t}\in {{\mathbb{R}}}^{k}\) denotes k associated physical scalars.
+
+Because atmospheric dynamics are inherently chaotic and observations imperfect, deterministic predictions cannot fully capture forecast uncertainty21. We therefore adopt a probabilistic framework: our goal is to draw samples from the joint probability distribution over T-step trajectories, \(p(\{X,C{\}}^{1:T}|{X}^{\le 0})\). Following standard operational practice, we condition on initial analysis states \({X}^{\le 0}\) from a preceding data-assimilation process. We model the system as a second-order Markov process, so the multi-step distribution factorizes into a product of single-step conditional distributions:
+
+$$\begin{array}{c}p(\{X,C{\}}^{1:T}|{X}^{0},{X}^{-1})=\mathop{\prod }\limits_{t=1}^{T}p(\{X,C{\}}^{t}|{X}^{t-2:t-1}).\end{array}$$
+
+We train a single-step model to sample from \(p(\{X,C{\}}^{t}|{X}^{t-2:t-1})\), with a time step of 6 h, using an autoregressive loss up to 3 days lead time (Supplementary Table 1). Applying the model autoregressively, we produce full ensemble forecasts out to 15 days. We follow standard practice in AI NWP11,12,14, and use the initial atmospheric variables X0, X−1 with no initial condition uncertainty.
+
+In this work, X comprises 6 atmospheric variables at 13 vertical pressure levels and 6 surface variables on a 0.25° latitude–longitude grid, following previous studies11,14. For each cyclone in C, the scalar vector \({{\bf{s}}}_{i}^{t}\) comprises maximum sustained wind speed; minimum sea-level pressure; radius of maximum wind; and four quadrant radii for 34-kt, 50-kt, and 64-kt winds (Supplementary Table 2).
+
+End-to-end cyclone forecasting
+
+Cyclone forecasting (both NWP and AI-based) conventionally relies on a two-step process: predict a sequence of future atmospheric states (\({X}^{1:T}\)), then apply a separate cyclone tracking algorithm to extract cyclone trajectories \({C}^{1:T}\). However, coarse analysis data systematically underestimate cyclone intensity, and training on atmospheric states alone provides no direct learning signal for cyclone-specific features.
+
+To overcome this, we apply a deterministic ‘griddification’ mapping from the tabular cyclone state Ct into two tensors on the 0.25° grid (see ‘Griddification of cyclone best-track data’ in the Methods). The first tensor is the cyclone existence probability, Et, populated by placing a Gaussian kernel at each cyclone centre \({{\bf{p}}}_{i}^{t}\), providing a dense gradient field that encourages the model to predict the presence and precise location of true cyclone centres during training22. The second tensor contains conditional cyclone scalar properties, St, constructed by spatially broadcasting the values of \({{\bf{s}}}_{i}^{t}\) within discs centred on the \({{\bf{p}}}_{i}^{t}\), and masked elsewhere so that the model receives training signal only at the times and locations of active cyclones (see ‘Model training for cyclone variables’ in the Methods).
+
+During inference, after model training, the griddification mapping of \(C\to (E,S)\) is inverted by a heuristic tracker \((E,S)\to C\) to extract predicted tabular trajectories \(\hat{C}\) (see ‘Cyclone tracking algorithm’ in the Methods). This end-to-end framework enables training on the differentiable prediction of cyclone presence and properties, bypassing non-differentiable tracking, while still recovering tabular tracks at inference.
+
+Although C is not provided as model input, jointly predicting X and C allows the system to infer fine-scale storm properties from the large-scale atmospheric state. Furthermore, it enables the sharing of latent representations learned from the approximately 20-TB gridded atmospheric analysis training data X and the approximately 10-MB tabular IBTrACS dataset C, mutually improving performance on both data modalities. By contrast, a two-step AI model that (1) predicts X alone and then (2) predicts C from X, would not have this transfer learning benefit, as shown by the comparison with GenCast and the ablation in Extended Data Fig. 4.
+
+Probabilistic joint modelling with FGNs
+
+Weather and cyclone forecasting involve considerable epistemic uncertainty (model imperfection due to finite training data) and aleatoric uncertainty (unresolved atmospheric chaos). We train WN-C by optimizing the fair continuous ranked probability score (CRPS)23, a strictly proper scoring rule, to ensure that at each place and time, samples from our model capture the full probability distribution instead of just its mean, as happens with deterministic objectives such as mean squared error. In this sense, CRPS is only a marginal loss—it asks the model to fit the pointwise distributions, but does not necessarily constrain covariances and other aspects of the joint distribution. Cyclone variables, however, are examples of ‘joints’, in that they involve multiple variables and locations and are affected by their interdependencies. For instance, the cyclone centre is a local minimum in surface pressure, and the quadrant radii are defined by the entire region around the centre.
+
+We enable the learning of joints via the CRPS loss in two ways: first, as explained in the previous section, we convert tabular cyclone joint variables to marginals and add them to the objective. Second, rather than per-pixel noise in input or output space, we express uncertainty in functional space, an approach we call functional generative networks (FGNs; details in ‘Functional generative networks’ in the Methods). To capture epistemic uncertainty, we use deep ensembles24, training multiple independent models from different randomly initialized weights. Aleatoric uncertainty is modelled by sampling neural network parameters \({\theta }_{i}^{t}\) from a learned distribution \({{\mathcal{P}}}_{{\mathcal{M}}}(\theta )\) (implemented via a low-dimensional Gaussian noise vector injected through conditional normalization layers; see ‘Model architecture’ in the Methods), perturbing the model at each time step to generate diverse, physically coherent trajectories.
+
+Compared to previous diffusion-based models such as GenCast14, FGN requires only a single neural network call per step, making it eight times faster at inference and substantially easier to model the sparse cyclone targets.
+
+Evaluation methodology
+
+We evaluate WN-C’s deterministic and probabilistic skill on gridded atmospheric states and cyclone track, intensity, structure, rapid intensification (RI; an increase of 30 kt or more in maximum sustained winds within 24 h; ref. 25) and cyclogenesis. For cyclone evaluations, we perform both paired evaluations (considering only already-formed cyclones) and unpaired evaluations, which also assess the model’s ability to forecast the formation and progression of new cyclones.
+
+Baselines
+
+No single baseline excels across all prediction tasks26,27, so we compare against the state-of-the-art for each metric (Supplementary Information section 2.3 and Supplementary Figs. 5 and 6).
+
+1.
+
+ECMWF ENS: the leading global ensemble NWP system, used as a baseline for weather variables and cyclone forecasts globally.
+
+2.
+
+NOAA HAFS-A: NOAA’s next-generation high-resolution regional NWP model specialized for cyclones; its forecasts in the North Atlantic and East Pacific basins are used as a baseline for deterministic cyclone forecasts. We refer to it as HAFS. HAFS performed similarly to the Hurricane Weather Research and Forecast model (HWRF) and the Hurricanes in a Multi-scale Ocean-coupled Non-hydrostatic regional model (HMON) on intensities, and better on tracks and structure (Supplementary Information section 2.3).
+
+3.
+
+GenCast with debiased intensities: a global AI weather model14, fine-tuned on operational ECMWF high-resolution (HRES)-fc0 data (the first step of the ECMWF HRES forecast, serving as an operational analysis). Because GenCast is trained on coarse 0.25° analysis data that cannot resolve a cyclone’s peak winds, its raw intensity forecasts are systematically low-biased. To present the strongest possible baseline, we apply an optimized pressure–wind-speed relation28 to correct GenCast’s large wind-speed bias and improve its intensity performance (see ‘GenCast intensity forecasts using a pressure–wind-speed relation’ in the Methods).
+
+Operational latency adjustment
+
+Like all analysis-dependent models, WN-C’s forecasts arrive around 6.5 h after the synoptic time. For operational realism, all paired evaluations use forecasts initialized 6 h before, corrected with the latest real-time cyclone observations from the TCVitals archive29,30, a standard practice in operational forecast verification (Extended Data Fig. 3 and ‘Early forecast construction via interpolation’ in the Methods). Unpaired evaluations use unadjusted forecasts.
+
+Ground truth
+
+We verify gridded atmospheric state against ECMWF’s HRES-fc0 analysis (the ECMWF forecast at time 0), also used as the operational input, and cyclone predictions against IBTrACS2,3 (International Best Track Archive for Climate Stewardship) (see Supplementary Information section 1.4). Note that IBTrACS captures tropical cyclones, and thus only contains extratropical cyclones if they are part of an extratropical transition.
+
+Evaluation protocol
+
+After freezing all design choices (validated on 2022), we evaluated atmospheric state predictions on 2023 and cyclone trajectory predictions on 2023–2024, and the North Atlantic and East Pacific basins for 2025, for which a version of this model ran operationally. For each test year, the model was retrained up to the end of the preceding calendar year. Results are pooled across test years.
+
+Statistical tests
+
+We assess significance using bootstrap tests (1,000 replicates; paired metrics) and heteroskedasticity and autocorrelation robust (HAR) inference31 (unpaired metrics). Almost all reported improvements are statistically significant (P < 0.05); see Supplementary Information section 2.6.
+
+Consensus ensembles
+
+Operational forecasters use consensus ensembles as p
+[output truncated at 20000 characters, 94124 of 114124 cut]

@@ -1,0 +1,5 @@
+url: https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 42e041cf69b9202db7b4fdc42c01ea0203bb43b9d287f424ca668a22a7ca3554
+body: withheld, press text is copyrighted

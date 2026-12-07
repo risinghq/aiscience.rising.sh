@@ -1,0 +1,133 @@
+url: https://conjecture.ai/
+fetched: 2026-12-07
+method: cap browser read
+sha256: a9551fdff91af99f755f5fa7b21c1ed76b8caeacd0f780ab706ee1e2c790c665
+body: full text
+---
+CONJECTURE.AI
+
+A catalog of mathematical conjectures resolved, verified, or advanced by machine intelligence.
+
+COLLECTIONS
+SUBSCRIBE
+INDEX OF FORMAL STATEMENTS
+
+New OpenAI results are labelled Claimed proof, not independently verified solutions. See each result for proof-material scope and caveats. Posed years marked Unknown have not been sourced.
+
+FILTER BY LAB
+All (20)
+Anthropic (1)
+Google DeepMind (1)
+Meta (5)
+OpenAI (13)
+Conjecture / Theorem
+⇅
+COLLECTION
+Domain
+⇅
+Posed
+⇅
+AI System
+⇅
+Status
+⇅
+Reported
+▼
+Irrationality of Catalan’s Constant
+—
+Number Theory
+Unknown
+OpenAI (unreleased internal model)
+CLAIMED PROOF
+2026 (claim)
+The Irrationality Exponent of π Is 2
+—
+Number Theory & Diophantine Approximation
+Unknown
+OpenAI (unreleased internal model)
+CLAIMED PROOF
+2026 (claim)
+Mahler’s Volume-Product Conjectures — Geometric Cases
+—
+Convex Geometry
+Unknown
+OpenAI (unreleased internal model)
+CLAIMED PROOF
+2026 (claim)
+Erdős’s Reciprocal-Sum Conjecture
+Erdős Problems
+Additive Combinatorics
+Unknown
+OpenAI (unreleased internal model)
+CLAIMED PROOF
+2026 (claim)
+Hilbert’s Sixteenth Problem — Uniform Limit-Cycle Bounds
+Hilbert’s Problems
+Dynamical Systems & Differential Equations
+1900
+OpenAI (unreleased internal model)
+CLAIMED PROOF
+2026 (claim)
+Unique Games Conjecture
+—
+Computational Complexity
+Unknown
+OpenAI (unreleased internal model)
+CLAIMED PROOF
+2026 (claim)
+Gaussian Ellipsoid Fitting Conjecture (strict threshold)
+—
+Probability & Convex Geometry
+2013
+Meta Muse Spark + A. Arslan
+PROVED
+2026
+Boulenger–Lenzmann Finite-Time Blow-Up Conjecture (radial mass-critical case)
+—
+Partial Differential Equations
+2015
+Meta Muse Spark + L. Dinh
+PROVED
+2026
+Kida’s Semiabelian–Monomial Conjecture
+—
+Group Theory
+2024
+Meta Muse Spark + Brennan & Golich
+DISPROVED
+2026
+Length-Three α-Cycle Relaxation Tightness Problem
+—
+Combinatorial Optimization
+2026
+Meta Muse Spark + A. Arslan
+PROVED
+2026
+
+Showing 1–10 of 20 entries
+. Page 1 of 2.
+
+← PREVIOUS
+Page 1 of 2
+NEXT →
+STATUS KEY
+CLAIMED PROOF
+A proof has been claimed in a released manuscript. This catalog has not independently verified it; see the result’s verification scope and caveats.
+PROVED
+The conjecture has been formally proven with AI assistance.
+DISPROVED
+A counterexample was found by AI, refuting the conjecture.
+PARTIAL
+Significant AI-driven progress; the problem is not fully resolved.
+OPEN
+AI has contributed computationally; the conjecture remains unresolved.
+MONTHLY DISPATCH
+
+One email a month on new human–AI mathematical results, with credit where it is due.
+
+Website
+EMAIL ADDRESS
+SIGN UP
+I agree to receive the Conjecture.ai newsletter by email once a month. I can unsubscribe at any time. Privacy
+
+About the newsletter

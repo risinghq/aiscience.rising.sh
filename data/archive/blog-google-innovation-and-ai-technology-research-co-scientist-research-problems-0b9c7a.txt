@@ -1,0 +1,106 @@
+url: https://blog.google/innovation-and-ai/technology/research/co-scientist-research-problems/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 84bc3a2c3863d90dc4836b4a2c9911e519fcf4aa1077caa8bb1a9c515beb4cd6
+body: full text
+---
+Skip to main content
+Innovation & AI
+Products & platforms
+Company news
+Feed
+Newsletter
+Home
+Innovation & AI
+Technology
+Research
+4 ways researchers are collaborating with Co-Scientist to solve big problems
+
+Jun 09, 2026
+
+1 min read
+
+Learn more about Co-Scientist and the impact it’s already making.
+
+Joel Meares
+
+Contributor, The Keyword
+
+Share
+00:00
+Listen to article
+2:01 minutes
+Read AI-generated summary
+
+We recently published our latest research on Co-Scientist, a collaborative AI designed for structured scientific thinking to help researchers develop new hypotheses in life sciences and beyond.
+
+The system is made up of a coalition of specialized agents that work together in three distinct phases. First, Co-Scientist generates ideas through agents that propose hypotheses and explore a wide variety of research avenues. Next, it debates ideas, with one agent that acts as a virtual peer reviewer before another pits vetted ideas against each other in an “idea tournament.” Finally, it evolves ideas, with agents that refine, combine and improve the best hypotheses, as well as agents that synthesize the research for a human scientist. A supervisor agent ties the system together, breaking down high-level research goals into individual tasks, allocating resources and coordinating specialized agents to work in parallel.
+
+Since sharing early research last year, we’ve been developing and testing the system with scientists and research teams globally tackling complex scientific problems. Read about just a few ways it’s already having an impact:
+
+Finding the molecular switches behind new infectious diseases
+Accelerating the discovery of liver disease mechanisms
+Uniting biological toolkits for a new approach to ALS
+Fast-tracking genetic leads to reverse cellular aging
+
+Co-Scientist will be available to researchers through Hypothesis Generation, a new experimental tool developed across Google DeepMind, Google Research, Google Cloud and Google Labs. Learn more about Co-Scientist and how researchers are using it on the Google DeepMind blog.
+
+Posted in:
+Google Research
+Related stories
+Google.org
+How Watch Duty is using Gemini to get wildfire alerts out faster
+By Eve Andersson & Stephanie Chew
+Google Research
+We’re partnering with Blue Origin on our first heavy-lift Project Suncatcher launch.
+
+We’re partnering with Blue Origin on the first heavy-lift launch for Project Suncatcher, our long-term moonshot to scale AI infrastructure in space by tapping into the a…
+
+By Travis Beals
+Google DeepMind
+How genome mapping can help researchers better understand disease
+By Lindsey Lanquist
+Sustainability
+Scientists are using Google AI to help restore giant kelp forests.
+Google.org
+Meet the 2026 Google PhD Fellows
+By Leslie Yeh
+Google Research
+Advancing research and partnering with universities in Singapore
+By Yossi Matias
+Privacy
+Terms
+Help
+More of Google
+Google Products
+About the Blog
+Global (English)
+Africa (English)
+Australia (English)
+Brasil (Português)
+Canada (English)
+Canada (Français)
+Česko (Čeština)
+Deutschland (Deutsch)
+España (Español)
+France (Français)
+Greece (Ελληνικά)
+India (English)
+Indonesia (Bahasa Indonesia)
+Ireland (English)
+Italia (Italiano)
+日本 (日本語)
+대한민국 (한국어)
+Latinoamérica (Español)
+Malaysia (English)
+الشرق الأوسط وشمال أفريقيا (اللغة العربية)
+MENA (English)
+Nederlands (Nederland)
+New Zealand (English)
+Polska (Polski)
+Portugal (Português)
+România (Română)
+Sverige (Svenska)
+ประเทศไทย (ไทย)
+Türkiye (Türkçe)
+台灣 (中文)

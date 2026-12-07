@@ -1,0 +1,5 @@
+url: https://www.theregister.com/2024/04/11/google_deepmind_material_study/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 5c3dad808045ad6ec0845c9818dd1928d97ab54719d782d6830d08468d804f05
+body: withheld, press text is copyrighted

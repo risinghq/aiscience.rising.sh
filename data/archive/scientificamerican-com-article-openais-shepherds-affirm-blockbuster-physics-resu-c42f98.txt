@@ -1,0 +1,5 @@
+url: https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 0e84d17c892cb45deda16c87cf7c9b5ad477c23c77bd1c57ab8af495ba037e99
+body: withheld, press text is copyrighted

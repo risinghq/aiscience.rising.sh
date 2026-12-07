@@ -1,0 +1,5 @@
+url: https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_priority_controversy
+fetched: 2026-12-07
+method: cap browser read
+sha256: 5f30dc95043c11b68e066205a99f69f1ed0ad4c590eb3c7583df771eb00826bf
+body: withheld, press text is copyrighted

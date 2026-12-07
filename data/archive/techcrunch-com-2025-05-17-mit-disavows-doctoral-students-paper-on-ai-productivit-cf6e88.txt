@@ -1,0 +1,5 @@
+url: https://techcrunch.com/2025/05/17/mit-disavows-doctoral-students-paper-on-ai-productivity-benefits
+fetched: 2026-12-07
+method: cap browser read
+sha256: 4c6aea4f16a007c76a4f801714775157d550176aa160abd4d1a7f409620088ef
+body: withheld, press text is copyrighted

@@ -1,0 +1,5 @@
+url: https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 81463a3e39e8ebd1ee9deb6b44c6e8d7807bb1e8f390533fde96402e973f252a
+body: withheld, press text is copyrighted

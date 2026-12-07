@@ -1,0 +1,5 @@
+url: https://astronomynow.com/2026/03/25/artificial-intelligence-uncovers-more-than-100-new-worlds-in-nasa-data/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 9f699113a9258fc8114665e599c119d872f1404e8be777f09268b2f2be020664
+body: withheld, press text is copyrighted

@@ -1,0 +1,227 @@
+url: https://github.com/openai/math/blob/main/lean/ComparatorChallenges/VPVNP.lean
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2249982e388ad2711962b781cfa93f5d14132d8b432db2d1f919a855bed78164
+body: full text
+---
+Skip to content
+openai
+math
+Type / to search
+Repository navigation
+Code
+Pull requests
+Actions
+Security and quality
+Insights
+Files
+main
+t
+T
+.github
+lean
+ComparatorChallenges
+HodgeConjectureCMAbelianVarieties
+AbhyankarSathaye.json
+AbhyankarSathaye.lean
+AffineBernstein.json
+AffineBernstein.lean
+AlgorithmicThinTrees.json
+AlgorithmicThinTrees.lean
+AmplitudeDamping.json
+AmplitudeDamping.lean
+ArithmeticHierarchy.json
+ArithmeticHierarchy.lean
+ArnoldCounterexample.json
+ArnoldCounterexample.lean
+ArtinCAT0.json
+ArtinCAT0.lean
+ArtinParabolicIntersections.json
+ArtinParabolicIntersections.lean
+AsymptoticallyMinimalLittlewood.json
+AsymptoticallyMinimalLittlewood.lean
+AtomicGaussian.json
+AtomicGaussian.lean
+AuslanderReiten.json
+AuslanderReiten.lean
+BackwardIntertwiners.json
+BackwardIntertwiners.lean
+BalancedBoxRouting.json
+BalancedBoxRouting.lean
+BalancedRyser.json
+BalancedRyser.lean
+BalancedThreeStack.json
+BalancedThreeStack.lean
+BallPacking.json
+BallPacking.lean
+BallPackingNecessity.json
+BallPackingNecessity.lean
+BarnetteHamiltonian.json
+BarnetteHamiltonian.lean
+BassTorsionFree.json
+BassTorsionFree.lean
+BassTrace.json
+BassTrace.lean
+BenjaminiSchramm.json
+BenjaminiSchramm.lean
+BernoulliNonflatInSeven.json
+BernoulliNonflatInSeven.lean
+BiholderTransport.json
+BiholderTransport.lean
+BinPackingGap.json
+BinPackingGap.lean
+BinaryEditLower.json
+BinaryEditLower.lean
+BinaryMatching.json
+BinaryMatching.lean
+VPVNP.lean
+Breadcrumbs
+math/lean/ComparatorChallenges
+/VPVNP.lean
+Latest commit
+dr-openai
+Add VP != VNP manuscript and Lean.
+e07100d
+ · 
+History
+History
+File metadata and controls
+Code
+Blame
+59 lines (42 loc) · 2.4 KB
+Raw
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+import Mathlib
+
+
+/-! # Exact VP and VNP over every field -/
+
+
+namespace OAI
+
+
+namespace Computability.VPVNP.Valiant.Project
+
+
+open scoped Classical
+
+
+/-- A table of `s` binary gates computes `p`. Variables and scalars are free, and the
+output and later gates may reuse any previously available value. -/
+def Computes {F σ : Type*} [Field F] (s : ℕ) (p : MvPolynomial σ F) : Prop :=
+  ∃ v : Fin s → MvPolynomial σ F,
+    let available (k : ℕ) (x : MvPolynomial σ F) :=
+      (∃ j : σ, MvPolynomial.X j = x) ∨ (∃ a : F, MvPolynomial.C a = x) ∨
+        ∃ j : Fin s, j.val < k ∧ v j = x
+    available s p ∧ ∀ i : Fin s, ∃ a b, available i.val a ∧ available i.val b ∧
+      (v i = a + b ∨ v i = a - b ∨ v i = a * b)
+
+
+/-- A polynomial bound uniform in all sufficiently large indices. -/
+def PolynomiallyBounded (f : ℕ → ℕ) : Prop := ∃ A d N : ℕ, ∀ n ≥ N, f n ≤ A * n ^ d
+
+
+/-- At each index a family has its own finite type of indeterminates. -/
+abbrev Family (F : Type*) [Field F] (σ : ℕ → Type) := (n : ℕ) → MvPolynomial (σ n) F
+
+
+variable {F : Type*} [Field F] {σ : ℕ → Type} [∀ n, Fintype (σ n)]
+
+
+/-- Arity and total degree grow at most polynomially with the index. -/
+def PFamily (p : Family F σ) : Prop :=
+  PolynomiallyBounded (fun n => Fintype.card (σ n)) ∧
+    PolynomiallyBounded (fun n => (p n).totalDegree)
+
+
+/-- VP consists of polynomial families computed by polynomial-size exact circuits. -/
+def IsVP (p : Family F σ) : Prop :=
+  PFamily p ∧ ∃ s : ℕ → ℕ, PolynomiallyBounded s ∧ ∀ n, Computes (s n) (p n)
+
+
+/-- A VNP family sums a VP verifier over all Boolean assignments to its witness variables. -/
+def IsVNP (p : Family F σ) : Prop :=
+  PFamily p ∧ ∃ (W : ℕ → Type) (inst : ∀ n, Fintype (W n)) (g : Family F (fun n => σ n ⊕ W n)),
+    PolynomiallyBounded (fun n => @Fintype.card _ (inst n)) ∧ IsVP g ∧ ∀ n,
+      p n = ∑ y : W n → Bool, MvPolynomial.eval₂Hom MvPolynomial.C
+        (Sum.elim MvPolynomial.X (fun i => MvPolynomial.C (if y i then 1 else 0))) (g n)
+
+
+end Computability.VPVNP.Valiant.Project
+
+
+namespace Computability.VPVNP.Standalone
+
+
+universe u
+
+
+/-- The two nonuniform classes differ over each field. -/
+theorem vp_ne_vnp (F : Type u) [Field F] :
+    (Valiant.Project.IsVP : Valiant.Project.Family F (fun n => Fin n × Bool) → Prop) ≠
+      Valiant.Project.IsVNP := by
+  sorry
+
+
+end Computability.VPVNP.Standalone
+
+
+end OAI

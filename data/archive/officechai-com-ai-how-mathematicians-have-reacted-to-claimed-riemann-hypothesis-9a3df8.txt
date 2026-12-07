@@ -1,0 +1,5 @@
+url: https://officechai.com/ai/how-mathematicians-have-reacted-to-claimed-riemann-hypothesis-proof-by-anthropics-levent-alpoge/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 7db94f2dc36e10efcd5ac63c6245cb2aa40b00f5ef1f7fc625972cea34f8708a
+body: withheld, press text is copyrighted

@@ -16,11 +16,11 @@ entries:
     title: A rival all-human GRH manuscript from Alessandro Masullo
     kind: claim
     status: unclear
-    summary: AMS president Ravi Vakil posted a manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI" and that Brian Conrad had given feedback for months. He said people had reported problems found with AI models, and that the proof needs community acceptance. The manuscript itself was not read here.
+    summary: AMS president Ravi Vakil posted a manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI" and that Brian Conrad had given feedback for months. He said people had reported problems found with AI models, and that the proof needs community acceptance. Masullo's draft is 940 pages, written by hand, and he says it was shared at Vakil's request and not meant to be public. Chapter 13 has only headings. A 22 November summary on his site describes a trace-formula strategy. John Baez reports objections within hours. Only the table of contents, the introduction and Chapter 13 were read here.
     who: [Ravi Vakil, Alessandro Masullo]
     sources:
       - {url: "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/", outlet: "Ravi Vakil's blog", date: 2026-11-20, role: primary, checked: read}
-      - {url: "https://sites.google.com/view/tmotp/home", outlet: "Alessandro Masullo (The Music of the Primes)", date: 2026-11-20, role: primary, checked: partial}
+      - {url: "https://sites.google.com/view/tmotp/home", outlet: "Alessandro Masullo (The Music of the Primes)", date: 2026-11-20, role: primary, checked: read}
       - {url: "https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/", outlet: TechCrunch, date: 2026-11-20, role: press, checked: read}
   - date: 2026-11-21
     title: Lean FRO and Mathlib Initiative state that the formal proof checks
@@ -34,28 +34,27 @@ entries:
     title: Reactions from Clay, Kontorovich, Glazer and Bloom
     kind: critique
     status: ongoing
-    summary: Clay's statement of 4 December calls it "a moment of enormous historic significance" and says the journey to rigorous human understanding "will undoubtedly be arduous". NPR quotes Clay president Martin Bridson in similar terms. Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer posted that the formalized statement is in fact the generalized hypothesis. Thomas Bloom also posted.
+    summary: Clay's statement of 4 December calls it "a moment of enormous historic significance" and says the journey to rigorous human understanding "will undoubtedly be arduous". NPR quotes Clay president Martin Bridson in similar terms. Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formalized statement is in fact the generalized hypothesis and put the chance of a Lean bug under 1%, according to OfficeChai. Thomas Bloom said he is unsure whether the AI proved the hypothesis.
     who: [Martin Bridson, Alex Kontorovich, Elliot Glazer, Thomas Bloom]
     sources:
       - {url: "https://www.claymath.org/news/millennium-prize-problems-update/", outlet: Clay Mathematics Institute, date: 2026-12-04, role: primary, checked: read}
       - {url: "https://x.com/ElliotGlazer/status/2123792743503933774", outlet: "Elliot Glazer on X", date: 2026-11-20, role: social, checked: read}
       - {url: "https://x.com/thomasfbloom/status/2123796489197514945", outlet: "Thomas Bloom on X", date: 2026-11-20, role: social, checked: read}
       - {url: "https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai", outlet: NPR, date: 2026-11-21, role: press, checked: read}
-      - {url: "https://officechai.com/ai/how-mathematicians-have-reacted-to-claimed-riemann-hypothesis-proof-by-anthropics-levent-alpoge/", outlet: OfficeChai, date: 2026-11, role: press, checked: partial}
+      - {url: "https://officechai.com/ai/how-mathematicians-have-reacted-to-claimed-riemann-hypothesis-proof-by-anthropics-levent-alpoge/", outlet: OfficeChai, date: 2026-11-20, role: press, checked: read}
   - date: 2026-11-24
     title: A Polymath project is proposed to extract a human-readable proof
     kind: tool
     status: ongoing
-    summary: Terence Tao's blog hosts a guest post, "G.R.H. Polymath", by Sahay, Sawin and Silberman. It proposes a Polymath project, coordinated on Zulip, to extract a human-readable proof from the Lean certificate.
+    summary: Terence Tao's blog hosts a guest post, "G.R.H. Polymath", by Sahay, Sawin and Silberman. It proposes a Polymath project, coordinated on Zulip at rh-polymath.zulipchat.com, to extract a human-readable proof from the Lean certificate.
     who: [Anurag Sahay, Will Sawin, Lior Silberman, Terence Tao]
     sources:
-      - {url: "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/", outlet: "Terence Tao's blog (G.R.H. Polymath)", date: 2026-11-24, role: primary, checked: partial}
+      - {url: "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/", outlet: "Terence Tao's blog (G.R.H. Polymath)", date: 2026-11-24, role: primary, checked: read}
   - date: 2026-11-26
     title: Scott Aaronson says the existence of the AI matters more than the proof
     kind: critique
     status: ongoing
-    summary: Aaronson writes that a proof of the hypothesis has "probably no direct implications" for everyday life, but that an AI capable of such things "has potentially staggering implications". The Decoder reported this as the view of a former OpenAI researcher.
+    summary: Aaronson writes that a proof of the hypothesis has "probably no direct implications" for everyday life, but that an AI capable of such things "has potentially staggering implications". The Decoder reported this as the view of a former OpenAI researcher. Its article is paywalled and was not read.
     who: [Scott Aaronson, The Decoder]
     sources:
       - {url: "https://scottaaronson.blog/?p=10379", outlet: "Shtetl-Optimized", date: 2026-11-25, role: primary, checked: read}
-      - {url: "https://the-decoder.com/former-openai-researcher-says-the-riemann-proof-matters-less-than-the-fact-that-an-ai-system-can-produce-it/", outlet: The Decoder, date: 2026-11-26, role: press, checked: partial}

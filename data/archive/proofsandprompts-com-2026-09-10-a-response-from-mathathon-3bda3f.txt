@@ -1,0 +1,271 @@
+url: https://proofsandprompts.com/2026/09/10/a-response-from-mathathon/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 0c9974885bbfab9391028e962e995f2471a6af47b553b3ab75761196856f2789
+body: full text
+---
+Skip to content
+
+Proofs and Prompts
+
+Notes from the common room
+
+Start here
+Posts
+Submit
+Newsfeed
+Events
+Forum
+Contributors
+About
+Search
+10 September 2026
+A response from Mathathon
+
+Mathathon Organizers: Alvan Arulandu, Sathvik Rodrothu, Caiman Moreno-Earle, Avni Garg, Brian Zhao.
+
+On September 4th, we announced Mathathon, an event allocating compute credits across 100 teams of mathematicians tasked with solving and presenting an open problem in 40 hours. As of September 10th, we have received over a thousand applications from undergraduates, Ph.D. students, postdocs, and faculty at top research institutions in both the U.S. and abroad. 
+
+A recent open letter raised serious concerns about whether the event could incentivize rushed, poorly understood mathematics, place verification burdens on the broader community, and amplify unhealthy incentives around AI-generated results. We think several of these concerns are valid, and our original public description did not adequately explain or, in some cases, adequately address them. We have therefore updated our public description and added additional requirements to second-round submissions.
+
+We are writing this statement to clarify what we have done to address the community’s concerns. If successful, Mathathon will not be a list of 100 problems with convoluted solutions and occasional Lean verifications. Instead, it will be an experiment in what responsible AI usage for mathematics could look like, with the goal of preserving the culture of mathematics which we and so many others call home.
+
+Who are we, and what do we believe?
+
+The primary organizers of Mathathon are undergraduates, the majority of whom plan to pursue theoretical mathematics for the foreseeable future. We are personally invested in what the human mathematical experience should look like in an AI future. As such, we are committed to conducting our event with respect for existing academic communities. At the same time, we believe that preserving the spirit of mathematics requires experimentation with resource allocation and incentive structures. Mathathon is one such experiment.
+
+Throughout the organizational process, we have consistently sought guidance from members of the mathematical community. They include graduate students, junior faculty members, and tenured professors. They include both AI-positive and AI-skeptic mathematicians. These discussions informed our responsible AI policies, including the 6-month verification period and the educational tracks. After the open letter and additional discussions with our faculty advisors, we are now making arXiv publication an explicit requirement for the verification period. 
+
+Mathathon begins with a 40-hour period from October 30th to November 1st where teams use provided credits to produce an initial result. We will award additional AI credits to the most promising and well-explained solutions. 
+
+However, we understand that it is unrealistic to expect participants to fully understand and internalize a novel result in just 40 hours. This is why Mathathon is structured in two rounds. Participants who produce results sufficient to warrant consideration by the math community—as determined by our judges—will progress to the second round. The second round, also known as the verification period, will take place over the next 6 months during which participants will produce an arXiv pre-print, a video presentation, and an auto-formalized solution. Our judges will evaluate them throughout this period, and we are awarding more prizes at the end. We are also hosting the educational track, in which participants produce course notes, video explainers, or more elegant proofs of existing theorems. 
+
+This layout is inspired by existing structures in math academia and educational prizes, such as REUs, workshops, the Breakthrough Junior Challenge, and the Summer of Mathematical Exposition.
+
+Against the “Slopification” of Mathematics
+
+Firstly, the majority of our applicants so far are PhD students who have a proven record of quality mathematics publications. Secondly, guiding our decision to allow applications from all levels of the mathematical community—including undergraduates—is our belief that, to progress as a field, we must trust each individual to use resources responsibly. In particular, we are placing trust in our participants to refrain from releasing/uploading results until they have fully internalized and verified their work. We believe that the incentive structures of the competition support this goal. Participants are rewarded not for being the first to solve a problem, but for explaining their results, motivations, and techniques. 
+
+We cannot guarantee that all work produced at this event will meet the mathematical community’s standards, but we are implementing the measures we can to mitigate that risk, and we welcome any community suggestions to further reduce that possibility.
+
+Intrusion of Corporate Interest
+
+We are grateful to have received over 2M compute credits from OpenAI and Anthropic along with support from DARPA expMath, Cognition, and other industry partners. Compute is a crucial catalyst for problem discovery, resolution, verification, presentation, and ultimately, the success of Mathathon. That being said, we understand that significant portions of the scientific community are concerned that the goals of major AI corporations do not necessarily align with the aims of scientific research. We see Mathathon as a step towards critically engaging these parties. Besides the goals of the event itself, we plan to host debates, fireside discussions, and panels between AI critics, supporters, and those in between.
+
+Care for Young Mathematicians
+
+As young mathematicians ourselves, we are well aware of the stress that the uncertain future of mathematics and academia bring. If anything, Mathathon aims to help early-career mathematicians in a time where access to compute resources asymmetrically favors established, well-funded researchers. Our 6-month second round encourages motivated participants to take their problem seriously, study it deeply, and leave with a better understanding of the material, just like existing REU programs or directed reading programs. With a steepening decline in Ph.D. applications for theoretical fields of study, events like Mathathon encourage young people to stay excited about mathematics, engage their interests with modern tools, and maintain hope in a confusing time. As for concerns that association with AI companies will negatively impact the reputations of theory-minded participants, we respect our applicants and the mathematical community’s ability to make the right decisions.
+
+Misinformation about Research Mathematics
+
+We take full responsibility for any public statements we put out that were wrong or misleading. We have retracted the question “what is the role of a mathematician when AI can solve conjectures faster” from our website. It was intended as a statement about a future possibility, but we have since realized that it could be interpreted to mean the present. To prevent this from recurring, we will ask our faculty advisors to review any future statements. It’s our first time running an event at this scale, and we are grateful for all the feedback we have received.
+
+Receiving Feedback from the Community
+
+To the best of our knowledge, we received three proposals from signatories of the letter before it was published. We responded as follow: 
+
+Add a track where participants create educational content about an existing theorem.
+We are hosting this track and allocating to it a similar amount of prizes as our main track. 
+Require participants to publish their results on arXiv.
+Participants should only publish after they have verified their results, checked their citations, and labelled their AI usage. We encourage them to take a few days after Mathathon to do this. We would require it if we can, but we can’t control their actions after the event. [Note: This policy has been updated to require publication in the verification round.]
+Invite a specific signatory to give a 10-to-30-minute speech during the opening ceremony.
+We aim to finalize our speaking arrangements by the end of September. We haven’t assigned any speech / workshop slot to anyone. We will host panel discussions between AI-positive and AI-critical mathematicians. We welcome her as a speaker. But we cannot determine at this time whether she’ll be a headline speaker.
+
+Mathathon is an experiment. We hope to learn whether substantial AI resources can be incorporated into mathematical research while preserving the values that make mathematics worth doing: understanding, attribution, openness, mentorship, and verification. We greatly appreciate the time taken by anyone who has given feedback regarding Mathathon, and we will keep working with them to improve this event. We will reach out to signatories of the letter to have a conversation about their concerns, and we will respond to feedback received through our email.
+
+All organizers have signed the Leiden Declaration.
+
+Received 10 September 2026.
+
+Filed under Reactions
+Community  ·  Initiative  ·  Open letter
+More by Mathathon Organizers →
+
+New to Proofs and Prompts? Start here →
+
+SHARE
+
+Mastodon
+Bluesky
+X
+Facebook
+←Open Letter about the Mathathon
+A somewhat optimistic view of AI in mathematics→
+51 responses to “A response from Mathathon”
+Open Letter about the Mathathon – Proofs and Prompts
+10 September 2026
+
+[…] The Mathathon organizers have published a response, available here. […]
+
+Reply
+3 x Fields Medal Winner
+10 September 2026
+
+Mathematicians sat in their high chairs and thought AI would take the menial jobs first and they still have ample time left. But now that AI has started solving conjectures and math problems en masse, they are all of a sudden concerned about the dissemination and cultivation of knowledge. Bro go learn trades and help construct data centers.
+
+Reply
+urelrata
+11 September 2026
+
+Professional mathematicians are not worried about their jobs being taken (they are mostly tenured professors) and they have *always* (not just now suddenly) being worried of dissemination of knowledge (a large portion of their duties being teaching, giving talks, and writing reviews). Furthermore, mathematicians were the ones who made computers and AI possible (along side with physicists and engineers). Your caricature of mathematicians is indicative of somebody who is very unfamiliar with their profession.
+
+Reply
+always21d1b7305b
+10 September 2026
+
+Imagine organizers giving super strong performance-enhancing drugs for free to young athletes. They say access is unequal, there are safety rules, and nobody is forced to join. But in a brutally competitive field, refusing may mean falling behind or never making the team.
+
+When critics object, they promise better monitoring and panels with both enthusiasts and skeptics. Everything is open for debate except the experiment itself: creating pressure to use a powerful, poorly understood enhancer, then calling it free choice because nobody was formally forced.
+
+Reply
+John
+10 September 2026
+
+The only difference is that using drugs damage your body in an unrecovable way, and giving more AI tokens dont
+
+Reply
+steph
+10 September 2026
+
+More AI tokens damages the environment and outside of your Caltech bubble, costs money.
+
+Reply
+Hume Chang
+10 September 2026
+
+You may want to check out this paper https://arxiv.org/abs/2506.08872
+
+“While LLMs offer immediate convenience, our findings highlight potential cognitive costs. Over four months, LLM users consistently underperformed at neural, linguistic, and behavioral levels. These results raise concerns about the long-term educational implications of LLM reliance and underscore the need for deeper inquiry into AI’s role in learning.”
+
+Reply
+Andrew Barsky
+10 September 2026
+
+The only proper way to address the concerns in the open letter would be to cancel the mathathon. You have not, actually, addressed any of the issues raised; you merely added the appearance of an additional check in order to try and clear your own consciences.
+
+Reply
+Lean 5 Mode
+13 September 2026
+
+Now, that seems a little closed-minded, doesn’t it? The *only* way to resolve those concerns is to cancel the whole event? Doesn’t that mean you’re committed to rejecting any possible solution without even hearing it out?
+
+Reply
+Pablo Shmerkin
+10 September 2026
+
+These are tiny cosmetic improvements to a fundamentally flawed concept. You’re still encouraging one-shotting results, with verification and digestion to possibly follow after (and largely optional), and with support of the companies that are destroying the mathematics commons. You write “we are committed to conducting our event with respect for existing academic communities”. The only way to honour that commitment is to cancel the Mathaton.
+
+Reply
+Gergely Polish
+10 September 2026
+
+You organisers have great future prospects in PR/HR/Politics.
+
+Reply
+Steve Larson
+10 September 2026
+
+Or they just got AI to come up with and write a fitting PR response. It’s impossible to tell…
+
+Reply
+Crowdsourcing a list of general resources on AI and mathematics | What's new
+10 September 2026
+
+[…] Open Letter about the Mathathon, Sep 10 2026 (see also this response from the organizers) […]
+
+Reply
+just different
+10 September 2026
+
+I have a question: Brian Zhao said on X that you were “working with profs to ensure AI is used responsibly.” Who are these professors and what does “working with” mean?
+
+Reply
+Tarik Aougab
+10 September 2026
+
+Might I offer an alternative proposal? You are right now having to contend with two different debates, one regarding the role of AI technology *of any kind* in mathematics research, and another regarding the inappropriate control over the trajectory of mathematics that we cede to corporations when we agree to participate in their marketing campaigns. If you’re genuinely interested in AI and the ways in which it could be helpful for mathematics, I think you’d find yourselves with much more support from the community if you redesigned your event in such a way that decouples it from OpenAI and Anthropic. Instead of using their tokens to hunt down open problems – an increasingly finite resource in the community that is essential for developing human understanding – you could host a hack-a-thon dedicated to designing an open source small language model tailored to research level mathematics. That would be something that might actually benefit the community, loosen the stranglehold these companies are on pace to possess over our workflows, and it would still address the desire of students to explore with AI.
+
+Reply
+just different
+10 September 2026
+
+Excellent idea, which I’m willing to bet won’t happen, because it can safely be inferred that the real point of this event is advertising and recruiting for AI companies.
+
+Reply
+Brian Zhao
+11 September 2026
+
+Thanks for this proposal! We are talking with GPU providers. We really hope OSS models will be an option.
+The problem with just OSS models is that their math capability lag behind proprietary models. Before the letter, our position was to offer all options and let our participants decide. We also planned to host a track that reward participants who exclusively use OSS models.
+We are changing a lot of things now, so happy to revisit this. Do you have a proposal for what standards our sponsors should meet?
+
+Reply
+Nilima Nigam
+10 September 2026
+
+Dear organizers,
+I’ve signed the open letter arguing against this event.
+
+Let me applaud your desire to experiment, and for your stated motivation of providing hope to younger students in these uncertain/difficult/unclear times. This is positive.
+
+Regrettably, the experiment itself is flawed (you’re seeing many responses and reactions indicating why). Rather than rehash these, let me point to one of the contest rules:
+
+“Final deliverables for Round 2 are an arXiv preprint, a video presentation, and a formalized submission
+
+In fact, there is no *blanket guarantee* that submissions to the arXiV are actually posted on the arXiV. So it is feasible for some team to be selected for Round 1, but be unable to complete Round 2.
+
+The arXiV is a wonderful resource for research mathematicians, and it ought to be! When a preprint is submitted there, it is a tacit ‘ask’ of our colleagues to please dedicate their (un-renumerated, volunteer) time to to read and understand the submission. I personally do not think it is a place for such contest entries, since these may be of variable quality. For example, the long-running Math Contest in Modeling competitions do not ask for arXiV submissions.
+
+Our community is already struggling to read the huge numbers of submissions of late. I don’t understand why an arXiV preprint stipulation is needed for your contest, you risk contributing in real ways to the ‘slopification’ of a valuable community resource.
+
+Reply
+Nilima Nigam
+10 September 2026
+
+“So it is feasible for some team to be selected for Round 1, but be unable to complete Round 2” should be corrected to be clearer:
+
+“So it is feasible for some team to be selected for Round 2, but be unable to complete the Round.”
+
+Reply
+Brian Zhao
+11 September 2026
+
+The open letter explicitly called for arXiv preprint to be a requirement. We added it in response. Happy to revise it if the community disagrees.
+
+Our position has always been that “Participants should only publish after they have verified their results, checked their citations, and labelled their AI usage.”
+
+Reply
+Nilima Nigam
+11 September 2026
+
+I believe the phrasing in the open letter encourages a public preprint *after* the contest is over, which I interpret as ‘winners should prepare a preprint’. I’d agree with this formulation, since winning this contest (hopefully) implies a lower bound on the quality of the work and the exposition.
+
+In any event, prior to linking a contest to a community resource like the arXiV, it is a good idea to look through the policies of the preprint server.
+https://info.arxiv.org/help/policies/index.html
+
+Reply
+Brian Zhao
+11 September 2026
+
+Agreed. We discourage preprint during round 1 (40 hours). We require 1 (and only 1) preprint during round 2 (6 months). We ask our participants to follow the policies of arXiv.
+
+Reply
+Elsa
+10 September 2026
+
+Thank you for taking the time to respond. I personally have a few questions:
+
+What motivates the offer of compute credits over traditional cash prizes?
+
+Which REUs did you refer to in your research, and how did you go about the research process overall? Furthermore, good REU questions are chosen over countless months of careful review, and difficult to find — how did you find your question?
+
+Could you elaborate more on what “welcoming both sides of the debate” looks like in practice, especially for choosing speakers. How are speakers vetted without bias, and by whom? What is your proposed balance of “AI-forward” speakers vs. “AI-skeptics.”
+
+Could you say more on the steps you are taking to prevent industry/academic bias, as your sponsors are primarily corporate entities, lacking traditional “academia-focused” sponsors of conferences, workshops, and REUs in math?
+
+Who was consulted in the creation of the judging rubric? How do you plan on choosing a diverse collection of judges, in whatever form of that descriptor may be appropriate?
+
+What is your plan to safeguard proper academic ethics and accreditation? Is there a plan in place to verify “novelty” of the results presented, so that the work of another mathematician is not unknowingly scraped and plagiarized? (This harms more than just the researcher who is plagiarized, as an undergraduate student participant also risks unknowingly harming their reputation, early on).
+
+Even if results pass the judge panel, many will want to submit their work to journals. What is your plan for ensuring there is not an overwhelming workload placed on referees, whom did not volunteer to review this
+[output truncated at 20000 characters, 25970 of 45970 cut]

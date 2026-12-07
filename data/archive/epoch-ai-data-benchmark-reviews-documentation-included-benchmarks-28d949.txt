@@ -1,0 +1,141 @@
+url: https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks
+fetched: 2026-12-07
+method: cap browser read
+sha256: ccce8e4f8a22bbb38e28a47ac0d0f657b4bb78b26f37f6de868aec851a23e9da
+body: full text
+---
+Latest
+Our work
+Navigate by topic
+About
+Contact
+Benchmark Reviews documentation
+Overview
+Methodology
+Included benchmarks
+External reviews of Epoch benchmarks
+FAQ
+Included benchmarks
+
+For the initial release of Benchmark Reviews, we attempted to create a representative sample of benchmarks across error types and domains. Benchmarks that require review by experts with domain knowledge take additional time as we hire external subject matter experts.
+
+We plan to prioritize reviews with the following characteristics going forward:
+
+Impact: Evaluates a task we care about and/or safety-relevant capabilities
+Reach: Widely cited, in recent system cards, or underrated
+Diversity: Covers an under-covered capability in our current suite of benchmark reviews
+
+Many benchmarks do not publicly release enough information for us to be able to sufficiently evaluate them against our rubric. These will be marked as Not enough information. For benchmarks where we have been given access to private information, we will disclose what we were able to evaluate. In order to avoid leakage, we will only include generic information in these reviews, such as scoring error types without task-level analysis.
+
+We will not review Epoch-created benchmarks due to conflict of interest. This does not mean we think our benchmarks are without errors1. We commission external review of our benchmarks. Please see External reviews of Epoch benchmarks for more details. We generally do not expect to be compensated for reviewing benchmarks, and we will clearly note situations where this is not the case.
+
+Reviewed benchmarks
+Benchmark	Verdict	Review date
+GDPx v1.0	
+Not enough info	Nov. 27, 2026
+AA-Omniscience v1.1	
+Verified	Nov. 16, 2026
+GPQA Diamond	
+Verified	Nov. 16, 2026
+FrontierCode 2.0	
+Not enough info	Nov. 11, 2026
+ARC-AGI-3	
+Flawed	Oct. 30, 2026
+CritPt v2	
+Not enough info	Oct. 30, 2026
+MazeBench v1.1	
+Verified	Oct. 27, 2026
+CursorBench 4.0	
+Not enough info	Oct. 26, 2026
+DeepRSI	
+Not enough info	Oct. 26, 2026
+Chartography	
+Not enough info	Oct. 21, 2026
+TasteVal	
+Not enough info	Oct. 21, 2026
+Vending-Bench 2	
+Flawed	Oct. 21, 2026
+Agents’ Last Exam v1.1	
+Flawed	Oct. 18, 2026
+CMT-Benchmark v1.0.0	
+Flawed	Oct. 14, 2026
+CritPt v1	
+Flawed	Oct. 13, 2026
+Remote Labor Index	
+Not enough info	Oct. 12, 2026
+Surface Evolver Bench	
+Not enough info	Oct. 9, 2026
+GraphWalks	
+Verified	Sep. 29, 2026
+OSWorld 2.1	
+Flawed	Sep. 28, 2026
+ExploitBench v0.1	
+Verified	Sep. 12, 2026
+FrontierCode 1.1	
+Not enough info	Sep. 11, 2026
+Berkeley Function Calling Leaderboard (BFCL) v4	
+Flawed	Sep. 10, 2026
+HealthBench Professional	
+Flawed	Sep. 10, 2026
+SimpleQA Verified	
+Verified	Sep. 10, 2026
+PostTrainBench v1.1	
+Verified	Sep. 9, 2026
+DeepSWE v1.1	
+Flawed	Sep. 7, 2026
+Terminal-Bench 4.0.0	
+Flawed	Sep. 4, 2026
+SWE-bench Verified	
+Flawed	Sep. 3, 2026
+SWE-Bench Pro	
+Flawed	Sep. 1, 2026
+Humanity's Last Exam	
+Flawed	Aug. 11, 2026
+Lech Mazur Writing	
+Flawed	Aug. 10, 2026
+TextQuests	
+Flawed	Aug. 10, 2026
+WeirdML v2	
+Verified	Aug. 10, 2026
+Methodology
+External reviews of Epoch benchmarks
+1.
+
+An audit of FrontierMath v1 found 42% of problems contained errors. https://x.com/EpochAIResearch/status/2065488154086568445
+
+Investigating the trajectory of AI for the benefit of society
+
+Get the latest from Epoch AI in your inbox
+
+Subscribe
+Our work
+Latest
+Trends in AI
+Publications
+Data Insights
+Newsletter: Gradient Updates
+Podcast
+Data on AI
+Models
+AI data centers
+Hardware
+Companies
+Chip sales
+Polling
+Benchmarking
+Capabilities & benchmarking
+FrontierMath
+Company
+About
+Team
+Consultations
+Transparency
+Donate
+Careers
+
+© 2026 Epoch AI
+
+Privacy policy
+Cookie policy
+Designed by And—Now
+Feedback

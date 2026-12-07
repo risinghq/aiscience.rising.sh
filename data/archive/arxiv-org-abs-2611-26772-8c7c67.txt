@@ -1,0 +1,82 @@
+url: https://arxiv.org/abs/2611.26772
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2fdc7a6b7b02bfd6bad3154f2eedef2fab56eccb9704dc2315d91d7f371ef7b8
+body: full text
+---
+Skip to main content
+Search
+Submit
+Donate
+Log in
+Mathematics > Analysis of PDEs
+[Submitted on 19 Nov 2026]
+Finite-Time Singularity Formation for the Three-Dimensional Euler Equations
+Levent Alpöge, Tristan Buckmaster, Matei P. Coiculescu
+We construct smooth periodic initial data for the three-dimensional incompressible Euler equations whose solution blows up in finite time. The velocity remains bounded, while the vorticity magnitude at the origin tends to infinity. Away from the origin, the velocity and its time derivative have smooth spatial limits at the singular time. The construction uses localized Craik--Criminale waves as building blocks of a multi-scale construction.
+Comments:	55 pages, 3 figures, LLM-assisted and Lean formalized
+Subjects:	Analysis of PDEs (math.AP)
+Cite as:	arXiv:2611.26772 [math.AP]
+ 	(or arXiv:2611.26772v1 [math.AP] for this version)
+ 	
+https://doi.org/10.48550/arXiv.2611.26772
+Focus to learn more
+Submission history
+From: Matei Coiculescu [view email]
+[v1] Thu, 19 Nov 2026 20:08:10 UTC (379 KB)
+
+Access Paper:
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Ancillary files (details):
+auxiliary/terminal_smoothness.pdf
+auxiliary/terminal_smoothness.tex
+Current browse context:
+math.AP
+< prev   |   next >
+
+new | recent | 2026-11
+Change to browse by:
+math
+
+References & Citations
+SciX
+Google Scholar
+Semantic Scholar
+Export BibTeX Citation
+Bookmark
+ 
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer (What is the Explorer?)
+Connected Papers Toggle
+Connected Papers (What is Connected Papers?)
+Litmaps Toggle
+Litmaps (What is Litmaps?)
+scite.ai Toggle
+scite Smart Citations (What are Smart Citations?)
+Code, Data, Media
+Demos
+Related Papers
+About arXivLabs
+Which authors of this paper are endorsers? | Disable MathJax (What is MathJax?)
+We gratefully acknowledge support from our major funders, member institutions, and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

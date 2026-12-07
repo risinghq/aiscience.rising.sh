@@ -1,0 +1,187 @@
+url: https://www.nature.com/articles/s41586-025-09992-y
+fetched: 2026-12-07
+method: cap browser read
+sha256: 6fb916606ea12cf934f3c8c04589558bb0ce90c9709a692fb6b2ff19cd91267a
+body: full text
+---
+Skip to main content
+
+Advertisement
+
+View all journals
+Saved research
+Search
+Log in
+Explore content
+About the journal
+Publish with us
+Sign up for alerts
+RSS feed
+nature  author corrections  article
+Author Correction
+Open access
+Published: 19 January 2026
+Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials
+Nathan J. Szymanski, Bernardus Rendy, Yuxing Fei, Rishi E. Kumar, Tanjin He, David Milsted, Matthew J. McDermott, Max Gallant, Ekin Dogus Cubuk, Amil Merchant, Haegyeom Kim, Anubhav Jain, Christopher J. Bartel, Kristin Persson, Yan Zeng & Gerbrand Ceder 
+
+Nature 
+volume
+ 650, 
+page
+E1 (2026) Cite this article
+
+Save article
+
+30k Accesses
+
+36 Citations
+
+39 Altmetric
+
+Metrics
+details
+
+The Original Article was published on 29 November 2023
+
+Correction to: Nature https://doi.org/10.1038/s41586-023-06734-w Published online 29 November 2023
+
+Following publication of this article, concerns were raised about the unambiguous identification of the compound structures using diffraction as well as the original claims of material novelty. We acknowledge that the original claims of material novelty were subject to misinterpretation—their intention was to indicate that the materials were new to the prediction platform, not necessarily new to science. The article text has been updated to reflect this in the HTML and PDF versions of the article. For a detailed breakdown of the textual changes, please see the annotated PDF article file available as Supplementary Information accompanying this amendment.
+
+In addition, we have manually re-analyzed the diffraction patterns and have confirmed that the prediction platform came to the correct conclusion in 36 of its 40 reported successes, with 4 compounds being inconclusive. This re-analysis was peer-reviewed post-publication. The total number of compounds successfully made by the platform has now been updated to exclude four target materials whose presence is inconclusive from XRD alone. We have also removed one compound from the discussion (Zn2Cr3FeO8) that was mistakenly included in the training data. These changes are reflected in Fig. 2, which has been updated in the HTML and PDF versions of the article, as well as the updated Supplementary Information and Supplementary Data. The edits to the Supplementary Information and Supplementary Data are shown in the PDF files accompanying this amendment.
+
+Nature thanks the correspondents who brought these issues to our and the authors’ attention, and the reviewers who assessed the re-analyzed PXRD data post-publication.
+
+Explore related subjects
+Discover the latest articles and news in related subjects.
+Characterization and analytical techniques
+Computational methods
+Design, synthesis and processing
+Machine Learning Applications in Materials Design
+Author information
+Author notes
+
+These authors contributed equally: Nathan J. Szymanski, Bernardus Rendy, Yuxing Fei, Rishi E. Kumar
+
+Authors and Affiliations
+
+Department of Materials Science and Engineering, University of California, Berkeley, Berkeley, CA, USA
+
+Nathan J. Szymanski, Bernardus Rendy, Yuxing Fei, Tanjin He, Matthew J. McDermott, Max Gallant, Kristin Persson & Gerbrand Ceder
+
+Materials Sciences Division, Lawrence Berkeley National Laboratory, Berkeley, CA, USA
+
+Nathan J. Szymanski, Bernardus Rendy, Yuxing Fei, Tanjin He, David Milsted, Matthew J. McDermott, Max Gallant, Haegyeom Kim, Christopher J. Bartel, Kristin Persson, Yan Zeng & Gerbrand Ceder
+
+Energy Technologies Area, Lawrence Berkeley National Laboratory, Berkeley, CA, USA
+
+Rishi E. Kumar & Anubhav Jain
+
+Google DeepMind, London, UK
+
+Ekin Dogus Cubuk & Amil Merchant
+
+Corresponding authors
+
+Correspondence to Yan Zeng or Gerbrand Ceder.
+
+Supplementary information
+Annotated, uncorrected article (download PDF )
+Edits to Supplementary Information (download PDF )
+Edits to Supplementary Data (download PDF )
+Rights and permissions
+
+Open Access This article is licensed under a Creative Commons Attribution 4.0 International License, which permits use, sharing, adaptation, distribution and reproduction in any medium or format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the Creative Commons licence, and indicate if changes were made. The images or other third party material in this article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the material. If material is not included in the article’s Creative Commons licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from the copyright holder. To view a copy of this licence, visit http://creativecommons.org/licenses/by/4.0/.
+
+Reprints and permissions
+
+About this article
+Cite this article
+
+Szymanski, N.J., Rendy, B., Fei, Y. et al. Author Correction: An autonomous laboratory for the accelerated synthesis of inorganic materials. Nature 650, E1 (2026). https://doi.org/10.1038/s41586-025-09992-y
+
+Download citation
+
+Published
+19 January 2026
+
+Version of record
+19 January 2026
+
+Issue date
+05 February 2026
+
+DOI
+https://doi.org/10.1038/s41586-025-09992-y
+
+Share this article
+
+Anyone you share the following link with will be able to read this content:
+
+Get shareable link
+
+Provided by the Springer Nature SharedIt content-sharing initiative
+
+Download PDF
+Sections
+Author information
+Supplementary information
+Rights and permissions
+About this article
+
+Advertisement
+
+Nature (Nature)
+
+ 
+
+ISSN 1476-4687 (online)
+
+ 
+
+ISSN 0028-0836 (print)
+
+nature.com footer links
+About Nature Portfolio
+About us
+Press releases
+Press office
+Contact us
+Discover content
+Journals A-Z
+Articles by subject
+protocols.io
+Nature Index
+Publishing policies
+Nature portfolio policies
+Open access
+Author & Researcher services
+Reprints & permissions
+Research data
+Language editing
+Scientific editing
+Nature Masterclasses
+Research Solutions
+Libraries & institutions
+Librarian service & tools
+Librarian portal
+Open research
+Recommend to library
+Advertising & partnerships
+Advertising
+Partnerships & Services
+Media kits
+Branded content
+Professional development
+Nature Awards
+Nature Careers
+Nature
+ Conferences
+Regional websites
+Nature Africa
+Nature China
+Nature India
+Nature Japan
+Nature Middle East
+Privacy Policy Use of cookies Your privacy choices/Manage cookies Legal notice Accessibility statement Terms & Conditions Your US state privacy rights
+
+© 2026 Springer Nature Limited

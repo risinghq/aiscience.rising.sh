@@ -1,0 +1,99 @@
+url: https://github.com/tristanbuckmaster/fluid_lean
+fetched: 2026-12-07
+method: cap browser read
+sha256: d2076c5948f349752dd8637c51a09e81770630f4e1c3e833ef15646b6d9579dd
+body: full text
+---
+Skip to content
+tristanbuckmaster
+fluid_lean
+Type / to search
+Repository navigation
+Code
+Issues
+4
+ (4)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+fluid_lean
+Public
+Watch
+10
+ (10)
+Fork19
+ (19)
+Star273
+ (273)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+tristanbuckmaster
+and
+claude
+Add affinecore, boussinesq-blowup, and euler-blowup Lean projects
+d012468
+ · 
+History
+1 Commit
+Folders and files
+Name	Last commit message	Last commit date
+
+affinecore
+	
+Add affinecore, boussinesq-blowup, and euler-blowup Lean projects
+	
+
+
+boussinesq-blowup
+	
+Add affinecore, boussinesq-blowup, and euler-blowup Lean projects
+	
+
+
+euler-blowup
+	
+Add affinecore, boussinesq-blowup, and euler-blowup Lean projects
+	
+About
+No description, website, or topics provided.
+Activity
+Stars
+273 stars
+Watchers
+10 watching
+Forks
+19 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+2
+ (2)
+claudeClaude
+tristanbuckmaster
+Languages
+Lean
+100%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

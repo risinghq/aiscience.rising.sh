@@ -6,10 +6,11 @@ entries:
     title: Erdős problem 728 is credited to Kevin Barreto and ChatGPT
     kind: result
     status: claimed
-    summary: erdosproblems.com says "Barreto and ChatGPT-5.2" proved the problem. A secondary account says Aristotle formalized it in Lean and that a first version covered only one reading of an ambiguous statement. A forum user found no earlier proof in the literature.
-    who: [Kevin Barreto, OpenAI, erdosproblems.com]
+    summary: erdosproblems.com says "Barreto and ChatGPT-5.2" proved the problem. In the forum thread Barreto posted a proof built from a GPT-5.2 argument, and Aristotle formalized it in Lean on 4 January. Thomas Bloom said the problem was vaguely stated and the first version proved only one reading. A corrected version was formalized on 6 January, and Terence Tao said the formal proof looks legitimate. Barreto said he found no literature on it, and Bloom said there might be some. Carl Pomerance later posted an independent note.
+    who: [Kevin Barreto, OpenAI, erdosproblems.com, Thomas Bloom, Terence Tao]
     sources:
-      - {url: "https://www.erdosproblems.com/728", outlet: erdosproblems.com, date: 2026-01-06, role: primary, checked: partial}
+      - {url: "https://www.erdosproblems.com/728", outlet: erdosproblems.com, date: 2026-01-06, role: primary, checked: read}
+      - {url: "https://www.erdosproblems.com/forum/thread/728", outlet: "erdosproblems.com forum", date: 2026-01-06, role: primary, checked: read}
   - date: 2026-05-20
     title: OpenAI says a model disproved Erdős's planar unit-distance conjecture
     kind: result
@@ -31,18 +32,19 @@ entries:
     title: OpenAI announces ten advances from a model named Astra, including three more Erdős problems
     kind: claim
     status: claimed
-    summary: OpenAI announced that an unreleased model named Astra made ten advances. Quanta calls the Erdős problems "a series of PR coups" for large technology companies. It reports that Bloom's list moved 111 problems from open to solved between 2024 and August 2025, some of them rediscoveries of existing results.
+    summary: OpenAI announced on 1 August that an unreleased internal model named Astra made ten advances. They include Erdős problems 183, 146 and 180, with Lean certificates, for about 2,000 dollars at API rates. The repository commit is dated 2 August. Quanta calls the Erdős problems "a series of PR coups" for large technology companies. It reports that Bloom's list moved 111 problems from open to solved between 2024 and August 2025, some of them rediscoveries of existing results.
     who: [OpenAI, Thomas Bloom, Noga Alon]
     sources:
-      - {url: "https://openai.com/index/ten-advances-in-mathematics/", outlet: OpenAI, date: 2026-08-01, role: primary, checked: partial}
-      - {url: "https://github.com/openai/ten-proofs", outlet: "GitHub (openai/ten-proofs)", date: 2026-08-05, role: primary, checked: partial}
+      - {url: "https://openai.com/index/ten-advances-in-mathematics/", outlet: OpenAI, date: 2026-08-01, role: primary, checked: read}
+      - {url: "https://github.com/openai/ten-proofs", outlet: "GitHub (openai/ten-proofs)", date: 2026-08-02, role: primary, checked: read}
       - {url: "https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/", outlet: Quanta Magazine, date: 2026-08-03, role: press, checked: read}
   - date: 2026-10-08
     title: erdosproblems.com blog posts "Erdős problems in the OpenAI proofs"
     kind: critique
     status: ongoing
-    summary: The site's blog lists the post. lefttosolve.com records Erdős #3 as claimed by an OpenAI internal model with a Lean proof, while erdosproblems.com still lists it as open. The post body was not read.
-    who: [erdosproblems.com, OpenAI]
+    summary: The post covers OpenAI's 6 October GitHub release of 372 proof claims, with claims on 25 Erdős problems, 21 of them formalized in Lean, and 12 on the FrontierMath Erdős list. Bloom says he has not checked the proofs. Problem 184 had earlier claims by Coffey and Kim. For problem 3 the Lean file proves a weaker bound than the PDF claims. lefttosolve.com records problem 3 as claimed by an OpenAI internal model with a Lean proof, while erdosproblems.com still lists it as open.
+    who: [erdosproblems.com, OpenAI, Thomas Bloom]
     sources:
-      - {url: "https://www.erdosproblems.com/", outlet: erdosproblems.com, date: 2026-12-07, role: primary, checked: partial}
+      - {url: "https://www.erdosproblems.com/forum/thread/blog:10", outlet: "erdosproblems.com blog", date: 2026-10-08, role: primary, checked: read}
+      - {url: "https://www.erdosproblems.com/3", outlet: erdosproblems.com, role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve.com, date: 2026-11-28, role: press, checked: read}

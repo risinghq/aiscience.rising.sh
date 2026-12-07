@@ -1,0 +1,605 @@
+url: https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 55393dd7978a79816d407ca1975eaa75aeae554699fe018e6be39a7d6a225044
+body: full text
+---
+What's new
+
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics. By Terence Tao
+
+Home About Career advice On writing Books Mastodon+ Applets
+Subscribe to feed
+AHM Statement on OpenAI’s October 6 Release of Mathematical Documents
+
+7 October, 2026 in guest blog, opinion | Tags: AI, Association for Human Mathematics | by Terence Tao
+
+[This is a guest post by the Association for Human Mathematics, reposted from their statements page. This blog post was initially written in a different file format and converted using AI. — T.]
+
+Yesterday, on October 6th, 2026, OpenAI — which is currently defending lawsuits against accusations of illegal plagiarism, copyright infringement, and trademark dilution — released a repository of manuscripts purporting to contain solutions to a number of high-profile problems in mathematics.
+
+Mathematicians did not ask for this work to be done. The Advisory Group on Mathematics and Artificial Intelligence, from whom OpenAI has claimed to derive its legitimacy, opened their initial advisory statement by saying that frontier AI corporations should not test advanced mathematical problems on internal models. In ignoring the central premise of the Advisory Group’s position, OpenAI has indicated total disregard for the norms of scientific research — norms that guarantee that mathematics remains trustworthy, ethically researched, and in the public interest.
+
+Mathematicians have a particular vision of progress that is informed by history and field-specific considerations. We reject OpenAI’s assertion that this release advances our subject, and we urge mathematicians and the public to view the value of this publication model with due skepticism.
+
+Releasing over 700 files at once is not a demonstration of scholarship, but a demonstration of power. We urge mathematicians to discontinue their work with OpenAI and to return to a vision of science that centers human understanding.
+
+Association for Human Mathematics Communications Working Group
+
+SHARE THIS:
+ Print EmailMore
+RECENT COMMENTS
+	Kęstutis on Even more of my interviews and…
+	Anonymous on Who owns the embedding of your…
+	Nilima Nigam on Who owns the embedding of your…
+	Anonymous on Who owns the embedding of your…
+	Celeste on Who owns the embedding of your…
+	starstruckmiracle2bb… on Even more of my interviews and…
+	wkwonmath on Even more of my interviews and…
+	jmdpark on Even more of my interviews and…
+	Anonymous on On a Physicist’s Version…
+	simsim314 on G.R.H. Polymath
+	Anonymous on Even more of my interviews and…
+	Anonymous on On a Physicist’s Version…
+	Mousam Mallik on On a Physicist’s Version…
+	Anonymous on G.R.H. Polymath
+	twinheterodox on On a Physicist’s Version…
+TOP POSTS
+Who owns the embedding of your mathematics?
+G.R.H. Polymath
+On a Physicist's Version of Proofs and Prompts
+Even more of my interviews and talks
+A Severe Misalignment of AI in Mathematics
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+Why are we even doing all this?
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Math 2.0
+Mathematics has changed. Let's act like it
+ARCHIVES
+December 2026 (2)
+November 2026 (19)
+October 2026 (43)
+September 2026 (39)
+August 2026 (6)
+July 2026 (9)
+June 2026 (3)
+May 2026 (1)
+March 2026 (4)
+February 2026 (3)
+January 2026 (4)
+December 2025 (5)
+November 2025 (5)
+September 2025 (1)
+August 2025 (3)
+July 2025 (1)
+June 2025 (2)
+May 2025 (5)
+April 2025 (2)
+March 2025 (1)
+February 2025 (3)
+January 2025 (1)
+December 2024 (3)
+November 2024 (4)
+October 2024 (1)
+September 2024 (4)
+August 2024 (3)
+July 2024 (3)
+June 2024 (1)
+May 2024 (1)
+April 2024 (5)
+March 2024 (1)
+December 2023 (2)
+November 2023 (2)
+October 2023 (1)
+September 2023 (3)
+August 2023 (3)
+June 2023 (8)
+May 2023 (1)
+April 2023 (1)
+March 2023 (2)
+February 2023 (1)
+January 2023 (2)
+December 2022 (3)
+November 2022 (3)
+October 2022 (3)
+September 2022 (1)
+July 2022 (3)
+June 2022 (1)
+May 2022 (2)
+April 2022 (2)
+March 2022 (5)
+February 2022 (3)
+January 2022 (1)
+December 2021 (2)
+November 2021 (2)
+October 2021 (1)
+September 2021 (2)
+August 2021 (1)
+July 2021 (3)
+June 2021 (1)
+May 2021 (2)
+February 2021 (6)
+January 2021 (2)
+December 2020 (4)
+November 2020 (2)
+October 2020 (4)
+September 2020 (5)
+August 2020 (2)
+July 2020 (2)
+June 2020 (1)
+May 2020 (2)
+April 2020 (3)
+March 2020 (9)
+February 2020 (1)
+January 2020 (3)
+December 2019 (4)
+November 2019 (2)
+September 2019 (2)
+August 2019 (3)
+July 2019 (2)
+June 2019 (4)
+May 2019 (6)
+April 2019 (4)
+March 2019 (2)
+February 2019 (5)
+January 2019 (1)
+December 2018 (6)
+November 2018 (2)
+October 2018 (2)
+September 2018 (5)
+August 2018 (3)
+July 2018 (3)
+June 2018 (1)
+May 2018 (4)
+April 2018 (4)
+March 2018 (5)
+February 2018 (4)
+January 2018 (5)
+December 2017 (5)
+November 2017 (3)
+October 2017 (4)
+September 2017 (4)
+August 2017 (5)
+July 2017 (5)
+June 2017 (1)
+May 2017 (3)
+April 2017 (2)
+March 2017 (3)
+February 2017 (1)
+January 2017 (2)
+December 2016 (2)
+November 2016 (2)
+October 2016 (5)
+September 2016 (4)
+August 2016 (4)
+July 2016 (1)
+June 2016 (3)
+May 2016 (5)
+April 2016 (2)
+March 2016 (6)
+February 2016 (2)
+January 2016 (1)
+December 2015 (4)
+November 2015 (6)
+October 2015 (5)
+September 2015 (5)
+August 2015 (4)
+July 2015 (7)
+June 2015 (1)
+May 2015 (5)
+April 2015 (4)
+March 2015 (3)
+February 2015 (4)
+January 2015 (4)
+December 2014 (6)
+November 2014 (5)
+October 2014 (4)
+September 2014 (3)
+August 2014 (4)
+July 2014 (5)
+June 2014 (5)
+May 2014 (5)
+April 2014 (2)
+March 2014 (4)
+February 2014 (5)
+January 2014 (4)
+December 2013 (4)
+November 2013 (5)
+October 2013 (4)
+September 2013 (5)
+August 2013 (1)
+July 2013 (7)
+June 2013 (12)
+May 2013 (4)
+April 2013 (2)
+March 2013 (2)
+February 2013 (6)
+January 2013 (1)
+December 2012 (4)
+November 2012 (7)
+October 2012 (6)
+September 2012 (4)
+August 2012 (3)
+July 2012 (4)
+June 2012 (3)
+May 2012 (3)
+April 2012 (4)
+March 2012 (5)
+February 2012 (5)
+January 2012 (4)
+December 2011 (8)
+November 2011 (8)
+October 2011 (7)
+September 2011 (6)
+August 2011 (8)
+July 2011 (9)
+June 2011 (8)
+May 2011 (11)
+April 2011 (3)
+March 2011 (10)
+February 2011 (3)
+January 2011 (5)
+December 2010 (5)
+November 2010 (6)
+October 2010 (9)
+September 2010 (9)
+August 2010 (3)
+July 2010 (4)
+June 2010 (8)
+May 2010 (8)
+April 2010 (8)
+March 2010 (8)
+February 2010 (10)
+January 2010 (12)
+December 2009 (11)
+November 2009 (8)
+October 2009 (15)
+September 2009 (6)
+August 2009 (13)
+July 2009 (10)
+June 2009 (11)
+May 2009 (9)
+April 2009 (11)
+March 2009 (14)
+February 2009 (13)
+January 2009 (18)
+December 2008 (8)
+November 2008 (9)
+October 2008 (10)
+September 2008 (5)
+August 2008 (6)
+July 2008 (7)
+June 2008 (8)
+May 2008 (11)
+April 2008 (12)
+March 2008 (12)
+February 2008 (13)
+January 2008 (17)
+December 2007 (10)
+November 2007 (9)
+October 2007 (9)
+September 2007 (7)
+August 2007 (9)
+July 2007 (9)
+June 2007 (6)
+May 2007 (10)
+April 2007 (11)
+March 2007 (9)
+February 2007 (4)
+CATEGORIES
+expository (334)
+tricks (13)
+guest blog (71)
+Mathematics (988)
+math.AC (9)
+math.AG (45)
+math.AP (123)
+math.AT (17)
+math.CA (203)
+math.CO (208)
+math.CT (9)
+math.CV (40)
+math.DG (37)
+math.DS (90)
+math.FA (24)
+math.GM (52)
+math.GN (21)
+math.GR (92)
+math.GT (17)
+math.HO (17)
+math.IT (13)
+math.LO (55)
+math.MG (48)
+math.MP (32)
+math.NA (27)
+math.NT (220)
+math.OA (22)
+math.PR (114)
+math.QA (6)
+math.RA (49)
+math.RT (21)
+math.SG (4)
+math.SP (48)
+math.ST (11)
+non-technical (251)
+admin (49)
+advertising (109)
+diversions (8)
+media (26)
+journals (5)
+obituary (15)
+opinion (75)
+paper (278)
+book (24)
+Companion (13)
+update (27)
+question (130)
+polymath (89)
+talk (73)
+DLS (20)
+teaching (194)
+245A – Real analysis (11)
+245B – Real analysis (22)
+245C – Real analysis (6)
+246A – complex analysis (11)
+246B – complex analysis (5)
+246C – complex analysis (5)
+247A – Classical Fourier Analysis (4)
+247B – Classical Fourier Analysis (5)
+254A – analytic prime number theory (19)
+254A – ergodic theory (18)
+254A – Hilbert's fifth problem (12)
+254A – Incompressible fluid equations (5)
+254A – random matrices (14)
+254B – expansion in groups (8)
+254B – Higher order Fourier analysis (9)
+255B – incompressible Euler equations (2)
+275A – probability theory (6)
+285G – poincare conjecture (20)
+Logic reading seminar (8)
+The sciences (1)
+travel (26)
+additive combinatorics AI approximate groups arithmetic progressions Artificial Intelligence Ben Green Cauchy-Schwarz Cayley graphs central limit theorem Chowla conjecture compressed sensing correspondence principle distributions divisor function eigenvalues Elias Stein Emmanuel Breuillard entropy equidistribution Erdos ergodic theory Euler equations exponential sums finite fields Fourier transform Freiman's theorem Gowers uniformity norm Gowers uniformity norms graph theory Gromov's theorem GUE Hilbert's fifth problem ICM incompressible Euler equations inverse conjecture Joni Teravainen Kaisa Matomaki Kakeya conjecture Lie algebras Lie groups Liouville function Littlewood-Offord problem Maksym Radziwill Mobius function Navier-Stokes equations nilpotent groups nilsequences nonstandard analysis Paul Erdos politics polymath1 polymath8 Polymath15 polynomial method polynomials prime gaps prime numbers prime number theorem random matrices randomness Ratner's theorem regularity lemma Ricci flow Riemann zeta function Schrodinger equation Shannon entropy sieve theory structure Szemeredi's theorem Tamar Ziegler UCLA ultrafilters universality Van Vu Yitang Zhang
+ THE POLYMATH BLOG
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+161 comments
+
+Comments feed for this article
+
+8 October, 2026 at 6:34 am
+
+ryeguy10
+
+I think it would be good if you edited this to put a comment at the top saying that you are not a member of the AHM and this is not your personal opinion, but one among many perspectives in the math community, and that you are committed to pluralism and publishing a variety of perspectives.
+
+A false narrative is now developing in many circles about how mathematicians are extremely anti-AI, and there is lots of misinformation on X circulating about you are supposedly aligned with the AHM despite not being a member and posting previous blog posts that are pro-AI, like the ones by Amit Sahai and Dimitris Koukoulopoulos.
+
+I think this false narrative is extremely harmful to the future of mathematics. The fastest way to get a Republican administration and leaders in industry to want to defund mathematics is to convince them we all extreme anti-AI luddites. The current administration is unfortunately pretty hostile to science funding. This will exacerbate it.
+
+177
+59
+Rate This
+
+Reply
+
+8 October, 2026 at 7:05 am
+
+Anonymous
+
+Don’t worry: Musk, Altman, Sacks, Kushner etc. know exactly who is pro or anti AI.
+
+There is a general problem though on other discussion forums that people do not understand the meaning of “guest post” and attribute everything to Tao (even though “guest post” features prominently already).
+
+30
+9
+Rate This
+
+Reply
+
+8 October, 2026 at 11:28 am
+
+ryeguy10
+
+The misinformation appears to be corrected: https://x.com/littmath/status/2108182724469014833
+
+0
+1
+Rate This
+
+Reply
+
+8 October, 2026 at 10:52 am
+
+Anonymous
+
+I think the fastest way possible to defund mathematicians is by convincing the Republican administration and leading figures in the industry that mathematicians are useless idiots. Personally, I would prefer to be seen by these people as the peaceful reincarnation of Ted Kaczynski rather than some useless idiot.
+
+2
+4
+Rate This
+
+Reply
+
+10 October, 2026 at 7:22 pm
+
+ryeguy10
+
+Absolutely nobody is going to be convinced that mathematicians are useless idiots. Even if mathematics becomes like chess, which I don’t think will happen anytime soon, this will still not happen. Nobody thinks chess players are useless idiots. In fact, more people play chess now than before Deep Blue.
+
+3
+2
+Rate This
+
+Reply
+
+9 October, 2026 at 4:26 am
+
+pascoej
+
+You sound like a gangster saying you will turn over Terry Tao’s shop when you talk like that.
+
+4
+12
+Rate This
+
+Reply
+
+9 October, 2026 at 9:25 am
+
+ryeguy10
+
+I am very much both unwilling and unable to do such a thing.
+
+11
+0
+Rate This
+
+Reply
+
+10 October, 2026 at 6:54 am
+
+pascoej
+
+I understand, but the notion that if you don’t comply politically the whole field will die is dangerous nonsense- we need to be reasonable and respect each others choices about AI, just in case the other people are right, etc.
+
+2
+0
+Rate This
+
+Reply
+
+10 October, 2026 at 7:20 pm
+
+ryeguy10
+
+To be clear I certainly respect others’ choices about AI. Personally I am currently starting a collaboration with a mathematician who has much more negative feelings towards AI than I do. We will not use AI at least at the beginning. Obviously it’s very important to value pluralism and free speech. Some people feel positively about AI (like me) and others don’t. Some people really enjoy using AI and some don’t. That’s good! Of course it’s good to have different kinds of people doing different kinds of things. Each approach has its advantages and disadvantages and we would benefit from diversification.
+
+However I think freaking out about AI is both (1) wrong, and (2) damaging to the profession. I talk about (2) because I don’t think I can convince people of (1) who don’t agree with it already, and because a lot of the freaking out is driven by fear that AI will damage the profession. But I think what will really damage the profession is if mathematicians are against mathematical progress.
+
+I completely agree that human achievement and human understanding are also valuable and we should communicate that we value those things too, but we can do that in a way that is not being sad that a theorem was proved. If you make a conjecture it’s good if it’s proved. If it is proved in a silly Goodharted way that doesn’t teach you anything about the world, you can go make other conjectures instead that require new and interesting ideas to solve, and you learn what the “right” conjecture is!
+
+1
+0
+Rate This
+
+9 October, 2026 at 2:37 pm
+
+Anonymous
+
+For many among an entire generation of budding mathematicians with nascent research programs at the cutting edge of the field, the appropriate direction for their work has now been rendered significantly unclear, and choosing new directions for research is now hyper-complicated by the borderline impossibility of the difficulty-for-current-AI / difficulty-for-AI-in-two-weeks / difficulty-for-me ratio calculus. This could have been significantly avoided or delayed by OpenAI (and any other moral actor with access to such models) not publicly sharing these results, and simply holding onto them. For Pete’s sake, has anyone ever heard of the Prime Directive? Presumably OpenAI would argue that someone would have developed such technology and acquired many such proofs in one or ten years anyway. The problem with that argument is the premise according to which inevitability justifies immediate release. The Prime Directive is fiction but instructive: had people had more time to weigh the costs and risks of a career in mathematics in light of the development of such technology before OpenAI’s large dumps of proofs, mathematical society—comprising all those individuals weighing their career options—could acclimate and avoid the harms of the sudden avoidable jolt. Likewise, when you buy a pet fish, you don’t just dump it in the enclosure, you let the bag sit for a while.
+
+3
+6
+Rate This
+
+Reply
+
+10 October, 2026 at 3:28 am
+
+ryeguy10
+
+I prefer immediate release. I think it’s way worse for the labs to sit on solutions to problems. It’s not fun to not know if the problem you are working on is already solved. I do agree though that nowadays we should put a much higher value on coming up with a second proof of an existing result.
+
+6
+0
+Rate This
+
+Reply
+
+10 October, 2026 at 7:08 am
+
+pascoej
+
+The thing is, we discovered math warp drive, so we are not protected by the Prime Directive. We have to respect those finding their starship crew and those with the desire to be planet people.
+
+0
+0
+Rate This
+
+Reply
+
+10 October, 2026 at 7:28 pm
+
+ryeguy10
+
+What exactly are the costs and risks of such a career? How exactly would academic mathematics end? What is the most plausible scenario where this happens? The only scenario I can envision is that if the people who fund mathematics – governments, former mathematicians in finance and in hi-tech – stop funding us. Thus I think the main risk to mathematics as a profession is things that will cause these outside actors to defund us. Some of the stuff said by Buckmaster, Hugo Duminil-Copin, and unfortunately Terry himself (Terry if you are reading this, I obviously know this is not your intent) is thus very threatening to the future of the profession. I don’t think Buckmaster or Terry are anti-AI luddites at all but I think they should be a bit more careful. If all we talk about is we are upset now because AI solved our grant problems, no one will want to fund us.
+
+Mathematicians are very curious people and we will find stuff to do. Come up with the shortest and most elegant proof of an existing result. Come up with a new conjecture and describe why it is outside the range of existing techniques. And so on and so forth. If we talk about all the exciting new possibilities this opens up, which we should, then people will definitely want to fund us. I think humans+AI>AI alone for quite some time. And I think academic mathematicians can certainly persist even if math becomes like chess.
+
+2
+1
+Rate This
+
+Reply
+
+8 October, 2026 at 6:35 am
+
+Jörg Neunhäuserer
+
+I worked on three of the problems that have now been solved by ChatGPT (153, 148, and 146), and I spent quite a lot of my life trying to find proofs for them. Am I now frustrated or disappointed, feeling that AI has taken something away from me? No, not at all, actually. I’m rather relieved that I no longer have to do this work, and I have to admit that I’m also a little proud that my mathematical intuition turned out to be right in all three cases.
+
+But there is another aspect to this. The texts produced by AI do not represent human mathematical understanding. Human mathematical writing, with all its quirks and individuality, is something quite different: it is an expression of a person’s own understanding.
+
+Should I now turn the AI’s texts into something more like that? Perhaps. Or I could describe new abstract objects and formulate conjectures about them, which an AI could then prove. Probably the best approach is to do both!
+
+161
+21
+Rate This
+
+Reply
+
+8 October, 2026 at 7:58 am
+
+Anonymous
+
+“problems that have now been solved by ChatGPT”
+
+Actually it’s allegedly solved by ChatGPT, there’s no independent party peer-review yet of any of the alleged solutions and most don’t even come with any “Lean certificate” (and even then one would have to make sure that the natural language to lean translation isn’t faulty).
+
+40
+66
+Rate This
+
+Reply
+
+8 October, 2026 at 9:42 am
+
+old-bielefelder
+
+163 of the results in the batch have Lean certificates.
+
+24
+16
+Rate This
+
+Reply
+
+8 October, 2026 at 12:56 pm
+
+Anonymous
+
+Having a “lean certificate” is not enough as the OP noted, you still need to verify the natural language to lean translation.
+
+See this recent paper: “Navier-Stokes lost in translation: Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs” by Alexander Bastounis, Fabian Circelli and Anders C. Hansen https://arxiv.org/abs/2610.08144
+
+33
+14
+Rate This
+
+Reply
+
+8 October, 2026 at 8:15 pm
+
+Anonymous
+
+That paper is a bit misleading in its headline. They’re claiming that some intermediate steps in the natural language manuscr
+[output truncated at 20000 characters, 59029 of 79029 cut]

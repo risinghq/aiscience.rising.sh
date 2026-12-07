@@ -1,0 +1,663 @@
+url: https://www.erdosproblems.com/forum/thread/blog:10
+fetched: 2026-12-07
+method: cap browser read
+sha256: e39abb3c3b8d2b6af4b9a64b60495a23881d01e1515fc6fd28aba27f104f9245
+body: full text
+---
+Forum
+Inbox
+Favourites
+Tags
+More
+ Go
+ Go
+Random
+Erdős problems in the OpenAI proofs
+By Thomas Bloom on 8 October 2026
+
+On Tuesday 6th October, OpenAI released a github repository containing 372 significant proof claims in mathematics; most of them (claiming to) solve or make significant progress for important problems from across pure mathematics.
+
+This includes many Erdős problems. In this blog post I will, for the convenience of others, list the claims relevant to this site, and give some very brief remarks. Please use the comments to this blog post for a general discussion on this release.
+
+Disclaimer: I have not yet looked at in any serious way any of the proofs in this release, so all of these should be read as 'claims' with whatever amount of salt you deem appropriate for such AI releases. I have also not, where a Lean formalisation is provided, yet checked myself that the formalisation compiles or that the statement in the challenge file accurately captures the problem. This post should not be read as any kind of endorsement, but just a way to summarise what the claims are.
+
+Any brief remarks on the proof strategy are my own initial superficial impressions which I may update in the future. I will similarly update this blog post if anything changes (e.g. new formalisations released, or proofs retracted).
+
+Second disclaimer: There have been some accusations of plagiarism, and some of the proofs below have appeared online in some form before the 6th October release (I believe mostly in other papers that disclosed substantial AI use). The question of where to attribute ideas or assign credit (if this should be done at all) is a delicate one, that will take substantial time and attention to discuss - and such a discussion can only be properly informed once someone has both read the PDF linked to below, and also the relevant literature. The PDFs below should be read with this context in mind, and remembering that they may be omitting entirely important references. This blog post is just acknowledging the existence of the proof claims, and does not mean to make any judgements about novelty or attribution.
+
+Summary
+There are significant claims relevant to 25 Erdős problems. The relevant problem numbers are: [3], [90], [120], [138], [148], [172], [174], [181], [184], [293], [304], [371], [416], [431], [508], [551], [604], [802], [821], [952], [968], [970], [986], [1083], [1150].
+
+(These include solutions to 12 problems on the FrontierMath Erdős list: [3], [138], [172], [181], [184], [371], [431], [508] (partial), [821], [952], [970], and [1083].)
+
+21 out of the 25 proofs have been formalised in Lean.
+
+The associated PDFs run to a total of 1347 pages (so an average of about 54 pages per problem).
+What to do now?
+We have seen a few AI-generated proofs in the last few months, at an ever increasing pace and level of result. This way of producing mathematics is very new, and so it will take some time for mathematicians to work out how such proofs are best handled, in a way that is the most beneficial for both mathematics and humanity more widely.
+
+One thing to stress is that none of these should be viewed as 'closing the problem', in that people do not need to work on it anymore. There is a huge amount to be done: to actually read these proofs, verify them, simplify them, understand them, explain them, work out what else those ideas can be used for, and so on.
+
+Furthermore, many may have other solutions available along lines completely different from what the AI explored, and to focus entirely on the AI proofs risks missing an alternative much more 'human' and comprehensible proof that may exist.
+
+Mathematics is a big tent, and there is room for many different types of mathematician. Everyone should find a way of doing mathematics that they personally think is meaningful and useful.
+
+These papers are, at a glance, very poorly written, in the usual AI fashion. I expect that the vast majority of them are (a) correct yet (b) capable of being substantially simplified and improved given expert attention.
+
+I recommend viewing the proofs linked to below as very rich 'raw material' - not at the level of the type of understanding and insights expected in the pre-AI era, and far from a finished product; but if you want to investigate and understand these problems, having these crude unpolished proofs to work through is likely to be much easier than starting from a blank page.
+
+There is a huge amount for mathematicians to do here, and it will take some time for these papers to be properly assessed and the proofs understood and improved.
+Problem [3] - Arithmetic progressions
+This PDF claims a proof of the following quasipolynomial bounds for Szemerédi's theorem.
+
+
+
+Let 𝑘 ≥3
+. There exists 𝑐𝑘 >0
+ such that, for all large 𝑁
+, if 𝐴 ⊆{1,…,𝑁}
+ is a set without any non-trivial 𝑘
+-term arithmetic progressions then
+|𝐴|≤exp⁡(−(log⁡𝑁)𝑐𝑘)⁢𝑁.
+
+
+
+In particular, this is much stronger than the bound of |𝐴| ≤𝑁/(log⁡𝑁)1+𝑐𝑘
+ required to imply Erdős conjecture [3] that if 𝐴 ⊆ℕ
+ satisfies ∑𝑛∈𝐴
+1
+𝑛
+ =∞
+ then 𝐴
+ contains arbitrarily long arithmetic progressions.
+
+For 𝑘 =3
+ a bound of this shape was already known, by Kelley and Meka [KeMe23]. For 𝑘 ≥4
+ the known bounds were much weaker.
+
+This result has been partially formalised, but the Comparator Challenge Lean file has only the statement of Erdős' conjecture (that a divergent sum of reciprocals implies arbitrarily long progressions), and not the stronger quantitative bound claimed above. The actual Lean code appears to prove the weaker bound of
+|𝐴|≤exp⁡(−(log⁡log⁡𝑁)1+𝑐𝑘)⁢𝑁
+(see this Lean file).
+
+The PDF is 198 pages long. It appears to use essentially all of the existing techniques currently used in the area: density increment methods, almost-periodicity, ideas from the Kelley-Meka argument and earlier work, Gowers inverse theory, and in particular the more efficient inverse results that led to the previous best-known bounds of Leng, Sah, and Sawhney [LSS24].
+Problem [90] - Unit distance problem
+This PDF claims a proof of the following new upper bound for the unit distance problem.
+
+
+
+
+There exists a constant 𝑐 >0
+ such that the following holds. If 𝑃 ⊂ℝ2
+ is a set of 𝑛
+ points then 𝑃
+ determines at most 𝑛4/3−𝑐
+ many unit distance pairs.
+
+
+
+
+The best lower bound for this problem, obtained by OpenAI in May, is 𝑛1+𝑐
+ for some constant 𝑐 >0
+. The best upper bound previously, due to Spencer, Szemerédi, and Trotter [SST84], was 𝑛4/3
+. The PDF gives no indication as to the value of 𝑐
+ obtained.
+
+This proof has been formalised.
+
+The PDF is 53 pages long. It appears to begin with a point-circle incidence interpretation (which was used in [SST84]), and couples that with some kind of entropy-based argument together with input from algebraic number theory.
+Problem [120] - Erdős similarity problem
+This PDF claims a proof of the following special case of the Erdős similarity problem.
+
+
+
+
+If 𝑞 ∈(0,1)
+ and 𝐴 ={𝑞,𝑞2,𝑞3,…}
+ then there exists a compact set 𝐸 ⊆[0,1]
+ with measure at least 1/2
+ such that 𝑎 ⋅𝐴 +𝑏 ⊈𝐸
+ for any 𝑎 ≠0
+ and 𝑏
+.
+
+
+
+
+Erdős conjectured this is true for any infinite set 𝐴
+. (It suffices to prove this when 𝐴
+ is a countable monotone sequence converging to 0
+.)
+
+This proof has been formalised in the special case when 𝑞 =1/2
+.
+
+The PDF is 13 pages long.
+Problem [138] - Lower bound for van der Waerden numbers
+This PDF claims a proof of the following.
+
+
+
+
+If 𝑊𝑟⁡(𝑘)
+ is the 𝑟
+-coloured van der Waerden number for 𝑘
+-term arithmetic progressions then, for all 𝑟 ≥2
+ and large 𝑘
+,
+𝑊𝑟⁡(𝑘)≥𝑘𝑐⁢𝑘⁢log⁡𝑟
+for some constant 𝑐 >0
+.
+
+
+
+
+In particular 𝑊2⁢(𝑘)1/𝑘 →∞
+, which was a conjecture of Erdős. Such a lower bound was proved by Fox and Hunter [FoHu26] for 𝑟 ≥3
+.
+
+This proof has been formalised.
+
+The PDF is 25 pages long. It appears to use similar methods to [FoHu26] (and various other earlier work).
+Problems [148], [293], and [304] - Short sums of unit fractions
+This PDF claims a proof of the following three results concerning unit fractions.
+
+
+
+
+If 1 ≤𝑎 <𝑏
+, where 𝑏
+ is sufficiently large, then 𝑎/𝑏
+ is the sum of 𝑂⁡(log⁡log⁡𝑏)
+ many distinct unit fractions.
+
+
+
+This bound is best possible; the best previous upper bound was 𝑂⁡((log⁡log⁡𝑏)2)
+.
+
+
+
+
+If 𝐹⁡(𝑘)
+ counts the number of representations of 1
+ as the sum of 𝑘
+ distinct unit fractions then
+log⁡log⁡𝐹⁡(𝑘)≫𝑘.
+
+
+This bound is best possible; the best previous lower bound was 2𝑐𝑘/log⁡𝑘
+.
+
+
+
+
+If 𝑣⁡(𝑘)
+ is the smallest positive integer which does not appear as the denominator in a representation of 1
+ as the sum of 𝑘
+ distinct unit fractions then
+log⁡log⁡𝑣⁡(𝑘)≫𝑘.
+
+
+
+This bound is best possible; the best previous lower bound was log⁡𝑣⁡(𝑘) ≫𝑘2
+.
+
+These proofs have been formalised.
+
+The PDF is 33 pages long. It appears to mostly focus on establishing the first theorem, deducing the other two as corollaries. It appears to use many of the usual methods in the study of unit fractions from a variety of earlier papers.
+
+EDIT: Wouter van Doorn and I have written an exposition explaining the proofs of these three results.
+Problem [172] - Hindman's conjecture
+This PDF claims a proof of the following.
+
+
+
+
+For any finite colouring of the positive integers and any 𝑘 ≥1
+ there is a set with 𝑘
+ integers such that all non-empty subset sums and products have the same colour.
+
+
+
+
+This was a conjecture of Hindman. It was proved for ℚ
+ by Alweiss [Al23].
+
+This proof has not been formalised.
+
+The PDF is 70 pages long.
+Problem [174] - Classification of Ramsey configurations
+This PDF claims a proof of the following.
+
+
+
+
+A finite set 𝐴 ⊂ℝ𝑛
+ is Ramsey if, for any 𝑟 ≥2
+, there exists 𝑑
+ such that every 𝑟
+-colouring of ℝ𝑑
+ contains a congruent copy of 𝐴
+. A necessary and sufficient condition is given for a set to be Ramsey.
+
+
+
+
+Erdős, Graham, Montgomery, Rothschild, and Spencer [EGMRSS73] proved that every Ramsey set lies on the surface of some sphere. This was recently shown to not be sufficient; work in preparation by Pálvögyi contains a proof that all finite transitive sets are Ramsey. The classification give in this work is in terms of a tensor matrix condition.
+
+This proof has been formalised.
+
+The PDF is 26 pages long.
+Problem [181] - Ramsey number of the hypercube
+This PDF proves the following.
+
+
+
+
+If 𝑄𝑛
+ is the 𝑛
+-dimensional hypercube graph then
+𝑅⁡(𝑄𝑛)≪2𝑛.
+
+
+
+This was a conjecture of Burr and Erdős. The best previous lower bound was  ≪2𝑐⁢𝑛
+ for some 𝑐 <2
+, by Tikhomirov [Ti22].
+
+This proof has not been formalised.
+
+The PDF is 172 pages long.
+Problem [184] - Erdős-Gallai cycle decomposition
+This PDF claims to prove the following.
+
+
+
+
+Any graph on 𝑛
+ vertices can be partitioned into 𝑂⁡(𝑛)
+ many edge-disjoint cycles and edges.
+
+
+
+
+This was a conjecture of Erdős and Gallai. The best bound previously available, by Bucić and Montgomery [BM22], was 𝑂⁡(𝑛⁢log∗⁡𝑛)
+, where log∗
+ is the iterated logarithm.
+
+This proof has been formalised.
+
+The PDF is 32 pages long.
+Problem [371] - Largest prime factors of consecutive integers
+This PDF claims a proof of the following.
+
+
+
+
+If 𝑃⁡(𝑛)
+ is the largest prime factor of 𝑛
+ then the set of 𝑛
+ such that 𝑃⁡(𝑛) <𝑃⁡(𝑛 +1)
+ has density 1/2
+.
+
+
+
+
+Lü and Wang [LuWa25] proved a lower density of  >0.2017
+. Teräväinen [Te18] proved this set has logarithmic density 1/2
+.
+
+This proof has been formalised.
+
+The PDF is 84 pages long. The above theorem is a corollary of a more general joint distribution law (hinted at in the remarks of [371]).
+Problem [416] - Counting totient values
+This PDF claims a proof of the following.
+
+
+
+
+Let 𝑉⁡(𝑥)
+ count the number of 𝑛 ≤𝑥
+ which satisfy 𝑛 =𝜙⁡(𝑚)
+ for some 𝑚
+. For any fixed 𝑐 >0
+,
+𝑉⁡(𝑐⁢𝑥)/𝑉⁡(𝑥)→𝑐.
+
+
+
+The question of Erdős was the case 𝑐 =2
+.
+
+This proof has been formalised.
+
+The PDF is 39 pages long. It appears to use many of the same techniques used by Ford (and others) in their existing extensive investigations into 𝑉⁡(𝑥)
+.
+Problem [431] - Primes are not a sumset
+This PDF claims a proof of the following.
+
+
+
+If 𝐴,𝐵 ⊆ℕ
+ have |𝐴| ≥|𝐵| ≥2
+ then there are infinitely many composite numbers in 𝐴 +𝐵
+, and infinitely many primes not in 𝐴 +𝐵
+.
+
+
+
+
+This was a conjecture of Ostmann, sometimes known as the inverse Goldbach problem.
+
+This proof has been formalised.
+
+The PDF is 80 pages long.
+Problem [508] - Chromatic number of the plane
+This PDF claims a proof of the following.
+
+
+
+
+In any 5
+-colouring of ℝ2
+ there are two points the same colour which are distance 1
+ apart.
+
+
+
+
+This is known as the Hadwiger-Nelson problem; it implies the chromatic number of the plane is 6
+ or 7
+.
+
+This proof has been formalised.
+
+The PDF is 62 pages long.
+Problem [551] - Ramsey numbers of cycles and complete graphs
+This PDF claims a proof of the following.
+
+
+
+
+For all 𝑚 ≥𝑛 ≥3
+ (except 𝑚 =𝑛 =3
+)
+𝑅⁡(𝐶𝑚,𝐾𝑛)=(𝑚−1)⁢(𝑛−1)+1.
+
+
+
+This was a conjecture of Erdős, Faudree, Rousseau, and Schelp.
+
+This proof has been formalised.
+
+The PDF is 41 pages long.
+Problem [604] - Pinned distances
+This PDF claims a proof of the following.
+
+
+
+For every 𝜖 >0
+, if 𝑛
+ is sufficiently large, then any set of 𝑛
+ points in ℝ2
+ contains a point which determines at least 𝑛1−𝜖
+ distinct distances.
+
+
+
+
+This proof has been formalised.
+
+The PDF is 27 pages long.
+Problem [802] - Independence number in clique free graphs
+This PDF claims a proof of the following.
+
+
+
+
+Let 𝑟 ≥4
+. Every 𝐾𝑟
+-free graph on 𝑛
+ vertices with average degree 𝑑
+ contains an independent set on
+≫𝑟
+log⁡𝑑
+𝑑
+⁢𝑛
+many vertices.
+
+
+
+
+This proves a conjecture of Ajtai, Erdős, Komlós, and Szemerédi. The best previous lower bound, due to Shearer [Sh95], was  ≫𝑟
+log⁡𝑑
+𝑑⁢log⁡log⁡𝑑
+⁢𝑛
+.
+
+This proof has been formalised.
+
+The PDF is 21 pages long.
+Problem [821] - Totient values
+This PDF claims a proof of the following.
+
+
+
+
+For any 𝜖 >0
+ there are infinitely many 𝑛
+ such that there are at least 𝑛1−𝜖
+ many 𝑚
+ with 𝜙⁡(𝑚) =𝑛
+.
+
+
+
+
+The best previous lower bound was 𝑛0.715⋯
+.
+
+This proof has not been formalised.
+
+The PDF is 68 pages long. It proceeds by proving strong results about the number of prime factors of 𝑝 −1
+ where 𝑝
+ is a prime; for example, it proves that there are at least 𝑥1−𝑜⁡(1)
+ many primes 𝑝 ∈(2⁢𝑥,5⁢𝑥)
+ such that 𝑝 −1
+ is 𝑥𝛿
+-smooth, for any 0 <𝛿 <1/4
+.
+Problem [952] - Gaussian moat problem
+This PDF claims a proof of the following.
+
+
+
+
+Any walk on the Gaussian primes, in which the consecutive elements are at most 𝐷
+ apart, has 𝑂𝐷⁡(1)
+ many elements.
+
+
+
+
+The Gaussian moat problem (which likely originated with Gordon and Motzkin).
+
+The proof has been formalised.
+
+The PDF is 29 pages long.
+Problem [968] - Prime gaps
+This PDF claims a proof of the following.
+
+
+
+
+Let 𝑝𝑛
+ be the 𝑛
+th prime. The set of 𝑛
+ such that 
+𝑝𝑛
+𝑛
+ <
+𝑝𝑛+1
+𝑛+1
+ has positive lower density.
+
+
+
+
+This answers a question of Erdős and Prachar.
+
+This proof has been formalised.
+
+The PDF is 19 pages long. It deduces the above from the more powerful fact that, for any constant 𝐶
+, there are  ≫𝐶𝑁
+ many 𝑛 ≤𝑁
+ such that 𝑝𝑛+1 −𝑝𝑛 >𝐶⁢log⁡𝑛
+. It uses tools frequently seen in proofs of prime gap results (e.g. the work of Goldston, Pintz, and Yildirim, and the Maynard-Tao sieve).
+Problem [970] - Jacobsthal upper bound
+This PDF claims a proof of the following.
+
+
+
+
+Let ℎ⁡(𝑘)
+ be Jacobsthal's function, such that, given any set 𝑃
+ of 𝑘
+ primes, every interval of length ℎ⁡(𝑘)
+ contains an integer divisible by some prime in 𝑃
+. Then
+ℎ⁡(𝑘)≪
+𝑘2
+(log⁡log⁡𝑘)2
+.
+
+
+
+Jacobsthal conjectured that ℎ⁡(𝑘) ≪𝑘2
+. The best previous lower bound known was ℎ⁡(𝑘) ≪(𝑘⁢log⁡𝑘)2
+, due to Iwaniec [Iw78].
+
+This proof has been formalised.
+
+The PDF is 83 pages long.
+Problem [986] - Off-diagonal Ramsey numbers
+This PDF claims a proof of the following.
+
+
+
+If 𝑅⁡(𝑠,𝑡)
+ is the off-diagonal Ramsey number then for all 𝑠 ≥5
+ and large 𝑡
+𝑅⁡(𝑠,𝑡)=
+𝑡𝑠−1
+(log⁡𝑡)𝑠−2+𝑜⁡(1)
+.
+
+
+
+This is an improvement in the logarithmic power; the correct power of 𝑡
+ was established earlier this year by Bradač [Br26], who had a logarithmic exponent in the lower bound of 2⁢𝑠 −4
+. The implicit upper bound here was established by Ajtai, Komlós, and Szemerédi [AKS80].
+
+(The problem asked by Erdős did not specify the logarithmic exponent, and hence the original question was answered already by Bradač.)
+
+This proof has been formalised.
+
+The PDF is 53 pages long.
+Problem [1083] - Distinct distances in higher dimensions
+This PDF claims a proof of the following.
+
+
+
+
+For any 𝑑 ≥3
+, every set 𝑃 ⊂ℝ𝑑
+ of 𝑛
+ points contains
+≫𝑑𝑛2/𝑑
+distinct distances.
+
+
+
+
+This is actually stronger than Erdős' conjecture, which allowed for an 𝑛𝑜⁡(1)
+ loss (which is necessary for 𝑑 =2
+). The corresponding result for 𝑑 =3
+, with an 𝑛𝑜⁡(1)
+ loss, was recently established by Tidor, Yu, and Zakharov [TYZ26].
+
+This proof has not been formalised.
+
+The PDF is 103 pages long, and appears to be heavily algebraic, and in particular uses many ideas from [TYZ26].
+Problem [1150] - Ultraflat Littlewood polynomial
+This PDF claims a proof of the following.
+
+
+
+
+For every 𝜖 >0
+, and for all large 𝑁
+, there are signs 𝜖𝑖 ∈{−1,1}
+ such that
+∣
+∣
+∣
+∣
+∣
+∣
+∣
+∑
+0≤𝑘<𝑁𝜖𝑘⁢𝑧𝑘
+∣
+∣
+∣
+∣
+∣
+∣
+∣
+<(1+𝜖)⁢√𝑁
+for all 𝑧
+ with |𝑧| =1
+.
+
+
+
+
+In other words there exist 'ultraflat' polynomials. The weaker bound of  ≪√𝑁
+ was proved by Balister, Bollobás, Morris, Sahasrabudhe, and Tiba [BBMST20].
+
+This proof has been formalised.
+
+The PDF is 16 pages long (although it appears to heavily rely on two other related PDFs provided in the same release, which are 28 and 26 pages long).
+Order by oldest first or newest first. (The most recent comments are highlighted in a red border.)
+
+With the recent addition of OpenAI’s paper An exponential bound for sunflowers to the GitHub repository, Erdős Problem #20 would also appear to have been resolved.
+
+NicoV
+—
+03:42 on 25 Nov 2026
+👍
+0
+📝
+0
+🤖
+0
+
+I spent a little bit of time this weekend trying to understand what is going on in the upper bound for the unit distance problem (problem 90). I record what I have learned, in case it is helpful to anyone else. The biggest progress is that I see how to remove the argument with ultrafilters from section 8, which was one of the things making the argument ineffective, and replace it with in-principle effective algebraic geometry reasoning. I think this also clarifies what is going on in the remainder of the argument.
+
+The paper follows a natural strategy to improve on the 𝑛4/3
+ upper bound: Take one of the existing proofs of the 𝑛4/3
+ upper bound, extract from the proof some strong properties that must be satisfied by any configuration in which the 𝑛4/3
+ upper bound is close to sharp, and prove that they lead to contradiction. Specifically, it uses the polynomial partitioning / cell decomposition strategy which partitions the plane into regions which intersect few of the circles of radius one through the points in the configuration. From now on, "circles of radius one through the points in the configuration" will just be "circles". One can see that if a configuration has  ≈𝑛4/3
+ unit distances then one of these regions contains  ≈𝑛1/3
+ points and  ≈𝑛2/3
+ circles of radius 1
+, and  ≈𝑛2/3
+ pairs of points will lie on a common circle, but many fewer than 𝑛1/3
+ of the points will lie on any particular circle.
+
+Up to here everything has appeared in the literature on the problem before. Precise versions of the above appear as Corollary 5.11 in the preprint Structure of cell decompositions in extremal Szemerédi–Trotter examples by Katz and Silier (2023) and the "First partitioning" step of section 3 of the paper Erdős’s unit distance problem and rigidity by Pach, Raz, and Solymosi (2026).
+
+OpenAI's manuscript needs some slight variants on this construction. By removing additional points and circles, they ensure that each point lies on approximately the same number of circles and each circle contains approximately the same number of points. They can assume that the point-circle incidence graph satisfies a weak expansion property since if, instead, some collection of points and circles had many incidences with each other, they could pass to that subset and use induction. This is done in section 2 of the writeup. Finally, they also want show no circle, not necessarily cent
+[output truncated at 20000 characters, 28753 of 48753 cut]

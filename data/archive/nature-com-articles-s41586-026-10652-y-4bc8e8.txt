@@ -1,0 +1,120 @@
+url: https://www.nature.com/articles/s41586-026-10652-y
+fetched: 2026-12-07
+method: cap browser read
+sha256: c2dfee8b6afebb5a49cc7a1a4b4f03649e616f087f8a04ab9cfd885a40e17cfb
+body: full text
+---
+Skip to main content
+
+Advertisement
+
+View all journals
+Saved research
+Search
+Log in
+Explore content
+About the journal
+Publish with us
+Sign up for alerts
+RSS feed
+nature  articles  article
+Article
+Open access
+Published: 19 May 2026
+A multi-agent system for automating scientific discovery
+Ali E. Ghareeb, Benjamin Chang, Ludovico Mitchener, Angela Yiu, Caralyn J. Szostkiewicz, Dmytro Shved, Gavin J. Gyimesi, Jon M. Laurent, Samantha M. Wright, Muhammed T. Razzak, Andrew D. White, Silvia C. Finnemann, Michaela M. Hinks & Samuel G. Rodriques 
+
+Nature 
+volume
+ 655, 
+pages
+497–505 (2026) Cite this article
+
+Save article
+
+310k Accesses
+
+244 Citations
+
+600 Altmetric
+
+Metrics
+details
+
+Abstract
+
+Scientific discovery is driven by the iterative process of observation, hypothesis generation, experimentation and data analysis. Despite recent advancements in applying artificial intelligence (AI) to biology, no system has yet automated all these stages1,2,3. Here we introduce Robin, a multi-agent system capable of fully automating both hypothesis generation and data analysis for experimental biology. By integrating literature search agents with data analysis agents, Robin can generate hypotheses, propose experiments, interpret experimental results and generate updated hypotheses, achieving a semi-autonomous approach to scientific discovery. By applying this system, we were able to identify promising therapeutic candidates for dry age-related macular degeneration, the major cause of blindness in the developed world4,5. Robin proposed enhancing retinal pigment epithelium phagocytosis as a therapeutic strategy, and identified and confirmed in vitro efficacy for ripasudil and KL001. Ripasudil is a clinically used Rho kinase inhibitor that, to our knowledge, has never previously been proposed for the treatment of dry age-related macular degeneration. To elucidate the mechanism of ripasudil-induced upregulation of phagocytosis, Robin then proposed and analysed a follow-up RNA sequencing experiment, which revealed upregulation of ABCA1, which encodes a lipid efflux pump and represents a possible novel target. All hypotheses, experimental directions, data analyses and data figures in the main text of this report were produced by Robin. As one of the first AI systems to autonomously discover and validate novel therapeutic candidates within an iterative lab-in-the-loop framework, Robin establishes a new paradigm for AI-driven scientific discovery.
+
+Similar content being viewed by others
+Discovery of a selective alpha-kinase 1 inhibitor for the rare genetic disease ROSAH syndrome
+Article Open access
+09 September 2025
+Integrating machine learning and structure-based approaches for repurposing potent tyrosine protein kinase Src inhibitors to treat inflammatory disorders
+Article Open access
+13 January 2025
+Effect of a fixed combination of ripasudil and brimonidine on aqueous humor dynamics in mice
+Article Open access
+03 April 2024
+Explore related subjects
+Discover the latest articles and news in related subjects.
+Computational platforms and environments
+Target identification
+Human-Robot Interaction in Assistive Technologies
+Main
+
+Advances in our ability to measure, perturb and model biological systems have resulted in rapid growth of our collective scientific knowledge6. Yet complementary technologies to interpret, synthesize and generate hypotheses from this knowledge have lagged behind7. AI systems based on large language models (LLMs) show promise for automating this knowledge synthesis process and accelerating scientific discovery. As a primary goal of biomedical research is the development of new treatments for disease, our ability to produce new therapeutics may be the ultimate beneficiary of these approaches. Drug development heavily relies on a confluence of biological, clinical and pharmaceutical expertise, and is limited by the rate at which these experts can synthesize the scientific literature8.
+
+The repurposing of existing drugs for new indications presents a promising application space for LLM systems. The history of drug repurposing often shows a pattern: although insights often existed in scientific literature, only after a substantial lag did that knowledge crystallize into a new treatment. For example, dabrafenib, an inhibitor of BRAF kinase that is used in various cancers with mitogenic mutations in BRAF, is being repurposed to prevent hearing loss9,10. Although its molecular action was well characterized by 2010 (refs. 11,12,13), the otoprotective effects of dabrafenib were only discovered 10 years later via unbiased high-throughput screening. This delayed discovery occurred despite the otoprotective effects of dabrafenib being a direct result of its known inhibition of BRAF9,10,14, suggesting that more repurposing opportunities could be identified through logical connection of existing biological insights in the literature. Further cases across medicine from ketamine (22-year lag)15,16 to leucovorin (5-year lag)17,18 to KarXT (13-year lag)19,20 underscore how repurposing efforts are frequently realized years after core insights are documented. Such delays in connecting existing insights to new therapeutic applications highlight the challenge of synthesizing disparate scientific knowledge. Trained on data across many fields, LLMs can store and recall information on a wide variety of scientific topics and thus transcend the limitations of individual human knowledge. Previous work has shown that fine-tuned LLMs and specialized retrieval-augmented generation systems can exceed human performance on retrieving and summarizing information from the scientific literature. These advances raise the possibility that LLM systems could be used for novel hypothesis generation21,22,23,24,25.
+
+Several LLM systems have recently been developed to automate hypothesis generation1,2,3,26,27,28,29. Specialized systems have also been developed to automate specific tasks in drug discovery, such as prediction of pharmacological properties and safety profiles3,27. These systems have demonstrated that they can generate reasonable hypotheses by utilizing multi-agent architectures that decompose scientific reasoning into discrete manageable sub-tasks3, domain-specific fine-tuning2,30, integration of external tools2,3 and incorporation of human feedback3. However, none of these systems have automated all of the key intellectual steps of the scientific process, including generating hypotheses and experimental strategies, analysing results from laboratory experiments and refining hypotheses in light of new data.
+
+Here we introduce Robin, a multi-agent system for discovery in biology that integrates novel hypothesis generation with experimental data analysis in one continuous workflow (Fig. 1a,b). Robin utilizes specialized language agents for literature search (Crow and Falcon) and data analysis (Finch) to enable semi-autonomous scientific discovery25,31 (Fig. 1c). Although this system could be applicable to scientific discovery across disciplines, in this article, we focus on its potential in therapeutics. After giving Robin a disease of interest, Robin automatically identified relevant in vitro assays that model key disease mechanisms and proposed specific drug candidates to evaluate in these experimental models. We then conducted the experiments and provided the resulting data to Robin for autonomous analysis. Robin then interpreted the results of this analysis to generate a new round of therapeutic candidates. Through this process, Robin drove an iterative therapeutics development cycle during which hypotheses were generated, tested, analysed and refined on the basis of experimental results. The key intellectual steps of the scientific method were thus automated while coordinating with scientists throughout the experimental loop. Robin represents one of the first systems to connect literature-based hypothesis generation with autonomous analysis of biological laboratory data in a continuous feedback system.
+
+Fig. 1: Architecture and workflow of the Robin system.
+Full size image
+
+a, When given the name of a target disease, Robin generates hypotheses and selects the top therapeutic candidates to test experimentally. Robin can autonomously analyse raw data from these experiments to synthesize scientific insights and generate updated therapeutic hypotheses. b, Robin interacts with language agents to generate hypotheses and analyse the experimental data. c, Crow and Falcon are used to conduct concise and deep literature searches, respectively, to gather information to guide hypothesis generation. Finch performs analyses of experimental data, which Robin uses to derive insights to inform the next round of hypothesis generation.
+
+To demonstrate the ability of Robin to generate and refine novel therapeutic hypotheses, we attempted to identify potential new treatments for dry age-related macular degeneration (dAMD). dAMD is the leading cause of irreversible sight loss in developed countries, yet limited treatment options are available. In the USA alone, 1.5 million people have vision-threatening dAMD, and 600,000 are legally blind due to AMD, a figure projected to almost triple by 2050 due to an ageing population4,5. By applying Robin to discover novel therapeutic candidates for dAMD, this work represents a step towards AI-generated discovery in scientific research.
+
+Robin: a multi-agent system for scientific discovery
+
+Robin integrates multiple language agents in a structured workflow to generate therapeutic candidates for a given disease (Fig. 1a,b). Crow and Falcon are literature search agents based on PaperQA2 that conduct concise and deep literature summaries, respectively25. PaperQA2 achieves expert-level performance in information retrieval and summarization, with access to scientific literature, clinical trial reports and the Open Targets Platform32. Finch is a scientific data analysis agent that performs analyses of experimental data from assays, such as RNA sequencing (RNA-seq) and flow cytometry31 (Fig. 1c). By coordinating these agents to identify novel and readily laboratory-testable therapeutic strategies, we used Robin to enable an experimentally guided system that drives the process of scientific discovery. An example of the Robin hypothesis generation workflow is shown in Supplementary Fig. 1. In the workflow described in this paper, Robin analysed 551 papers in 30 min compared with an estimated time of 294 h for a human. Using estimates derived from published surveys, we estimate a 200-fold reduction in time spent completing the entire scientific workflow manually (Table 1).
+
+Table 1 Estimated time-on-task comparison: human versus Robin-assisted discovery
+Full size table
+Therapeutic hypothesis generation
+
+When provided with the disease of interest (dAMD), Robin formulated a series of general questions about the disease pathology and queried Crow to answer each question. Using the reports from Crow as context, Robin then identified ten potential causal disease mechanisms. For each mechanism, Robin deployed Crow to prepare a detailed report describing an in vitro model of the disease mechanism that could be used to test drug efficacy. Robin then used an LLM judge to make pairwise comparisons between reports, which were used to calculate their relative rankings (see Methods). The top-ranked in vitro model was used by Robin to define the experimental strategy for therapeutic candidate hypothesis generation.
+
+Once an in vitro model was selected, Robin conducted a similar sequence of general literature review and hypothesis generation steps to propose 30 therapeutic candidates for experimental testing. Robin then queried Falcon to generate a detailed report to evaluate each candidate. These reports contained both justification for why each drug is suitable for mitigating the disease mechanism represented in the in vitro model and potential limitations that the drug may pose. The drug candidates were ranked by an LLM-judged tournament according to the strength of the scientific rationale, pharmacological profile and methodology of the supporting literature. This ranked list was then reviewed by human scientists, and the top drug candidates were tested in the laboratory by executing a human-generated experimental protocol based on the assay suggested by Robin.
+
+Experimental data analysis
+
+Once the experiments were complete, we uploaded raw or semi-processed data (in this case, .FCS files from flow cytometry or gene counts for RNA-seq) and prompted Robin with a desired analysis approach, for example, ‘flow cytometry’ or ‘differential expression analysis’. Robin then deployed Finch to carry out the desired analysis. This analysis step presents unique challenges due to the inherently ambiguous nature of biological data interpretation. For example, the gating choices in flow cytometry analysis or the filters used in RNA-seq analyses will vary between human scientists and may affect the final conclusions. Similarly, the analysis results from Finch can vary between runs, even when given identical prompts and data, due to the stochasticity of the language agent. To leverage this diversity, we configured Robin to launch eight Finch analysis trajectories, each of which independently analysed the experimental data. In each trajectory, Finch executed analysis code in a Jupyter notebook and provided an interpretable and reproducible summary of its findings. After all trajectories were completed, a meta-analysis was conducted to synthesize all outputs into a consensus-driven conclusion. In this way, Finch explored diverse analytical trajectories while delivering highly consistent end results based on consensus (see Methods)33.
+
+Finally, Robin distilled actionable scientific insights from these processed experimental results. Robin also has the ability to propose targeted follow-up assays to explore or confirm importantor unexpected findings. These experimental insights were used to inform the next cycle of therapeutic hypothesis generation. The cycle continues until a human has a satisfactory drug candidate.
+
+Robin expedites hypothesis generation
+
+We applied Robin to generate therapeutic candidates for dAMD as an initial proof of concept (Fig. 2a and Supplementary Figs. 1–11). Robin began the therapeutic hypothesis generation workflow by identifying and reviewing 151 papers to propose 10 biologically relevant dAMD mechanisms to assay. After ranking the disease mechanisms and corresponding experimental strategies, Robin proposed treating dAMD by increasing retinal pigment epithelium (RPE) cell phagocytosis, and suggested testing how well drugs increase the phagocytic capacity of either patient-derived or stem cell-derived RPE cells in a flow cytometry assay.
+
+Fig. 2: Robin generates therapeutic candidate hypotheses for dAMD and analyses experimental data from in vitro experiments.
+Full size image
+
+a, Robin proposes several experimental assays and ultimately decides to use an RPE phagocytosis enhancement assay. Robin synthesizes this strategy into an overall goal and then generates several novel therapeutic candidates to enhance RPE phagocytosis. TEER, transepithelial electrical resistance. Text in panel a generated by Robin. b, Schematic representation of the phagocytosis assay. RPE cells are incubated with the drug for 1 h before pHrodo-labelled beads or ROSs are added. The cells are incubated with the beads or ROSs for 3 h and phagocytic activity is measured via flow cytometry. Schematic created in BioRender; Ghareeb, A. https://biorender.com/yf9q8b1 (2026). c–f, Example plots from a Finch flow cytometry analysis trajectory, formatted for readability in publication by a human. c, Finch performs gating to discard debris using a forward-scatter area (FSC-A) versus side-scatter area (SSC-A) plot. d, Finch gates singlet cells from the forward-scatter height (FSC-H) versus FSC-A plot. Red outlined area (c,d) indicates cell population. e, Finch identifies the 4′,6-diamidino-2-phenylindole (DAPI) signal and excludes dead cells. f, Finch performs statistical tests to compare candidate drugs to the DMSO control and plots the results. This bar plot shows the fold change in mean fluorescence intensity (FC MFI) relative to the DMSO control (n = 3 wells; error bars are s.e.m.; significance was determined using Dunnett’s test: *P < 0.05).
+
+Robin then called Crow (Supplementary Fig. 4) to conduct a literature review of about 400 papers relating to RPE phagocytosis and the therapeutic landscape of dAMD and synthesized the results to propose 30 existing drug candidates for experimental testing in the phagocytosis assay. Robin called Falcon to produce comprehensive evaluation reports on each of these molecules (Supplementary Fig. 9), which were ranked in an LLM-judged tournament.
+
+We calculated the cost of a Robin workflow under the same configuration that was run in the paper: num_queries = 5, num_assays = 10 and num_candidates = 30. This configuration would lead to 45 Crow calls and 30 Falcon calls, at a cost, on average, of US$4.33 and US$6.43, respectively, or US$10.76 for a total run.
+
+Our time-on-task analysis (Table 1) demonstrates that the Robin framework reduces the total cognitive labour of a discovery cycle from an estimated 359–424 human hours to less than 2 h. Of note, the system synthesized approximately 551 references in roughly 30 min, a task that would require approximately 294 h of manual processing, on the basis of established literature benchmarks for scholarly reading.
+
+ROCK inhibitor enhances phagocytosis
+
+We then selected the top five candidates from this ranking for experimental testing: exendin-4, fingolimod, MFGE8, Y-27632 and the combination of 5-aminoimidazole-4-carboxamide ribonucleotide (AICAR) and tauroursodeoxycholic acid (TUDCA). MFGE8 is known to increase phagocytosis in cultured RPE cells34, so we included it to serve as a positive control. Although Robin suggested using fluorescently labelled photoreceptor outer segments as a substrate for RPE phagocytosis, we initially decided to use pHrodo beads due to availability. In addition, Robin suggested using primary or stem cell-derived RPE, but we used ARPE-19 cells for the initial drug screen to expedite our evaluation of the hypotheses by Robin. pHrodo beads are fluorescently activated in the low pH environment of the lysosome, allowing detection of phagocytosis in single cells using flow cytometry (Fig. 2b; see Supplementary Fig. 12 for microscopy validation). After testing these therapeutic candidates in the RPE phagocytosis assay, the raw flow cytometry data, associated metadata and an analysis prompt were uploaded to Robin. Robin called the data analysis agent Finch, which developed a Jupyter notebook to quantify the effect of each compound on RPE phagocytosis by gating the flow cytometry data and performing statistical tests. Plots from a representative individual Finch trajectory are shown in Fig. 2c–e. These results were confirmed by a human analysis of the same data (Supplementary Table 3 and Supplementary Fig. 13). Preclinical models have demonstrated that Y-27632 can restore phagocytic efficiency in RPE cells35, confirming the literature-based rationale by Robin for suggesting this candidate.
+
+Automated RNA-seq analysis
+
+After analysing the initial flow cytometry results, Robin recommended RNA-seq of Y-27632-treated RPE cells to investigate the transcriptional effects of ROCK inhibition (Fig. 3a). We conducted a second RPE phagocytosis experiment with Y-27632 and profiled the samples using bulk RNA-seq. Finch conducted differential gene expression (DGE) analysis and summarized results in a volcano plot (Fig. 3b). Although previous studies have shown that Y-27632 enhances phagocytic cup formation through post-translational regulation of F-actin dynamics35,36,37, the DGE analysis by Finch revealed that Y-27632 treatment also induced rapid transcriptional changes in RPE cells during phagocyto
+[output truncated at 20000 characters, 64100 of 84100 cut]

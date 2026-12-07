@@ -1,0 +1,5 @@
+url: https://rits.shanghai.nyu.edu/ai/openai-navier-stokes-proof-credit-dispute/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 5ade57e02f797070eb7cd677f1f06af484d81c3e8acc1594dd738b1fa52d1570
+body: withheld, press text is copyrighted

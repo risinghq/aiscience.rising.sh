@@ -1,0 +1,718 @@
+url: https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/
+fetched: 2026-12-07
+method: cap browser read
+sha256: a5a5800c27591e0a693c7e08f0b0018cda308d93a2755a491f11c4db09535369
+body: full text
+---
+What's new
+
+Updates on my research and expository papers, discussion of open problems, and other maths-related topics. By Terence Tao
+
+Home About Career advice On writing Books Mastodon+ Applets
+Subscribe to feed
+G.R.H. Polymath
+
+24 November, 2026 in advertising, math.NT, polymath | Tags: Anurag Sahay, Lior Silberman, Riemann hypothesis, Will Sawin | by Terence Tao
+
+[This is a guest post by Anurag Sahay, Will Sawin, and Lior Silberman – T.]
+
+Last Friday Levent Alpöge announced a Lean certificate containing a proof of the Generalized Riemann hypothesis. Since then there has been a flurry of activity in validating the certificate, and toward extracting a human-understandable proof and simplifying the Lean certificate itself.
+
+It seems that this naturally suggests a Polymath-style project with several interrelated goals. These will naturally split into many
+sub-projects since the proof appears to touch on a range of mathematical fields within and without number theory.
+
+Bringing together the different efforts around the world under one roof, so that we can share our progress instead of duplicating effort.
+Obtaining a human-readable and understandable proof of RH and GRH.
+Understanding and clarifying any related literature.
+Exploring further the mathematical advances embedded in the computer proof, and looking toward more general versions of the argument.
+
+We hope that enough results be obtained to justify publishing one or more review or research articles (which, traditionally, would be published under a pseudonym), but it is premature to discuss any details at this early stage of the process.
+
+If you wish to contribute, please join the public forum https://rh-polymath.zulipchat.com. This will be public, with all discussions preserved and viewable without logging in.
+
+SHARE THIS:
+ Print EmailMore
+RECENT COMMENTS
+	twinheterodox on More posts, letters, talks, pe…
+	bengreen on More posts, letters, talks, pe…
+	Gurmeet Bagga on New SAIR competition: the Unde…
+	Anonymous on New SAIR competition: the Unde…
+	twinheterodox on New SAIR competition: the Unde…
+	twinheterodox on More posts, letters, talks, pe…
+	Anonymous on New SAIR competition: the Unde…
+	Sebastian Welk on Gilbreath’s conjecture:…
+	just different on New SAIR competition: the Unde…
+	Kęstutis on More posts, letters, talks, pe…
+	Andrey Tsvetkov on A digestion of unit distance…
+	Anonymous on New SAIR competition: the Unde…
+	Grigori Avramidi on New SAIR competition: the Unde…
+	Anonymous on New SAIR competition: the Unde…
+	Anonymous on Who owns the embedding of your…
+TOP POSTS
+New SAIR competition: the Understanding challenge
+Who owns the embedding of your mathematics?
+More posts, letters, talks, petitions, resources
+A Severe Misalignment of AI in Mathematics
+G.R.H. Polymath
+Unforced Euler singularity, unforced Navier-Stokes singularity, and the Generalized Riemann Hypothesis
+Career advice
+What mathematicians should know about the Lean Theorem Prover: questions of reliability and AI
+Books
+Mathematics has changed. Let's act like it
+ARCHIVES
+December 2026 (4)
+November 2026 (19)
+October 2026 (43)
+September 2026 (39)
+August 2026 (6)
+July 2026 (9)
+June 2026 (3)
+May 2026 (1)
+March 2026 (4)
+February 2026 (3)
+January 2026 (4)
+December 2025 (5)
+November 2025 (5)
+September 2025 (1)
+August 2025 (3)
+July 2025 (1)
+June 2025 (2)
+May 2025 (5)
+April 2025 (2)
+March 2025 (1)
+February 2025 (3)
+January 2025 (1)
+December 2024 (3)
+November 2024 (4)
+October 2024 (1)
+September 2024 (4)
+August 2024 (3)
+July 2024 (3)
+June 2024 (1)
+May 2024 (1)
+April 2024 (5)
+March 2024 (1)
+December 2023 (2)
+November 2023 (2)
+October 2023 (1)
+September 2023 (3)
+August 2023 (3)
+June 2023 (8)
+May 2023 (1)
+April 2023 (1)
+March 2023 (2)
+February 2023 (1)
+January 2023 (2)
+December 2022 (3)
+November 2022 (3)
+October 2022 (3)
+September 2022 (1)
+July 2022 (3)
+June 2022 (1)
+May 2022 (2)
+April 2022 (2)
+March 2022 (5)
+February 2022 (3)
+January 2022 (1)
+December 2021 (2)
+November 2021 (2)
+October 2021 (1)
+September 2021 (2)
+August 2021 (1)
+July 2021 (3)
+June 2021 (1)
+May 2021 (2)
+February 2021 (6)
+January 2021 (2)
+December 2020 (4)
+November 2020 (2)
+October 2020 (4)
+September 2020 (5)
+August 2020 (2)
+July 2020 (2)
+June 2020 (1)
+May 2020 (2)
+April 2020 (3)
+March 2020 (9)
+February 2020 (1)
+January 2020 (3)
+December 2019 (4)
+November 2019 (2)
+September 2019 (2)
+August 2019 (3)
+July 2019 (2)
+June 2019 (4)
+May 2019 (6)
+April 2019 (4)
+March 2019 (2)
+February 2019 (5)
+January 2019 (1)
+December 2018 (6)
+November 2018 (2)
+October 2018 (2)
+September 2018 (5)
+August 2018 (3)
+July 2018 (3)
+June 2018 (1)
+May 2018 (4)
+April 2018 (4)
+March 2018 (5)
+February 2018 (4)
+January 2018 (5)
+December 2017 (5)
+November 2017 (3)
+October 2017 (4)
+September 2017 (4)
+August 2017 (5)
+July 2017 (5)
+June 2017 (1)
+May 2017 (3)
+April 2017 (2)
+March 2017 (3)
+February 2017 (1)
+January 2017 (2)
+December 2016 (2)
+November 2016 (2)
+October 2016 (5)
+September 2016 (4)
+August 2016 (4)
+July 2016 (1)
+June 2016 (3)
+May 2016 (5)
+April 2016 (2)
+March 2016 (6)
+February 2016 (2)
+January 2016 (1)
+December 2015 (4)
+November 2015 (6)
+October 2015 (5)
+September 2015 (5)
+August 2015 (4)
+July 2015 (7)
+June 2015 (1)
+May 2015 (5)
+April 2015 (4)
+March 2015 (3)
+February 2015 (4)
+January 2015 (4)
+December 2014 (6)
+November 2014 (5)
+October 2014 (4)
+September 2014 (3)
+August 2014 (4)
+July 2014 (5)
+June 2014 (5)
+May 2014 (5)
+April 2014 (2)
+March 2014 (4)
+February 2014 (5)
+January 2014 (4)
+December 2013 (4)
+November 2013 (5)
+October 2013 (4)
+September 2013 (5)
+August 2013 (1)
+July 2013 (7)
+June 2013 (12)
+May 2013 (4)
+April 2013 (2)
+March 2013 (2)
+February 2013 (6)
+January 2013 (1)
+December 2012 (4)
+November 2012 (7)
+October 2012 (6)
+September 2012 (4)
+August 2012 (3)
+July 2012 (4)
+June 2012 (3)
+May 2012 (3)
+April 2012 (4)
+March 2012 (5)
+February 2012 (5)
+January 2012 (4)
+December 2011 (8)
+November 2011 (8)
+October 2011 (7)
+September 2011 (6)
+August 2011 (8)
+July 2011 (9)
+June 2011 (8)
+May 2011 (11)
+April 2011 (3)
+March 2011 (10)
+February 2011 (3)
+January 2011 (5)
+December 2010 (5)
+November 2010 (6)
+October 2010 (9)
+September 2010 (9)
+August 2010 (3)
+July 2010 (4)
+June 2010 (8)
+May 2010 (8)
+April 2010 (8)
+March 2010 (8)
+February 2010 (10)
+January 2010 (12)
+December 2009 (11)
+November 2009 (8)
+October 2009 (15)
+September 2009 (6)
+August 2009 (13)
+July 2009 (10)
+June 2009 (11)
+May 2009 (9)
+April 2009 (11)
+March 2009 (14)
+February 2009 (13)
+January 2009 (18)
+December 2008 (8)
+November 2008 (9)
+October 2008 (10)
+September 2008 (5)
+August 2008 (6)
+July 2008 (7)
+June 2008 (8)
+May 2008 (11)
+April 2008 (12)
+March 2008 (12)
+February 2008 (13)
+January 2008 (17)
+December 2007 (10)
+November 2007 (9)
+October 2007 (9)
+September 2007 (7)
+August 2007 (9)
+July 2007 (9)
+June 2007 (6)
+May 2007 (10)
+April 2007 (11)
+March 2007 (9)
+February 2007 (4)
+CATEGORIES
+expository (334)
+tricks (13)
+guest blog (71)
+Mathematics (989)
+math.AC (9)
+math.AG (45)
+math.AP (123)
+math.AT (17)
+math.CA (203)
+math.CO (208)
+math.CT (9)
+math.CV (40)
+math.DG (37)
+math.DS (90)
+math.FA (24)
+math.GM (53)
+math.GN (21)
+math.GR (92)
+math.GT (17)
+math.HO (17)
+math.IT (13)
+math.LO (55)
+math.MG (48)
+math.MP (32)
+math.NA (27)
+math.NT (220)
+math.OA (22)
+math.PR (114)
+math.QA (6)
+math.RA (49)
+math.RT (21)
+math.SG (4)
+math.SP (48)
+math.ST (11)
+non-technical (252)
+admin (49)
+advertising (110)
+diversions (8)
+media (26)
+journals (5)
+obituary (15)
+opinion (75)
+paper (278)
+book (24)
+Companion (13)
+update (27)
+question (130)
+polymath (89)
+talk (73)
+DLS (20)
+teaching (194)
+245A – Real analysis (11)
+245B – Real analysis (22)
+245C – Real analysis (6)
+246A – complex analysis (11)
+246B – complex analysis (5)
+246C – complex analysis (5)
+247A – Classical Fourier Analysis (4)
+247B – Classical Fourier Analysis (5)
+254A – analytic prime number theory (19)
+254A – ergodic theory (18)
+254A – Hilbert's fifth problem (12)
+254A – Incompressible fluid equations (5)
+254A – random matrices (14)
+254B – expansion in groups (8)
+254B – Higher order Fourier analysis (9)
+255B – incompressible Euler equations (2)
+275A – probability theory (6)
+285G – poincare conjecture (20)
+Logic reading seminar (8)
+The sciences (1)
+travel (26)
+Uncategorized (1)
+additive combinatorics AI approximate groups arithmetic progressions Artificial Intelligence Ben Green Cauchy-Schwarz central limit theorem Chowla conjecture compressed sensing correspondence principle distributions divisor function eigenvalues Elias Stein Emmanuel Breuillard entropy equidistribution Erdos ergodic theory Euler equations exponential sums finite fields Fourier transform Freiman's theorem Gowers uniformity norm Gowers uniformity norms graph theory Gromov's theorem GUE Hilbert's fifth problem ICM incompressible Euler equations inverse conjecture Joni Teravainen Kaisa Matomaki Kakeya conjecture Lie algebras Lie groups Liouville function Littlewood-Offord problem Maksym Radziwill Mobius function Navier-Stokes equations nilpotent groups nilsequences nonstandard analysis Paul Erdos politics polymath1 polymath8 Polymath15 polynomial method polynomials prime gaps prime numbers prime number theorem random matrices randomness Ratner's theorem regularity lemma Ricci flow Riemann zeta function SAIR Schrodinger equation Shannon entropy sieve theory structure Szemeredi's theorem Tamar Ziegler UCLA ultrafilters universality Van Vu Yitang Zhang
+ THE POLYMATH BLOG
+Polymath News and AI
+Polymath projects 2021
+A sort of Polymath on a famous MathOverflow problem
+Ten Years of Polymath
+Updates and Pictures
+Polymath proposal: finding simpler unit distance graphs of chromatic number 5
+A new polymath proposal (related to the Riemann Hypothesis) over Tao’s blog
+Spontaneous Polymath 14 – A success!
+Polymath 13 – a success!
+Non-transitive Dice over Gowers’s Blog
+65 comments
+
+Comments feed for this article
+
+24 November, 2026 at 10:20 pm
+
+jmdpark
+
+Interested in seeing visually how things are inter-connected.
+
+19
+17
+Rate This
+
+Reply
+
+24 November, 2026 at 10:56 pm
+
+Lior Silberman
+
+There are several such diagrams; most on the Lean project Zulip.
+
+18
+20
+Rate This
+
+Reply
+
+26 November, 2026 at 4:44 pm
+
+jmdpark
+
+Thank you.
+
+13
+10
+Rate This
+
+Reply
+
+24 November, 2026 at 11:57 pm
+
+Sophie
+
+This is actually exciting! I’ve been vacillating between leaving maths and just doing some maths to regain composure, and now I think maybe a new way of ‘mathing’ is just starting to emerge. Hm …
+
+46
+41
+Rate This
+
+Reply
+
+25 November, 2026 at 10:12 am
+
+Kęstutis
+
+What’s discouraging me from doing mathematics is cultural, not technological. I am baffled why institutions like Harvard and essentially every school seem eager to leave their students out to dry rushing to present and “digest” AI results, I was dismayed to see the rushed Navier Stokes presentations “we used AI to read this for us quickly I don’t really know anything about this” why the rush then why couldn’t the time have been taken to understand first then present? It’s a rat race to the bottom, I cannot imagine being in Levant Alpöge’s position and wanting to put out something you could not at all explain in a lecture or talk, is it that exciting to check a box on do list? I actually care about the structure
+
+Both alleged strategies inspired me to furiously take some notes from Donaldson-Kronheimer and Elements de Geometrie Algebrique and I felt a lot of clarity doing so.
+
+The antics of the AI firms is only such a massive issue because of how totally suicidal the publish or perish culture is, and this is not a new problem academia has stubbornly been like a long while, so much relevant subject matter including academic pressure driving people to committ suicide is covered here https://github.com/Lapin0t/grothendieck-cern focusing on that human toll is really what we should do as we are already discussing much this mode of knowledge production hyper focused on the esoteric frontier isn’t very productive either.
+
+Claude and OpenAI are flagship products of the Maven Project, the images of what happened in the spring of 2024 in the USA look like they are from the late 1960s it is uncanny and worrisome that we appear to have learned nothing. I cannot stay silent anymore that it’s exactly the same beast taking away career opportunities here that has suppressed my silence of speech. I am not surprised but still baffled people would sign https://sites.google.com/view/statement-by-scientists-gaza and turn around and publish papers using the software of “frictionless occupation” and domestic mass surveillance…
+
+I am torn, I want to learn this stuff because I think it’s innately beautiful (“there is no God and Dirac is his prophet”), but I am aware this spiritual depravity I see in the institutions is exactly why Grothendieck abandoned EGA.
+
+It’s worth noting Alpöge seems to have admitted the obvious now that he’s been intentionally trying to undermine academic publishing. I’m sure his reasons for that overlap with my sentiment, that he seems to have sold his soul to the devil to get his wish however… *insert that mark twain quote about truth and fiction here*
+
+81
+71
+Rate This
+
+Reply
+
+25 November, 2026 at 4:30 pm
+
+Paul Dietz
+
+Do uou think it would be responsible for these schools to insulate their students from the use of AI?
+
+27
+12
+Rate This
+
+Reply
+
+27 November, 2026 at 6:31 am
+
+Anonymous
+
+If somebody asked me, “Is now a good time to go into math?” I would echo Grant Sanderson from 3Blue1Brown and say: “Now is the best time to go into math!”
+
+But I would also add: You have to be very humble. You will not be seen as an eccentric genius like Paul Erdős. Instead, you will be most successful as someone who translates the cutting-edge results from frontier models for other human beings to understand and benefit from.
+
+33
+37
+Rate This
+
+2 December, 2026 at 4:11 am
+
+Anonymous
+
+Yes, I would encourage anybody who has left the field to try getting into it again. Math is still beautiful!
+
+4
+2
+Rate This
+
+Reply
+
+25 November, 2026 at 7:05 am
+
+twinheterodox
+
+There’s some really cool work being done already.
+
+42
+53
+Rate This
+
+Reply
+
+25 November, 2026 at 7:08 am
+
+twinheterodox
+
+And this.
+
+36
+51
+Rate This
+
+Reply
+
+25 November, 2026 at 7:09 am
+
+twinheterodox
+
+Also this.
+
+37
+50
+Rate This
+
+Reply
+
+26 November, 2026 at 1:28 pm
+
+jmdpark
+
+That looks like paperscape sort of. I think NASA ADS is out of the picture now recently with arXiv. Seems they still are maintaining https://paperscape.org/.
+
+3
+3
+Rate This
+
+Reply
+
+24 November, 2026 at 11:45 pm
+
+Alex P
+
+I’ve been waiting for this announcement. I have seen far too many fragmented attempts to abbreviate, recreate, restate the results without any public attempts at digestion.
+
+I know that mathematicians are learning along the way as they adapt to this new world, but the lack of coordination has been concerning.
+
+Polymath style is likely the best way forward for these large AI Lean releases moving forward, at the very least until AI also gets good at summarizing its own results.
+
+18
+7
+Rate This
+
+Reply
+
+25 November, 2026 at 12:17 am
+
+Anonymous
+
+I saw that the Harder-Narasimhan filtration was mentioned, which I find surprising. Is it obvious why this is relevant?
+
+9
+3
+Rate This
+
+Reply
+
+25 November, 2026 at 12:45 pm
+
+polonaiso
+
+One possible way to understand the role of the Harder–Narasimhan filtration is through Bost’s Arakelov slope method. This is closely related to how evaluation maps arise in effective Diophantine approximation, particularly in the work of Calegari–Dimitrov–Tang.
+
+There is a short note developing this perspective, which might be helpful:
+
+https://hexagonmath.org/2611.00833v1
+
+5
+2
+Rate This
+
+Reply
+
+25 November, 2026 at 1:03 am
+
+Anonymous
+
+Joined. Thank you, this is a great idea.
+
+14
+12
+Rate This
+
+Reply
+
+25 November, 2026 at 1:08 am
+
+hypatiaa
+
+I can get behind this.
+
+16
+13
+Rate This
+
+Reply
+
+25 November, 2026 at 1:46 am
+
+Christian Bagshaw
+
+Interested to see how digestible it really is.
+
+After the big dump in October, David Harvey released a note a few weeks later about the integer multiplication result, and he seemed to only just be grasping the details, despite being (perhaps) the leading expert in the area.
+
+I am wondering at what point AI will just start doing things that are beyond our ability to comprehend…
+
+13
+4
+Rate This
+
+Reply
+
+25 November, 2026 at 7:20 am
+
+Daniel Kodsi
+
+Work on compressing the Lean proof itself is being done here: https://riemann.verifytask.cn
+
+3
+4
+Rate This
+
+Reply
+
+25 November, 2026 at 7:26 am
+
+Anonymous
+
+Hopefully this polymath project can get the Millennium Prize for the Riemann hypothesis.
+
+4
+27
+Rate This
+
+Reply
+
+27 November, 2026 at 6:07 pm
+
+Kęstutis
+
+The millenium prize now has a three on a row streak of the who not caring at all about the millenium prize, extra layer the PR stunt style of the later two is exactly why the first guy went full hermit he even told us he wasn’t going to preach and had zero interest in politics. Indeed we should lament the style of math and culture sought by these companies design filter out Grisha Perelman types…
+
+I smell fertile ground for a 21st century Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme, Gödel was absolutely as was everyone why do we kid and play pretend as if we don’t know history influences by the rise of the NSDAP as he questioned the assumptions of his peers
+
+16
+9
+Rate This
+
+Reply
+
+25 November, 2026 at 10:30 am
+
+Cesar Esparza
+
+Perhaps the time has come to update our standard of what constitutes a “solved problem” to that of a “solved and humanly understood problem.”
+
+The distinction between obtaining a mathematical result and understanding its underlying mechanisms is not entirely new. The history of mathematics and physics already offers important precedents.
+
+The development of general relativity, particularly the interaction between Einstein and Hilbert, illustrates the distinction between arriving at mathematical equations and developing the conceptual framework that gives them physical meaning.
+
+Similarly, Hamilton’s Ricci flow provided the fundamental machinery for approaching the Poincaré conjecture, but it took Perelman’s extraordinary mathematical insight to understand and overcome the obstacles that prevented this machinery from yielding a complete proof.
+
+Artificial intelligence now makes this distinction more explicit and potentially more consequential than ever before.
+
+A formally verified proof may settle a conjecture in the logical sense while leaving it open in the epistemological sense. Establishing that something is true and understanding why it is true are two distinct intellectual achievements.
+
+Perhaps our system of mathematical prizes, academic recognition, and scientific attribution should evolve accordingly. Those who transform machine-generated proofs into human mathematical understanding, uncover their fundamental ideas, and develop new theories from them should be recognized not merely as expositors, but as contributors to the resolution of the problem itself.
+
+From this perspective, the GRH Polymath project should not be regarded merely as a post-proof effort, but as an essential stage in the full resolution of the problem.
+
+The frontier of formally established mathematical truths is no longer necessarily the frontier of human mathematical understanding.
+
+Our standards of mathematical progress should reflect this distinction.
+
+53
+4
+Rate This
+
+Reply
+
+25 November, 2026 at 12:08 pm
+
+Anonymous
+
+The status of certain mathematical conjectures need to be revised as well in light of this. For example the four colour theorem or the Kepler conjecture, since to this day nobody understands those computer generated proofs of said conjectures.
+
+14
+3
+Rate This
+
+Reply
+
+1 December, 2026 at 10:13 am
+
+Anonymous
+
+People need to find a better example than the four color theorem today. The four color theorem is easily proven in a dozen lines from the snark conjecture, which was proven in August 2026. No need for the original computer generated proof here.
+
+0
+8
+Rate This
+
+Reply
+
+1 December, 2026 at 7:42 pm
+
+Terence Tao
+
+The August 2026 proof of the snark conjecture in 
+[output truncated at 20000 characters, 25114 of 45114 cut]

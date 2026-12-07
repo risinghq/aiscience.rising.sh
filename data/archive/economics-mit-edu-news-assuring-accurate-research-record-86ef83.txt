@@ -1,0 +1,57 @@
+url: https://economics.mit.edu/news/assuring-accurate-research-record
+fetched: 2026-12-07
+method: cap browser read
+sha256: 950c7c5caec8a1710c4147d187e797136267e8c3c7ea31b3940f52671492cf4a
+body: full text
+---
+Skip to content
+MIT Economics
+Utility navigation
+GIVE
+EVENTS
+CONTACT
+SEARCH
+MIT
+Main navigation
+About
+Academics
+People
+Research
+News
+HomeNewsAssuring An Accurate Research Record
+Assuring an accurate research record
+May 16th, 2025
+
+Following the posting of the preprint paper “Artificial Intelligence, Scientific Discovery, and Product Innovation” on arXiv in November 2024, concerns were raised about the integrity of the research. MIT conducted an internal, confidential review and concluded that the paper should be withdrawn from public discourse.
+
+In an effort to correct the research record, MIT has contacted arXiv to formally request that the paper be withdrawn and The Quarterly Journal of Economics, where it had been submitted. The letter on behalf of the Committee on Discipline to arXiv states:
+
+"Earlier this year, the COD conducted a confidential internal review based upon allegations it received regarding certain aspects of this paper.  While student privacy laws and MIT policy prohibit the disclosure of the outcome of this review, we are writing to inform you that MIT has no confidence in the provenance, reliability or validity of the data and has no confidence in the veracity of the research contained in the paper.  Based upon this finding, we also believe that the inclusion of this paper in arXiv may violate arXiv’s Code of Conduct.
+
+"Our understanding is that only authors of papers appearing on arXiv can submit withdrawal requests.  We have directed the author to submit such a request, but to date, the author has not done so. Therefore, in an effort to clarify the research record, MIT respectfully request that the paper be marked as withdrawn from arXiv as soon as possible."
+
+Preprints, by definition, have not yet undergone peer review. MIT took this step in light of the publication’s prominence in the research conversation and because it was a formal step it could take to mitigate the effects of misconduct. The author is no longer at MIT.
+
+Research integrity is paramount 
+
+Research integrity at MIT is paramount – it lies at the heart of what we do and is central to MIT’s mission. The Institute has policies and confidential processes in place to assess concerns about research integrity, which can be viewed online here. 
+
+Professor Daron Acemoglu and Professor David Autor, who are acknowledged in a footnote in the paper in question, have offered the following statement: 
+
+“The paper 'Artificial Intelligence, Scientific Discovery and Product Innovation' by a former second-year PhD student in the Department of Economics at MIT, is already known and discussed extensively in the literature on AI and science, even though it has not been published in any refereed journal. Over time, we had concerns about the validity of this research, which we brought to the attention of the appropriate office at MIT. In early February, MIT followed its written policy and conducted an internal, confidential review. While student privacy laws and MIT policy prohibit the disclosure of the outcome of this review, we want to be clear that we have no confidence in the provenance, reliability or validity of the data and in the veracity of the research. 
+
+“We are making this information public because we are concerned that, even in its non-published form, the paper is having an impact on discussions and projections about the effects of AI on science. Ensuring an accurate research record is important to MIT. We therefore would like to set the record straight and share our view that at this point the findings reported in this paper should not be relied on in academic or public discussions of these topics.” 
+
+###
+
+Department of Economics
+Massachusetts Institute of Technology
+The Morris and Sophie Chang Building
+50 Memorial Drive, E52-300
+Cambridge, MA 02142
+Twitter
+Facebook
+CONTACT
+Accessibility
+© 2026 MIT Department of Economics
+SHASS

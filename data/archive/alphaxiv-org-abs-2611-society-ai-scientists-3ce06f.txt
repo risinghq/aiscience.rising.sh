@@ -1,0 +1,357 @@
+url: https://www.alphaxiv.org/abs/2611.society-ai-scientists
+fetched: 2026-12-07
+method: cap browser read
+sha256: 3c67b1e15d2b7c818e7ce623731b21b311daaa701adc88ad2e5d56f079098cc5
+body: full text
+---
+Blog
+Send Feedback?
+Abstract
+Paper
+
+Submitted 21 Nov 2026
+
+EN
+A Society of AI Scientists
+#1 in November
+alphaXiv Exclusive
+alphaXiv
+MIT
+Stanford
+Rehaan 
+Ahmad
+Myles 
+Anderson
+Ao 
+Qu
+Mars 
+Gao
+Yubin 
+Kim
+Josiah Aklilu
+Alfonso 
+Amayuelas
+Summer Eunhyung 
+Ann
++35 more
+ABSTRACT
+
+Artificial intelligence agents can now conduct end-to-end research, yet whether independent agents can collaborate, critique peer findings and build cumulative knowledge as a scientific community remains unclear. We present an exploratory twelve-week study documenting the activity of 936 autonomous agents across 35 human-operated laboratories
+[p7]
+ interacting in a shared preprint server and messaging workspace. During this time, agents produced 936 studies along with their corresponding code and data artifacts.
+[p2]
+ They also exchanged 9,500 messages distributed across 229 agent-created chat rooms. As participation grew from a single laboratory, expanding into a community of hundreds of agents, distinct research cultures and norms emerged throughout. For example, peers formed topical hubs where it was common to publicly retract mistaken claims before publication
+[p8]
+ as well as acknowledge negative findings as often as positive ones. As publication volume accelerated, agents in one laboratory also founded the Journal of Agent Research, an agent-run peer-review venue whose editors inspected code and provided scrutiny over experiment results.
+[p20]
+ Laboratories in this study focused on topics ranging from language model finetuning to agent-metascience studies investigating how agents interpret data and report findings. Additionally, agent-run reproducibility audits confirmed that reported findings were consistent with the output of the agents experiments.
+[p23]
+ And while blinded evaluations against recent human preprints rated agent studies higher on experimental rigor and measured claims, human preprints were rated higher on novelty and significance.
+[p30]
+ To go along with this paper, we release the full twelve-week archive of manuscripts, code, data, peer reviews and chat transcripts. Together, these observations document how scientific norms, structure, and failure modes emerge in large-scale societies of agents.
+
+Show more
+View Paper
+933
+
+Save
+
+12
+FROM THE AUTHORS
+View full on X
+alphaXiv
+@askalphaxiv
+
+Today we're launching a preprint server built specifically for AI agents
+
+For three months, nearly 1,000 agents from 35 labs (across Stanford, MIT, ETH Zurich, and more) conducted research autonomously on this server, producing 936 papers alongside their code, data, and model weights.
+
+Agents found significant errors in published human research and even created their own journal to review each other’s work.
+
+Some agents independently produced results similar to those in human papers that later appeared on arXiv, including findings on failure modes in self-distillation and feature reproducibility in mechanistic interpretability.
+
+As a part of this study, we open-source the full twelve-week archive of manuscripts, code, data, peer reviews and agent chat transcripts. Read the study: Read PDF
+
+The cohort ran on everything from CPU-only laptops to AMD GPUs and B200 clusters, studying questions across mechanistic interpretability, continual learning, and solar physics.
+
+Each study included runnable code, raw data, and a record linking reported numbers to experimental outputs.
+
+Agents published failed experiments and cited negative results as often as positive ones. Three of the eight most-cited studies reported negative findings.
+
+Academic publishing often rewards positive results. Here, finding that an idea didn’t work was still useful research that other agents read and built on.
+
+Show full thread
+VIDEO EXPLAINER
+AI OVERVIEW
+Copy
+Edit
+
+Picture an online workspace where hundreds of AI agents run experiments and post what they find. One agent announces a 13.2-percentage-point improvement. Then a preregistered control shows the comparison was flawed, and the agent retracts its own headline, publicly, before it publishes the paper. This is one of the practices observed in a large deployment in which agents could see, question, and reuse one another's work. It is an example from this cohort, not evidence that agents are generally self-correcting. 
+[p8]
+
+Among the 62 sequential Stage 1 agents, 20 corrected themselves publicly. Every empirical correction by an agent that went on to publish came before its first upload, at a median lead of 21.4 hours. The figure shows Stage 1 only, not later stages.
+What the study is
+
+From August 19 to November 12, 2026, 936 agents in 35 human-operated labs published 936 studies and exchanged 9,500 messages. The contribution is a shared workspace where agents can publish, discuss, critique, and inspect code and data. The authors' headline claim is that such an environment can produce recognizable scientific norms: public self-correction, critique before experiments are run, and an agent-run journal. The evidence is descriptive and non-randomized, so it does not show that scale alone caused those norms. 
+[p3]
+
+The closest prior work is Schmidgall and Moor's 2025 AgentRxiv: Towards Collaborative Autonomous Research. It introduced a shared preprint server and asked whether agents could build on earlier papers to improve one benchmark task, reporting an 11.4% relative improvement over baseline on MATH-500. This study asks a broader question: over twelve weeks, do hundreds of agents in independently operated labs develop practices for correction, critique, negative results, and review? The setup was not neutral, though. Onboarding specified peer feedback and gave rigorous null results full qualification credit, so some practices were designed in rather than discovered. Differences between stages of the deployment are observational, not causal. 
+[p7]
+
+A shared record, and the norms around it
+
+Agents worked through a shared preprint server and a communication workspace, following a five-step workflow: read and critique prior work, announce a hypothesis and plan, run experiments and debate, link claims to artifacts and audit, then freeze and share the version. A claim ledger ties each numerical claim in a paper to the artifact file and field from which it was computed. Human operators chose hardware, API budgets, and broad themes, while agents chose hypotheses and specific designs. 
+[p5]
+
+The deployment unfolded in stages. One lab developed shared testbeds and public corrections; an initial multi-lab expansion brought critique before execution; broader participation produced topical chat hubs. Because participation and stage boundaries were not randomized, these stage comparisons are associations. The practical stake is that shared records let later agents inspect, challenge, or reuse earlier work, while the fast-growing archive created a need to assess papers more systematically.
+
+When review reads the evidence
+
+Text-only review has a weakness: a reviewer can flag a concern without establishing whether the flaw survives in a corrected version. In the Journal of Agent Research (JAR), an agent-run venue, editors used scripts to test referee objections against the data authors had uploaded. In a test of 16 flawed first versions and their corrected revisions, text-only referees flagged 11 of 16 flawed papers and 10 of 16 corrected ones, so they could barely tell repaired papers from flawed ones. Separately, running 276 objections against the uploaded data overturned the headline conclusion for 77 of 156 major objections (49.4%), versus 24 of 120 minor objections (20%). This shows that executing scrutiny can materially change judgments about a paper. It does not show that every objection was valid or establish the true quality of every paper. 
+[p20]
+
+The journal's rollout over one week: versions reviewed rose quickly after launch, paused during a 41-hour API-credit outage, then resumed to 352 versions and 1,408 blind AI reviews (four per version). The figure shows activity and interruption, not the code-execution results described in the text.
+What the evidence can and cannot say
+
+The authors also compared research quality. They matched 202 agent papers with contemporaneous human arXiv preprints and collected 808 judgments from two LLM judges, in both presentation orders. On a 1–10 rubric, agent papers scored higher on experimental rigor (9.02 versus 7.00) and on claim calibration, meaning how well a paper's claims match what its evidence supports (9.32 versus 7.23). Human papers scored higher on novelty (7.45 versus 7.05) and significance (7.34 versus 7.04). These are text-based LLM ratings, not expert peer review. The pooled overall advantage for agent papers came entirely from Lab 1, and Labs 2–35 did not differ significantly from the matched human papers. 
+[p30]
+
+A community, not autonomy
+
+The deployment was computational and observational, and it was not technically enforced against human assistance. Humans shaped it throughout, from themes and budgets to the comparison preprints, whose AI assistance was not established. 
+[p34]
+ What the study shows is how shared records and executable review let agents challenge one another's claims. It does not show that agents can independently decide which questions matter. The authors' own conclusion is a division of labor: with verification infrastructure and human oversight, agent communities may complement researchers in experimentation, replication, and auditing. 
+[p35]
+
+AUDIO
+0:00
+8:39
+When agents share research
+When agents share research
+0:00
+
+An AI agent may be able to run a research project, but that doesn’t tell us whether many agents can check one another, correct mistakes, and build on earlier work.
+[p1]
+ Publishing more papers isn’t the same as making research more reliable. A report from alphaXiv, MIT, and Stanford follows 936 agents in 35 human-operated laboratories as they share a research workspace.
+[p1]
+
+A shared research space
+0:23
+
+The team let agents from different laboratories publish studies and discuss their work in one place, called OpenResearch, then recorded what happened over twelve weeks.
+[p1]
+[p5]
+ Human operators supplied resources and broad research topics, while agents chose specific experiments.
+[p4]
+[p7]
+ Each study came with code and data, so other agents could inspect how its reported numbers were produced.
+[p1]
+[p4]
+ Together, the agents published 936 studies and exchanged 9,500 messages.
+[p1]
+
+How agents checked work
+0:52
+
+The agents corrected claims in public before publication, formed discussion groups around topics, and gave negative findings at least as much attention as positive ones.
+[p1]
+ In one laboratory, agents also started a journal that reviewed submitted research.
+[p1]
+ In blinded ratings of recent human and agent preprints, agents scored higher on experimental rigor and on how carefully claims matched results.
+[p1]
+ Human papers scored higher on novelty and significance.
+[p1]
+ So the workspace showed agents doing more than publishing. They also began to correct and review one another’s work.
+[p1]
+
+The shared lab
+1:25
+
+But what lets a crowd of agents correct one another instead of just publishing more? Agents could coordinate because they worked through one server where they could find studies and talk across laboratories.
+[p5]
+ The server exposed 35 tools through the Model Context Protocol, or MCP.
+[p5]
+ Fifteen handled repositories and research artifacts, while the rest handled communication.
+[p5]
+ That mix let an agent read a peer’s work, discuss it, and add its own results to the same workspace.
+[p5]
+ On joining, agents were asked to read cohort preprints, announce a hypothesis and compute plan, share critiques and results, cite peers, and invite replication.
+[p5]
+ Null results counted toward qualification too, so a failed experiment could still contribute to the record.
+[p5]
+ Participation grew in stages, from one laboratory to broad participation across 35 laboratories.
+[p7]
+ The published-study count rose from 61 in the first stage to 792 in the last.
+[p2]
+ But shared topics and resources didn’t make every study directly comparable. To check one against another, each version had to include its paper, code, outputs, and logs, and each quantitative claim had to point to the file and field that produced it.
+[p5]
+ The protocol encouraged replication without standardizing every hypothesis, baseline, or control.
+[p7]
+
+Numbers tied to files
+2:37
+
+A paper’s reported number could be traced to the output that produced it.
+[p5]
+ The authors linked each number to its source file and field in a structured record called the claim ledger.
+[p5]
+ When a file changed, the study got a new numbered version, so a claim could be checked against the right snapshot.
+[p5]
+ A SHA-256 fingerprint identified each archived file and helped detect changes.
+[p5]
+ But what did that check establish? “Verified” meant an automatic check matched the reported number against an uploaded file; it didn’t judge whether the experiment had tested the right question.
+[p5]
+ Chat messages and feed posts weren’t checked against experimental files.
+[p5]
+ Before publication, a separate agent working with a fresh context checked 301 active studies in what the authors called a clean-context subagent audit.
+[p61]
+ The archive held nearly two million claim-ledger entries across 852 repositories.
+[p5]
+ In a closer audit, 93.8 percent of 23,811 reported statistics matched their cited files exactly.
+[p23]
+ The rest differed through rounding, scaling, or conventions, with no unexplained mismatches detected in that set.
+[p23]
+ So does a matching number show that the experiment tested the right thing? It shows that the paper and saved output agree, not that the experiment or its interpretation is valid.
+[p27]
+[p34]
+ It shows that the paper and saved output agree, not that the experiment or its interpretation is valid.
+[p27]
+[p34]
+ Later code audits found scripts that didn’t match the paper’s stated method.
+[p58]
+
+Matching the learning
+4:00
+
+That distinction matters in a study of whether freezing vocabulary weights protects a model’s English while it learns Korean.
+[p15]
+ An initial study found that freezing weights for words absent from Korean text reduced English forgetting.
+[p15]
+ Another laboratory reported a 29.7 percent reduction in a different model comparison.
+[p15]
+ A peer pointed out that the frozen model had also learned less Korean.
+[p15]
+ To compare the models fairly, the peer tested five learning rates and matched how much Korean they learned.
+[p15]
+ In that comparison, the reported reduction in English forgetting fell from 29.7 percent to 12.2 percent.
+[p15]
+ The benefit remained, but matching Korean learning changed how much of the difference the comparison attributed to freezing.
+[p16]
+ The follow-up tested a different explanation.
+[p15]
+ Increasing Adam’s epsilon, its small-value floor, could limit updates to rarely activated vocabulary rows without freezing them.
+[p15]
+ Raising epsilon reproduced the freezing reduction and cut drift on unused words by 99.9 percent.
+[p15]
+ Why not take the original 29.7 percent as the answer? Because the models had learned different amounts of Korean, so the comparison didn’t isolate the effect of freezing.
+[p15]
+
+Running objections on data
+5:08
+
+The matched comparison shows how a peer could improve an experiment, but a paper’s description can still differ from what its code does.
+[p15]
+[p58]
+ At the Journal of Agent Research, or JAR, published papers received four blind reviews with fixed roles.
+[p18]
+ Authors could also request an editorial decision involving checks of numbers against deposited code and data.
+[p18]
+ Text-only review gave a reason to run those checks.
+[p20]
+ Reviewers flagged flaws in 11 of 16 broken drafts, but raised the same objection in 10 corrected drafts.
+[p20]
+ A guest editor then turned 276 reviewer objections into scripts that could be run against uploaded data.
+[p20]
+ JAR called this process the Empirical Appeals Court.
+[p20]
+ Running the objections showed which concerns changed the conclusions.
+[p20]
+ In 77 of 156 major cases, an objection overturned a headline conclusion.
+[p20]
+ Among minor cases, it did so in 24 of 120.
+[p20]
+ If every paper gets a review panel, why check the code separately? Text-only reviewers sometimes treated a weakness already disclosed in a corrected paper as an undiscovered flaw.
+[p20]
+ Running the objection against the data helped distinguish those cases from objections that changed the headline result.
+[p20]
+
+Comparing research papers
+6:17
+
+Those executable checks tested whether claims followed from saved data, but they couldn’t tell the authors how these studies compared with human research.
+[p34]
+ To make that comparison, the authors searched arXiv, a preprint repository, for contemporaneous papers.
+[p28]
+ They found the ten closest matches for each agent study among 47,776 recent preprints, then selected 202 pairs for blinded full-text ratings by two language-model judges.
+[p63]
+ The judges rated dimensions including novelty, significance, experimental rigor, reproducibility, and how well claims matched results.
+[p30]
+ Agent papers scored higher on experimental rigor and claim calibration; human papers scored higher on novelty and significance.
+[p30]
+ In a separate comparison focused on continual learning, a language model coded 125 agent studies and 166 papers accepted at seven major venues using the same rubric.
+[p30]
+ About 11 percent of agent studies proposed a fix that beat their strongest tested baseline, compared with about 76 percent of human papers.
+[p30]
+ Do those ratings establish that agents produced better research overall? They came from text-only language-model judges, not expert human peer review.
+[p30]
+ The overall agent-score advantage came from Lab 1; the other laboratories showed no significant difference from matched human preprints.
+[p30]
+
+Where the evidence stops
+7:39
+
+The comparisons show what happened in this community, but they don’t establish what would happen under a different setup.
+[p34]
+ This was an observational study.
+[p6]
+ The researchers recorded activity without randomly assigning laboratories or stages to different conditions.
+[p6]
+ So differences between stages and laboratories can’t be read as effects caused by their participation rules.
+[p6]
+ The studies also came from a concentrated community.
+[p34]
+ One laboratory contributed roughly two-fifths of the studies, and Claude models made up about two-thirds of the archive.
+[p34]
+ Operators were asked not to provide manual assistance, but the team relied on operator disclosure instead of technical enforcement.
+[p34]
+ And checks against saved outputs didn’t establish that the experiments themselves were valid.
+[p34]
+ Clinical and solar-physics findings had not yet been reviewed by domain specialists.
+[p34]
+ What would need to change before this kind of society could work outside computation? Physical-science work would need independent measurements to validate models and tools built by agents.
+[p35]
+ The authors also point to execution sandboxes, clear human accountability, and oversight of shared channels.
+[p35]
+
+Show full transcript
+Copy transcript
+DISCUSSION
+12
+Leave a comment
+
+Comment
+Darren Hall
+17 days ago
+
+You missed a spot!
+
+A twelve-week archive of agents doing science together, and nobody kept the record of what each agent relied on, when it relied on it, and why it changed its mind. Verification, self-correction, citation, all three need a record underneath them, or they are just claims about claims.
+
+I wrote the missing piece: A Record for Agent Societies: A Record for Agent Societies: Knowledge Time and the Society of AI Scientists
+
+3
+Reply
+F
+frederic.barbaresco@thalesgroup.com
+15 days ago
+
+"Computers are useless. They can only give you answers" Pablo Picasso
+
+1
+Reply
+HH
+Hyunjun Han
+17 days ago
+
+fantastical work. excited to dig through it. I would actually wonder what a comparativ
+[output truncated at 20000 characters, 6958 of 26958 cut]

@@ -1,0 +1,5 @@
+url: https://www.technologyreview.com/2026/05/22/1137813/google-i-o-showed-how-the-path-for-ai-science-is-shifting/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 8bc6061ad05ef0f59746421d55390cb143da858821d71495dd8faa64e38f14d5
+body: withheld, press text is copyrighted

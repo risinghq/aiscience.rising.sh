@@ -1,0 +1,5 @@
+url: https://www.bostonglobe.com/2026/10/21/business/isomorphic-labs-drugmaking/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2298ff0f26d6d1833a2b5aff6b14e162e0b992c1b75ea291bbeb8fc3c4291145
+body: withheld, press text is copyrighted

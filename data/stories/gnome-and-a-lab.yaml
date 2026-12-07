@@ -6,26 +6,25 @@ entries:
     title: GNoME paper reports 2.2 million predicted crystal structures
     kind: claim
     status: disputed
-    summary: DeepMind published a Nature paper on graph-network materials exploration. It reports 2.2 million structures below the convex hull of known materials. Later critics said many entries are not useful or not new.
+    summary: DeepMind published a Nature paper on graph-network materials exploration. It reports 2.2 million structures below the convex hull of known materials, of which 381,000 are new stable entries on the updated hull, for 421,000 stable crystals in total. The hit rate is above 80% with structure and 33% per 100 trials with composition only, against 1% in earlier work. 736 of the structures were independently realised experimentally. Later critics said many entries are not useful or not new.
     who: [Google DeepMind, Merchant, Cubuk]
     sources:
-      - {url: "https://www.nature.com/articles/s41586-023-06735-9", outlet: Nature, date: 2023-11-29, role: primary, checked: partial}
+      - {url: "https://www.nature.com/articles/s41586-023-06735-9", outlet: Nature, date: 2023-11-29, role: primary, checked: read}
   - date: 2023-11-29
     title: A-Lab claims 41 new materials made by a robot
     kind: claim
     status: disputed
-    summary: Berkeley Lab and Google reported an autonomous lab that made 36 of 57 target inorganic compounds in 17 days. A January 2026 author correction notes concerns about identifying the structures by diffraction and about novelty. It says "new" meant new to the prediction platform, not necessarily to science, and that the platform was right in 36 of 40 reported successes. Nature news described a "row" over the claim; that piece was not read in full.
+    summary: Berkeley Lab and Google reported an autonomous lab that made 36 of 57 target inorganic compounds in 17 days. A January 2026 author correction notes concerns about identifying the structures by diffraction and about novelty. It says "new" meant new to the prediction platform, not necessarily to science, and that the platform was right in 36 of 40 reported successes, with 4 inconclusive. One compound was removed because it was in the training data. The corrected abstract gives 36 of 57 targets in 17 days. The title keeps the original headline figure of 41.
     who: [Berkeley Lab, Ceder group, Google DeepMind]
     sources:
       - {url: "https://www.nature.com/articles/s41586-023-06734-w", outlet: Nature, date: 2023-11-29, role: primary, checked: read}
       - {url: "https://www.nature.com/articles/s41586-025-09992-y", outlet: "Nature (author correction)", date: 2026-01-19, role: primary, checked: read}
-      - {url: "https://www.nature.com/articles/d41586-023-03956-w", outlet: Nature news, role: press, checked: partial}
   - date: 2024-04-11
     title: Materials chemists publish a critique of GNoME
     kind: critique
     status: disputed
-    summary: Cheetham and Seshadri wrote in Chemistry of Materials that they had "yet to find any strikingly novel compounds" in the GNoME listings. They examined the first 250 entries, not comprehensively, and say many are trivial adaptations of known materials. The Register reports that DeepMind stands by all its claims.
+    summary: Cheetham and Seshadri wrote in Chemistry of Materials that they had "yet to find any strikingly novel compounds" in the GNoME listings. They examined the first 250 of 2,047 GNoME Explorer entries, not comprehensively, and a random 10 of 384,870 Stable Structure entries, all of which matched known structure types. They say many compositions are trivial adaptations of known materials. They also flag more than 18,000 compounds of radioactive elements. The Register reports that DeepMind stands by all its claims.
     who: [Anthony Cheetham, Ram Seshadri, Google DeepMind]
     sources:
-      - {url: "https://pubs.acs.org/doi/full/10.1021/acs.chemmater.4c00643", outlet: Chemistry of Materials, date: 2024-04-08, role: primary, checked: partial}
+      - {url: "https://pubs.acs.org/doi/full/10.1021/acs.chemmater.4c00643", outlet: Chemistry of Materials, date: 2024-04-08, role: primary, checked: read}
       - {url: "https://www.theregister.com/2024/04/11/google_deepmind_material_study/", outlet: The Register, date: 2024-04-11, role: press, checked: read}

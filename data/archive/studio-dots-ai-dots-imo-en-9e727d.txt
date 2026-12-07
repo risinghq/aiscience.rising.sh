@@ -1,0 +1,108 @@
+url: https://studio.dots.ai/dots/imo-en.html
+fetched: 2026-12-07
+method: cap browser read
+sha256: 649f346e1be5ef5e6fbab6137b3e86558b1d5947657634b96252e333941ec82c
+body: full text
+---
+dots × IMO
+EN
+中文
+The dots Model Earns an Officially Certified Perfect-Score Gold Medal at IMO 2026
+
+From July 15 to 16, the 67th International Mathematical Olympiad (IMO 2026) was held in Shanghai. The dots team was invited by the IMO Organizing Committee and took part in IMO 2026 with an internal version of dots-note-3.0.
+
+This year's IMO brought together 666 contestants from 117 countries, setting records for both the number of participating countries and the number of contestants.
+
+Following official marking organized by the committee, dots-note-3.0 received the full 7 points on all six problems, earning a perfect-score gold medal (42/42 points). Only seven human contestants achieved a perfect score at this year's competition.
+
+“We were delighted to find that the model ultimately produced a correct and beautiful proof strategy. The solution is compact in structure and natural in its logic; even among IMO solutions, it would rank as one of the more concise and elegant approaches.”
+
+—Liu Hanzuo, two-time CMO gold medalist
+
+“The inductive approach to Liu Bang's side of Problem 3 is extremely elegant. Contestants' common approach is essentially to transform it into a graph-connectivity problem, but the dots model used a remarkably ingenious and elegant induction to overcome the genuinely difficult part of the problem. I find the idea ingenious and concise—it took me by surprise.”
+
+—Wang Qiantong, CMO gold medalist
+
+Competition Rules: More Than a Correct Answer—A Trackable Trajectory
+
+The core challenge the IMO presents to a model is solving highly difficult mathematical problems with complete and correct proofs from beginning to end.
+
+Unlike answer-only mathematics problems, where only the final answer needs to be judged, IMO problems demand proofs that are often long and complex. Logical errors, missing conditions, and insufficiently rigorous arguments can be difficult to detect automatically. A model must not only find an answer; it must ensure that the entire derivation withstands expert review.
+
+IMO 2026 Problem Results
+
+At this year's IMO, dots-note-3.0 submitted complete solutions to all six problems. Following official evaluation by the IMO Organizing Committee, all six solutions were certified as receiving full marks (42/42 points). Detailed solutions are shown below:
+
+SOLUTION OVERVIEW
+P1 · 7/7
+3 PAGES
+ 
+P2 · 7/7
+10 PAGES
+ 
+P3 · 7/7
+6 PAGES
+ 
+P4 · 7/7
+5 PAGES
+ 
+P5 · 7/7
+4 PAGES
+ 
+P6 · 7/7
+3 PAGES
+Problem
+Proof
+PROBLEM 01 · DAY 01
+
+There are 2026 integers greater than 1 written on a blackboard, not necessarily different. In a move, Confucius chooses two integers m > 1 and n > 1 from different places on the blackboard and replaces these two integers with
+
+gcd(m, n)   and   
+lcm(m, n)
+gcd(m, n)
+.
+
+He continues to make moves while it is possible to do so.
+
+Prove that, regardless of the choices of Confucius, after finitely many moves, exactly one integer M on the blackboard is greater than 1.
+Prove that the value of M does not depend on the choices of Confucius.
+
+Note that gcd(x, y) denotes the greatest common divisor of positive integers x and y, and lcm(x, y) denotes the least common multiple of x and y.
+
+From Formal Language to Natural Language and Agentic Reasoning Systems
+
+One class of methods used in the past to verify the correctness of proofs produced by large models relied on formal verification systems. This approach typically requires a person to translate a problem into a formal language, such as Lean, before passing it to the model. Many complex real-world problems, however, are difficult to formalize completely, which limits the generality of this path.
+
+The dots model used in this competition does not depend on human translation, rewriting, or conversion of the problems into a formal language. It directly reads the original LaTeX problems provided by the organizers and operates end to end in an agentic manner, combining natural-language reasoning with Python code capabilities to solve them.
+
+At the same time, this approach introduces a new challenge: without the inherent guarantees of a formal language, the model must possess excellent self-review capabilities. This is one of the abilities we focused on optimizing during the training of the dots model.
+
+While solving the competition problems, dots-note-3.0 actively used diverse methods to critique and reflect on its generated proofs, identify reasoning errors, logical leaps, and insufficiently rigorous steps, and then continually improve them in a targeted way. Through multiple rounds of parallel reasoning, review, correction, and synthesis, the model ultimately produced complete and rigorous proofs capable of withstanding expert evaluation.
+
+Recursive Self-Refinement Begins with Accurate Self-Critique
+
+The IMO 2026 result grew out of a core technical conviction held by the dots team: recursive self-critique is essential for solving tasks that are difficult to verify.
+
+Our method consists primarily of three stages: Proof, Verify, and Refine. The system generates candidate proofs, checks them for correctness and completeness, and continues revising any problematic parts before producing the proof submitted for evaluation. In the Verify stage, the system assesses the existing proof, determines whether it is correct, and provides suggestions for improvement, playing an important role in the subsequent Refine stage.
+
+A model must do more than generate high-quality results; more importantly, it must actively examine its own reasoning. It must repeatedly inspect its arguments, identify potential flaws, question its assumptions, and improve its chain of reasoning. This continuous cycle of self-critique is a necessary precondition for iterative improvement.
+
+We believe that recursive self-improvement begins with recursive self-critique. Genuine optimization is impossible without the active identification of errors and shortcomings. Conversely, effective self-critique is what enables a model to move steadily closer to the correct answer.
+
+The significance of this capability extends far beyond competition mathematics. Complex real-world tasks—scientific research, deep analysis, strategic planning, and open-ended creation—are difficult to formalize completely, and their outcomes cannot be immediately verified by simple rules. In these ambiguous domains, where automated judgment is difficult, a model's ability to improve through continual self-questioning and self-correction becomes decisive.
+
+Cultivating reliable recursive self-critique in complex and ambiguous spaces will remain a central direction of our future research.
+
+About dots-note-3.0
+
+The model evaluated at the IMO was an internal version of dots-note-3.0. Note is currently the lightest model in the dots3 family. The complete family will include note, jazz, and aria in three different sizes, serving use cases with different requirements for complexity, response speed, and compute cost.
+
+We expect to open-source dots-note-3.0 to the community in the near future to help accelerate progress across the AI community.
+
+Acknowledgments
+
+We thank the IMO Organizing Committee for its invitation and for arranging the professional and rigorous evaluation of the model's submissions.
+
+We also extend our congratulations and respect to every contestant, coach, and staff member who took part in IMO 2026. Above all, the IMO belongs to the young people who love mathematics and have the courage to take on difficult problems. Their creativity, perseverance, and passion for mathematics remain an important force advancing mathematics and science. Finally, we thank every team member who contributed to the training, evaluation, and engineering of dots-note-3.0.
+
+This result is both a milestone and a new starting point for dots' exploration of general-purpose reasoning and self-critique.

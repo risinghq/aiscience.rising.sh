@@ -1,0 +1,169 @@
+url: https://x.com/thomasfbloom/status/2123796489197514945
+fetched: 2026-12-07
+method: cap browser read
+sha256: d5ab13e10b55a00ae4b67bda46f180eb75a7b7faaf5d9301a52d6aafc968b4aa
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Thomas Bloom en X: "I don't know whether I'm more surprised that (a) AI claims to have proved the Riemann Hypothesis or (b) that it claims to have produced a coherent proof that, written out in human-readable format, is 250,000+ pages long."
+Conversación
+Thomas Bloom
+@thomasfbloom
+Mostrar traducción
+I don't know whether I'm more surprised that (a) AI claims to have proved the Riemann Hypothesis or (b) that it claims to have produced a coherent proof that, written out in human-readable format, is 250,000+ pages long.
+Califique las Notas de la comunidad propuestas
+10:11 · 20 nov 2026
+·
+423,9 mil
+Vistas
+117
+237
+6 mil
+563
+Relevante
+Ver citas
+En respuesta a @thomasfbloom
+
+
+Responder
+Thomas Bloom
+@thomasfbloom
+20 nov
+Like that's probably about 1% of the total length of all papers ever posted on arxiv.
+1
+1
+882
+61 mil
+Thomas Bloom
+@thomasfbloom
+20 nov
+This is surprising since it seems the Lean code is only 17 million lines long, which would mean it's <80 lines of Lean code per human-page, which seems a very low compression rate.
+
+CFSG was about 15,000 human-pages, and the Axiom formalisation was 43 million lines of Lean.
+10
+6
+656
+62 mil
+Thomas Bloom
+@thomasfbloom
+20 nov
+(To be clear, as others have noted, this is not a serious indication of the actual proof length, just what Alpöge reported from one translation attempt  - probably if written up more carefully it would be substantially shorter.)
+1
+1
+214
+35 mil
+Daniel Litt
+@littmath
+20 nov
+Presumably the English-language writeup is highly nonstandard, eg an informalization of the Lean or some such.
+5
+1
+300
+41 mil
+Thomas Bloom
+@thomasfbloom
+20 nov
+Yes - Alpöge notes that the writeup begins by noting that the reals are totally ordered, which suggests an inflation by several orders of magnitude over how a human mathematician would have written it.
+3
+3
+279
+35 mil
+V
+@SolomatovVl
+20 nov
+Maybe I gave up on math too long ago, but how is it possible to claim that something has already been proven when the proof is 250K pages long?)
+2
+1
+30
+13 mil
+Thomas Bloom
+@thomasfbloom
+20 nov
+That's the English PDF version. The main proof is written in Lean, a formal language, which can be checked by computer. (17 million lines of code)
+2
+75
+11 mil
+Mostrar respuestas
+Constantin Kogler
+@ConstantinKogl
+20 nov
+Hmm - where is the claim that it is 250,000+ pages coming from given that the Lean code is in comparison so short?
+1
+18
+31 mil
+Thomas Bloom
+@thomasfbloom
+20 nov
+See the footnote on p.2 of alpo.ge/remark.pdf (which also notes that it begins with a trivial fact about the ordering of the reals, suggesting it's probably bloated by several orders of magnitude!)
+1
+81
+28 mil
+Mostrar respuestas
+Jose Brox 🏳️‍🌈🏳️‍⚧️
+@josebrox
+21 nov
+Where is the 250k pages claim coming from?
+1
+368
+Thomas Bloom
+@thomasfbloom
+21 nov
+A footnote in Alpoge's remark.pdf
+1
+2
+337
+Mostrar respuestas
+felix314159
+@felix314159_
+20 nov
+a bit disappointed that maths went from 'beautifully simple proof that once understood seems obvious in hindsight' to 'unreviewable lean spam, just pray that there are no software/hardware bugs'
+8
+2
+247
+15 mil
+Personas relevantes
+Thomas Bloom
+@thomasfbloom
+Seguir
+Royal Society University Research Fellow at the University of Manchester. Mathematician and owner of erdosproblems.com. He/him/his.
+¿Qué está pasando?
+Tendencias del momento
+Política · Tendencia
+Irán
+Entretenimiento · Tendencia
+Avengers
+Tendencias
+Pete
+Comida · Tendencia
+Doritos
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

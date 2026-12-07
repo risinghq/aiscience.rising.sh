@@ -1,0 +1,83 @@
+url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2-cyclones/
+fetched: 2026-12-07
+method: cap browser read
+sha256: b206fce2520cb52c63489b7ae0bb3f7a58d29953fa0709a2334e3f7a831cdf3e
+body: full text
+---
+Skip to main content
+Innovation & AI
+Products & platforms
+Company news
+Feed
+Newsletter
+Home
+Innovation & AI
+Models & research
+Google DeepMind
+Our WeatherNext 2 AI model demonstrated a massive leap forward in predicting cyclones.
+
+Aug 06, 2026
+
+Predicting how hurricanes and cyclones develop is a longstanding challenge, and every hour of warning counts. Tropical cyclones are among the most destructive weather events on Earth, and for meteorologists, issuing accurate, timely warnings is a constant race against time.
+
+Today, in a paper published in Nature, Google researchers show that our WeatherNext AI model achieved state-of-the-art accuracy in predicting a cyclone's track, intensity, and wind structure. This represents a massive leap forward — roughly a decade of meteorological progress in one model.
+
+To help build climate resilience worldwide, we are now open-sourcing the WeatherNext 2 model to the global research community. For more information, check the Google DeepMind blog.
+
+Google DeepMind blog
+
+An AI breakthrough in forecasting cyclones
+WeatherNext enables accurate cyclone forecasts that can give an extra day of warning. Now we are open sourcing the model.
+See more
+Posted in:
+Google DeepMind
+Google Research
+Related stories
+AI
+The latest AI news we announced in November 2026
+By News from Google Team
+Google DeepMind
+CellGemma: Predicting cell responses to help accelerate cancer research
+By Shekoofeh Azizi & Joelle Barral
+Developer tools
+How agents are reshaping software engineering
+By News from Google Team
+Google DeepMind
+We’re launching Humanity’s First Exam and a Kaggle hackathon to test LLM reliability.
+By Oran Kelly
+Privacy
+Terms
+Help
+More of Google
+Google Products
+About the Blog
+Global (English)
+Africa (English)
+Australia (English)
+Brasil (Português)
+Canada (English)
+Canada (Français)
+Česko (Čeština)
+Deutschland (Deutsch)
+España (Español)
+France (Français)
+Greece (Ελληνικά)
+India (English)
+Indonesia (Bahasa Indonesia)
+Ireland (English)
+Italia (Italiano)
+日本 (日本語)
+대한민국 (한국어)
+Latinoamérica (Español)
+Malaysia (English)
+الشرق الأوسط وشمال أفريقيا (اللغة العربية)
+MENA (English)
+Nederlands (Nederland)
+New Zealand (English)
+Polska (Polski)
+Portugal (Português)
+România (Română)
+Sverige (Svenska)
+ประเทศไทย (ไทย)
+Türkiye (Türkçe)
+台灣 (中文)

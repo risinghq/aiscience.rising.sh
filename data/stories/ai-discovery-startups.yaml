@@ -14,10 +14,10 @@ entries:
     title: Isomorphic Labs announces a $2.1 billion Series B
     kind: release
     status: confirmed
-    summary: Isomorphic Labs announced the raise to scale its AI drug design engine and progress its drug candidate pipeline. The company's release gives no clinical results.
-    who: [Isomorphic Labs]
+    summary: Isomorphic Labs announced the raise to scale its AI drug design engine and progress its drug candidate pipeline. Thrive led the round, with Alphabet, GV, MGX, Temasek, CapitalG and the UK Sovereign AI Fund. The funds go to its drug design engine, the pipeline towards the clinic and hiring. Novartis, Lilly and J&J are named partners. The company's release gives no clinical results.
+    who: [Isomorphic Labs, Thrive Capital]
     sources:
-      - {url: "https://www.isomorphiclabs.com/press/isomorphic-labs-funding", outlet: Isomorphic Labs, date: 2026-05-12, role: primary, checked: partial}
+      - {url: "https://www.isomorphiclabs.com/press/isomorphic-labs-funding", outlet: Isomorphic Labs, date: 2026-05-12, role: primary, checked: read}
   - date: 2026-07-07
     title: Insilico starts Phase III for rentosertib in pulmonary fibrosis
     kind: result
@@ -39,17 +39,17 @@ entries:
     title: STAT reports on Isomorphic Labs, its backing and the Nobel link
     kind: claim
     status: unclear
-    summary: STAT reported on Isomorphic Labs and its Thrive Capital backing, which it calls an 18-month courtship. The Boston Globe carried it on 21 October. Only the introduction was read, up to the paywall.
-    who: [Isomorphic Labs, Thrive Capital]
+    summary: STAT asks whether Isomorphic has what it takes to revolutionize drugmaking. It found little public evidence of drug development, and partners decline to discuss it. Hassabis pledged human testing by the end of 2026. Executives say the work is preclinical and would not say whether the goal will be met. The chief medical officer says one or two development candidates are in late preclinical work. STAT says the company was reportedly raising at a 40 billion dollar valuation, and that its Thrive Capital backing followed an 18-month courtship. Isomorphic claims its IsoDDE system is twice as accurate as AlphaFold at folding small molecules into proteins, and outside reviewers call the technical paper promising. The STAT page is paywalled. The full text was read in the Boston Globe's republication of 21 October.
+    who: [Isomorphic Labs, Thrive Capital, Demis Hassabis]
     sources:
-      - {url: "https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/", outlet: STAT, date: 2026-10-19, role: primary, checked: partial}
-      - {url: "https://www.bostonglobe.com/2026/10/21/business/isomorphic-labs-drugmaking/", outlet: Boston Globe (STAT), date: 2026-10-21, role: press, checked: partial}
+      - {url: "https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/", outlet: STAT, date: 2026-10-19, role: press, checked: read}
+      - {url: "https://www.bostonglobe.com/2026/10/21/business/isomorphic-labs-drugmaking/", outlet: Boston Globe (STAT), date: 2026-10-21, role: press, checked: read}
   - date: 2026-11-17
     title: Isomorphic Labs announces a $5 billion Series C
     kind: release
     status: confirmed
-    summary: Greenoaks and Sequoia Capital co-led the round, with Andreessen Horowitz and continued Alphabet investment. Thrive Capital and all other existing investors took part. This is the second round of 2026, six months after the $2.1 billion Series B. The announcement reports no clinical results.
+    summary: Greenoaks and Sequoia Capital co-led the round, with Andreessen Horowitz and continued Alphabet investment. Thrive Capital and all other existing investors took part. This is the second round of 2026, six months after the $2.1 billion Series B. The announcement reports no clinical results. Reuters quotes Isomorphic as seeing positive preclinical results in internal oncology and immunology programs and with partners, "setting the stage for clinical entry".
     who: [Isomorphic Labs, Thrive Capital, Google]
     sources:
       - {url: "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round", outlet: Isomorphic Labs, date: 2026-11-17, role: primary, checked: read}
-      - {url: "https://www.reuters.com/legal/litigation/ai-drug-developer-isomorphic-raises-5-billion-series-c-round-2026-11-17/", outlet: Reuters, date: 2026-11-17, role: press, checked: partial}
+      - {url: "https://www.reuters.com/legal/litigation/ai-drug-developer-isomorphic-raises-5-billion-series-c-round-2026-11-17/", outlet: Reuters, date: 2026-11-17, role: press, checked: read}

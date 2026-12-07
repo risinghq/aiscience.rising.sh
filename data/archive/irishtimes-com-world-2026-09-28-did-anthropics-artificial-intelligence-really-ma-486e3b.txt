@@ -1,0 +1,5 @@
+url: https://www.irishtimes.com/world/2026/09/28/did-anthropics-artificial-intelligence-really-make-a-scientific-discovery-on-its-own/
+fetched: 2026-12-07
+method: cap browser read
+sha256: bc06b2854e462adc4afe454b2f209c15aadc887a9d61820bf2bbf4e309bc65a9
+body: withheld, press text is copyrighted

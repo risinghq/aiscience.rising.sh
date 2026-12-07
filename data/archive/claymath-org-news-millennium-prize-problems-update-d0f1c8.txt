@@ -1,0 +1,75 @@
+url: https://www.claymath.org/news/millennium-prize-problems-update/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 020a1b8d5b737083e0cfc88ec203d3b91dcfb6f9542d138be85489e35f5c973d
+body: full text
+---
+About
+Programs & Awards
+People
+The Millennium Prize Problems
+Online resources
+Events
+News
+
+Home — News — Millennium Prize Problems Update
+
+Millennium Prize Problems Update
+
+Date: 04 December 2026
+
+The Millennium Prize Problems were unveiled by the Clay Mathematics Institute (CMI) at a meeting in Paris in 2000 to celebrate “The Universality of Mathematical Thought”. The Riemann Hypothesis was the most classical and compelling of these challenges.
+
+The announcement by Levent Alpöge on 20 November 2026 that a proof of the Riemann Hypothesis had been found and formally verified is a moment of enormous historic significance. The journey from this announcement to the required state of rigorous human understanding will undoubtedly be arduous. CMI will monitor it closely, and we look forward to celebrating the great insights that this struggle will yield.
+
+CMI’s purpose in articulating the Millennium Prize Problems and attaching a $1M prize to each of them was threefold: to elevate in the consciousness of the general public the fact that in mathematics the frontier is open, close at hand, and abounds with important unsolved problems; to emphasize the abiding value of working towards a solution of the deepest, most difficult problems; and to recognize achievements in mathematics of historic magnitude.   
+
+Each of the problems concerns a classical question of compelling origin that had defied all attempts to resolve it over many years. They are fundamental challenges that have marked the frontier of human knowledge, challenging us to develop new structures and methods. They were intended to provide foci for the continuing struggle, across generations and cultures, to deepen our human understanding of mathematics and the universe that it describes. The deep innovations that are required to make significant progress on these problems open new vistas of possibility that typically reach far beyond the domain of the problem.
+
+These principles remain undimmed in the new era of mathematics that has come upon us so suddenly with the dramatic increase in the power of artificial intelligence.  
+
+On 10 September 2026, CMI released a statement recognising the excitement surrounding the claims that the Navier-Stokes problem has been settled. We expressed the hope that waves of new human understanding would be unleashed as the innovations underpinning these claims were analysed and interrogated. It is a pleasure to monitor the evolution of that understanding.
+
+We now look forward to following the struggle to establish a rigorous human understanding of the Riemann Hypothesis.
+
+Curating the Millennium Prize Problems is one of the most important ways in which the Clay Mathematics Institute pursues its mission to further the beauty, power and universality of mathematical thought. The rules governing the prizes describe the process for evaluating what has been achieved and for assigning credit. The rules were devised at a time when the use of computers and the efficacy of formal proof verification were far less developed. But the principles that underpin the rules remain valid; these principles concern both correctness and the broad acceptance that flows from understanding. The unhurried nature of the evaluation process remains valuable.
+
+The Clay Mathematics Institute
+
+4 December 2026
+
+Share
+More news
+See all news
+02 December 2026
+Podcast interview: What next for the Millennium Prizes?
+
+CMI President Martin Bridson speaks to Brady Haran, of the popular maths podcast Numberphile, on what recent AI developments might mean for the future of the Millennium Prize Problems. https://www.numberphile.com/videos/what-next-for-the-millennium-prizes
+
+Read more
+11 September 2026
+Navier-Stokes Announcement
+
+The Millennium Prize Problems were unveiled by the Clay Mathematics Institute (CMI) at a meeting in Paris in 2000 to celebrate “The Universality of Mathematical Thought”. These problems encapsulate some of the most difficult challenges that mathematicians were grappling with at the turn of the millennium. CMI’s purpose in articulating these problems and attaching a […]
+
+Read more
+23 July 2026
+2026 Fields Medals
+
+The Clay Mathematics Institute extends its heartfelt congratulations to former Clay Research Fellow John Pardon (2015-2020), to 2026 Clay Research Awardees Yu Deng and Hong Wang, and to Jacob Tsimerman, were awarded the2026 Fields Medals by the IMU at the Opening Ceremony of the International Congress of Mathematicians in Philadelphia, PA, on 23 July. Yu Deng’s award is “For his work in partial differential equations, […]
+
+Read more
+20 July 2026
+Frontiers of Science Prize
+
+Congratulations to former Clay Research Fellows Dennis Gaitsgory, Ben Green, Sergei Gukov, Adrian Ioana, Elon Lindenstrauss, James Maynard, and Terence Tao, and to CMI president Martin Bridson on being awarded 2026 Frontiers of Science Prizes. The prizes will be presented at the International Congress of Basic Sciences in Beijing on August 9, 2026.
+
+Read more
+Privacy Policy
+Contact CMI
+
+© 2026 Clay Mathematics Institute
+
+Site by One
+
+Your cookie preferences have been saved.

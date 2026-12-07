@@ -1,0 +1,5 @@
+url: https://techcrunch.com/2026/09/11/openais-feud-with-mathematicians-is-only-escalating/
+fetched: 2026-12-07
+method: cap browser read
+sha256: e841a91e7d03f5635ee5b3511b0b41c7c7c1453e8b21efc8822d54454ef53f8c
+body: withheld, press text is copyrighted

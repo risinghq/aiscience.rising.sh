@@ -6,18 +6,19 @@ entries:
     title: Rubin Observatory releases its first alerts
     kind: release
     status: confirmed
-    summary: SLAC reported that Rubin released about 800,000 alerts on 24 February 2026. A claim that machine learning classifies the alerts came from a search summary and not from the page text.
+    summary: SLAC reported that Rubin released 800,000 alerts on the night of 24 February 2026 and expects up to 7 million a night. Alerts come from subtracting a template image from each new image. Community brokers, which use machine learning, filter, sort and classify them. They are public through seven official brokers and two downstream services.
     who: [NSF–DOE Vera C. Rubin Observatory, SLAC]
     sources:
       - {url: "https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring", outlet: SLAC, date: 2026-02-25, role: primary, checked: read}
   - date: 2026-03-25
     title: Warwick astronomers report 118 planets validated with AI in TESS data
     kind: result
-    status: claimed
-    summary: A press report says the RAVEN pipeline statistically validated 118 planets and found over 2,000 candidates, nearly 1,000 of them new, in TESS data. Validation is statistical, not follow-up observation. The paper itself was not found.
+    status: confirmed
+    summary: A Warwick-led team applied the RAVEN pipeline to TESS data for over 2.2 million stars from the first four years. It detects candidates, classifies them with machine-learning models trained on simulations and validates them statistically. The MNRAS paper, published 25 March 2026, reports 118 newly validated planets, 31 of them newly detected, and over 2,000 high-probability candidates, about 1,000 of them new. Validation is statistical, not follow-up observation. Only the abstract of the paper was read.
     who: [University of Warwick]
     sources:
-      - {url: "https://astronomynow.com/2026/03/25/artificial-intelligence-uncovers-more-than-100-new-worlds-in-nasa-data/", outlet: Astronomy Now, date: 2026-03-25, role: press, checked: partial}
+      - {url: "https://doi.org/10.1093/mnras/stag512", outlet: MNRAS, date: 2026-03-25, role: primary, checked: partial}
+      - {url: "https://astronomynow.com/2026/03/25/artificial-intelligence-uncovers-more-than-100-new-worlds-in-nasa-data/", outlet: Astronomy Now, date: 2026-03-25, role: press, checked: read}
   - date: 2026-08-06
     title: Nature paper on operational AI cyclone forecasting
     kind: result
@@ -31,7 +32,8 @@ entries:
     title: ECMWF runs its first machine-learning sub-seasonal model in experimental mode
     kind: release
     status: ongoing
-    summary: ECMWF says AIFS-SUBS forecasts up to six weeks ahead and runs in experimental real time, with weights on Hugging Face. It is not yet operational, and the page shows no skill verification.
+    summary: ECMWF says AIFS-SUBS forecasts up to six weeks ahead and runs in experimental real time, with weights on Hugging Face. ECMWF says it matches the IFS extended-range ensemble in probabilistic skill from week 2 to week 6, with smaller systematic biases, and forecasts the convective part of the MJO about eight days longer. Years 2007–2011 were held out for verification. A 46-day forecast uses about 200 times less energy. Known limits are no diurnal cycle and cooler predictions in weeks 5 and 6. It is not yet operational.
     who: [ECMWF]
     sources:
-      - {url: "https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts", outlet: ECMWF, date: 2026-12-04, role: primary, checked: partial}
+      - {url: "https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts", outlet: ECMWF, date: 2026-12-04, role: primary, checked: read}
+      - {url: "https://arxiv.org/abs/2607.05100", outlet: "arXiv (Schloer et al., AIFS-SUBS)", date: 2026-07-06, role: primary, checked: partial}

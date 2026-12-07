@@ -1,0 +1,5 @@
+url: https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 853af3617fec4d817df926cf9bf0f343064c59db78fad0ea95c69b69348dde0d
+body: withheld, press text is copyrighted

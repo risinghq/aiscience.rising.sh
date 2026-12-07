@@ -1,0 +1,5 @@
+url: https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 8f16fed4adba64a34e3f9110331586576bbc175105b9127191fb47e44c478879
+body: withheld, press text is copyrighted

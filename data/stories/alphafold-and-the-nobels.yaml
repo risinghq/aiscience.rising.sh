@@ -6,24 +6,24 @@ entries:
     title: The Physics prize goes to Hopfield and Hinton
     kind: policy
     status: confirmed
-    summary: The Royal Swedish Academy awarded the 2024 Physics prize to John Hopfield and Geoffrey Hinton for foundations of neural networks. Only the page header was read.
+    summary: The Royal Swedish Academy awarded the 2024 Physics prize to John Hopfield and Geoffrey Hinton "for foundational discoveries and inventions that enable machine learning with artificial neural networks". The prize was 11 million Swedish kronor.
     who: [Royal Swedish Academy of Sciences, John Hopfield, Geoffrey Hinton]
     sources:
-      - {url: "https://www.nobelprize.org/prizes/physics/2024/press-release/", outlet: NobelPrize.org, date: 2024-10-08, role: primary, checked: partial}
+      - {url: "https://www.nobelprize.org/prizes/physics/2024/press-release/", outlet: NobelPrize.org, date: 2024-10-08, role: primary, checked: read}
   - date: 2024-10-09
     title: The Chemistry prize goes to Baker, Hassabis and Jumper
     kind: policy
     status: confirmed
-    summary: Half of the prize went to David Baker for computational protein design. The other half went to Demis Hassabis and John Jumper for protein structure prediction.
+    summary: Half of the prize went to David Baker for computational protein design. The other half went to Demis Hassabis and John Jumper for protein structure prediction. The press release says AlphaFold2, presented in 2020, predicted the structure of virtually all 200 million known proteins, and that more than 2 million people in 190 countries have used it.
     who: [Royal Swedish Academy of Sciences, David Baker, Demis Hassabis, John Jumper]
     sources:
-      - {url: "https://www.nobelprize.org/prizes/chemistry/2024/press-release/", outlet: NobelPrize.org, date: 2024-10-09, role: primary, checked: partial}
+      - {url: "https://www.nobelprize.org/prizes/chemistry/2024/press-release/", outlet: NobelPrize.org, date: 2024-10-09, role: primary, checked: read}
   - date: 2026-10
     title: The 2026 Physics and Chemistry prizes go to work that is not about AI
     kind: policy
     status: confirmed
-    summary: The Physics press release names Francis Halzen (6 October 2026). The Chemistry press release names Henri Kagan and Kenso Soai (7 October 2026). Only the headers were read.
+    summary: The Physics prize of 6 October 2026 went to Francis Halzen alone, for IceCube and high-energy astrophysical neutrinos. The Chemistry prize of 7 October 2026 went to Henri Kagan and Kenso Soai for the discovery of non-linear effects and autocatalysis in asymmetric organic synthesis.
     who: [Royal Swedish Academy of Sciences]
     sources:
-      - {url: "https://www.nobelprize.org/prizes/physics/2026/press-release/", outlet: NobelPrize.org, date: 2026-10-06, role: primary, checked: partial}
-      - {url: "https://www.nobelprize.org/prizes/chemistry/2026/press-release/", outlet: NobelPrize.org, date: 2026-10-07, role: primary, checked: partial}
+      - {url: "https://www.nobelprize.org/prizes/physics/2026/press-release/", outlet: NobelPrize.org, date: 2026-10-06, role: primary, checked: read}
+      - {url: "https://www.nobelprize.org/prizes/chemistry/2026/press-release/", outlet: NobelPrize.org, date: 2026-10-07, role: primary, checked: read}

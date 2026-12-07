@@ -14,10 +14,10 @@ entries:
     title: Warwick astronomers report 118 planets validated with AI in TESS data
     kind: result
     status: confirmed
-    summary: A Warwick-led team applied the RAVEN pipeline to TESS data for over 2.2 million stars from the first four years. It detects candidates, classifies them with machine-learning models trained on simulations and validates them statistically. The MNRAS paper, published 25 March 2026, reports 118 newly validated planets, 31 of them newly detected, and over 2,000 high-probability candidates, about 1,000 of them new. Validation is statistical, not follow-up observation. Only the abstract of the paper was read.
+    summary: A Warwick-led team applied the RAVEN pipeline to TESS data for over 2.2 million stars from the first four years. It detects candidates, classifies them with machine-learning models trained on simulations and validates them statistically. The MNRAS paper, published 25 March 2026, reports 118 newly validated planets, 31 of them newly detected, and over 2,000 high-probability candidates, about 1,000 of them new. Validation is statistical, not follow-up observation.
     who: [University of Warwick]
     sources:
-      - {url: "https://doi.org/10.1093/mnras/stag512", outlet: MNRAS, date: 2026-03-25, role: primary, checked: partial}
+      - {url: "https://arxiv.org/abs/2603.22597", outlet: "arXiv (RAVEN, published in MNRAS)", date: 2026-03-25, role: primary, checked: read}
       - {url: "https://astronomynow.com/2026/03/25/artificial-intelligence-uncovers-more-than-100-new-worlds-in-nasa-data/", outlet: Astronomy Now, date: 2026-03-25, role: press, checked: read}
   - date: 2026-08-06
     title: Nature paper on operational AI cyclone forecasting
@@ -36,4 +36,4 @@ entries:
     who: [ECMWF]
     sources:
       - {url: "https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts", outlet: ECMWF, date: 2026-12-04, role: primary, checked: read}
-      - {url: "https://arxiv.org/abs/2607.05100", outlet: "arXiv (Schloer et al., AIFS-SUBS)", date: 2026-07-06, role: primary, checked: partial}
+      - {url: "https://arxiv.org/abs/2607.05100", outlet: "arXiv (Schloer et al., AIFS-SUBS)", date: 2026-07-06, role: primary, checked: read}

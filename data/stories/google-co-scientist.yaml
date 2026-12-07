@@ -6,11 +6,11 @@ entries:
     title: Imperial reports that co-scientist matched an unpublished finding
     kind: result
     status: claimed
-    summary: Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. The findings were not yet peer reviewed in February 2025. The Cell paper (volume 188, November 2025) says the co-scientist's top-ranked hypothesis matched the lab's experimentally confirmed mechanism, and that some of its five top hypotheses opened new research avenues. Only the abstract of the Cell paper was read.
+    summary: Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. The findings were not yet peer reviewed in February 2025. The co-scientist paper (arXiv 2502.18864) says its top-ranked hypothesis, that cf-PICIs interact with diverse phage tails to widen their host range, matched the lab's unpublished experimental finding. The lab published its finding in Cell (volume 188, November 2025), which is paywalled.
     who: [Imperial College London, Google]
     sources:
       - {url: "https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/", outlet: Google Research, date: 2025-02-19, role: primary, checked: read}
-      - {url: "https://doi.org/10.1016/j.cell.2025.08.018", outlet: Cell, date: 2025-11-13, role: primary, checked: partial}
+      - {url: "https://arxiv.org/abs/2502.18864", outlet: "arXiv (Towards an AI co-scientist)", date: 2025-02-26, role: primary, checked: read}
       - {url: "https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/", outlet: Imperial News, date: 2025-02-19, role: press, checked: read}
   - date: 2026-05-19
     title: Nature publishes the Co-Scientist paper

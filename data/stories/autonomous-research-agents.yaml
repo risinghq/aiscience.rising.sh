@@ -38,7 +38,8 @@ entries:
     title: alphaXiv study reports 936 agents writing 936 preprints
     kind: result
     status: claimed
-    summary: A 43-researcher group reports a 12-week deployment of 936 agents across 35 labs, from 19 August to 12 November 2026. The agents produced 936 preprints and an automated journal that audited code. Only a secondary write-up was read, not the paper.
+    summary: A 43-researcher group reports a 12-week deployment of 936 agents across 35 labs, from 19 August to 12 November 2026. The agents produced 936 preprints and an agent-run journal whose editors inspected code. Only the abstract of the paper was read. The paper page shows 21 November 2026 as its submission date; the secondary write-up gives 19 November.
     who: [alphaXiv, UCSF, Stanford, MIT, ETH Zurich]
     sources:
+      - {url: "https://www.alphaxiv.org/abs/2611.society-ai-scientists", outlet: "alphaXiv (A Society of AI Scientists)", date: 2026-11-21, role: primary, checked: partial}
       - {url: "https://casrai.org/news/alphaxiv-agent-936-ai-generated-preprints-12-weeks-2026", outlet: CASRAI, date: 2026-11-20, role: press, checked: partial}

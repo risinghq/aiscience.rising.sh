@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { validateStory } from "../scripts/schema.ts";
+import { validateDataset, validateStory } from "../scripts/schema.ts";
 
 const entry = {
   date: "2026-11-20",
@@ -29,6 +29,39 @@ test("a status outside the vocabulary is rejected", () => {
 test("entries must run oldest first", () => {
   const bad = { ...story, entries: [entry, { ...entry, date: "2026-01" }] };
   expect(validateStory("s.yaml", bad).join("\n")).toContain("oldest first");
+});
+
+const entities = [
+  { name: "Google", kind: "org" },
+  { name: "Google DeepMind", kind: "org", aliases: ["DeepMind"], affiliations: ["Google"] },
+  { name: "Demis Hassabis", kind: "person", affiliations: ["Google DeepMind"] },
+];
+const named = (who: string[]) => [{ ...story, file: "s.yaml", entries: [{ ...entry, who }] }];
+
+test("a who name resolves through an alias, and affiliations make a parent used", () => {
+  expect(validateDataset(named(["DeepMind", "Demis Hassabis"]), entities).errors).toEqual([]);
+  expect(validateDataset(named(["Demis Hassabis"]), entities).errors).toEqual([]);
+});
+
+test("an unknown who name is rejected", () => {
+  expect(validateDataset(named(["Deep Mind"]), entities).errors).toContain('s.yaml entry 1: who "Deep Mind" is not in entities.yaml');
+});
+
+test("one entity named twice in an entry is rejected", () => {
+  const errors = validateDataset(named(["DeepMind", "Google DeepMind", "Demis Hassabis"]), entities).errors;
+  expect(errors).toContain("s.yaml entry 1: who names Google DeepMind twice");
+});
+
+test("an entity no entry names is rejected", () => {
+  const errors = validateDataset(named(["Demis Hassabis"]), [...entities, { name: "Nobody", kind: "person" }]).errors;
+  expect(errors).toEqual(["entities: Nobody is not named by any entry"]);
+});
+
+test("a dangling affiliation and a reused alias are rejected", () => {
+  const bad = [...entities, { name: "Ada", kind: "person", aliases: ["DeepMind"], affiliations: ["Nowhere"] }];
+  const errors = validateDataset(named(["Ada"]), bad).errors.join("\n");
+  expect(errors).toContain('"DeepMind" names both Google DeepMind and Ada');
+  expect(errors).toContain('Ada is affiliated to unknown "Nowhere"');
 });
 
 test("every story file in data/ passes", async () => {

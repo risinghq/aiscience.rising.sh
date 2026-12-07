@@ -1,0 +1,108 @@
+# Everyone an entry can name in `who`: people, labs, groups, models and tools.
+# An entry's `who` may use a name or an alias. `affiliations` lists the orgs or
+# groups a person or lab belongs or belonged to, as the entries record it; an
+# org's page includes the entries of everyone affiliated to it.
+
+# Companies and labs
+- {name: Google, kind: org}
+- {name: Google DeepMind, kind: org, affiliations: [Google]}
+- {name: Google Research, kind: org, affiliations: [Google]}
+- {name: Isomorphic Labs, kind: org}
+- {name: OpenAI, kind: org}
+- {name: Anthropic, kind: org}
+- {name: Meta, kind: org}
+- {name: Sakana AI, kind: org}
+- {name: Edison Scientific, kind: org}
+- {name: Periodic Labs, kind: org}
+- {name: Insilico Medicine, kind: org}
+- {name: Axiom Math, kind: org}
+- {name: Ginkgo Bioworks, kind: org}
+- {name: BigHat, kind: org}
+- {name: Divergence Labs, kind: org}
+- {name: Thrive Capital, kind: org}
+- {name: Scale AI, kind: org}
+- {name: alphaXiv, kind: org}
+
+# Universities, institutes and public bodies
+- {name: MIT, kind: org}
+- {name: Stanford, kind: org}
+- {name: UCSF, kind: org}
+- {name: ETH Zurich, kind: org}
+- {name: NYU, kind: org}
+- {name: Imperial College London, kind: org}
+- {name: Berkeley Lab, kind: org}
+- {name: SLAC, kind: org}
+- {name: NSF–DOE Vera C. Rubin Observatory, kind: org}
+- {name: Royal Swedish Academy of Sciences, kind: org}
+- {name: Clay Mathematics Institute, kind: org}
+- {name: IAS Advisory Group on Mathematics and AI, kind: group}
+- {name: Association for Human Mathematics, kind: org}
+- {name: Center for AI Safety, kind: org}
+- {name: Epoch AI, kind: org}
+- {name: Lean FRO, kind: org}
+- {name: Mathlib Initiative, kind: org}
+
+# Sites and outlets that act in an entry
+- {name: erdosproblems.com, kind: org}
+- {name: conjecture.ai, kind: org}
+- {name: The Decoder, kind: org}
+
+# Groups
+- {name: teorth/erdosproblems contributors, kind: group}
+- {name: lefttosolve operators, kind: group}
+- {name: Hard Fork hosts, kind: group}
+- {name: Fields medallists, kind: group}
+- {name: Caltech signatories, kind: group}
+- {name: Ceder group, kind: group, affiliations: [Berkeley Lab]}
+- {name: Zou group, kind: group, affiliations: [Stanford]}
+
+# Models and tools
+- {name: GPT-5.2 Pro, kind: model, affiliations: [OpenAI]}
+
+# People
+- {name: Demis Hassabis, kind: person, affiliations: [Google DeepMind, Isomorphic Labs]}
+- {name: John Jumper, kind: person, affiliations: [Google DeepMind]}
+- {name: Ekin Dogus Cubuk, kind: person, aliases: [Cubuk], affiliations: [Google DeepMind, Periodic Labs]}
+- {name: Amil Merchant, kind: person, aliases: [Merchant], affiliations: [Google DeepMind]}
+- {name: Liam Fedus, kind: person, affiliations: [OpenAI, Periodic Labs]}
+- {name: Sébastien Bubeck, kind: person, affiliations: [OpenAI]}
+- {name: Levent Alpöge, kind: person, affiliations: [Anthropic]}
+- {name: Tristan Buckmaster, kind: person, affiliations: [NYU]}
+- {name: Alessandro Masullo, kind: person, affiliations: [Stanford]}
+- {name: Sam Rodriques, kind: person, aliases: [Rodriques], affiliations: [Edison Scientific]}
+- {name: Aidan Toner-Rodgers, kind: person, affiliations: [MIT]}
+- {name: Alfredo Guevara, kind: person, aliases: [Guevara]}
+- {name: Alexandru Lupsasca, kind: person, aliases: [Lupsasca]}
+- {name: David Skinner, kind: person, aliases: [Skinner]}
+- {name: Andrew Strominger, kind: person, aliases: [Strominger]}
+- {name: Kevin Weil, kind: person, aliases: [Weil], affiliations: [OpenAI]}
+- {name: Terence Tao, kind: person}
+- {name: Kevin Buzzard, kind: person}
+- {name: Tim Gowers, kind: person}
+- {name: Noga Alon, kind: person}
+- {name: Arul Shankar, kind: person}
+- {name: Thomas Bloom, kind: person}
+- {name: Ravi Vakil, kind: person}
+- {name: Martin Bridson, kind: person}
+- {name: Alex Kontorovich, kind: person}
+- {name: Elliot Glazer, kind: person}
+- {name: Andrew Sutherland, kind: person}
+- {name: Johan Commelin, kind: person}
+- {name: Tianyi Peng, kind: person}
+- {name: Charles Fefferman, kind: person}
+- {name: Feng Zhang, kind: person}
+- {name: Mario Rodriguez Mestre, kind: person}
+- {name: Anthony Cheetham, kind: person}
+- {name: Ram Seshadri, kind: person}
+- {name: John Hopfield, kind: person}
+- {name: Geoffrey Hinton, kind: person}
+- {name: David Baker, kind: person}
+- {name: Russell Impagliazzo, kind: person}
+- {name: Ramamohan Paturi, kind: person}
+- {name: Ryan Williams, kind: person}
+- {name: Sahay, kind: person}
+- {name: Sawin, kind: person}
+- {name: Silberman, kind: person}
+- {name: Bastounis, kind: person}
+- {name: Circelli, kind: person}
+- {name: Hansen, kind: person}

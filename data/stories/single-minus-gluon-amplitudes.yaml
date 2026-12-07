@@ -15,7 +15,7 @@ entries:
     kind: claim
     status: confirmed
     summary: OpenAI said GPT-5.2 Pro conjectured the general-n formula (Eq. 39), where humans had computed up to n = 6 by hand. An internal scaffolded model ran about 12 hours and produced a proof. The authors checked it against the Berends–Giele recursion and the soft theorem.
-    who: [OpenAI, the paper's authors]
+    who: [OpenAI, GPT-5.2 Pro, Alfredo Guevara, Alexandru Lupsasca, David Skinner, Andrew Strominger, Kevin Weil]
     sources:
       - {url: "https://openai.com/index/new-result-theoretical-physics/", outlet: OpenAI, date: 2026-02-13, role: primary, checked: read}
   - date: 2026-03-04
@@ -23,7 +23,7 @@ entries:
     kind: result
     status: claimed
     summary: A follow-up preprint and an OpenAI post extend the single-minus result to gravitons, again using GPT-5.2 Pro.
-    who: [OpenAI, the paper's authors]
+    who: [OpenAI, GPT-5.2 Pro]
     sources:
       - {url: "https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/", outlet: OpenAI, date: 2026-03-04, role: primary, checked: read}
       - {url: "https://arxiv.org/abs/2603.04330", outlet: arXiv, date: 2026-03-04, role: primary, checked: partial}

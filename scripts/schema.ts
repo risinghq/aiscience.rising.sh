@@ -81,3 +81,126 @@ export function validateStory(file: string, story: any): string[] {
   }
   return errors;
 }
+
+export const ENTITY_KINDS = ["person", "org", "group", "model", "tool"] as const;
+
+/** A person, lab, group, model or tool that entries name in `who`. */
+export type Entity = {
+  name: string;
+  kind: (typeof ENTITY_KINDS)[number];
+  /** Other spellings an entry may use in `who`. */
+  aliases?: string[];
+  /** Names of the orgs or groups this entity belongs or belonged to. */
+  affiliations?: string[];
+};
+
+export type IndexedEntity = Entity & { slug: string };
+
+export type Registry = {
+  entities: IndexedEntity[];
+  /** The entity a `who` name or alias stands for. */
+  resolve(name: string): IndexedEntity | undefined;
+  /** The entity's name and the names of everyone affiliated to it, directly or through another. */
+  family(name: string): Set<string>;
+  errors: string[];
+};
+
+export function slugify(name: string): string {
+  return name
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+/** Indexes the entity list and reports every problem in it. */
+export function buildRegistry(list: unknown): Registry {
+  const errors: string[] = [];
+  const entities: IndexedEntity[] = [];
+  const byName = new Map<string, IndexedEntity>();
+  const claim = (label: string, entity: IndexedEntity) => {
+    const taken = byName.get(label);
+    if (taken && taken !== entity) errors.push(`entities: "${label}" names both ${taken.name} and ${entity.name}`);
+    byName.set(label, entity);
+  };
+  if (!Array.isArray(list)) errors.push("entities: the file must be a list");
+  for (const [i, raw] of (Array.isArray(list) ? list : []).entries()) {
+    const where = `entities[${i + 1}]`;
+    text(errors, where, "name", raw?.name);
+    oneOf(errors, where, "kind", raw?.kind, ENTITY_KINDS);
+    if (typeof raw?.name !== "string" || raw.name.trim() === "") continue;
+    const entity: IndexedEntity = { ...raw, slug: slugify(raw.name) };
+    entities.push(entity);
+    claim(entity.name, entity);
+    for (const alias of raw.aliases ?? []) claim(alias, entity);
+  }
+  const slugs = new Map<string, string>();
+  for (const entity of entities) {
+    const other = slugs.get(entity.slug);
+    if (other) errors.push(`entities: "${entity.name}" and "${other}" share the page address ${entity.slug}`);
+    slugs.set(entity.slug, entity.name);
+    for (const parent of entity.affiliations ?? []) {
+      if (!byName.has(parent)) errors.push(`entities: ${entity.name} is affiliated to unknown "${parent}"`);
+    }
+  }
+  const family = (name: string) => {
+    const found = new Set<string>();
+    const root = byName.get(name);
+    if (root) found.add(root.name);
+    for (let grew = root !== undefined; grew; ) {
+      grew = false;
+      for (const entity of entities) {
+        if (found.has(entity.name)) continue;
+        if ((entity.affiliations ?? []).some((p) => found.has(byName.get(p)?.name ?? ""))) {
+          found.add(entity.name);
+          grew = true;
+        }
+      }
+    }
+    return found;
+  };
+  return { entities, resolve: (name) => byName.get(name), family, errors };
+}
+
+/**
+ * Validates the whole dataset: each story, its `who` names, and the entity list.
+ * An entity that no entry names, directly or through an affiliation, is an error.
+ */
+export function validateDataset(stories: (Story & { file: string })[], entityList: unknown) {
+  const registry = buildRegistry(entityList);
+  const errors = [...registry.errors];
+  const used = new Set<string>();
+  for (const story of stories) {
+    errors.push(...validateStory(story.file, story), ...validateWho(story.file, story, registry));
+    for (const entry of story.entries ?? []) {
+      for (const name of Array.isArray(entry?.who) ? entry.who : []) {
+        const entity = registry.resolve(name);
+        if (entity) used.add(entity.name);
+      }
+    }
+  }
+  const reachable = new Set<string>();
+  for (const name of used) {
+    for (const entity of registry.entities) if (registry.family(entity.name).has(name)) reachable.add(entity.name);
+  }
+  for (const entity of registry.entities) {
+    if (!used.has(entity.name) && !reachable.has(entity.name)) errors.push(`entities: ${entity.name} is not named by any entry`);
+  }
+  return { registry, errors };
+}
+
+/** Problems in the `who` lists of a story: every name must be a known entity, once. */
+export function validateWho(file: string, story: any, registry: Registry): string[] {
+  const errors: string[] = [];
+  (story?.entries ?? []).forEach((e: any, i: number) => {
+    const seen = new Set<string>();
+    for (const name of Array.isArray(e?.who) ? e.who : []) {
+      const entity = registry.resolve(name);
+      if (!entity) errors.push(`${file} entry ${i + 1}: who "${name}" is not in entities.yaml`);
+      else if (seen.has(entity.name)) errors.push(`${file} entry ${i + 1}: who names ${entity.name} twice`);
+      else seen.add(entity.name);
+    }
+  });
+  return errors;
+}

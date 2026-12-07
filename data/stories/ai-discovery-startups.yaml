@@ -7,7 +7,7 @@ entries:
     kind: release
     status: ongoing
     summary: Former OpenAI and DeepMind researchers, Ekin Dogus Cubuk and Liam Fedus, launched Periodic Labs to automate science. The first goal is new superconductors. No superconductor result was found in the searches done.
-    who: [Ekin Dogus Cubuk, Liam Fedus]
+    who: [Periodic Labs, Ekin Dogus Cubuk, Liam Fedus]
     sources:
       - {url: "https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science", outlet: TechCrunch, date: 2025-09-30, role: press, checked: read}
   - date: 2026-07-07

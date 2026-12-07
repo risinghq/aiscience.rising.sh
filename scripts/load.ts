@@ -6,6 +6,10 @@ export type LoadedStory = Story & { slug: string; file: string };
 
 const dir = join(import.meta.dir, "..", "data", "stories");
 
+export async function loadEntities(): Promise<unknown> {
+  return Bun.YAML.parse(await Bun.file(join(import.meta.dir, "..", "data", "entities.yaml")).text());
+}
+
 export async function loadStories(): Promise<LoadedStory[]> {
   const files = (await readdir(dir)).filter((f) => f.endsWith(".yaml")).sort();
   return Promise.all(

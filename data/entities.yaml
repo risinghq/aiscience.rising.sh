@@ -53,6 +53,9 @@
 - {name: Hard Fork hosts, kind: group}
 - {name: Fields medallists, kind: group}
 - {name: Caltech signatories, kind: group}
+- {name: Mathathon organizers, kind: group}
+- {name: SAIR, kind: org, aliases: [Foundation for Science and AI Research]}
+- {name: XTX Markets, kind: org}
 - {name: Ceder group, kind: group, affiliations: [Berkeley Lab]}
 - {name: Zou group, kind: group, affiliations: [Stanford]}
 

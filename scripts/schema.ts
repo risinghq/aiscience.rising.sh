@@ -16,7 +16,7 @@ export type Entry = {
   date: string;
   title: string;
   kind: (typeof KINDS)[number];
-  status: (typeof STATUSES)[number];
+  status?: (typeof STATUSES)[number];
   summary: string;
   who: string[];
   sources: Source[];
@@ -58,7 +58,7 @@ export function validateStory(file: string, story: any): string[] {
     text(errors, where, "title", e?.title);
     text(errors, where, "summary", e?.summary);
     oneOf(errors, where, "kind", e?.kind, KINDS);
-    oneOf(errors, where, "status", e?.status, STATUSES);
+    if (e?.status !== undefined) oneOf(errors, where, "status", e.status, STATUSES);
     if (!Array.isArray(e?.who) || e.who.length === 0) errors.push(`${where}: who must be a non-empty list`);
     if (!Array.isArray(e?.sources) || e.sources.length === 0) {
       errors.push(`${where}: an entry needs at least one source`);

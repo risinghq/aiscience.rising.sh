@@ -1,11 +1,10 @@
 # aiscience.rising.sh
 
-A neutral timeline of AI in the basic sciences. It records what was claimed,
-what was checked and what happened next. It does not rate any of it as good or
-bad.
+A timeline of AI in the basic sciences. Each entry says who claimed what, how
+it was checked and what happened next, and links its sources. The editors pick
+the entries, so the selection is theirs.
 
-The first stage is gathering. Every entry carries sources. Nothing is
-automated yet.
+Every entry carries sources. Nothing is automated yet.
 
 ## Data
 
@@ -16,13 +15,14 @@ entries are dated updates, oldest first.
 | --- | --- |
 | `fields` | math, physics, chemistry, materials, biology, astronomy, earth, cross-field |
 | `kind` | claim, result, release, tool, critique, policy, dispute, correction |
-| `status` | claimed, confirmed, disputed, retracted, ongoing, unclear |
+| `status` | claimed, confirmed, disputed, retracted, ongoing, unclear (optional) |
 | source `role` | primary (the party itself), press, social |
 | source `checked` | read (whole page read), partial (header, abstract or snippet only) |
 
-`status` describes the claim as of the latest source, not our own judgement.
-An entry with `partial` sources says so in its summary. A claim that is
-search-only is not recorded until a page has been opened.
+`status` marks a claim as of the latest source. An entry that reports an event
+with no claim to check, such as a policy, a release or a critique, has no
+`status`. An entry with `partial` sources says so in its summary. A claim that
+is search-only is not recorded until a page has been opened.
 
 A date is `YYYY-MM` or `YYYY-MM-DD`. Dates come from the source. When the
 source gives none, the summary says where the date came from.

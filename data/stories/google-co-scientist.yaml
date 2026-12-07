@@ -15,7 +15,6 @@ entries:
   - date: 2026-05-19
     title: Nature publishes the Co-Scientist paper
     kind: release
-    status: confirmed
     summary: Nature published "Accelerating scientific discovery with Co-Scientist" online on 19 May 2026, in its July issue (volume 655, pages 487–496). It was received 20 March 2025 and accepted 11 May 2026. An arXiv version dates from February 2025 and was revised in June 2026. The paper describes the same cf-PICI test and says the hypothesis took "just 2 days" and matched a co-timed study before peer review finished. It lists its own limits, open-access literature only, hallucination risk, "preliminary" validation, no public code and Gemini 2.0.
     who: [Google, Google DeepMind]
     sources:
@@ -23,7 +22,6 @@ entries:
   - date: 2026-05-19
     title: Gemini for Science launches at Google I/O
     kind: release
-    status: confirmed
     summary: Google announced Gemini for Science with three parts. These are Hypothesis Generation (Co-Scientist), Computational Discovery (AlphaEvolve and ERA) and Literature Insights (NotebookLM). Demis Hassabis said the field was in the "foothills of the singularity".
     who: [Google DeepMind, Google Research, Demis Hassabis]
     sources:

@@ -23,7 +23,6 @@ entries:
   - date: 2026-06-30
     title: The community wiki of AI contributions to Erdős problems is frozen
     kind: tool
-    status: confirmed
     summary: The wiki in Terence Tao's teorth/erdosproblems project sorts AI contributions into standalone work, work alongside the literature, work building on the literature and human collaboration. It marks each item full, partial, incorrect or unverified, and lists several incorrect proofs. It says it is no longer updated, holds data to 2026-06-30, is not a benchmark, and has selection bias.
     who: [teorth/erdosproblems contributors]
     sources:

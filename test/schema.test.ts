@@ -26,6 +26,11 @@ test("a status outside the vocabulary is rejected", () => {
   expect(validateStory("s.yaml", bad).join("\n")).toContain("status must be one of");
 });
 
+test("an entry may omit status", () => {
+  const { status: _status, ...noStatus } = entry;
+  expect(validateStory("s.yaml", { ...story, entries: [noStatus] })).toEqual([]);
+});
+
 test("entries must run oldest first", () => {
   const bad = { ...story, entries: [entry, { ...entry, date: "2026-01" }] };
   expect(validateStory("s.yaml", bad).join("\n")).toContain("oldest first");

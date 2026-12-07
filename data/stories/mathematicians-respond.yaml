@@ -5,7 +5,6 @@ entries:
   - date: 2026-09-10
     title: A letter on "slop mathematics"; OpenAI withdraws from the Caltech Mathathon
     kind: policy
-    status: confirmed
     summary: An open letter with 771 signatories asked Caltech to suspend the Mathathon, naming "the creation of slop mathematics" as its first concern. It says Anthropic and OpenAI would supply 2 million dollars in AI credits, and the organizers confirm over 2M. Press reports say OpenAI withdrew and Anthropic stayed; no primary source was found for the withdrawal. The event was later redesigned without AI-lab sponsors; see the 28 September entry.
     who: [Caltech signatories, OpenAI, Anthropic]
     sources:
@@ -15,7 +14,6 @@ entries:
   - date: 2026-09-11
     title: 'Declaration "A Severe Misalignment of AI in Mathematics"'
     kind: critique
-    status: confirmed
     summary: 25 Fields medallists, including Tao, Scholze, Viazovska, Deligne, Villani, Bhargava and Hairer, signed a declaration at mathandai.org. It calls problem solving "a tool and proxy" for understanding and raises questions of attribution and plagiarism. Other sources give different signatory counts.
     who: [Fields medallists, Terence Tao]
     sources:
@@ -24,7 +22,6 @@ entries:
   - date: 2026-09-28
     title: Caltech students redesign the Mathathon without AI-lab sponsors
     kind: policy
-    status: confirmed
     summary: The original organizers and two coauthors of the open letter posted a joint statement on Tao's blog. The event drops sponsorship from developers of proprietary AI models and moves to 13–15 November, with SAIR and lead donor XTX Markets. Its theme is "Old Problems, New Proofs", where entrants write an alternative proof of a solved problem. Proprietary models are allowed, with disclosure.
     who: [Mathathon organizers, Caltech signatories, SAIR, XTX Markets, Terence Tao]
     sources:
@@ -42,7 +39,6 @@ entries:
   - date: 2026-11-09
     title: Tao calls big-tech AI proofs "toxic waste"
     kind: critique
-    status: confirmed
     summary: On the Hard Fork podcast, recorded on 9 November and released on 27 November, Terence Tao said mathematics may move toward "big math", with larger groups working together as in big science. He said the AI companies are sitting on a pile of "toxic waste", proofs produced as a byproduct of training, which they clean up only minimally. He said early releases cited prior work badly and later ones did better. The Decoder reported this on 28 November. The wording is Tao's own, checked against the interview's auto-generated captions.
     who: [Terence Tao, Hard Fork hosts]
     sources:
@@ -52,7 +48,6 @@ entries:
   - date: 2026-11-17
     title: The Academy for the Mathematical Sciences publishes a report on AI and the UK mathematical community
     kind: policy
-    status: confirmed
     summary: The report names four risks, an eroding pipeline of early-career expertise, decisions on weak foundations, concentration of capability in a few overseas firms, and strained verification and credit. It sets four priorities. They are to protect the pipeline, secure access and shared infrastructure, reform assessment, publication and norms, and build independent evidence through a standing observatory. It says AI costs should be eligible on grants. Thomas Bloom is one of the six authors.
     who: [Academy for the Mathematical Sciences, Christoph Reisinger, Thomas Bloom]
     sources:

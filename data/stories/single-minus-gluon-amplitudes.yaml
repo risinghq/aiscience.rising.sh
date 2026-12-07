@@ -13,7 +13,6 @@ entries:
   - date: 2026-02-13
     title: OpenAI describes the role of GPT-5.2 Pro
     kind: claim
-    status: confirmed
     summary: OpenAI said GPT-5.2 Pro conjectured the general-n formula (Eq. 39), where humans had computed up to n = 6 by hand. An internal scaffolded model ran about 12 hours and produced a proof. The authors checked it against the Berends–Giele recursion and the soft theorem.
     who: [OpenAI, GPT-5.2 Pro, Alfredo Guevara, Alexandru Lupsasca, David Skinner, Andrew Strominger, Kevin Weil]
     sources:

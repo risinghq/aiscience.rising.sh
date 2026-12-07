@@ -5,7 +5,6 @@ entries:
   - date: 2025-11-12
     title: DeepMind publishes AlphaProof in Nature
     kind: release
-    status: confirmed
     summary: The Nature paper "Olympiad-level formal mathematical reasoning with reinforcement learning" (volume 651, pages 607–613) describes AlphaProof, a system that proves statements in a formal language. With AlphaGeometry 2 it solved 3 of the 5 non-geometry problems at IMO 2024, a silver-medal equivalent, using multi-day compute.
     who: [Google DeepMind]
     sources:
@@ -45,7 +44,6 @@ entries:
   - date: 2026-08
     title: Epoch publishes FrontierMath Erdős and an open-problems set
     kind: tool
-    status: ongoing
     summary: Epoch's open-problems page listed 49 problems when read, 50 from 31 July. Of them 5 are solved by AI, 5 by humans with AI and 39 unsolved. Epoch says OpenAI is the only buyer of the verifiers. FrontierMath Erdős has 68 conjectures, all open in August 2026, and 17 were solved as of 29 October. Each model gets one attempt with 300 dollars and 72 hours. Thomas Bloom selected the problems.
     who: [Epoch AI, OpenAI, Thomas Bloom]
     sources:

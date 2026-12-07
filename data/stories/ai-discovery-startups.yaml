@@ -5,7 +5,6 @@ entries:
   - date: 2025-09-30
     title: Periodic Labs launches with a $300M seed
     kind: release
-    status: ongoing
     summary: Ekin Dogus Cubuk and Liam Fedus launched Periodic Labs to automate science, starting with new superconductors. Periodic's site describes autonomous labs in the physical sciences and a goal of higher-temperature superconductors. TechCrunch reports the $300M seed.
     who: [Periodic Labs, Ekin Dogus Cubuk, Liam Fedus]
     sources:
@@ -14,7 +13,6 @@ entries:
   - date: 2026-05-12
     title: Isomorphic Labs announces a $2.1 billion Series B
     kind: release
-    status: confirmed
     summary: Isomorphic Labs announced the raise to scale its AI drug design engine and progress its drug candidate pipeline. Thrive led the round, with Alphabet, GV, MGX, Temasek, CapitalG and the UK Sovereign AI Fund. The funds go to its drug design engine, the pipeline towards the clinic and hiring. Novartis, Lilly and J&J are named partners. The company's release gives no clinical results.
     who: [Isomorphic Labs, Thrive Capital]
     sources:
@@ -48,7 +46,6 @@ entries:
   - date: 2026-11-17
     title: Isomorphic Labs announces a $5 billion Series C
     kind: release
-    status: confirmed
     summary: Greenoaks and Sequoia Capital co-led the round, with Andreessen Horowitz and continued Alphabet investment. Thrive Capital and all other existing investors took part. This is the second round of 2026, six months after the $2.1 billion Series B. The announcement reports no clinical results. Reuters quotes Isomorphic as seeing positive preclinical results in internal oncology and immunology programs and with partners, "setting the stage for clinical entry".
     who: [Isomorphic Labs, Thrive Capital, Google]
     sources:

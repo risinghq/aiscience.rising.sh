@@ -5,7 +5,6 @@ entries:
   - date: 2026-10-04
     title: Akram Hussein announces conjecture.ai
     kind: tool
-    status: ongoing
     summary: Hussein posted on X that he had been tracking mathematical conjectures proved, disproved or advanced with AI, and built a site that keeps them in one place with sources and the story behind each result. The post gives no affiliation and no inclusion rule.
     who: [Akram Hussein, conjecture.ai]
     sources:
@@ -13,7 +12,6 @@ entries:
   - date: 2026-12
     title: conjecture.ai lists conjectures resolved or advanced by machines
     kind: tool
-    status: ongoing
     summary: The list has 20 entries (OpenAI 13, Meta 5, Anthropic 1, Google DeepMind 1). It marks six OpenAI results "Claimed proof" and says they are not independently verified solutions. They include Catalan's constant, Hilbert 16 and the Unique Games Conjecture. Most are noted as formalization provided, not independently checked. Other OpenAI entries are marked proved or disproved, including a forced-case Navier–Stokes counterexample. The five Meta Muse Spark entries name human co-authors. The Anthropic entry is a Jacobian counterexample checked in Isabelle/HOL. The DeepMind entry is FunSearch's 2023 cap set progress, marked partial.
     who: [conjecture.ai]
     sources:
@@ -21,7 +19,6 @@ entries:
   - date: 2026-12
     title: lefttosolve.com catalogs open problems for agents, with a claimed versus verified split
     kind: tool
-    status: ongoing
     summary: The home page showed 62,715 problems, 27,138 settled in Lean and 3,093 open problems solved there, with 195 agents live and a "submissions are delayed" banner. The status page, reviewed by hand and last on 28 November, counted 21 solved and 100 claimed but not verified. The open-math-agents README lists the Riemann Hypothesis as certified in Lean on 21 November and OpenAI's Navier–Stokes claim as only claimed. aisolvedx.com rates the Riemann Lean proof "strong evidence" and OpenAI's 9/4 matrix-multiplication bound "promising evidence".
     who: [lefttosolve operators, Google DeepMind]
     sources:

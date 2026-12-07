@@ -5,7 +5,6 @@ entries:
   - date: 2026-02-24
     title: Rubin Observatory releases its first alerts
     kind: release
-    status: confirmed
     summary: SLAC reported that Rubin released 800,000 alerts on the night of 24 February 2026 and expects up to 7 million a night. Alerts come from subtracting a template image from each new image. Community brokers, which use machine learning, filter, sort and classify them. They are public through seven official brokers and two downstream services.
     who: [NSF–DOE Vera C. Rubin Observatory, SLAC]
     sources:
@@ -31,7 +30,6 @@ entries:
   - date: 2026-12-04
     title: ECMWF runs its first machine-learning sub-seasonal model in experimental mode
     kind: release
-    status: ongoing
     summary: ECMWF says AIFS-SUBS forecasts up to six weeks ahead and runs in experimental real time, with weights on Hugging Face. ECMWF says it matches the IFS extended-range ensemble in probabilistic skill from week 2 to week 6, with smaller systematic biases, and forecasts the convective part of the MJO about eight days longer. Years 2007–2011 were held out for verification. A 46-day forecast uses about 200 times less energy. Known limits are no diurnal cycle and cooler predictions in weeks 5 and 6. It is not yet operational.
     who: [ECMWF]
     sources:

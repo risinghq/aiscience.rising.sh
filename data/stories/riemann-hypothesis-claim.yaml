@@ -33,7 +33,6 @@ entries:
   - date: 2026-11-21
     title: Reactions from Clay, Kontorovich, Glazer and Bloom
     kind: critique
-    status: ongoing
     summary: Clay's statement of 4 December calls it "a moment of enormous historic significance" and says the path to rigorous human understanding "will undoubtedly be arduous". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formalized statement is the generalized hypothesis and put the chance of a Lean bug under 1%. Thomas Bloom said he is unsure whether the AI proved it.
     who: [Martin Bridson, Alex Kontorovich, Elliot Glazer, Thomas Bloom]
     sources:
@@ -45,7 +44,6 @@ entries:
   - date: 2026-11-24
     title: A Polymath project is proposed to extract a human-readable proof
     kind: tool
-    status: ongoing
     summary: Terence Tao's blog hosts a guest post, "G.R.H. Polymath", by Sahay, Sawin and Silberman. It proposes a Polymath project, coordinated on Zulip at rh-polymath.zulipchat.com, to extract a human-readable proof from the Lean certificate.
     who: [Anurag Sahay, Will Sawin, Lior Silberman, Terence Tao]
     sources:
@@ -53,7 +51,6 @@ entries:
   - date: 2026-11-26
     title: Scott Aaronson says the existence of the AI matters more than the proof
     kind: critique
-    status: ongoing
     summary: Aaronson writes that a proof of the hypothesis has "probably no direct implications" for everyday life, but that an AI capable of such things "has potentially staggering implications".
     who: [Scott Aaronson]
     sources:

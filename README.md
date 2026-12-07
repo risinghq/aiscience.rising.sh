@@ -30,14 +30,19 @@ source gives none, the summary says where the date came from.
 X and other social posts are leads. They go in as sources only when a named
 person or lab said something on the record.
 
+## Site
+
+`scripts/build.ts` reads the YAML and writes a static site to `dist/`. Every
+page is plain HTML, so the timeline reads without JavaScript. `site/filter.js`
+adds the field and status filters and nothing else. The build also writes
+`data.json` (every story) and `feed.xml` (the 60 newest updates). Cloudflare
+serves `dist/` as the Worker in `wrangler.jsonc`.
+
 ## Commands
 
 ```sh
-bun run check   # validate every story file
-bun run test    # validator tests
+bun run check     # validate every story file
+bun run test      # validator and build tests
+bun run build     # write dist/
+bun run preview   # build and serve dist/ on :5300
 ```
-
-## Next
-
-The site (reverse-chronological stories with nested updates, filters,
-permalinks, a JSON export and a feed) follows once the data is settled.

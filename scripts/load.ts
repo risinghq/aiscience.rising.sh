@@ -1,0 +1,17 @@
+import { readdir } from "node:fs/promises";
+import { join } from "node:path";
+import type { Story } from "./schema.ts";
+
+export type LoadedStory = Story & { slug: string; file: string };
+
+const dir = join(import.meta.dir, "..", "data", "stories");
+
+export async function loadStories(): Promise<LoadedStory[]> {
+  const files = (await readdir(dir)).filter((f) => f.endsWith(".yaml")).sort();
+  return Promise.all(
+    files.map(async (file) => {
+      const story = Bun.YAML.parse(await Bun.file(join(dir, file)).text()) as Story;
+      return { ...story, slug: file.replace(/\.yaml$/, ""), file };
+    }),
+  );
+}

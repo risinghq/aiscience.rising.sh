@@ -1,0 +1,5 @@
+url: https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 01133e4aa2769bf3e27ec96bb20baf5c6780e1cf9d7c52afb0e094fb18426b7d
+body: withheld, press text is copyrighted

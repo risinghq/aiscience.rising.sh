@@ -1,0 +1,280 @@
+url: https://scottaaronson.blog/?p=10454
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2aaccd9700a34adfb8eae9881370b8afbf496a20722c7ce14890324bc21d02ae
+body: full text
+---
+Shtetl-Optimized
+The Blog of Scott Aaronson
+
+If you take nothing else from this blog: quantum computers won't
+solve hard problems instantly by just trying all solutions in parallel.
+« Owning Mathematics When Proofs Are Cheap: Guest Post by Mark Braverman
+BQP lives another day!
+
+Yesterday Martin Shkreli (the “pharma bro”) posted on X that OpenAI was sitting on a proof of P=BQP, with astronomical constants. Apparently, Shkreli’s announcement singlehandedly caused the valuations of quantum computing companies to go down by about a billion dollars (note that Shkreli is a short-seller of quantum computing companies). Shkreli excitedly texted me this “news” shortly before he went public with it, but I declined to believe it without at least a source at OpenAI, which Shkreli said he had but wouldn’t reveal to me.
+
+For those tuning in from home, BQP means Bounded-Error Quantum Polynomial-Time: roughly speaking, the class of decision problems solvable efficiently by a quantum computer. In some sense, BQP is the central object I’ve studied for almost 30 years. Shor’s epochal discovery of 1994 was that factoring and discrete logarithms (technically, when rephrased as decision problems) are in BQP. Meanwhile, P is the class of decision problems solvable efficiently by a classical computer. P=BQP would mean that every BQP problem was also a P problem—so in particular, Factoring and other cryptographically relevant problems could be solved in classical polynomial time. Such a shocking result would surely at least somewhat decrease the interest in building scalable quantum computers (though, contrary to a common misconception, P=BQP wouldn’t eliminate all superpolynomial quantum advantages, in particular for simulating quantum systems, unless it was accompanied by the stronger results PromiseP=PromseBQP and SampP=SampBQP).
+
+Anyway, ’twas not to be. Last night, my friend Dan Roberts at OpenAI tweeted an explicit denial that OpenAI had any proof of P=BQP. Shkreli, in response, tweeted that he doesn’t “even know what these letters or ‘complexity classes’ mean,” and “woke up, got a phone call, and reported what [he] heard.” Ironically, Shkreli once boasted to me that he had four copies of my Quantum Computing Since Democritus in his prison cell with him, when he was there for securities fraud and conspiracy. I’m sad that he apparently didn’t read them!
+
+I had actually been hearing rumors of “P=BQP proved at the labs” for weeks, but unlike rumors of weaknesses in deployed cryptography, I never attached very much credence to the P=BQP rumors. A major reason, for me, was a strange little detail: namely, P=BPP and BPP=BQP would both be epochal discoveries, where BPP is probabilistic polynomial time. While P=BPP would be entirely expected and BPP=BQP would be unexpected (I’ve given it 30% odds), both would be very hard to prove, and neither would obviously help with the other. So, why were they being packaged together?
+
+From that, I deduced that the exact statement had almost certainly been distorted in a game of Telephone. But if so, then why not distorted all the way from “some cryptanalysis advance that does something classically that was only previously known to be doable quantumly,” which always seemed the likeliest thing, just on priors?
+
+Today (Saturday), literally while I was writing this post, OpenAI and Anthropic published a joint statement explicitly affirming that they indeed found new weaknesses in currently deployed cryptography, separate from the weakness that Anthropic reported in certain post-quantum cryptographic hardness assumptions, involving low-rank ideal lattices. (According to online sleuths, the new weaknesses almost certainly affect elliptic curve cryptography; whether they also affect RSA and Diffie-Hellman is less clear.) OpenAI and Anthropic say that the new weaknesses are “not an immediate threat to the public,” and that they’ve been working closely with the US government and “are not publishing our methods or exact discovery timelines.”
+
+If anyone is confused about the differences between what Shkreli did and what I did, I’d suggest that there were three main ones:
+
+I openly acknowledged my sources of uncertainty from the beginning (“yes, I’ve indeed heard rumors, but they may have gotten distorted and I don’t know the full extent of what the labs proved”). Shkreli boasted total confidence.
+
+I was deeply shaken by the backlash to what I’d shared, and rushed to post clarifications and ward off common misinterpretations as soon as I saw them. Shkreli, by contrast, seemed amused by people calling him a liar or demanding better evidence.
+
+Perhaps not completely irrelevantly, I was right. As they’ve now publicly disclosed, the frontier labs really were sitting on bombshell results that affect currently deployed cryptography. Though condemned and ridiculed by a social media mob for “crying wolf,” I reluctantly stood my ground until the wolf showed up at the door, an experience that permanently changes anyone who’s undergone it at least once. Shkreli, by contrast, was wrong. The labs did not have any proof of P=BQP.
+
+Update: For more, as usual with anything related to AI, read Zvi. I particularly appreciated Zvi’s point, which he makes forcefully and repeatedly, that there was no mythical “right” way to disclose news of this kind, no way that would completely avoid “panic” or “hysteria” or people getting mad. If you doubt that, think it through for a few minutes. More details? People would be enraged at the recklessness of the leak. Fewer details? People would be enraged at the “vaguepoasting.”
+
+As I’ve done on this blog for 21 years, I err on the side of trying to explain to my readers, as honestly as I can, anything that’s already more-or-less common knowledge among theoretical computer scientists.
+
+ Follow
+
+This entry was posted on Saturday, December 5th, 2026 at 1:29 pm and is filed under AI, Announcements, Complexity, Quantum. You can follow any responses to this entry through the RSS 2.0 feed. You can leave a response, or trackback from your own site.
+
+82 Responses to “BQP lives another day!”
+AarreL Says:
+
+Comment #1 December 5th, 2026 at 1:46 pm
+
+Removes 2 of scenarios I thought (remotely) possible, good. And you’re perfectly right, anyone who said you were fearmongering over a nothingburger owes you an apology now. I wonder how long it might take to get any details on this breakthrough though to wrap up the story. I guess a number of months for sure.
+
+Domotor Palvolgyi Says:
+
+Comment #2 December 5th, 2026 at 2:07 pm
+
+Is it legal to claim that you heard rumors about P=BQP and short Q stocks?
+
+BasicQuestion Says:
+
+Comment #3 December 5th, 2026 at 2:13 pm
+
+1. BQP has no complete problems. How on earth is BQP in BPP provable? 2. Are there lower bound barriers for P=BQP or BQP=BPP (eg: BQE not in BQP/poly, BQE not in non-uniform BQP etc.)?
+
+Scott Says:
+
+Comment #4 December 5th, 2026 at 2:19 pm
+
+Domotor Palvolgyi #2: Dunno. In any case, legality doesn’t exactly seem to have been a hard constraint for Shkreli in the past…
+
+Scott Says:
+
+Comment #5 December 5th, 2026 at 2:23 pm
+
+BasicQuestion #3: In principle, nothing prevents two complexity classes from being proved equal even without showing that either has complete problems—one just needs to show that every problem in one class is also in the other. But also, if P=BQP then BQP of course would have complete problems (say under L-reductions): namely, all the P-complete problems!
+
+If BPP=BQP then that would indeed imply some new separations, such as BQP≠BPEXP, but I don’t see that as by any means the main difficulty in proving BPP=BQP (even supposing it’s true).
+
+student Says:
+
+Comment #6 December 5th, 2026 at 2:28 pm
+
+My respect to you professor for sharing this rumor with the public instead of exploiting it to make a fortune. At the same time, the presence of such rumors in the wild is a major issue for obvious reasons.
+
+Doug Says:
+
+Comment #7 December 5th, 2026 at 2:39 pm
+
+Martin Shkreli has followers still on Twitter? And your phone number?
+
+Shalev Says:
+
+Comment #8 December 5th, 2026 at 3:57 pm
+
+Scott,
+
+Can you clarify your 30%? What’s the breakdown between
+
+1. BQP = P, but FBQP not equals FBPP; quantum computers cannot be simulated but by a remarkable coincidence there are no decision problems they can newly solve (not even weird ones designed by AI in the future
+2. FBQP=FBPP, but we still have minicrypt crypto; classical computers can detect structure in any circuits that replace the black boxes of yamakawa zhandry, or glued trees, etc, but somehow not enough structure to find hash collisions
+3. All symmetric crypto falls
+
+Do you give these like 10% each? Or does one dominate the others?
+
+Ted Says:
+
+Comment #9 December 5th, 2026 at 4:37 pm
+
+Scott, the class BQP “proper” has no currently known complete problems, as you pointed out in comment #5, but the class PromiseBQP does have complete problems. So couldn’t one imagine a direct proof of P = BQP that works by finding a deterministic polynomial-time classical algorithm that solves a PromiseBQP-complete problem, thereby proving that PromiseP = PromiseBQP (and therefore that P = BQP) while bypassing the class BPP altogether?
+
+Am I correctly understanding your point to be that your strong prior intuition is that any “natural” classical algorithm that solved a PromiseBQP-complete problem – if such an algorithm actually exists – would almost certainly be (classically) probabilistic? And therefore, any deterministic classical algorithm that solved a PromiseBQP-complete problem would probably need to chain together two basically unrelated (but both groundbreaking) subroutines: one “dequantization” subroutine that solves the problem via a classical probabilistic algorithm, and an entirely separate “derandomization” subroutine that reduces that classical probabilistic algorithm to a deterministic one?
+
+Scott Says:
+
+Comment #10 December 5th, 2026 at 4:43 pm
+
+Shalev #8: I suppose I’d give comparable probabilities on your 1 and 2, and then only a tiny probability on 3.
+
+Presumably we agree that there’s a substantial chance that factoring, discrete log, elliptic curve problems etc are all in P. But if they are, then the evidence for BPP≠BQP in the unrelativized world (as language classes, distinct from PromiseBPP≠PromiseBQP or FBPP≠FBQP) goes back to poor to nonexistent.
+
+Nabam Says:
+
+Comment #11 December 5th, 2026 at 6:05 pm
+
+It’s certainly true that your own communication on this subject was perfectly reasonable and responsible, and you also argued clearly for pausing the AI development and in favor of regulation.
+
+But maybe this last week has made the case for why regulation is needed even much stronger, even for yourself. Because among the multitude of reasons why regulation is absolutely necessary, one is PRECISELY that otherwise, it is simply impossible to disentangle speculative intent (i.e. attempts at manipulating markets) by interested parties from actual signals.
+
+You can’t just let the experts inside the Frontier Labs decide what the impact of cryptobreaking advances would be. Simply because they are also the sellers of the tools that help against breaking cryptography. This conflict of interest is totally insane and it’s completely obvious that there’s no way this can be tolerated. Not even from an investor perspective, let alone from the point of view of the general public.
+
+Regulation of this industry is absolutely required for reasons at least as strong as is the case for nuclear weapons. Denial of this basic fact is amateurish. I’m not saying you are denying this.
+
+But many are.
+
+Of course it is also insanely difficult to spell out how exactly this necessary regulation could and should happen. But precisely for that reason the slow-down is needed. Amodei, Musk and Altman were right in this.
+
+And saying “no” because of the alleged threat of China catching up makes sense only until you find that “special friends” are obviously allowed to “help” China catch up.
+
+Some emperors need to watch out about the details of their wardrobe.
+
+Cat Paws Says:
+
+Comment #12 December 5th, 2026 at 6:12 pm
+
+#2: no, it is not. it’s a form of market manipulation and securities fraud, known as a pump-and-dump scheme.
+
+https://www.investor.gov/introduction-investing/investing-basics/glossary/pump-and-dump-schemes
+
+Scott, we really want to hear your thoughts! Hope you are not too traumatized. You’re one of the best people ever and anyone who talks shit about you should be discarded!
+
+Martin Shkreli Says:
+
+Comment #13 December 5th, 2026 at 7:16 pm
+
+Scott,
+
+I was told there is a P=BQP proof by an OpenAI-affiliated researcher. I mistaken that they were an OpenAI employee. The rest stands.
+
+Check your snark at the door–maybe the rest of the Internet treats you that way, but I don’t.
+
+Martin
+
+Scott Says:
+
+Comment #14 December 5th, 2026 at 7:24 pm
+
+Martin Shkreli #13: I took the liberty of moving your comment to the relevant post.
+
+Let me say something positive about you, with no irony or snark whatsoever. I think that your wife Chelsea, my former MIT student, is a phenomenal and good-hearted and brilliant woman. I think the fact that she sees something in you means that you can’t be entirely bad, and that the picture of you formed from the media or even your own Twitter must be missing something essential.
+
+All the more, then, do I think you should listen to Chelsea the next time, if she tries to warn you that a rumored complexity class collapse is unlikely to be true! 
+
+Adam Treat Says:
+
+Comment #15 December 5th, 2026 at 7:59 pm
+
+Martin #13,
+
+“OpenAI-affiliated researcher”
+
+So someone who has used ChatGPT more than once and self-describes as a “researcher” told you P=BQP?
+
+James Gallagher Says:
+
+Comment #16 December 5th, 2026 at 8:21 pm
+
+You haven’t done anything bad at all, in fact you come across as one of the few good guys in all of this, if it wasn’t for your clear and honest posts then non-experts like myself would have far more trouble understanding what is actually going on with the AI companies regarding the recent cryptographic announcements. At least people can trust you, a very valuable quality in these times (and it’s a shame this quality doesn’t reward you like a whole load of undeserving people in the tech sector)
+
+But as regards the AI companies themselves and the NSA announcement this is beginning to have the whiff of a big stinky whiff about it. Record breaking IPO then stock price drops, quickly release proof of Riemann Hypothesis that they’ve probably sat on for months and may take years to corroborate then get a completely untrustworthy government body to release a vague statement about imminent threats to cryptographic systems that aren’t actually imminent nor a threat (and in fact add nothing really new to the several years-old advice on cryptography strategies issued worldwide).
+
+Are OpenAI and/or Anthropic still pretending to somehow be virtuous and a good thing for humanity?
+
+If quantum computers don’t make the breakthrough to 1000s of qubits in the next decade then I think it’s pretty likely that RSA-2048 will still be unbreakable in 2036 (and maybe even in 2048!), but Twin-Primes, Goldbach, ABC conjecture etc etc will all have thousand page machine proofs that the few remaining Pure Mathematics departments in the world are struggling to verify.
+
+Michał Says:
+
+Comment #17 December 5th, 2026 at 8:38 pm
+
+Scott, for what it’s worth, I don’t feel misled by you, and the fact that you posted information about these rumors was kind of exciting to me. Sucks that you’re getting backlash.
+
+Scott Says:
+
+Comment #18 December 5th, 2026 at 8:42 pm
+
+James Gallagher #16: While I appreciate your support, I don’t share your assessment of the cryptography situation. I think that anyone who’s relying on ECC256 or even RSA2048 should be … well, not panicked, but alert to the situation as it develops, and ready to migrate if and when it’s needed. Even if what OpenAI and Anthropic have is “merely” (let’s say) an improvement from √N to N1/3 for elliptic curve discrete logarithms, and even if the NSA already knew this improvement and what’s new is just that now everyone else does … I can essentially guarantee that this will not be the last cryptanalytic shoe to drop from our newly superhuman AI math colleagues.
+
+Adam Treat Says:
+
+Comment #19 December 5th, 2026 at 8:44 pm
+
+James #16,
+
+“Twin-Primes, Goldbach, ABC conjecture etc etc will all have thousand page machine proofs that the few remaining Pure Mathematics departments in the world are struggling to verify.”
+
+Of course, it would be great if they weren’t thousand pages and human mathematicians were able to understand them w/out struggling, but having these settled I think would be “a good thing for humanity” – at least I very much look forward to having them settled. I no more begrudge an AI for finding them than I do a telescope for helping us peer into another galaxy nor a fellow human for finding some mathematical proof.
+
+Prasanna Says:
+
+Comment #20 December 5th, 2026 at 9:29 pm
+
+Scott,
+If factoring is in P and both ECC256 and RSA2048 are at risk, why the current urgency only about ECC256 , as seen by Chrome and Mozilla announcements. Cloudflare CEO indeed said both are impacted.
+Since RSA2048 is widely deployed and has more impact due to use in banking etc , that should have been a priority ? Any thoughts ?
+
+Scott Says:
+
+Comment #21 December 5th, 2026 at 9:46 pm
+
+Prasanna #20: Yeah, I don’t know whether there are any improvements whatsoever for factoring. There might be, but it also seems consistent with the evidence that there’s an improvement for ECC (and only ECC) that then got corrupted to factoring via a Telephone game.
+
+JaredS Says:
+
+Comment #22 December 6th, 2026 at 1:30 am
+
+Anthropic could be sitting on a practical O(n^3) algorithm for TQBF right now.
+
+Source: I made it up.
+
+BasicQuestion Says:
+
+Comment #23 December 6th, 2026 at 2:18 am
+
+ANthropic is moving to PQC by early 2027 and for critical systems sooner. You think people in these companies will wait for three to six months to release breaks if already found? Scratching my head. What is the right game theoretic insight?
+
+Simon Says:
+
+Comment #24 December 6th, 2026 at 2:45 am
+
+Hmm, clearly, there is more gossip in mathematics now, reminds me of
+
+“Hey, did you hear, our rival company discovered a new fluoropolymer with this incredible property! … but I don’t know the details…”
+“Hey, did you hear, an expedition into the depth of the Java trench has apparently sighted a never seen before squirrel … but I don’t know the details…”
+
+Whomever holds the most arcane magic book/table (the weights + architecture) and shouts the proper incantation (the prompt) gets the revelation first
+
+Bram Cohen Says:
+
+Comment #25 December 6th, 2026 at 3:14 am
+
+To clarify: When I said they were crying wolf, I meant that about the previous announcement, which we know to be separate from this announcement, and it wasn’t you who was crying wolf it was the lab which made a big deal out of a disclosure which they could have just posted. But maybe it was good that they did that one because it gave them a much more realistic sense of who they should disclose to and how, even if they should have known that to begin with.
+
+Nicolas Rougerie Says:
+
+Comment #26 December 6th, 2026 at 3:23 am
+
+@ Scott: in the list at the bottom of the post your forgot a noticeable difference between you and Shkreli
+
+4. You actually know what you are talking about.
+
+Incidentally, I think your argument about P=BPP versus BPP=BQP and their concatenation is also an example of something more general: even in the AI-fuelled post Riemann/Navier-Stokes/Yang-Mills/ETH/Kakeya-era, human scientific expertise is still very much useful.
+
+Donald Says:
+
+Comment #27 December 6th, 2026 at 3:32 am
+
+This announcement also crashed cryptocurrencies apparently. Any opinion on the safety of those in light of the recent AI progress?
+
+Rainer Says:
+
+Comment #28 December 6th, 2026 at 4:08 am
+
+Both
+[output truncated at 20000 characters, 30559 of 50559 cut]

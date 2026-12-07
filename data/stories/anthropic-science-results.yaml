@@ -1,0 +1,28 @@
+title: Anthropic's science results with Claude
+fields: [physics, biology]
+summary: Results Anthropic's own science team reports from Claude in quantum computing, biology and theoretical physics, each from Anthropic's post.
+entries:
+  - date: 2026-10-16
+    title: Anthropic says Claude designed quantum circuits that beat the best published ones
+    kind: result
+    status: claimed
+    summary: Anthropic gave Claude Mythos 5 plain-language specifications for eight quantum circuits, with an automated evaluator that checks each design and scores qubits and gates. It says Claude found designs that beat the best published ones, in some cases by an order of magnitude or more. For elliptic-curve point addition, Claude spent 53 hours on a modular-inversion method that decodes its branch record instead of storing it. One design uses 12% more qubits than the smallest earlier one and 17 times fewer gates. For the costliest step of decoded quantum interferometry, the post reports a circuit about 12 times cheaper. Andi Gu led the work with Harvard's Susanne Yelin and Mikhail Lukin. The evaluator checks correctness by running the circuits on a classical computer. The post gives no outside review.
+    who: [Anthropic, Claude Mythos 5]
+    sources:
+      - {url: "https://www.anthropic.com/research/designing-efficient-quantum-circuits", outlet: Anthropic, date: 2026-10-16, role: primary, checked: read}
+  - date: 2026-11-04
+    title: Anthropic reports the first 3D structure of a vault particle from a bacteriophage
+    kind: result
+    status: claimed
+    summary: Anthropic's biology team says it found vault-like proteins in 29 bacterial and four archaeal phyla, tested 44 of them, and saw vault-like particles with seven of 15 proteins it expressed. It reports a cryo-EM structure of one phage vault built from 96 copies of a protein it calls L05, and an engineered version about 20% larger. It says Claude searched databases, designed DNA constructs, tuned the isolation and processed the microscopy data. The team cut the purification from days to about 90 minutes. The function of vaults is still unknown. The vaults were made only in E. coli. The team has not tested whether they form in the natural hosts. Leonard Rome, who discovered vaults, advised and was paid as a consultant. The data is in a preprint submitted to bioRxiv, which the post did not link yet.
+    who: [Anthropic, Leonard Rome]
+    sources:
+      - {url: "https://www.anthropic.com/research/investigating-vault-particles-with-claude", outlet: Anthropic, date: 2026-11-04, role: primary, checked: read}
+  - date: 2026-11-17
+    title: Anthropic says Claude solved two open problems in the physics of black holes
+    kind: result
+    status: claimed
+    summary: Anthropic says Claude Fable 5.2 completed a calculation set up in 2003 and never solved, showing that the Hawking-Page transition in N=4 super Yang-Mills theory is abrupt at weak coupling. It also says Claude found and proved the exact limit of the simplest version of the modular bootstrap bound on the lightest black hole in a 3D model universe. A researcher, Hongbin Chen, set agents on 22 problems that Claude listed, and they ran for about six weeks. The post says a physicist who used Claude on the same problem independently reached the same answer, by a different method. The post says neither result describes our universe or has practical use. It does not name outside reviewers.
+    who: [Anthropic, Claude Fable 5.2]
+    sources:
+      - {url: "https://www.anthropic.com/research/claude-black-hole-physics", outlet: Anthropic, date: 2026-11-17, role: primary, checked: read}

@@ -22,6 +22,16 @@ entries:
       - {url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities", outlet: CISA, date: 2026-12-02, role: primary, checked: read}
       - {url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography", outlet: Anthropic, date: 2026-12-02, role: primary, checked: read}
       - {url: "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography", outlet: UK NCSC, date: 2026-12-02, role: primary, checked: read}
+  - date: 2026-12-04
+    title: Martin Shkreli says OpenAI has proved P=BQP, and OpenAI researchers deny it
+    kind: claim
+    status: disputed
+    summary: Shkreli posted on X, citing unnamed sources, that OpenAI had disclosed a proof of P=BQP to the intelligence community and that most cryptography would be affected. P=BQP would let a classical computer solve everything an efficient quantum computer can, including factoring. He offered no evidence. Dan Roberts and Mark Chen of OpenAI denied it the same night. Shkreli then said he does not know what the complexity classes mean and reported what he heard, and later put the proof with a mathematician close to OpenAI. Scott Aaronson, who had heard the rumor for weeks, says the labs have no such proof and that the statement was probably garbled from a cryptanalysis result. He notes that Shkreli is a short-seller of quantum computing companies. The Decoder reports that Bitcoin and quantum stocks fell. The denial covers P=BQP only. The cryptography weaknesses the two companies disclosed the next day are a separate claim.
+    who: [Martin Shkreli, Dan Roberts, Mark Chen, Scott Aaronson, OpenAI]
+    sources:
+      - {url: "https://x.com/willdepue/status/2128985750041670117", outlet: "Will Depue on X (quotes Shkreli's post)", date: 2026-12-04, role: social, checked: read}
+      - {url: "https://scottaaronson.blog/?p=10454", outlet: Shtetl-Optimized, date: 2026-12-05, role: primary, checked: read}
+      - {url: "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/", outlet: The Decoder, date: 2026-12-05, role: press, checked: read}
   - date: 2026-12-05
     title: Anthropic and OpenAI say they separately found weaknesses in cryptography in use, and publish no details
     kind: claim

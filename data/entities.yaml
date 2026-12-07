@@ -66,6 +66,8 @@
 
 # Models and tools
 - {name: GPT-5.2 Pro, kind: model, affiliations: [OpenAI]}
+- {name: Claude Mythos 5, kind: model, affiliations: [Anthropic]}
+- {name: Claude Fable 5.2, kind: model, affiliations: [Anthropic]}
 
 # People
 - {name: Demis Hassabis, kind: person, affiliations: [Google DeepMind, Isomorphic Labs]}
@@ -146,4 +148,8 @@
 - {name: CISA, kind: org}
 - {name: Office of the National Cyber Director, kind: org}
 - {name: UK NCSC, kind: org}
+- {name: Leonard Rome, kind: person}
+- {name: Martin Shkreli, kind: person}
+- {name: Dan Roberts, kind: person, affiliations: [OpenAI]}
+- {name: Mark Chen, kind: person, affiliations: [OpenAI]}
 - {name: Cryptography Incident Review Group, kind: group, aliases: [CIRG]}

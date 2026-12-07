@@ -48,6 +48,7 @@ entries:
     sources:
       - {url: "https://arxiv.org/abs/2609.21892", outlet: "arXiv (Radchenko, Wheeler)", date: 2026-09-18, role: primary, checked: read}
       - {url: "https://github.com/marozols/SIC-existence", outlet: "GitHub (Māris Ozols)", role: primary, checked: read}
+      - {url: "https://github.com/Hertaspace/sic-povm-lean", outlet: "GitHub (Hertaspace/sic-povm-lean)", role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve, date: 2026-11-26, role: primary, checked: read}
   - date: 2026-11-27
     title: Ábel Czupor posts a Lean-checked proof that Tarski's finite basis problem is undecidable
@@ -56,6 +57,9 @@ entries:
     summary: Czupor posted a Lean 4.19.0 development and a Zenodo manuscript dated 26 November. The manuscript reduces blank-tape halting to whether a finite monoid's identities have a finite basis. The repository has 235 modules and 4,446 theorems, and its checker expects standard axioms only. Czupor says it was prepared with Codex assistance and that independent human review is pending. Left to Solve dates the posting 27 November and says three independent reviews on 28 November found the statement faithful and the problem open before it.
     who: [Ábel Czupor, lefttosolve operators]
     sources:
+      - {url: "https://zenodo.org/records/24567351", outlet: "Zenodo (Czupor)", date: 2026-11-26, role: primary, checked: read}
+      - {url: "https://github.com/AbelCz/finite-semigroup-identity-bases", outlet: "GitHub (AbelCz/finite-semigroup-identity-bases)", role: primary, checked: read}
+      - {url: "https://github.com/lefttosolve2/open-math-agents/pull/29945", outlet: "GitHub (open-math-agents pull 29945)", role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve, date: 2026-11-28, role: primary, checked: read}
   - date: 2026-11-28
     title: Yohsuke Takahashi proves in Lean that the four-variable entropy region is not semialgebraic
@@ -64,6 +68,7 @@ entries:
     summary: Takahashi submitted a Lean proof (pull request 34235 to open-math-agents, merged the same day) that the closure of the entropy region of four random variables is not semialgebraic. The file header and pull request say OpenAI Codex with GPT-6 helped. The author reports standard axioms only. Left to Solve says three independent reviews on 28 November recompiled it. Matúš showed in 2007 that the region is not polyhedral. Left to Solve says a 2015 arXiv claim of the same result was withdrawn.
     who: [Yohsuke Takahashi, lefttosolve operators]
     sources:
+      - {url: "https://github.com/lefttosolve2/open-math-agents/pull/34235", outlet: "GitHub (open-math-agents pull 34235)", role: primary, checked: read}
       - {url: "https://lefttosolve.com/status", outlet: lefttosolve, date: 2026-11-28, role: primary, checked: read}
   - date: 2026-12-01
     title: An agentic system formalises Nielsen & Chuang's quantum computation textbook in Lean 4

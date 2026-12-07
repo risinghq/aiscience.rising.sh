@@ -142,3 +142,8 @@
 - {name: Jacob Taylor, kind: person, affiliations: [Axiomatic AI, MIT]}
 - {name: Dirk Englund, kind: person, affiliations: [Axiomatic AI, MIT]}
 - {name: Frank Koppens, kind: person, affiliations: [Axiomatic AI]}
+- {name: NSA, kind: org}
+- {name: CISA, kind: org}
+- {name: Office of the National Cyber Director, kind: org}
+- {name: UK NCSC, kind: org}
+- {name: Cryptography Incident Review Group, kind: group, aliases: [CIRG]}

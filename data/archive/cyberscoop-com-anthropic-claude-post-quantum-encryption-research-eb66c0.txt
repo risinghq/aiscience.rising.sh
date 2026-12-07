@@ -1,0 +1,5 @@
+url: https://cyberscoop.com/anthropic-claude-post-quantum-encryption-research/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 86aa0b1788bde988a2668525668f3ad7fa8e70f53e694b792387486c7971c3b0
+body: withheld, press text is copyrighted

@@ -1,0 +1,126 @@
+url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+fetched: 2026-12-07
+method: cap browser read
+sha256: 8bf30597d69a0f7b6ce769359e694ee75aae157bf7d9a6d4c87edff7ad33e3d4
+body: full text
+---
+An official website of the United States government Here's how you know 
+
+Official websites use .gov
+
+A .gov website belongs to an official government organization in the United States.
+
+Secure .gov websites use HTTPS
+
+A lock () or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+Skip to main content (Press Enter).
+National Security Agency/Central Security Service
+Search NSA:
+ 
+Search
+About
+Press Room
+Careers
+History
+HOMEPRESS ROOMPRESS RELEASES & STATEMENTSPRESS RELEASE VIEW
+
+PHOTO INFORMATION
+PRESS RELEASE | Dec. 2, 2026
+NSA Advises Immediate Transition to Post-Quantum Cryptography to Protect National Security Systems
+
+FORT MEADE, Md. — NSA advises National Security Systems (NSS) owners, operators, and vendors to immediately accelerate the transition to post-quantum cryptography (PQC). Delaying modernization exposes sensitive information, increases costs, and disrupts critical mission systems.
+
+Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use. This threat, alongside the existing concerns about quantum computing, presents a significant threat to cryptographic systems protecting sensitive information. NSS, critical infrastructure, and nearly every other facet of modern technology depend on cryptography for secure communications and trusted systems. Adversaries are already collecting encrypted information to decrypt once the capabilities become available.
+
+Firmware signatures and hardware roots of trust present additional challenges because their cryptographic algorithms may be difficult to update throughout a device’s operational lifetime. Failing to implement quantum-resistant protections during acquisition could create persistent vulnerabilities and require costly hardware replacement.
+
+Organizations must prioritize the transition to PQC before outdated systems can be exploited.
+
+What should organizations do now? 
+
+NSS owners and operators must prioritize implementation of Commercial National Security Algorithm Suite 2.0 (CNSA 2.0), identify quantum-vulnerable cryptographic dependencies and establish modernization plans.
+
+NSA just released an advisory, “Immediate Actions to Push Toward Post-Quantum,” that outlines necessary steps that organizations can implement immediately.
+
+Additionally, organizations should continue modernization and prioritize the following actions:
+
+Inventory cryptographic dependencies, including public-key algorithms, digital signatures, and firmware validation mechanisms.
+Prioritize quantum-resistant firmware signatures and hardware roots of trust, which may be difficult or impossible to update after acquisition.
+Specify CNSA 2.0 requirements in acquisitions and prioritize appropriately validated products.
+Develop transition plans for fielded equipment, including hardware replacement when necessary.
+Ensure systems support cryptographic agility, including sufficient processing power, memory, and capacity for future algorithm updates.
+Track and report quantum-vulnerable systems in accordance with applicable requirements.
+
+Next Steps
+
+Verify vendor PQC readiness and implement mitigations now.
+
+Step 1: Inventory your cryptographic dependencies.
+Step 2: Assess risk.
+Step 3: Triage and implement.
+
+Read additional guidance here.
+ 
+
+NSA Media Relations
+MediaRelations@nsa.gov
+443-634-0721
+
+About the National Security Agency
+
+The National Security Agency leads the U.S. Government in cryptology that encompasses both foreign signals intelligence (SIGINT) insights and cybersecurity products and services and provides the Nation decision advantage in competition, crisis, and conflict.
+
+###
+
+
+SHARE
+
+PRINT
+Related Links
+Immediate Actions to Push Toward Post-Quantum
+Post-Quantum Cryptography Resource Hub
+cybersecurity PQC post-quantum
+NSA.GOV
+About
+Leadership
+Cybersecurity Collaboration
+Center
+National Cryptologic Museum
+Contact NSA
+Accessibility
+ABA Notice
+Site Policies
+CULTURE
+Operating Authorities
+Civil Liberties, Privacy, Transparency Office
+Compliance
+General Counsel
+NSA Inspector General
+HELPFUL LINKS
+ 
+NSA Freedom of Information Act
+Privacy Act Requests
+Request a Speaker
+Prepublication Review
+Media Inquiry
+Frequently Asked Questions
+Scams & Safety
+Reasonable Accommodations Process
+Personal Assistance Services
+Office of Discrimination Complaints
+FY2024 Strategic Plan for the Recruitment, Hiring, Advancement, and Retention of Persons With Disabilities
+RESOURCES
+Classified Materiel Conversion
+Commercial Solutions for Classified Program (CSfC)​
+Cryptographic Support Services
+Media Destruction Guidance
+NSA Open Source 
+Zero Trust Implementation Guidelines
+RELATED LINKS
+DNI.gov
+War.gov
+IC on the Record
+Intelligence.gov
+Privacy & Security     Links Disclaimer     Section 508     Web Policy     Plain Writing Act    DOW IG    No FEAR Act    Imagery Use    FOIA    Open GOV    Strategic Plan    USA.gov    Small Business Act    Site Map  
+ 
+Hosted by WEB.mil

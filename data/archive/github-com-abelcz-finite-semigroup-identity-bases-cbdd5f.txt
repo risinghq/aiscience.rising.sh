@@ -1,0 +1,183 @@
+url: https://github.com/AbelCz/finite-semigroup-identity-bases
+fetched: 2026-12-07
+method: cap browser read
+sha256: a31064b98ca6695b1121b8b4487fc34c27f75ba3a1db8d4986506b5ade0b1c56
+body: full text
+---
+Skip to content
+AbelCz
+finite-semigroup-identity-bases
+Type / to search
+Repository navigation
+Code
+Issues
+Pull requests
+1
+ (1)
+Actions
+Projects
+Security and quality
+Insights
+finite-semigroup-identity-bases
+Public
+Watch
+0
+ (0)
+Fork0
+ (0)
+Star0
+ (0)
+main
+3 Branches
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+AbelCz
+Cross-link the preprint and project releases
+b622371
+ · 
+History
+4 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+LICENSES
+	
+Document proof release checksums and reuse licenses
+	
+
+
+Proof
+	
+Publish the semigroup manuscript and complete Lean formalization
+	
+
+
+checks
+	
+Publish the semigroup manuscript and complete Lean formalization
+	
+
+
+LICENSES.md
+	
+Document proof release checksums and reuse licenses
+	
+
+
+PAPER.md
+	
+Cross-link the preprint and project releases
+	
+
+
+README.md
+	
+Cross-link the preprint and project releases
+	
+
+
+SHA256SUMS
+	
+Cross-link the preprint and project releases
+	
+
+
+check.py
+	
+Publish the semigroup manuscript and complete Lean formalization
+	
+
+
+finite-semigroup-identity-bases.pdf
+	
+Publish the semigroup manuscript and complete Lean formalization
+	
+
+
+lean-toolchain
+	
+Publish the semigroup manuscript and complete Lean formalization
+	
+
+
+mathlib-lake-manifest.json
+	
+Publish the semigroup manuscript and complete Lean formalization
+	
+Repository files navigation
+README
+Finite identity bases for finite semigroups
+
+Ábel Czupor, with Codex assistance. Independent human review is pending.
+
+Project page and manuscript · Zenodo preprint and DOI · License scope
+
+This package contains the Lean sources for a negative answer to the finite identity basis decision problem for finite semigroup multiplication tables. The final statement quantifies over partial recursive Boolean procedures on numeric matrices. It requires termination and a correct answer on every nonempty finite associative multiplication table. A finite basis consists of equations in terms built solely from variables and binary multiplication.
+
+The endpoint is finite_semigroup_finite_basis_undecidable in Proof/Problem455Undecidability.lean. This module also proves the primitive-recursive table construction, its isomorphism to the monoid in the reduction, the blank-tape halting equivalence, and the existence of a single finite machine that writes the presentation.
+
+Reproduce the build
+
+Use Python 3.10 or newer, Git and Lean 4.19.0. The included lean-toolchain selects the Lean release when using elan. The required mathlib4 revision is c44e0c8ee63ca166450922a373c7409c5d26b00b. Its transitive dependency revisions are recorded in mathlib-lake-manifest.json.
+
+Run these commands from the extracted source directory. They use a fresh sibling directory for mathlib.
+
+git clone https://github.com/leanprover-community/mathlib4.git ../mathlib4
+git -C ../mathlib4 checkout --detach c44e0c8ee63ca166450922a373c7409c5d26b00b
+(cd ../mathlib4 && lake exe cache get)
+python3 check.py --mathlib ../mathlib4
+
+An existing built checkout at that revision can be supplied directly. If the prebuilt cache is unavailable, run lake build Mathlib from the pinned mathlib directory. The checker accepts the Lean executable through LEAN. Use --jobs 1 if memory is limited.
+
+The checker verifies the file hashes, toolchain version, mathlib lock file and all dependency revisions. Each invocation compiles all 235 project modules in a new temporary directory with warnings as errors. It then loads the results with Lean's --trust=0 option and checks the transitive axioms of all 4,446 theorem declarations in those modules. It expects exactly propext, Classical.choice and Quot.sound. The expanded matrix formulation and the restriction to monoid inputs are rechecked separately. The small executable examples exercise encoding conventions and table validation.
+
+Package contents
+Proof/ contains the complete project modules, retaining their original Lean import names.
+checks/ contains the kernel audit, two additional formulations and executable examples.
+check.py runs the build and verification using Python's standard library.
+lean-toolchain and mathlib-lake-manifest.json identify the toolchain and dependencies.
+SHA256SUMS gives SHA-256 for every other file, relative to this directory.
+About
+
+Lean-checked candidate on the finite identity basis problem for finite semigroups, open for independent review.
+
+Resources
+Readme
+Activity
+Stars
+0 stars
+Watchers
+0 watching
+Forks
+0 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+AbelCzÁbel Czupor
+Languages
+Lean
+99.7%
+Python
+0.3%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

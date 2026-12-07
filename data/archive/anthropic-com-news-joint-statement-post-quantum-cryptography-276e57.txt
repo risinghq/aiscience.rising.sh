@@ -1,0 +1,50 @@
+url: https://www.anthropic.com/news/joint-statement-post-quantum-cryptography
+fetched: 2026-12-07
+method: cap browser read
+sha256: d8ffe020951184a94941e509b44d7953a8b76a5dba5be61318ba7b99575b7c9e
+body: full text
+---
+Skip to main content
+News
+Research
+Policy
+Commitments
+Company
+Try Claude
+Joint statement on transition to post-quantum cryptography
+Published
+Dec 2, 2026
+Category
+Security
+Topics
+Cybersecurity
+Partnerships
+See more...
+
+A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI, and Oracle:
+
+We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.
+
+News
+Research
+Policy
+Commitments
+Company
+Try Claude
+Research
+Policy
+Commitments
+Company
+Products
+Models
+Solutions
+Help and security
+Terms and policies
+Our mission
+
+Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.
+
+Log in
+Claude.ai
+Claude console
+© 2026 Anthropic PBC

@@ -1,0 +1,116 @@
+url: https://www.prnewswire.com/news-releases/ai-against-aging-target-insilico-medicine-nominates-oral-biased-apj-agonist-ism3167-as-preclinical-candidate-302957682.html
+fetched: 2026-12-07
+method: cap browser read
+sha256: 5e94f5f193a06231588e144ef64d9c5b390d9581d94f3e72bc1dfb94bd5032dd
+body: full text
+---
+Accessibility Statement
+Skip Navigation
+Resources
+Investor Relations
+Journalists
+Agencies
+Client Login
+Send a Release
+News
+Products
+Contact
+Search
+News in Focus
+Business & Money
+Science & Tech
+Lifestyle & Health
+Policy & Public Interest
+People & Culture
+AI Against Aging Target: Insilico Medicine Nominates Oral Biased APJ Agonist ISM3167 as Preclinical Candidate
+NEWS PROVIDED BY
+Insilico Medicine 
+
+Dec 04, 2026, 09:00 ET
+
+SHARE THIS ARTICLE
+    
+
+CAMBRIDGE, Mass., Dec. 4, 2026 /PRNewswire/ -- According to previous studies, the Apelin/APJ system appears to be involved in regulation of apoptosis, inflammation and oxidative stress which promotes aging, as circulating apelin levels decline with age, and APJ expression is reduced in aged skeletal muscle. As a result, restoring this pathway offers a promising strategy against aging, in line with Insilico Medicine's dual-purpose strategy targeting both age-related diseases and the fundamental aging mechanisms.
+
+Insilico Medicine ("Insilico", HKEX: 3696), a clinical-stage generative AI–driven drug discovery company, announced the nomination of ISM3167, a novel, orally bioavailable, G-protein-biased apelin receptor (APJ) agonist, as a preclinical candidate (PCC). The candidate boasts broad indication potential across disorders including obesity, pulmonary arterial hypertension (PAH), idiopathic pulmonary fibrosis (IPF), metabolic dysfunction-associated steatohepatitis (MASH), sarcopenia and cardiovascular disease.
+
+Marking the 36th PCC enabled by Insilico's self-developed generative AI solutions since 2021, ISM3167 features a distinct chemical scaffold, an optimized signaling bias profile, promising oral efficacy in combination, and favorable safety supported by hepatotoxicity-related assay results and low off-target risk.
+
+"Aging is not a sudden event, but a long, gradual slope of physiological decline—and the progressive loss of lean muscle mass is one of its earliest and most telling hallmarks," said Alex Zhavoronkov, PhD, Founder and CEO of Insilico Medicine. "While aging itself is not yet formally classified as a disease, it could one day follow a trajectory much like obesity and become a recognized therapeutic endpoint. Today, the most practical way forward is a dual-purpose strategy that tackles certain diseases while addressing the underlying aging mechanisms. With ISM3167, we are advancing a versatile oral candidate with broad potential across metabolic, fibrotic, and cardiovascular conditions, bringing us one step closer to our ultimate mission of extending healthy longevity for everyone."
+
+To overcome the long-standing developability and signaling challenges of APJ agonists, Insilico's research team leveraged Chemistry42, its proprietary generative chemistry platform for molecular generation, property prediction and multi-parameter optimization. Guided by a design strategy that preserves therapeutic G-protein signaling while suppressing the β-arrestin pathway linked to side effects, the team identified the key molecular interactions that control signaling bias and reinforced those driving G-protein activation. After several Design–Make–Test–Analyze (DMTA) cycles, ISM3167 emerged with low-nanomolar potency, pronounced signaling bias, and an optimized developability profile.
+
+In preclinical efficacy studies, the candidate demonstrated synergistic weight reduction when combined with weight control therapies including Tirzepatide (10.8% Tirzepatide vs 28% combination) and Orforglipron (15% Orforglipron vs 28% combination), while preserving absolute lean muscle mass, increasing energy expenditure and improving muscle function.
+
+On the other hand, the lift in the lean-to-fat mass ratio pointed to selective fat reduction as the main driver of weight loss. In diet-induced obese (DIO) mice, once-daily oral administration of ISM3167 combined with tirzepatide increased to over 200% by Day 20, which was comparable to that of lean mice. Most excitingly, the combination group demonstrated improved muscle function compared with Tirzepatide alone, with imaging evidence supporting increased cross-sectional area (CSA) of tibialis anterior (TA) muscle fibers.
+
+In another add-on study in DIO hGLP1R mice, where ISM3167 was added on Day 34 with continuous dosage of orforglipron, weight loss was nearly tripled after 16 days of combination treatment (7.7% orforglipron vs 22.6% combination on Day 50), and the lean-to-fat mass ratio was increased to >160% by Day 48 in the combination group.
+
+"GLP-1 therapies have reshaped the healthcare industry, but loss of lean muscle mass remains a major challenge that harms metabolic health and long-term physical function. In preclinical studies, ISM3167 proposed another solution by delivering weight loss while preserving muscle mass, and demonstrating strong synergy with multiple existing obesity therapies," said Feng Ren, PhD, Co-CEO and Chief Scientific Officer of Insilico Medicine. "Designing an oral, G-protein-biased APJ agonist required solving complex multi-parameter bottlenecks around receptor desensitization, oral bioavailability, and liver safety, and we accomplished that much faster, with our generative AI platform. In the future, we hope to continue unlocking novel therapeutic solutions for complex diseases."
+
+About Insilico Medicine
+
+Insilico Medicine is a pioneering global biotechnology company dedicated to integrating artificial intelligence and automation technologies to accelerate drug discovery, drive innovation in the life sciences, and extend healthy longevity to people on the planet. The company was listed on the Main Board of the Hong Kong Stock Exchange on December 30, 2025, under the stock code 03696.HK.
+
+By integrating AI and automation technologies and deep in-house drug discovery capabilities, Insilico is delivering innovative drug solutions for unmet needs including fibrosis, oncology, immunology, pain, and obesity and metabolic disorders. Additionally, Insilico extends the reach of Pharma. AI across diverse industries, such as advanced materials, agriculture, nutritional products and veterinary medicine.
+
+For more information, please visit www.insilico.com 
+
+SOURCE Insilico Medicine
+
+Also from this source
+Insilico Medicine and Hansa Biopharma Announce AI-Driven Enzyme Discovery Collaboration
+
+Insilico Medicine ("Insilico"), a clinical-stage generative artificial intelligence-driven drug discovery company, and Hansa Biopharma AB, "Hansa", a ...
+
+Establishing Local R&D Loop in Abu Dhabi: Insilico Medicine Completes First-in-Human Dosing for ISM9528
+
+In July 2026, Insilico announced the nomination of ISM9528, a potential first-in-class non-opioid pain candidate discovered in Abu Dhabi, and it...
+
+More Releases From This Source
+Explore
+
+Health Care & Hospitals
+
+Pharmaceuticals
+
+Biotechnology
+
+Clinical Trials & Medical Discoveries
+
+News Releases in Similar Topics
+Contact PR Newswire
+Call PR Newswire at 888-776-0942
+from 8 AM - 9 PM ET
+Contact Us 
+  
+Products
+Explore Our Platform
+Plan Campaigns
+Create with AI
+Distribute Press Releases
+Report Results
+Amplify Content
+About
+About PR Newswire
+About Cision
+Careers
+Accessibility Statement
+Global Sites 
+My Services
+All New Releases
+Platform Login
+Data Privacy
+
+Do not sell or share my personal information:
+
+Submit via privacy@cision.com 
+Call Privacy toll-free: 877-297-8921
+Terms of Use
+Privacy Policy
+Information Security Policy
+Site Map
+RSS
+Cookies
+Copyright © 2026 Cision US Inc.

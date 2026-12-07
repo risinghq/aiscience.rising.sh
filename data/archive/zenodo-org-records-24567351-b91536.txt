@@ -1,0 +1,108 @@
+url: https://zenodo.org/records/24567351
+fetched: 2026-12-07
+method: cap browser read
+sha256: 2321d46dce980bade908e0328a5736aa5a28e8cf00de6ac0798a3eb64397e48e
+body: full text
+---
+Skip to main
+Communities
+My dashboard
+ Log in  Sign up
+
+Planned intervention: On Thursday, December 10th, 11:00 UTC, Zenodo will be unavailable for 5 minutes to perform a storage cluster upgrade.
+
+Published November 26, 2026 | Version 1.0
+Preprint  Open
+A candidate undecidability reduction for finite semigroup identity bases
+Authors/Creators
+Czupor, Ábel
+Description
+
+This preprint presents a Lean-checked candidate negative resolution of Volkov’s Problem 2.1 (ProofAtlas #379, earlier Top 500 #455). An effective reduction constructs a finite monoid whose ordinary multiplication-only identities have a finite basis exactly when the input Turing machine does not halt on blank input. The accompanying archive contains the full Lean source and rebuild instructions. Prepared with OpenAI Codex assistance; independent human review is pending. No claim of priority is made. License scope: CC BY 4.0 applies to the manuscript; MIT applies to the original Lean source and verification scripts.
+
+Files
+finite-semigroup-identity-bases-lean.zip
+Files (978.6 kB)
+Name	Size	
+
+finite-semigroup-identity-bases-lean.zip
+md5:8b0030fa73bcb1d7c95382542bd744d8 	466.7 kB	Preview Download
+
+finite-semigroup-identity-bases.pdf
+md5:440080a8530a5644628f156fd9a435e4 	511.9 kB	Preview Download
+Additional details
+Software
+Repository URL 
+https://github.com/AbelCz/finite-semigroup-identity-bases
+Citations
+Show only:
+Literature (0)
+Dataset (0)
+Software (0)
+Unknown (0)
+Citations To This Version
+Search
+
+No citations found
+
+89
+ VIEWS
+31
+ DOWNLOADS
+ Show more details
+Versions
+Version 1.0
+10.5281/zenodo.24567351
+Nov 26, 2026
+
+Cite all versions? You can cite all versions by using the DOI 10.5281/zenodo.24567348. This DOI represents all versions, and will always resolve to the latest one. Read more.
+
+External resources
+Indexed in
+OpenAIRE
+Details
+DOI
+Resource type
+Preprint
+Publisher
+Zenodo
+Rights
+License
+Creative Commons Attribution 4.0 International
+MIT License
+Citation
+Czupor, Á. (2026). A candidate undecidability reduction for finite semigroup identity bases (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.24567351
+Style
+APA
+Export
+JSON
+Export
+Technical metadata
+Created November 26, 2026
+Modified November 26, 2026
+Jump up
+About
+About
+Policies
+Infrastructure
+Principles
+Projects
+Roadmap
+Contact
+Blog
+Blog
+Support
+Help
+FAQ
+Developers
+REST API
+OAI-PMH
+Contribute
+ GitHub
+ Donate
+Funded by
+  
+
+Powered by CERN Data Centre & InvenioRDM
+
+Status Privacy policy Cookie policy Terms of Use

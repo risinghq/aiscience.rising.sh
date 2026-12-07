@@ -1,0 +1,102 @@
+url: https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+fetched: 2026-12-07
+method: cap browser read
+sha256: b82d8c7b6c5c0719f4afe4b2916af503cb11dc410464415330cb88951262dd13
+body: full text
+---
+Consent
+Details
+About
+This website uses cookies
+
+We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you’ve provided to them or that they’ve collected from your use of their services.
+
+Consent Selection
+Necessary
+Statistics
+Marketing
+Deny
+Allow selection
+Allow all
+Skip to main content
+Home
+Utility navigation
+About NCSC
+Report an incident
+Contact us
+Open Search
+Main navigation
+Advice & guidance
+Respond to a cyber attack
+Find a product or service
+Education & skills
+News
+NEWS
+NCSC advises urgent action on migration to post-quantum cryptography
+
+US advisory reinforces the need for organisations to take urgent action in line with NCSC timelines for migration to post-quantum cryptography.
+
+Richard Horne, NCSC CEO, said:
+
+“Today's advisory from our US counterparts, NSA, which discusses a threat to certain forms of cryptographic systems currently in use, reflects the importance of our advice that organisations with high value data, running critical systems, or with complex technical dependencies, should be working towards the NCSC's advised timelines to post-quantum cryptography (PQC) migration, with a particular focus on completing the highest priority actions by 1st January 2031. 
+
+“Keeping to these deadlines will significantly increase the likelihood that your systems will be protected from any potential threats.
+
+“However, there are activities you can do now to build in protection, including adopting the NCSC’s recommendation PQC profiles for Transport Layer Security (TLS) and ensuring you understand your cloud provider’s plans for PQC.
+
+“For most users and systems, it remains important to improve their overall cyber resilience, while ensuring a measured approach to PQC migration is taken.”
+
+Further resources
+GUIDANCE
+20 Mar 2025
+Timelines for migration to post-quantum cryptography
+
+Activities which organisations must carry out to migrate safely to post-quantum cryptography in the coming years.
+
+BLOG POST
+15 Oct 2026
+Post-quantum updates to our TLS guidance
+
+The NCSC publishes its recommendations for configuring post-quantum cryptography in TLS. Now is time to migrate.
+
+Topics
+Cryptography
+Share and print this article
+Download & print article PDF
+Share
+PUBLISHED
+2 December 2026
+NEWS TYPE
+Statement
+Was this article helpful?
+Yes
+the article was helpful
+No
+the article was not helpful
+Back to top
+Home
+Follow us
+X
+LinkedIn
+Instagram
+Threads
+RSS
+About this website
+Privacy notice
+Cookies
+Accessibility
+Terms & conditions
+Social media policy
+Contact the NCSC
+Report an incident
+Report suspicious messages or websites
+Verify an NCSC contact
+Report a vulnerability
+Contact the press office
+Can't find what you're looking for?
+Useful links
+GCHQ
+MI5
+SIS
+NPSA
+GOV.UK

@@ -51,3 +51,11 @@ entries:
     sources:
       - {url: "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round", outlet: Isomorphic Labs, date: 2026-11-17, role: primary, checked: read}
       - {url: "https://www.reuters.com/legal/litigation/ai-drug-developer-isomorphic-raises-5-billion-series-c-round-2026-11-17/", outlet: Reuters, date: 2026-11-17, role: press, checked: read}
+  - date: 2026-12-04
+    title: Insilico nominates ISM3167, an oral APJ agonist, and reports mouse data with tirzepatide
+    kind: claim
+    status: claimed
+    summary: Insilico's press release names ISM3167 as its 36th preclinical candidate since 2021, designed with its generative chemistry platform Chemistry42. It reports that in diet-induced obese mice, tirzepatide alone cut weight 10.8% and the combination 28%, and that orforglipron alone cut it 15% against 28% combined. In a second mouse model it reports 7.7% against 22.6%. It says the combination kept lean muscle mass. The release gives no doses, group sizes, study length or statistics, and no figure for ISM3167 alone. The release cites no paper and reports no human data.
+    who: [Insilico Medicine]
+    sources:
+      - {url: "https://www.prnewswire.com/news-releases/ai-against-aging-target-insilico-medicine-nominates-oral-biased-apj-agonist-ism3167-as-preclinical-candidate-302957682.html", outlet: PR Newswire (Insilico release), date: 2026-12-04, role: primary, checked: read}

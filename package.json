@@ -4,8 +4,6 @@
   "type": "module",
   "scripts": {
     "check": "bun scripts/check.ts",
-    "build": "bun scripts/build.ts",
-    "preview": "bun scripts/build.ts && bunx serve dist -l 5300",
     "test": "bun test"
   },
   "devDependencies": {

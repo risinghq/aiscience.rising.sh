@@ -28,3 +28,13 @@ entries:
       - {url: "https://axiommath.ai/research/the-enormous-theorem-formalized/", outlet: Axiom Math, date: 2026-10-26, role: primary, checked: read}
       - {url: "https://cfsg.axiommath.ai/CFSG_errata.pdf", outlet: "Axiom Math (errata)", date: 2026-10-28, role: primary, checked: partial}
       - {url: "https://www.quantamagazine.org/updates/transformation/", outlet: Quanta Magazine, role: press, checked: partial}
+  - date: 2026-11-26
+    title: A Lean formalization of the SIC-POVM existence proof is registered on Palomar
+    kind: result
+    status: claimed
+    summary: Radchenko and Wheeler's paper proves a family of relations for Stark units conjectured by Appleby, Flammia and Kopp, motivated by Zauner's conjecture. The Hertaspace repository says it formalizes the existence proof in Lean 4 with standard axioms only. Māris Ozols published a separate Lean repository on 9 October. The paper states no AI role, and neither repository was read in depth.
+    who: [Danylo Radchenko, Campbell Wheeler, Māris Ozols, lefttosolve operators]
+    sources:
+      - {url: "https://arxiv.org/abs/2609.21892", outlet: "arXiv (Radchenko, Wheeler)", date: 2026-09-18, role: primary, checked: read}
+      - {url: "https://github.com/marozols/SIC-existence", outlet: "GitHub (Māris Ozols)", role: primary, checked: partial}
+      - {url: "https://lefttosolve.com/status", outlet: lefttosolve, date: 2026-11-26, role: primary, checked: partial}

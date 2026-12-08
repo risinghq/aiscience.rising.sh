@@ -1,0 +1,19 @@
+title: DeepMind's cell and genome models
+fields: [biology]
+summary: Two models that predict how cells behave, one for the effect of DNA variants and one for the effect of treatments. DeepMind reports the results.
+entries:
+  - date: 2026-11-11
+    title: DeepMind releases AlphaGenome 2, which predicts variant effects in single cell types
+    kind: release
+    summary: AlphaGenome 2 takes a target tissue, cell type or state as input alongside a million-letter DNA sequence, where the first AlphaGenome predicted many tissues at once. DeepMind trained it on more than 100 million single-cell profiles from 68 tissues, human and mouse. It says the model finds nearly twice as many variants that change gene expression in cells as the previous best model. If a scientist supplies one measurement, such as single-cell gene activity, the model predicts unmeasured ones, such as chromatin accessibility. It is open to non-commercial research through the AlphaGenome API, and in private preview for commercial research on Google Cloud. DeepMind reports the comparison against its own earlier model.
+    who: [Google DeepMind, AlphaGenome 2]
+    sources:
+      - {url: "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/", outlet: Google DeepMind, date: 2026-11-11, role: primary, checked: read}
+  - date: 2026-12-01
+    title: DeepMind releases CellGemma and reports a lab result in CAR T therapy
+    kind: result
+    status: claimed
+    summary: CellGemma is an open model, built on Gemma 4 E4B and trained on more than 564 million cell states, that predicts how a cell responds to a drug, cytokine or CRISPR change. DeepMind says it beat the average-response baseline in all 32 benchmark evaluations in its study and captures nearly 50 percent more biological signal than that baseline. With academic partners, DeepMind ran over a million virtual experiments on a genome-wide screen of about 20,000 genes and a screen of 15,000 drugs, looking for ways to raise GPNMB on tumor cells. In thyroid cancer cell lines with low or no GPNMB, several of the prioritized drugs raised the protein. Pretreated cells were cleared by GPNMB CAR T cells in co-culture, and untreated cells were not. The post gives no number of drugs tried or hits, and the work is cell lines only. The weights are Apache 2.0 on Hugging Face.
+    who: [Google DeepMind, CellGemma]
+    sources:
+      - {url: "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/", outlet: Google DeepMind, date: 2026-12-01, role: primary, checked: read}

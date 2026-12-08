@@ -172,3 +172,11 @@
 - {name: GPT-6.2 Astra, kind: model, affiliations: [OpenAI]}
 - {name: GPT-6 Astra, kind: model, affiliations: [OpenAI]}
 - {name: Gemini 4, kind: model, affiliations: [Google DeepMind]}
+- {name: Gemini 4 Argon, kind: model, affiliations: [Google DeepMind]}
+- {name: Gemini 4 Carbon, kind: model, affiliations: [Google DeepMind]}
+- {name: AlphaProof Code, kind: tool, affiliations: [Google DeepMind]}
+- {name: AlphaGenome 2, kind: model, affiliations: [Google DeepMind]}
+- {name: CellGemma, kind: model, affiliations: [Google DeepMind]}
+- {name: WeatherNext 3, kind: model, affiliations: [Google DeepMind]}
+- {name: Signal, kind: org}
+- {name: Matt Landreman, kind: person}

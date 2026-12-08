@@ -27,6 +27,13 @@ entries:
     sources:
       - {url: "https://www.nature.com/articles/s41586-026-10953-2", outlet: Nature, date: 2026-08-06, role: primary, checked: read}
       - {url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2-cyclones/", outlet: Google blog, date: 2026-08-06, role: primary, checked: read}
+  - date: 2026-11-13
+    title: DeepMind opens SatWeave and PARDIG, the datasets behind WeatherNext 3
+    kind: release
+    summary: SatWeave is an hourly global mosaic of geostationary satellite imagery in 17 channels, with a decade of archive. PARDIG is an AI precipitation dataset at 15-minute and about 10 km resolution, trained on NASA's GPM spaceborne radar, with about five hours of latency. DeepMind says it beat NASA's IMERG-Final against radar networks in the US, Europe and Japan and over 36,000 weather stations, with more than 30 percent better hourly detection of light to moderate rain. DeepMind ran that evaluation. Both datasets have live feeds and archives for researchers.
+    who: [Google DeepMind, WeatherNext 3]
+    sources:
+      - {url: "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/", outlet: Google DeepMind, date: 2026-11-13, role: primary, checked: read}
   - date: 2026-12-04
     title: ECMWF runs its first machine-learning sub-seasonal model in experimental mode
     kind: release

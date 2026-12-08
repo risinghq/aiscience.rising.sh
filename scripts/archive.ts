@@ -87,9 +87,13 @@ async function fetchPage(source: string): Promise<string | null> {
   // session moved it between open and read.
   const origin = /origin=(\S+)/.exec(read.out)?.[1];
   if (!origin) return null;
+  // A site may redirect to another host, such as deepmind.google to
+  // blog.google. The open reports where the tab landed, and the read must
+  // match that landing page.
+  const landed = /^→ \[\S+\] .* - (https?:\/\/\S+)/m.exec(open.out)?.[1] ?? url;
   // A DOI lands on a publisher host nobody can predict. The tab was blanked
   // before the open, so any real origin came from this open.
-  const onTarget = bareHost(source) === "doi.org" ? origin.startsWith("http") : bareHost(origin) === bareHost(url);
+  const onTarget = bareHost(source) === "doi.org" ? origin.startsWith("http") : bareHost(origin) === bareHost(landed);
   if (!onTarget) return null;
   const body = read.out
     .split("\n")

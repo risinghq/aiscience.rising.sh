@@ -1,0 +1,12 @@
+title: Exoplanet candidates found with Codex and Astra
+fields: [astronomy]
+summary: Two amateur astronomers used OpenAI tools to search public telescope data for planets. No planet is confirmed.
+entries:
+  - date: 2026-11-24
+    title: OpenAI reports exoplanet candidates from Codex and Astra searches of Kepler and TESS data
+    kind: result
+    status: claimed
+    summary: Codex wrote and ran a search of about 100,000 Kepler stars. It flagged more than 200 signals, 10 of them from known planets. Two stood out, KIC 5689121 with a 13.8-day dip and KIC 6691030 with a 4.8-day dip. A SETI Institute astronomer ran an independent search and found both. A second amateur searching with ChatGPT and Codex also found the 13.8-day signal. Astra designed and ran a separate search of TESS and other public archives. It gave 49 candidates, and one went to the TESS mission team for analysis. OpenAI says no planet is confirmed and that confirming the two Kepler signals could take months or years. Binary stars and instrument effects can also cause such dips.
+    who: [OpenAI, Codex, GPT-6 Astra, SETI Institute]
+    sources:
+      - {url: "https://openai.com/index/searching-for-distant-planets-with-astra", outlet: OpenAI, date: 2026-11-24, role: primary, checked: read}

@@ -1,0 +1,19 @@
+title: OpenAI's GPT-6 in chemistry and protein design
+fields: [chemistry, biology]
+summary: A medicinal chemistry benchmark and a protein design paper from OpenAI, one week apart. The protein lab results come from OpenAI's partner, and OpenAI reports them.
+entries:
+  - date: 2026-11-20
+    title: OpenAI releases MedChemBench for medicinal chemistry reasoning
+    kind: release
+    summary: The benchmark has 99 problems drawn from 117 papers and patents, with 761 distinct molecular structures. It grades molecule reconstruction, explanations from experimental evidence, compound ranking and property prediction. At the xhigh reasoning setting, GPT-6.2 Astra earned 84.5 percent of the credit, GPT-6 Astra 83.3, GPT-6.1 Sol 82.0 and GPT-5.6 Sol 58.2. OpenAI says GPT-6 Astra did better at rebuilding structures and explaining evidence than at choosing compounds and predicting numbers. OpenAI wrote the benchmark and ran every model on it.
+    who: [OpenAI, GPT-6.2 Astra]
+    sources:
+      - {url: "https://openai.com/index/introducing-medchembench", outlet: OpenAI, date: 2026-11-20, role: primary, checked: read}
+  - date: 2026-11-24
+    title: OpenAI says GPT-6 models design proteins without specialized biology models
+    kind: result
+    status: claimed
+    summary: A preprint and post say the GPT-6 family designs protein structures and sequences using only reasoning and general code, and matched or beat specialized models on many of 14 computational tasks. Predicting a full protein structure stayed a clear weakness. In lab tests by the partner Onava, 35 of 322 minibinders designed from GPT-6.2's shapes (10.9 percent) bound one of five targets. Specialized models supplied the amino acid sequences and picked the candidates. Sequences GPT-6.2 wrote for known minibinders bound in 75 of 88 designs for MDM2, 26 of 42 for VEGF-A and 8 of 59 for PD-1. Of 107 proteins from its new sequences for three unpublished shapes, 14 bound. Redesigned antibody loops bound in 128 of 182 designs for IL-4Rα. OpenAI notes the original RFdiffusion study reported higher hit rates, and that hit rates depend on how designs are filtered. No outside lab is cited as repeating the work.
+    who: [OpenAI, GPT-6.2, Onava]
+    sources:
+      - {url: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities", outlet: OpenAI, date: 2026-11-24, role: primary, checked: read}

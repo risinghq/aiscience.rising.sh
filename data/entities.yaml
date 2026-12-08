@@ -164,3 +164,11 @@
 - {name: Cloudflare, kind: org}
 - {name: Matthew Prince, kind: person, affiliations: [Cloudflare]}
 - {name: Cryptography Incident Review Group, kind: group, aliases: [CIRG]}
+- {name: Onava, kind: org}
+- {name: SETI Institute, kind: org}
+- {name: Google Quantum AI, kind: org, affiliations: [Google]}
+- {name: Codex, kind: tool, affiliations: [OpenAI]}
+- {name: GPT-6.2, kind: model, affiliations: [OpenAI]}
+- {name: GPT-6.2 Astra, kind: model, affiliations: [OpenAI]}
+- {name: GPT-6 Astra, kind: model, affiliations: [OpenAI]}
+- {name: Gemini 4, kind: model, affiliations: [Google DeepMind]}

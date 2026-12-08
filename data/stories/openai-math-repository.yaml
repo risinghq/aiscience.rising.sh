@@ -6,9 +6,10 @@ entries:
     title: OpenAI releases 372 results on github.com/openai/math
     kind: release
     status: ongoing
-    summary: The README calls the release "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit". The release held 372 results at about three hours of ChatGPT Pro compute each. The repository now lists 736 manuscripts in 376 families under Apache-2.0, with about 42% of top-line results formalized. OpenAI consulted the IAS Advisory Group on Mathematics and AI and did not publish prompts. Critics say Lean cannot judge relevance.
+    summary: The README calls the release "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit". The release held 372 results at about three hours of ChatGPT Pro compute each. The repository now lists 736 manuscripts in 376 families under Apache-2.0, with about 42% of top-line results formalized. OpenAI consulted the IAS Advisory Group on Mathematics and AI and did not publish prompts. Critics say Lean cannot judge relevance. On 15 October OpenAI added that it would give $5 million to a new Simons Foundation initiative to help mathematicians examine and build on AI results, and would give Simons-supported researchers model access.
     who: [OpenAI, IAS Advisory Group on Mathematics and AI]
     sources:
+      - {url: "https://openai.com/index/sharing-ai-progress-in-mathematics/", outlet: OpenAI, date: 2026-10-06, role: primary, checked: read}
       - {url: "https://the-decoder.com/openai-dumps-372-ai-generated-math-proofs-on-github-telling-the-academic-world-to-keep-up/", outlet: The Decoder, date: 2026-10-07, role: press, checked: read}
       - {url: "https://raw.githubusercontent.com/openai/math/main/README.md", outlet: GitHub, role: primary, checked: read}
   - date: 2026-10-07

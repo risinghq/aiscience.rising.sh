@@ -47,6 +47,8 @@
 - {name: erdosproblems.com, kind: org}
 - {name: erdosproblems.ai, kind: org}
 - {name: Tencent Hunyuan, kind: org}
+- {name: World Resources Institute, kind: org}
+- {name: IIASA, kind: org}
 - {name: Hy4, kind: model, affiliations: [Tencent Hunyuan]}
 - {name: HyProver, kind: tool, affiliations: [Tencent Hunyuan]}
 - {name: conjecture.ai, kind: org}
@@ -79,6 +81,12 @@
 - {name: Levent Alpöge, kind: person, affiliations: [Anthropic]}
 - {name: Tristan Buckmaster, kind: person, affiliations: [NYU]}
 - {name: Alessandro Masullo, kind: person, affiliations: [Stanford]}
+- {name: Bhargav Bhatt, kind: person}
+- {name: János Kollár, kind: person}
+- {name: Chris Birkbeck, kind: person}
+- {name: Maximilian Janisch, kind: person}
+- {name: Thomas Lehéricy, kind: person}
+- {name: Martin Raič, kind: person}
 - {name: Sam Rodriques, kind: person, aliases: [Rodriques], affiliations: [Edison Scientific]}
 - {name: Aidan Toner-Rodgers, kind: person, affiliations: [MIT]}
 - {name: Alfredo Guevara, kind: person, aliases: [Guevara]}

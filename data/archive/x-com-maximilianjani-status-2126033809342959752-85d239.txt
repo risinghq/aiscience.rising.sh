@@ -1,0 +1,132 @@
+url: https://x.com/MaximilianJani/status/2126033809342959752
+fetched: 2026-12-08
+method: cap browser read
+sha256: cc22dfd0be06e39bcc4939de7923b5e669da3eee3c111b1c745043d07518ff65
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Maximilian Janisch en X: "I proved my own math conjecture using AI, thereby also settling a math problem that had been open for 23 years. In 2022, during my PhD, my co-author Thomas Lehéricy and I came up with a conjecture in probability theory that we couldn’t prove. It turns out that Martin Raič had already proposed a special case of this conjecture in 2003, the year I was born. As recently as this February, mathematicians were still publishing papers on closely related questions. I finished my PhD without a proof or a counterexample, and I kept wondering whether our conjecture was true. Whenever a new AI model came out, I gave it the problem, hoping it would figure out if we were right. Our conjecture was about the central limit theorem, a cornerstone of probability theory. If you toss a hundred fair coins independently, you get 50 heads on average. The exact number varies, and a bell curve gives a good estimate of how likely you are to get, say, between 45 and 55 heads. We wanted to know how accurate that approximation is when each outcome can depend on a few of the others. We published our conjecture and some partial results in 2024. I gave the problem to several AI models, including GPT-6 Astra and Claude Fable 5.2. Those models made partial progress. GPT-6.2 Astra was the first to find a complete proof. You can find the paper and the accompanying Lean formalization on GitHub below. I’ve also submitted the paper to arXiv and will share the arXiv link once it’s live, likely early next week. https://t.co/MEohay7uyb"
+Conversación
+Maximilian Janisch
+@MaximilianJani
+Mostrar traducción
+I proved my own math conjecture using AI, thereby also settling a math problem that had been open for 23 years.
+
+In 2022, during my PhD, my co-author Thomas Lehéricy and I came up with a conjecture in probability theory that we couldn’t prove. It turns out that Martin Raič had already proposed a special case of this conjecture in 2003, the year I was born. As recently as this February, mathematicians were still publishing papers on closely related questions.
+
+I finished my PhD without a proof or a counterexample, and I kept wondering whether our conjecture was true. Whenever a new AI model came out, I gave it the problem, hoping it would figure out if we were right.
+
+Our conjecture was about the central limit theorem, a cornerstone of probability theory. If you toss a hundred fair coins independently, you get 50 heads on average. The exact number varies, and a bell curve gives a good estimate of how likely you are to get, say, between 45 and 55 heads. We wanted to know how accurate that approximation is when each outcome can depend on a few of the others. We published our conjecture and some partial results in 2024.
+
+I gave the problem to several AI models, including GPT-6 Astra and Claude Fable 5.2. Those models made partial progress. GPT-6.2 Astra was the first to find a complete proof.
+
+You can find the paper and the accompanying Lean formalization on GitHub below. I’ve also submitted the paper to arXiv and will share the arXiv link once it’s live, likely early next week.
+GitHub - maximilian-janisch/berry-esseen-dependency-graphs
+De github.com
+14:22 · 26 nov 2026
+·
+41,1 mil
+Vistas
+19
+30
+382
+83
+Relevante
+Ver citas
+En respuesta a @MaximilianJani
+
+
+Responder
+Maximilian Janisch
+@MaximilianJani
+30 nov
+arxiv.org
+A truncated-moment Berry-Esseen bound for dependency graphs
+Let $X_1,\ldots,X_n$ be centered, square-integrable random variables with a dependency graph of maximum degree $D$. Put $S=\sum_i X_i$ and suppose that $σ^2=\operatorname{Var}(S)>0$. We prove...
+1
+129
+V E X
+@vexor4i
+26 nov
+hey that is a massive result. twenty three years is a long wait. the lean formalization adds serious weight. congrats on closing the loop.
+6
+1 mil
+etoro Latinoamérica
+@eToroLAT
+¿Buscas nuevas formas de gestionar tu dinero?
+
+En etoro puedes recibir hasta un 3.80% de interés anual sobre tu saldo disponible en dólares.
+
+Conoce cómo funciona ⬇️
+Empieza hoy.
+Anuncio de etoro.com
+Más información
+5
+30
+361
+9 M
+民贵君轻
+@minguijunqing
+26 nov
+Here is the true challenge: you can always ask new questions/conjectures as a human, but how do you convince people they are important? Famous conjectures are often asked by famous mathematicians. Do questions/conjectures asked by ordinary mathematicians matter at all?
+1
+6
+1 mil
+Schopenhauer on Prozac
+@SchopenhauerOn
+26 nov
+Cuenta parodia
+what was your AI workflow and harness ?
+2
+1 mil
+MWALA
+@mwala_joel
+27 nov
+So what are your thoughts based on the proof...is this word prediction machine... really intelligent or quasi-intelligent 🤔
+171
+Personas relevantes
+Maximilian Janisch
+@MaximilianJani
+Seguir
+I like maths!
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+Quiroz
+Tendencia en Perú
+Jesucristo
+Tendencia en Perú
+Combina
+Deportes · Tendencia
+Arriba Alianza
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

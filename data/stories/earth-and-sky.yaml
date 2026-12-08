@@ -27,6 +27,13 @@ entries:
     sources:
       - {url: "https://www.nature.com/articles/s41586-026-10953-2", outlet: Nature, date: 2026-08-06, role: primary, checked: read}
       - {url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/weathernext-2-cyclones/", outlet: Google blog, date: 2026-08-06, role: primary, checked: read}
+  - date: 2026-10-22
+    title: DeepMind and partners release ForTy, a 10-meter map of forest types
+    kind: release
+    summary: Google DeepMind and Google Research, with the World Resources Institute and IIASA, released Forest Typology (ForTy) 2020. It sorts every 10-meter patch of land into six FAO-based classes, such as primary forest, plantation forest and tree crops. The model trained on about 1.7 million labeled locations and uses AlphaEarth Foundations embeddings. An early time series covers 2017 to 2025. The team checked it against more than 9,000 random sites labeled by two experts. It picked the right forest type 90 percent of the time and told forest from non-forest 95 percent of the time, and the team says it beat other global forest maps. Both datasets are open in Google Earth Engine.
+    who: [Google DeepMind, Google Research, World Resources Institute, IIASA]
+    sources:
+      - {url: "https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/", outlet: Google DeepMind, date: 2026-10-22, role: primary, checked: read}
   - date: 2026-11-13
     title: DeepMind opens SatWeave and PARDIG, the datasets behind WeatherNext 3
     kind: release

@@ -1,0 +1,313 @@
+url: https://github.com/maximilian-janisch/berry-esseen-dependency-graphs
+fetched: 2026-12-08
+method: cap browser read
+sha256: 3c7f29e5088ceda8f6e018a4cf8a8c11465da0cc90ea26b0fb6a138142a233b7
+body: full text
+---
+Skip to content
+maximilian-janisch
+berry-esseen-dependency-graphs
+Type / to search
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+berry-esseen-dependency-graphs
+Public
+Watch
+0
+ (0)
+Fork1
+ (1)
+Star3
+ (3)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+maximilian-janisch
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+8a2c9e9
+ · 
+History
+1 Commit
+Folders and files
+Name	Last commit message	Last commit date
+
+JanischLehericy
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+paper
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+.gitignore
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+Audit.lean
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+JanischLehericy.lean
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+README.md
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+Replay.lean
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+VERIFY.md
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+lake-manifest.json
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+lakefile.toml
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+
+
+lean-toolchain
+	
+Publish the manuscript and Lean proof of the Janisch–Lehéricy conjecture
+	
+Repository files navigation
+README
+A Lean proof of the Janisch–Lehéricy conjecture
+
+Start with the theorem in Lean and Theorem 3 of the manuscript. Both give the published form of Conjecture 1.4. The manuscript writes 
+𝜎
+ for the standard deviation and 
+𝑞
+=
+𝐷
++
+1
+ for the largest closed neighborhood size. The Lean statement uses 
+𝑣
+=
+𝜎
+2
+ and 
+𝑚
+=
+𝑞
+. The formal proof uses Lean 4.24.0 and mathlib v4.24.0. Original conjecture and Definition 1.1
+
+To compile the manuscript and its introduction, run latexmk -cd -pdf paper/janisch-lehericy-proof.tex from this directory.
+
+The arXiv submission ZIP contains both TeX sources and the Lean project. Rebuild the ZIP with python3 paper/package_arxiv.py.
+
+The statement
+
+Let 
+𝐺
+ be a dependency graph of maximum degree 
+𝐷
+ for a finite family of real random variables 
+𝑌
+𝑖
+. Fix 
+2
+<
+𝛿
+≤
+3
+ and assume each variable has a finite absolute moment of order 
+𝛿
+.
+
+Let 
+𝑆
+=
+∑
+𝑖
+𝑌
+𝑖
+ have positive standard deviation 
+𝜎
+. Write 
+𝑊
+=
+(
+𝑆
+−
+𝐸
+𝑆
+)
+/
+𝜎
+ and 
+𝑞
+=
+𝐷
++
+1
+. The Kolmogorov distance from 
+𝑊
+ to a standard normal is at most the smaller of 1 and
+
+2,000,000
+𝑞
+𝛿
+−
+1
+∑
+𝑖
+𝐸
+|
+𝑌
+𝑖
+𝜎
+|
+𝛿
+.
+
+This bounds the error in the normal approximation at every real threshold, including atoms of the sum. Theorem 3 in the manuscript gives the equivalent expression in the notation of the original conjecture.
+
+In the Lean statement, the hypothesis hG spells out independence of the joint random vectors on disjoint vertex sets with no connecting edge. The last line applies the raw-moment proof.
+
+The stronger normalized theorem applies to centered square-integrable 
+𝑋
+𝑖
+ whose sum has variance one. For any positive integer 
+𝑚
+ bounding every closed neighborhood size, put 
+ℓ
+(
+𝑡
+)
+=
+𝑡
+2
+min
+(
+1
+,
+𝑡
+)
+ and 
+𝛽
+=
+𝑚
+−
+1
+∑
+𝑖
+𝐸
+ℓ
+(
+𝑚
+|
+𝑋
+𝑖
+|
+)
+. The bound is 
+min
+(
+1
+,
+250,000
+,
+𝛽
+)
+. Centering and rescaling the paper's variables costs a factor of at most eight in the raw moment estimate. Normalized theorems · Conversion to raw moments
+
+Verify the proof
+
+The verification instructions cover the build, the axiom audit, and the kernel replay of all three theorems.
+
+Proof map
+Step	Lean source
+Deterministic inequality for adjacent pairs with constant 8	Pair
+Truncation, envelope moments and deletion estimates	Budget, Moments
+Independence after deletion, random intervals and normalization	Dependence, Interval, Restriction, Comparison
+Covariance cancellation and graph bound for a smooth test	SteinIdentity, SteinResidual
+Normal Stein solution, Mills inequalities and smoothing at the CDF jump	Gaussian, Average, NormalTest
+Induction on vertex count and assembly of the end theorems	Induction, Theorem, RawMoments
+
+The manuscript and the formalization use the secant form of Stein's identity and the estimate 
+1
+/
+16
++
+16
+𝛽
+ for the second moment of the deleted sum.
+
+About
+No description, website, or topics provided.
+Resources
+Readme
+Activity
+Stars
+3 stars
+Watchers
+0 watching
+Forks
+1 fork
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+maximilian-janischMaximilian Janisch
+Languages
+Lean
+82.3%
+TeX
+16.6%
+Python
+1.1%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

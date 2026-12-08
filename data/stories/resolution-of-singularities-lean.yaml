@@ -1,0 +1,20 @@
+title: An anonymous Lean proof of resolution of singularities
+fields: [math]
+summary: A 4.5-million-line Lean development sent anonymously to two mathematicians. Nobody has said who or what wrote it.
+entries:
+  - date: 2026-12-06
+    title: Bhatt and Kollár post an anonymous 4.5-million-line Lean proof of resolution of singularities in positive characteristic
+    kind: claim
+    status: claimed
+    summary: Bhargav Bhatt and János Kollár say an anonymous sender gave them Lean code for resolution of singularities and semistable reduction in positive and mixed characteristic. The sender allowed them to share it. The code is about 4.5 million lines and compiled on their computer over several days. They posted it as eight tarballs, with PDF expositions that an LLM generated from the Lean code. They do not guarantee the PDFs are correct. They say they made no mathematical contribution to the results. The page does not say who wrote the code or whether an AI did.
+    who: [Bhargav Bhatt, János Kollár]
+    sources:
+      - {url: "https://www.math.ias.edu/~bhatt/resolutions/index.html", outlet: "Bhargav Bhatt and János Kollár, IAS", date: 2026-12-06, role: primary, checked: read}
+  - date: 2026-12-08
+    title: Birkbeck mirrors the code and proves the Formal Conjectures statement from it
+    kind: result
+    status: claimed
+    summary: Chris Birkbeck published the sources with checksums and ported them to Lean 4.37.0-rc1 and a newer Mathlib. A file in his repository proves the positive-characteristic conjecture resolution_of_singularities from Formal Conjectures with no hypotheses. It uses only Desingularization.resolutionOverPerfectField and one source lemma, and reports only the axioms propext, Classical.choice and Quot.sound. The README says the mirror is not a claim that the definitions or foundations have been checked independently. It says an independent check should inspect all definitions and hypotheses of the final theorems.
+    who: [Chris Birkbeck]
+    sources:
+      - {url: "https://github.com/CBirkbeck/resolutionOfSingularities", outlet: GitHub, role: primary, checked: read}

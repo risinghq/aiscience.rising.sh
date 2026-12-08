@@ -1,0 +1,439 @@
+url: https://arxiv.org/abs/2611.36519
+fetched: 2026-12-08
+method: curl + pdftotext
+sha256: 1ae06702b3205f694d336001e99accf0c3c8aafb8be93268796c337c47d4ad69
+body: full text
+---
+                                           A truncated-moment Berry–Esseen bound for dependency graphs
+                                                                                        Maximilian Janisch∗
+
+                                                                                        26 November 2026
+
+
+
+                                                                                              Abstract
+
+
+
+
+arXiv:2611.36519v1 [math.PR] 26 Nov 2026
+                                                        Let X1 , . . . , Xn be centered, square-integrable random variables with a dependency graph
+                                                     of maximum degree D. Put S = i Xi and suppose that σ 2 = Var S > 0. We prove that
+                                                                                           P
+                                                     the Kolmogorov distance between S/σ and the standard normal distribution is at most
+                                                                                           n                            
+                                                                                   D+1X            2         (D + 1)|Xi |
+                                                                                 C            E Xi min 1,                    .
+                                                                                     σ 2 i=1                     σ
+
+                                                     For 2 < δ ≤ 3, this gives the bound C(D + 1)δ−1 σ −δ i E|Xi |δ with one absolute constant
+                                                                                                           P
+                                                     C for the entire range. This proves the conjecture of Janisch and Lehéricy (2024), including
+                                                     the third-moment case conjectured by Raič in 2003. The proof combines Stein’s method, a
+                                                     deterministic inequality for adjacent pairs, and induction on the number of summands. A
+                                                     formalization in Lean 4 accompanies the paper.
+
+
+                                           1        Introduction
+                                           During my PhD, Thomas Lehéricy and I studied normal approximation for sums of random
+                                           variables with a dependency graph. In our paper [1, Lemma 5.1], we sharpened a cumulant
+                                           estimate that my advisor, Ashkan Nikeghbali, had developed with Valentin Féray and Pierre-
+                                           Loïc Méliot in their work on mod-ϕ convergence [2, Theorem 9.8]. This gave us bounds on
+                                           the Kolmogorov distance between the standardized sum and the standard normal distribution.
+                                           For some ranges of the maximum degree D, our bounds improved on the Berry–Esseen bound
+                                           of Chen and Shao [3, Theorem 2.7]. For bounded summands our Fourier argument gave an
+                                           essentially optimal estimate. With only a moment of order 2 < δ ≤ 3, it gave a slower rate [1,
+                                           Theorems 2.1 and 2.4 and Section 4].
+                                                A simple example motivated our conjecture. Suppose the graph consists of disjoint cliques of
+                                           size D + 1, with identical summands in each clique. Distinct cliques are independent by the
+                                           definition of a dependency graph. After grouping, N summands give just N/(D + 1) independent
+                                           terms. We conjectured that the Berry–Esseen estimate for independent random variables would
+                                           still hold for every dependency graph of maximum degree D, with N/(D + 1) in place of N in
+                                           the rate [1, Conjecture 1.4].
+                                                Martin Raič had already conjectured the case δ = 3 in 2003 [4, Conjecture 5.4]. Just before
+                                           stating his conjecture, he suggested that the induction used in the independent case might also
+                                           work for local dependence. For m-dependent sequences, Shergin had proved the corresponding
+                                           moment bound in 1979 [5, Theorem 2]. For general dependency graphs, Cai, Shao and Zhang [6,
+                                           Theorem 3.1] recently obtained a bound under a fourth-moment assumption.
+                                                I finished my PhD without a proof of the conjecture. As AI models improved, I kept giving
+                                           them the problem. I first obtained a complete proof with OpenAI’s GPT-6.2 Astra in November
+                                           2026. The complete Lean 4 formalization and instructions for checking the proof are included in
+                                           the arXiv ancillary files.
+                                               ∗
+                                                   mail@maximilianjanisch.com
+
+
+                                                                                                   1
+                                                      P
+   The proof gives a stronger result. Let W = i Xi have variance one, where the Xi are
+centered and square-integrable and have a dependency graph of maximum degree D. Write
+q = D + 1, let Z be standard normal, and denote Kolmogorov distance by dK . Then
+                                                X h                           i
+                        dK (W, Z) ≤ 250,000 q         E Xi2 min{1, q|Xi |} .
+                                                 i
+
+At q = 1 this recovers the truncated-moment form of Osipov’s inequality for independent
+summands [7]. Since t2 min{1, t} ≤ tδ for every t ≥ 0 and 2 < δ ≤ 3, the same constant gives
+dK (W, Z) ≤ 250,000 q δ−1 i E|Xi |δ throughout the conjectured range. Theorem 3 states the
+                           P
+
+result in the notation of our original conjecture.
+
+Idea of the proof. We use Stein’s method [9] and induct on the number of summands, as
+in the independent case [8, 4]. Smoothing the indicator of a half-line in Stein’s equation gives
+a sum over adjacent pairs (i, j), including i = j. Each term asks whether W lies in a short
+interval. The difficulty is that its width depends on all the summands in the neighborhoods of i
+and j. Chen and Shao estimated interval probabilities under local dependence by concentration
+inequalities [3, Section 3].
+    Lemma 4 is the step that makes induction possible. Its proof uses the fact that neighbors
+carrying at least half the average weight in a closed neighborhood account for at least half its
+total weight. After summing over pairs, the lemma gives intervals whose widths and weights
+depend only on Xi and Xj . The sum tested against each interval is now Wij , obtained by deleting
+both closed neighborhoods. The dependency graph makes Wij independent of (Xi , Xj ). We can
+therefore fix the two endpoint values and use the induction hypothesis on the smaller graph
+to estimate the interval probability. Each vertex belongs to at most q closed neighborhoods.
+Summing the resulting estimates gives the truncated moment above.
+
+
+2    Main results
+Let G be a simple graph on a finite set V . We call G a dependency graph for (Xi )i∈V if the
+random vectors (Xi )i∈A and (Xj )j∈B are independent whenever A, B are disjoint vertex sets
+with no edge between them. Write Ai for the closed neighborhood of i, consisting of i and its
+neighbors. Fix a positive integer q ≥ maxi |Ai |. In particular, q = D + 1 is admissible if D is
+the maximum degree. Let Z be standard normal with distribution function Φ. For real random
+variables U, V ′ , write dK (U, V ′ ) = supz |P(U ≤ z) − P(V ′ ≤ z)|.
+
+Theorem 1 (Truncated-moment bound). Let (Xi )i∈V be centered and square-integrable with
+                                    P
+dependency graph G. Suppose that W = i Xi has variance one. Put
+                                                                 1X
+                     ℓ(t) = t2 min(1, t)   (t ≥ 0),       β=         Eℓ(q|Xi |).             (1)
+                                                                 q i
+
+Then dK (W, Z) ≤ min(1, 250,000 β).
+
+Corollary 2 (Centered moment bound). Under the hypotheses of Theorem 1, if 2 < δ ≤ 3 and
+each Xi has a finite absolute moment of order δ, then
+                                           (                                  )
+                                                                 X
+                                                           δ−1            δ
+                        dK (W, Z) ≤ min 1, 250,000 q                 E|Xi |       .
+                                                                 i
+
+Proof. For 0 ≤ t ≤ 1 we have t3 ≤ tδ , and for t ≥ 1 we have t2 ≤ tδ . Hence ℓ(t) ≤ tδ and
+β ≤ q −1 i E(q|Xi |)δ .
+        P
+
+
+
+
+                                                 2
+    Taking q = D + 1 and δ = 3 gives Raič’s Conjecture 5.4 [4]. Centering and rescaling now
+give Conjecture 1.4 of [1] in its published form.
+Theorem 3 (Published form of the conjecture). Let (Yi )i∈V be real random variables with
+dependency graph G of maximum degree D. Fix 2 < δ ≤ 3 and suppose that every Yi has finite
+δ-th absolute moment. Put S = i Yi , assume σ 2 = Var S > 0, and set
+                             P
+
+                                                                                                                          1/δ s 2
+        S − ES                                                                                                       N          σ
+                                                                              X                                  
+    W =        ,             N = |V |,          q = D + 1,            Aδ =            E|Yi |δ ,       ξδ =                           .
+           σ                                                                      i
+                                                                                                                     Aδ        Nq
+
+Then for every z ∈ R,
+                                                            (                                   (δ−2)/2 )
+                                                                                            q
+                                                                                        
+                           P(W ≤ z) − Φ(z) ≤ min                1, 2,000,000 ξδ−δ                            .
+                                                                                            N
+
+    The quantity σ is denoted by v in [1]. The file JanischLehericy/Published.lean gives
+the same hypotheses, definitions, and conclusion in the theorem conjecture_one_four. Con-
+jecture 1.3 of the arXiv version of [1] allows i E|Yi − ci |δ for arbitrary constants ci . Applying
+                                              P
+
+Theorem 3 to (Yi − ci )i∈V gives this formulation, since translation preserves block independence
+and the standardized sum.
+
+Proof of Theorem 3 from Corollary 2. Set Xi = (Yi − EYi )/σ. Their sum is W . By the triangle
+inequality in Lδ , ∥Yi − EYi ∥δ ≤ 2∥Yi ∥δ . Since 2δ ≤ 8, replacing centered moments by raw
+moments costs at most a factor of eight. Substituting the definition of ξδ gives
+
+                                             ξδ−δ (q/N )(δ−2)/2 = q δ−1 σ −δ Aδ .
+
+The constant in Theorem 3 is therefore 8 · 250,000.
+
+
+3     An inequality for adjacent pairs
+Fix real numbers vi on the vertices of G and bounds ai ≥ |vi |. We sum over ordered pairs
+P = {(i, j) : j ∈ Ai }, including (i, i). Write
+             X                     X                                                  X
+       w=         vi ,     Ri =          ak ,   Aij = Ai ∪ Aj ,           wij =             vk ,   Lij = q max(ai , aj ).            (2)
+              i                   k∈Ai                                             ∈Aij
+                                                                                  k/
+
+Fix a location u ∈ R and a smoothing width α > 0. The function
+
+                               F (s) = min(1, s/α) 1{|w − u| ≤ α + s},                          s ≥ 0,                               (3)
+
+is nondecreasing. Define
+              X                                   X                       Ri + Rj 
+      Pu =               ai aj F (Ri + Rj ) =             ai aj min 1,               1{|w − u| ≤ α + Ri + Rj }. (4)
+             (i,j)∈P                            (i,j)∈P
+                                                                              α
+
+Lemma 4. For every such choice of numbers,
+                                    X
+                          Pu ≤ 8             ai aj min(1, 4Lij /α)1{|wij − u| ≤ α + 10Lij }.                                         (5)
+                                   (i,j)∈P
+
+Proof. Set J = i ai Ri F (2Ri ). By symmetry of P and monotonicity of F , Pu is at most 2J.
+                    P
+
+For each i retain those j ∈ Ai for which qaj ≥ Ri /2. The discarded aj sum to at most Ri /2,
+because |Ai | ≤ q. Thus                   X
+                                 J ≤2           ai aj F (2Ri ).
+                                                     (i,j) retained
+
+
+                                                                 3
+Split the retained pairs according to the size of Rj .
+    If Rj > 4Lij , retention implies Ri ≤ 2qaj , and Rj > 4Lij implies max(ai , aj ) < Rj /(4q).
+Hence Ri < Rj /2 and ai < Rj /(4q). There are at most q incoming i at a fixed j, so their ai sum
+to at most Rj /4. Their total contribution to J, including the factor 2, is bounded by
+                                           X                  Rj
+                                       2        aj F (2Rj )      = J/2.
+                                            j
+                                                              4
+
+If Rj ≤ 4Lij , retention gives Ri ≤ 2Lij . Whenever F (2Ri ) > 0,
+
+                   |wij − u| ≤ |w − u| + Ri + Rj ≤ α + 3Ri + Rj ≤ α + 10Lij .
+
+Also min(1, 2Ri /α) ≤ min(1, 4Lij /α). We may now sum this upper bound over every ordered pair.
+Writing Σ for the sum on the right of (5) without its factor 8, the two cases give J ≤ J/2 + 2Σ,
+hence J ≤ 4Σ. The lemma follows from Pu ≤ 2J.
+
+
+4    From Stein’s identity to the pair inequality
+Apply Section 3 with vi = Xi , w = W and
+
+                                           ai = max(|Xi |, ∥Xi ∥2 ).                             (6)
+                                                                                    P
+In this setting Pu in (4) is a random variable and the deleted sum is Wij = k /∈Aij Xk . No
+vertex outside Aij = Ai ∪ Aj is adjacent to i or j. Hence Wij is independent of (Xi , Xj ), and
+thus of (ai , aj ).
+Lemma 5 (Stein solution). Let z ∈ R, and let φ be the standard normal density. The bounded
+continuous solution of the normal Stein equation
+
+                         fz′ (x) − xfz (x) = 1{x ≤ z} − Φ(z),             x ̸= z,                (7)
+
+is
+                                       Φ(min(x, z))(1 − Φ(max(x, z)))
+                            fz (x) =                                  .
+                                                    φ(x)
+It satisfies 0 < fz ≤ π/2. The distributional derivative µz of fz′ is a signed measure of total
+                     p
+
+variation |µz |(R) ≤ 2.
+Proof. The displayed solution follows by multiplying p   (7) by φ(x) and integrating from −∞ to
+x. It is positive and at most (1 − Φ(|x|))/φ(|x|) ≤ π/2. Away from z, equation (7) gives
+fz′ (x) = gz (x) + 1{x ≤ z} − Φ(z) with gz (x) = xfz (x), so the variation of fz′ is at most two once
+we show that gz is increasing from −(1 − Φ(z)) to Φ(z). Indeed, with r(t) = (1 − Φ(t))/φ(t), the
+signs of the derivatives of gz on x < z and x > z are those of (1+x2 )r(−x)+x and (1+x2 )r(x)−x,
+respectively. They are nonnegative Rby r(t) ≥ t/(1 + t2 ) for t ≥ 0. For completeness, integration
+by parts gives 1 − Φ(t) = φ(t)/t − t∞ φ(s)s−2 ds for t > 0, yielding t/(1 + t2 ) ≤ r(t) ≤ 1/t and
+the claimed limits. Also r(t) = 0∞ e−tv−v /2 dv ≤ r(0) for t ≥ 0.
+                                   R         2
+
+
+
+Lemma 6. For 0 < α ≤ 1,
+                                   dK (W, Z) ≤ 2α + 6 sup EPu .
+                                                                u∈R
+
+Proof. Smoothing. Fix z ∈ R, take U uniform on [0, α] and independent of all the summands,
+and put f (x) = EU fz (x + U ). Averaging translates of the continuous, piecewise differentiable
+function fz gives f ′ (x) = EU fz′ (x + U ) and makes f ′ continuous. For each x, almost surely
+x + U ̸= z. Averaging (7) at x + U therefore gives
+
+                   f ′ (x) − xf (x) = PU (x + U ≤ z) − Φ(z) + EU [U fz (x + U )].
+
+                                                        4
+          p holds for every x, so we can substitute x = W even at atoms. The last term costs
+This identity
+at most α π/2/2 by √ Lemma 5. Since P(W + U ≤ z) ≤ P(W ≤ z) ≤ P(W + U ≤ z + α) and
+Φ(z + α) − Φ(z) ≤ α/ 2π, we obtain
+
+                                dK (W, Z) ≤ 2α + sup E[f ′ (W ) − W f (W )] ,
+                                                         z
+
+where f depends on z.
+                                     P
+    Expansion over pairs. Write XAi = k∈Ai Xk and cij = E[Xi Xj ]. Let si be the secant slope
+(f (W ) − f (W − XAi ))/XAi when XAi ̸= 0, and set si = f ′ (W ) when XAi = 0. Centering and
+independence of Xi from W − XAi give
+                                  X                                              X
+               E[W f (W )] =            E Xi (f (W ) − f (W − XAi )) =                     E[Xi Xj si ].
+                                    i                                            (i,j)∈P
+
+Also P cij = 1 by Var W = 1, since cij = 0 for j ∈
+     P
+                                                      / Ai by independence and centering. Thus
+Ef ′ (W ) = P cij Ef ′ (W ). Independence of (Xi , Xj ) and Wij gives E[(cij − Xi Xj )f ′ (Wij )] = 0,
+           P
+
+and therefore the exact identity
+
+                     E[f ′ (W ) − W f (W )] =            E[(cij − Xi Xj )(f ′ (W ) − f ′ (Wij ))]
+                                                    X
+
+                                                     P
+                                                             E[Xi Xj (f ′ (W ) − si )].
+                                                         X
+                                                    +                                                       (8)
+                                                         P
+
+For each outcome, the mean value theorem gives si = f ′ (t) at a point t between W − XAi and
+W . Both |W − t| and |W − Wij | are at most Ri + Rj . Each of |cij | and |Xi Xj | is at most ai aj .
+Thus the increments of f ′ in (8) occur over distances of at most Ri + Rj , with total absolute
+weight at most 3ai aj per pair.
+    Bounding the increments. Choose the right-continuous version ofR fz′ . By Lemma 5, fz′ (y) =
+c + µz ((−∞, y]) for a constant c. Averaging gives f ′ (x) = c + R H(x − u) µz (du), where
+H(y) = P(U ≥ −y) increases linearly from zero to one on [−α, 0] and is constant on either side.
+Hence |H(y) − H(y − v)| ≤ min(1, |v|/α), and this difference vanishes unless |y| ≤ α + |v|. It
+follows that
+                                             Z
+                 ′          ′
+               |f (x) − f (x − v)| ≤              min(1, |v|/α)1{|x − u| ≤ α + |v|} |µz |(du).              (9)
+                                              R
+
+The right side of (9) is nondecreasing in |v|. Applying it with x = W and |v| ≤ Ri + Rj
+toR every term of (8), and recalling the definition of Pu , bounds the absolute value of (8) by
+3 EPu |µz |(du) ≤ 6 supu EPu . This bound is uniform in z.
+
+
+5    Moment estimates and induction
+We use the function ℓ and parameter β from (1) to bound the cost of deleting the two neighbor-
+hoods.
+Lemma 7. The envelopes and deleted sums satisfy
+                                        X
+                                             E[ai aj min(1, Lij )] ≤ 8β,                                   (10)
+                                   (i,j)∈P
+
+                                                    ∥W − Wij ∥22 ≤ 16
+                                                                   1
+                                                                      + 16β.                               (11)
+
+Proof. Let T √be a nonnegative square-integrable√random variable and s = ∥T ∥√2 . Then
+E[T 2 1{T ≥ s/ 2}] ≥ s2 /2. Hence Eℓ(T ) ≥ ℓ(s)/(2 2), and Eℓ(max(T, s)) ≤ (1 + 2 2)Eℓ(T ).
+Moreover, pointwise,
+                            ai aj min(1, Lij ) ≤ q −2 ℓ(qai ) + ℓ(qaj ) .
+                                                                       
+
+
+                                                             5
+Each vertex occurs at most q times in√each position. Sum and apply the preceding expectation
+bound to T = q|Xi | to obtain 2(1 + 2 2)β ≤ 8β.
+    For t ≥ 0 we have t2 ≤ 1/64 + 8ℓ(t). The constant covers t ≤ 1/8, and min(1, t) ≥ 1/8 covers
+t ≥ 1/8. Since W − Wij = k∈Aij Xk and |Aij | ≤ 2q, Cauchy–Schwarz and this scalar inequality
+                           P
+
+give
+                                2 X                  |Aij |           1
+                 ∥W − Wij ∥22 ≤         E (q|Xk |)2 ≤
+                                                   
+                                                             + 16β ≤     + 16β.
+                                q k∈A                  32q            16
+                                         ij
+
+
+Proof of Theorem 1. Set C0 = 250,000 and M = 50,000. We prove dK (W, Z) ≤ C0 β by strong
+induction on |V |, allowing every admissible q at each size.
+    If β ≥ 1/M , the estimate follows from dK ≤ 1. Otherwise take α = M β ∈ (0, 1). Positivity
+of α follows from Var W = 1.
+    Applying induction to the deleted
+                                    p       sums. For each pair let σij = sd(Wij ). By (11) and the
+triangle inequality, σij ≥ 1 − 1/16 + 16β > 1/2. Thus in this branch the outside sum has
+positive variance and has strictly fewer vertices (since i ∈ Aij ). The induction starts vacuously,
+as the empty sum has zero variance. The graph induced by G on V \ Aij is a dependency
+graph for (Xk )k /∈Aij , and its closed neighborhoods still have size at most q. For the normalized
+family (Xk /σij )k /∈Aij , whose sum is Wij /σij , the quantity defined as β in (1) is at most 8β, since
+                       −3
+ℓ(t/σij ) ≤ max(1, σij     )ℓ(t). Induction gives
+                                       dK (Wij , σij Z) ≤ 8C0 β.
+Consequently for every deterministic h ≥ 0 the closed-interval probability
+                                                                       √      P(|Wij − u| ≤ h) is at
+most min(1, 2h) + 16C0 β. Here the normal density is at most 1/(σij 2π) < 1, and the cdf error
+enters at both endpoints, with a left limit at the lower endpoint.
+    Conditioning on the pair. The right side of (5) has no restrictions involving Ri or Rj . Its
+weights ai , aj , Lij depend only on (Xi , Xj ), which is independent of Wij . Hence the preceding
+interval estimate applies conditionally with h = α + 10Lij . For L ≥ 0 and b = min(1, 4L/α) we
+have
+            b min(1, 2α + 20L) ≤ min(1, 28L) ≤ 28 min(1, L),        b ≤ (4/α) min(1, L).
+The first bound uses 2αb ≤ 8L and 20Lb ≤ 20L. Together with Lemma 4 and (10), this gives,
+for every u ∈ R,
+                                        X
+           EPu ≤ 8 (28 + 64C0 β/α)               E[ai aj min(1, Lij )] ≤ 64 (28 + 64C0 β/α) β.
+                                       (i,j)∈P
+
+Closing the induction. By Lemma 6,
+                  dK (W, Z) ≤ 2α + 6 sup EPu ≤ 2α + 10,752 β + 24,576 C0 β 2 /α.
+                                       u∈R
+
+Substituting α = M β gives coefficient 2M + 10,752 + 24,576 C0 /M = 233,632 < C0 . This closes
+the induction.
+
+
+Acknowledgments
+I thank Thomas Lehéricy for fruitful discussions and for his suggestions on the presentation of
+the proof.
+
+
+Use of AI
+I discussed the conjecture with earlier models, including OpenAI’s GPT-6 Astra and Anthropic’s
+Claude Fable 5.2. GPT-6.2 Astra generated the Lean 4 proof and drafted the mathematical
+exposition following the introduction. Thomas Lehéricy used Claude Opus 5.5 in preparing his
+suggested revisions to the exposition.
+
+                                                      6
+References
+[1] M. Janisch and T. Lehéricy, Berry–Esseen-Type Estimates for Random Variables with
+    a Sparse Dependency Graph, Journal of Theoretical Probability 37 (2024), 3627–3653.
+    doi:10.1007/s10959-024-01363-z. Preprint version arXiv:2212.02590v2.
+
+[2] V. Féray, P.-L. Méliot and A. Nikeghbali, Mod-ϕ Convergence: Normality Zones and Precise
+    Deviations, Springer, Cham (2016). doi:10.1007/978-3-319-46822-8.
+
+[3] L. H. Y. Chen and Q.-M. Shao, Normal approximation under local dependence, Annals of
+    Probability 32 (2004), 1985–2028. doi:10.1214/009117904000000450.
+
+[4] M. Raič, Normal Approximation by Stein’s Method, Proceedings of the Seventh Young
+    Statisticians Meeting, Metodološki zvezki 21 (2003), 71–97. Author’s copy.
+
+[5] V. V. Shergin, On the convergence rate in the central limit theorem for m-dependent random
+    variables, Teoriya Veroyatnostei i ee Primeneniya 24 (1979), 781–794. English translation,
+    Theory of Probability and Its Applications 24 (1980), 782–796. doi:10.1137/1124090.
+
+[6] Z.-J. Cai, Q.-M. Shao and Z.-S. Zhang, Refined Berry–Esseen bounds under local dependence
+    (2026). arXiv:2602.02217.
+
+[7] L. V. Osipov, Refinement of Lindeberg’s theorem, Theory of Probability and Its Applications
+    11 (1966), 299–302. doi:10.1137/1111026.
+
+[8] E. Bolthausen, An estimate of the remainder in a combinatorial central limit theorem,
+    Zeitschrift für Wahrscheinlichkeitstheorie und verwandte Gebiete 66 (1984), 379–386.
+    doi:10.1007/BF00533704.
+
+[9] C. Stein, A bound for the error in the normal approximation to the distribution of a sum of
+    dependent random variables, Proceedings of the Sixth Berkeley Symposium on Mathematical
+    Statistics and Probability, Vol. II, University of California Press (1972), 583–602. Berkeley
+    Digital Collections.
+
+
+
+
+                                               7
+

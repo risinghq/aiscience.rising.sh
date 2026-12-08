@@ -1,0 +1,44 @@
+url: https://www.math.ias.edu/~bhatt/resolutions/index.html
+fetched: 2026-12-08
+method: cap browser read
+sha256: 210c012872244d3e0cb246e048f374d65d46dd2acb5d68e26ed804299b520905
+body: full text
+---
+Resolutions
+
+(Posted December 6, 2026. Last updated December 8, 2026.)
+
+A person who wishes to remain anonymous (at least for now) recently sent us Lean code for a proof of resolution of singularities and semistable reduction in positive and mixed characteristic.
+
+The sender authorized us to share the material with the mathematical community.
+
+The Lean code, about 4.5 million lines, compiled on our computer over the course of several days.
+
+The code is available here:
+
+Resolution_part1of8.tar.gz
+Resolution_part2of8.tar.gz
+Resolution_part3of8.tar.gz
+Resolution_part4of8.tar.gz
+Resolution_part5of8.tar.gz
+Resolution_part6of8.tar.gz
+Resolution_part7of8.tar.gz
+Resolution_part8of8.tar.gz
+
+We have also included PDF expositions of some of the results, generated entirely by an LLM looking through the Lean code.
+
+Overview of the Resolution Lean project: PDF (originally posted Dec 6)
+Local uniformization of rank-one valuations in positive characteristic: PDF (originally posted Dec 6)
+Resolution of singularities over perfect fields of positive characteristic: PDF (originally posted Dec 6)
+Resolution of singularities of quasi-excellent schemes with F-finite residue fields: PDF (originally posted Dec 6)
+Resolution of singularities over F-finite fields: PDF (originally posted Dec 6)
+Log principalization in mixed characteristic over complete local rings with F-finite residue field: PDF
+Semistable reduction over discrete valuation rings and curves: PDF
+Resolution in large characteristic: PDF
+Resolution of singularities of foliations in characteristic 0: PDF
+
+We do not guarantee that the PDF files are correct or that they correctly represent the Lean code. So far, we have only had a quick look at the PDF files.
+
+We do not claim to have made any mathematical contributions to the results.
+
+Bhargav Bhatt & János Kollár

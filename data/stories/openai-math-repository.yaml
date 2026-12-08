@@ -28,6 +28,21 @@ entries:
     who: [OpenAI, Russell Impagliazzo, Ramamohan Paturi, Ryan Williams]
     sources:
       - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
+  - date: 2026-10-26
+    title: "\"Local smoothing for the Euclidean wave equation\" is posted with Kakeya and Stein restriction consequences"
+    kind: claim
+    status: claimed
+    summary: history.md says the manuscript proves Sogge's local smoothing for waves in every spatial dimension at least two, using an auxiliary partial differential equation. It says the proof also yields the Kakeya maximal and dimension conjectures and Stein's spherical restriction estimates throughout the interior of the conjectured range. OpenAI released the model output directly, as on 6 October. A Lean formalization accompanies it. Unlike the Exponential Time Hypothesis manuscript, the release names no group to examine it.
+    who: [OpenAI]
+    sources:
+      - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
+  - date: 2026-10-29
+    title: OpenAI adds a Lean proof for the rational Hodge conjecture for CM abelian varieties and fixes its comparator
+    kind: correction
+    summary: history.md says the 26 October update added a Lean formalization of the rational Hodge conjecture for CM abelian varieties, and fixed some Comparator configurations. On 29 October OpenAI adjusted diverging namespaces between the Comparator challenge and the solution, so the formal statement and proof use the same declarations.
+    who: [OpenAI]
+    sources:
+      - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
   - date: 2026-11-23
     title: "\"VP and VNP are different\" and later complexity and geometry claims"
     kind: claim

@@ -1,0 +1,5 @@
+url: https://officechai.com/ai/after-riemann-hypothesis-proof-anthropics-levent-alpoge-says-he-has-used-claude-to-prove-the-abc-conjecture-vojta-and-effective-mordell/
+fetched: 2026-12-08
+method: cap browser read
+sha256: 191e1d308ebf453dc1a7b9db04f645148a33c1538d7e5f40a042a843c8b7565b
+body: withheld, press text is copyrighted

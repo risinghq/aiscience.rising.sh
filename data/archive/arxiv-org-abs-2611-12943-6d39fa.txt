@@ -1,0 +1,876 @@
+url: https://arxiv.org/abs/2611.12943
+fetched: 2026-12-08
+method: curl + pdftotext
+sha256: 8c260d3605e517c9e44a9a8c33b27d64c42148cd22caa03199892db69a0c5bdd
+body: full text
+---
+                                        When Proofs Are Abundant, What Is a Paper For?
+                                                     Intension and Scientific Chains of Thought
+                                                           in the Age of AI Mathematics
+
+                                                                        Charles-Albert Lehalle*
+
+                                                             Nov 4, 2026 – Work in Progress (v2.3.1)
+
+
+
+
+arXiv:2611.12943v1 [cs.LO] 6 Nov 2026
+                                                                                   Abstract
+                                                 AI systems now produce formally verified proofs of celebrated open problems, and
+                                             the cost of obtaining a correct proof is falling toward zero. If correctness becomes
+                                             cheap, what is left for a research paper to communicate? I argue that a paper is not
+                                             exhausted by a verified statement. It is a narrative exposed to the criticism of a com-
+                                             munity, made of an intension (the author’s choice of problem and perspective), a sci-
+                                             entific chain of thought (the reasoning steps leading to the result), and the arguments
+                                             supporting each step. Most published mathematics is judged on these two elements
+                                             rather than on correctness alone, and machine-generated formal scripts convey nei-
+                                             ther. Borrowing from logic and type theory, I formalise the first as a Derivation-Level
+                                             Intension and the second as a Directional Extension: a decomposition of a proof into
+                                             cut-points whose axiomatic footprints reveal its weak links, where the result could
+                                             be strengthened, and its strong links, which can be transported to other theories.
+                                                 Moreover, I examine five roles AI can play in the research process, including bib-
+                                             liographical search and critical judgment, and show that none of them removes the
+                                             need to declare these two elements. I mention ways these two concepts could be
+                                             useful for Journals and for training of young mathematicians in a AI era. If proofs
+                                             become abundant, the scarce resource is not correctness but a community’s shared
+                                             understanding of why a result matters and how it could be pushed further.
+
+
+                                        Contents
+
+                                        1 The need for humans doing mathematics                                                        2
+
+                                        2 Proofs evolved through ages, and why do we publish                                           4
+                                          2.1 A biased sketch of the evolutions of proofs . . . . . . . . . . . . . . . . . .          4
+                                          2.2 Why do we publish? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           5
+
+                                        3 Two formal notions: Derivation-Level Intension and Directional Exten-
+                                          sion                                                                                         6
+                                          3.1 What a paper conveys . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           6
+                                          3.2 The two notions, in words . . . . . . . . . . . . . . . . . . . . . . . . . . .          6
+                                          3.3 Setting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        7
+                                          * CMAP, Ecole Polytechnique, IP-Paris – charles-albert.lehalle@polytechnique.edu
+
+
+
+                                                                                       1
+    3.4 Derivations and Derivation-Level Intension . . . . . . . . . . . . . . . . .         8
+    3.5 From informal claims to formal objects: splittings, footprints and Direc-
+        tional Extension . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     9
+    3.6 Reading weak and strong links . . . . . . . . . . . . . . . . . . . . . . . .       11
+
+4 The five roles of AI in a research process                                                11
+  4.1 Bilbiographical research . . . . . . . . . . . . . . . . . . . . . . . . . . .        11
+  4.2 Computations and solving: preservation of DLI and DE . . . . . . . . . .              12
+  4.3 Exploration of chains of reasoning: exploration of Directional Extensions             12
+  4.4 Critical judgment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       13
+  4.5 Full production is a dream . . . . . . . . . . . . . . . . . . . . . . . . . .        13
+  4.6 What remains human, that is useful . . . . . . . . . . . . . . . . . . . . .          13
+
+5 Concluding remarks                                                                        13
+
+A Example of critical judgement prompt                                                      16
+
+
+1    The need for humans doing mathematics
+Media outlets have lately fixated on the dramatic triumphs of artificial intelligence sys-
+tems as they claim to gave dismantled long-standing mathematical problems (OpenAI,
+2026). The immediate administrative fallout, however, has been less triumphant: schol-
+arly journals have been so thoroughly overwhelmed by automated submissions that
+several have taken the drastic step of suspending new manuscript evaluation entirely
+(ESAIM: Probability and Statistics Editorial Board, 2026).
+    This institutional crisis forces us to confront once again the epistemic function of
+the scientific paper. Though widely treated as a modern pathology peculiar to the ma-
+chine age, the question itself is part of a longer historical continuity. As André Joyal
+remarked at the outset of a 2018 address (Joyal, 2018): “[Voevodsky aimed to] develop
+proof assistants based on univalent theory. This was a very important aspect of [his] pro-
+gram because he wanted to give people some kind of concrete tools for doing mathematics.
+And that could revolutionize in some way the way we do mathematics, because we would
+be able to write proofs on a computer, and possibly write papers in the same way. If the
+proof would be automatically checked or verified by the univalent system, by the proof
+assistant, therefore a referee will not need to check if the result is proved or not. I mean,
+you would submit a paper with the proof and the verification, and the referee... the job
+of the referee will not be to check if the proof is correct [...] so his job would be to decide
+if the result is interesting or not! Which is, in some sense, a better kind of thing to do in
+many ways. That could revolutionize reading mathematics, because by speeding up the
+publication process in many ways.”
+   One might belive that journals and research seminars exist primarily as proof check-
+ers; gatekeepers whose sole mandate is to stamp a submission as either valid or invalid.
+Such statements miss the true nature of scientific progress. Publications and talks are
+not mechanical filters; they are the forums through which a research community ex-
+changes ideas, offers criticism, and draws lessons from new developments.
+   Today, Yehuda Rav’s imaginary Pythiagora oracle, a desktop companion capable of
+delivering an instant verdict on any proposed theoreme (Rav, 1999), has taken shape in
+agentic systems combining large language models with automated code checkers. Yet,
+even in this era of mechanized verification, the act of sharing proofs and results remains
+as vital as ever since the role of the research paper is to serves as an impetus for broader
+
+                                              2
+intellectual growth. When authors present a result to their peers, the dialogue flows in
+two directions:
+   • Justifying the Problem’s Value: Authors do not simply ask for a validation of their
+      logical steps. Above all, they contend that the problem itself is worth solving, high-
+      lighting its practical applications or the illuminating connections it establishes
+      between core concepts. A reviewer’s primary task is to grasp this broader context
+      and evaluate the result’s true merit for the community.
+    • Exposing the Machinery of Reasoning: Authors unpack their internal method-
+      ology, presenting their argument as a sequence of distinct conceptual building
+      blocks. They intentionally highlight vulnerable steps, inviting the community to
+      strengthen them and render the result more powerful, while showcasing excep-
+      tionally strong techniques designed to be adapted for different questions.
+This ongoing debate over an author’s angle and key conceptual moves is what drives the
+collective forward, generating far richer ideas than any isolated statement of truth ever
+could.
+    Some may fall into the trap of believing that with Pythiagora at our fingertips, hu-
+man intuition is no longer needed to formulate new questions. It is easy to imagine an
+autonomous machine inventing important scientific problems on its own. But this is an
+illusion. Discovering meaningful new problems requires for a system an awareness of
+what lies “outside” the horizon of what has already been modelled. Neverthless to be
+reachable by the system they need to be “inside” the formalized concepts, hence if the
+mechanism of answering to a question by true or flase is free, they are already solved.
+The situation brings to mind a classic economic paradox, analogous to the Grossman-
+Stiglitz result on informationally efficient markets (Grossman and Stiglitz, 1980): if the
+cost of generating formal proofs drops to zero, the incentive to prove vanishes, unless
+human agents intervene to select which problems are worth formulating in the first
+place.
+    A tempting resolution is to imagine a new division of labor where engineers serve as
+the human operators of Pythiagora. In this scheme, engineers remain safely outside the
+formal machine, picking fruitful starting points in Bouveresse’s vast Land of Possibles
+(Bouveresse, 1988), while leaving the mechanical derivations to the automated oracle.
+    Yet this separation is an illusion. An operator cannot simply feed raw reality into
+a formal machine. Engineers must continuously model the domain, formalize physical
+sensors so they speak the system’s language, and construct ideal descriptions of actua-
+tors within the same formal framework. Because no model can ever capture reality with
+absolute precision, the process becomes an iterative, back-and-forth dialogue, placing
+Pythiagora directly inside the design loop.
+    Naturally, as these technical demands grow, the operators will specialize. They will
+form distinct sub-communities, delegating aspects of their modeling tasks to colleagues
+who focus either on reasoning with formal components or on exploring alternative for-
+malisms.
+    But we need not speculate about the future of this workforce: we already know who
+these specialists are. The former are what we call applied mathematicians; the latter,
+pure mathematicians.
+
+
+
+
+                                             3
+2       Proofs evolved through ages, and why do we pub-
+        lish
+Before going further in the discussion towards formal definitions, it is worthwhile to
+investigate of the potential shift of paradigm these new tools are pushing us to make, if
+any. Let me start by an historical perspective.
+
+2.1     A biased sketch of the evolutions of proofs
+Mathematics are the language of science; their rigor, even if in some cases tainted with
+undecidability,1 is such that other sciences consider that the mathematical implications
+of a well-written statement are true when the premises of the statement are true.2 The
+concept of “mathematical proof” has nevertheless evolved though centuries, and more
+recently, decades. A example has been The Nine Chapters on the Mathematical Art
+(Jiǔzhāng Suànshù), (Shen et al., 1999) compiled between the 2nd century BCE and 1st
+century CE,3 and a more recent example is the debate around the formalization of the
+probability theory that ended in 1933 only ((Kolmogorov, 1956) for the English version).
+    A very important step in the recent standardization of mathematical proofs started
+with “Hilbert’s Program” in the 1920ties (Zach, 2020). The discovery of undecidable
+statements in some mathematical theory gave birth to constructive mathematics, that
+led to the evolution of logic on Type theory and Category theory, and more importantly
+for the current debate to formal theorem proving, from the 60ties (de Bruijn, 1970) to
+recent years through different tools (Isabelle, Coq, etc.). A notable tool of this family
+is Lean (de Moura et al., 2015); that became later commonly used by probabilistic ex-
+ploration systems embedding Large Language Models (Bansal et al., 2019; Han et al.,
+2021).4
+The “Navier-Stokes moment”. These systems have recently obtained unexpected
+success with a famous Millennium Problem: Navier–Stokes existence and smoothness
+(OpenAI, 2026), and the “dying percolation conjecture” (Anonymous, 2026).
+   The standard criticisms on “AI-generated” Lean proofs (Weatherall and Wolfson,
+2026), summarized in the title of a blog post by: “AI solved one of math’s hardest prob-
+lems. Humanity learned nothing (so far)” (Brumfiel, 2026), can be read as
+  1. Lean scripts do not convey any purpose,
+    1
+     It is established since the 1950ties that some mathematical theories contain non decidable proposi-
+tions (Tarski et al., 1953).
+   2
+     This argument is compatible with the view developed in Lyons (2026): “This brings us back to the
+purpose of mathematics. Its importance lies in the relationship between mathematical understanding and
+the world: in recognising which structures matter, developing ways to reason about them, and connecting
+the resulting knowledge to scientific and human needs.”
+   3
+     This corpus as been considered as “incorrect mathematics” for centuries until, between 1960 and 1980,
+investigations led to the conclusion that this collection of recipies where indeed very advanced algorithms
+that we would call today constructive proofs. The translators in French of The Nine Chapters (Chemla
+and Shuchun, 2004) write in the preface: “We can therefore say that the classical mathematics of ancient
+China and Euclid’s Elements represent two radically different styles of mathematical reasoning. The
+comparison gives us a crucial lesson here: there is no single path of development that mathematicians
+should have followed, wherever they might be. What makes Euclidean axiomatic systems strong is that
+they identify what must be assumed so that different conclusions can be deduced. The resulting weakness
+stems from the difficulty of finding axioms that satisfy everything at once.”.
+   4
+     In essence, the goal of such machineries is to explore all the possible paths the expressivity of Lean
+offers with some probabilistic guidance to direct the search towards directions that have not too low
+probability of being exact. See (Jiang et al., 2026) for a recent survey.
+
+
+                                                    4
+   2. they mix the chain of thought and the arguments to support components of this
+      chain so that there is no human way to judge what is what, so far.5
+
+2.2    Why do we publish?
+Coming back to publications: most research papers in mathematics are not solving a
+true or false theorem statement that has been elected by the community of mathemati-
+cians as an important one.6 Most papers are attempts to shed light on an area of math-
+ematics that, from the viewpoint of the authors, is worthwhile to formalize and solve.
+They defend it by disclosing their intension and their chain of thought. Both are defined
+with accuracy later in the paper. Sometimes, one component of the chain of thought is
+solved an innovative way that justifies the publication of the whole chain. In such a case,
+the paper can then be considered as a demonstration of “this component usefulness in
+context”.
+    As strange as it seems, research papers with a vague target are more difficult to
+emulate with LLM-driven systems, simply because the intension is a crucial element of
+these papers. Nobody needs to convince the community of mathematicians that solving
+Navier–Stokes or the dying percolation conjecture is important; research starts after it
+has been declared important. For most other papers, however, a substantial portion of
+the discussion with referees and journal editors centers on the Derivation-Level Inten-
+sion of the paper, the conceptual angle chosen by the authors, which can be precisely
+formalized using Category Theory (as defined in Appendix 3).7
+    In The Science of The Artificial (Simon, 1969), Simon makes the difference between
+understanding and acting; in our case a paper is a chain of reasoning in action. When
+Anne Alombert says “after the automation of practical skills, we are witnessing the au-
+tomation of thinking” (Alombert, 2026), I would replace it by “after the automation of
+practical skills, we are witnessing the automation of reasoning”. Such that, it applies ex-
+actly to research papers: the act of reasoning is automated, but the act of understanding
+is what should continue to be conveyed via a paper and a talk presenting this paper.
+    The material shared by researches with their community targets to
+   1. propose a narrative (i.e. one intension + a scientific chain of thought + arguments
+      supporting part of the chain of thought)
+   2. such a way that it is exposed to the criticism of the community.
+It is via collective critical thinking, that can be seen as a debate, that the research is
+validated or not, that it can foster new ideas and directions, and that the intension is
+pursued further, or mixed with other ideas by the authors or other researchers.
+
+   5
+     It is possible that in the future, Lean-reading assistant will help human to extract some meaningful
+chains of thought from this long script of Lean script.
+   6
+     Besides, a problem like Navier–Stokes has been elected because the community thought that on the
+way to prove it, the community will learn enough to go further, discover new important area of research,
+whereas it is exactly what a Lean script does not.
+   7
+     For instance, a large part of my discussion to publish (Cardaliaguet and Lehalle, 2018) was about
+splitting or not the paper in two, because our correspondents mostly thought the intension would be
+clearer (one paper with the theory and one paper with the application). With my co-author, we defended
+that they were going together, partly because the application was a way for us to show very clearly why the
+theory deserved to be published. Similarly, for (Lachapelle et al., 2016), the major point of discussion was
+whether your chain of thought should be written in probabilistic terms or in partial differential equation
+terms. In both cases: no question on the correctness of the proofs, but on the Derivation-Level Intension
+or on the chain of thought.
+
+
+
+
+                                                     5
+3       Two formal notions: Derivation-Level Intension and
+        Directional Extension
+This section is the core of the paper. It proposes to formalise, with the help of logic,
+type theory and category theory, what researchers should share in a paper and during
+talks exposing their work, particularly if AI systems and LLMs have been used during
+the process of research. In a world of “abundance of proofs” (Tao, 2026), scientific com-
+munities have to decide how to share the results of research, whatever the means used
+to produce them, in a way that allows a field to continue to solve more problems. The
+proposal is to articulate the description of the outcome of a research project around two
+concepts: the positioning of the work in the field, and the chain of reasoning chosen by
+the researchers.
+
+3.1     What a paper conveys
+The starting point of the thesis defended in this section (aligned with (Sanderson, 2026))
+is that a scientific paper is made of
+    • an intension,
+    • a scientific chain of thought,
+   • a sequence of arguments supporting each element of the chain of thought.
+The arguments supporting the chain of thought are often referring to external resources.
+Typical examples are: a theorem which proof is not repeated in the paper, or a straight-
+forward transposition of a relation to a specific metric, or a well known fixed point theo-
+rem on a specific space, etc.8 The first two items are the object of the two notions below;
+the third is the part that can be delegated to external references, to computations, or to
+machine-checked scripts.
+
+3.2     The two notions, in words
+The Derivation-Level Intension is the derivation; the Directional Extension is its publi-
+cation structure.
+Derivation-Level Intension (DLI, or intension). I propose to use intension for the
+choice of the problem by the scientists, which they propose for review to their peers in
+writing the paper. The term is borrowed from logic, with a legacy going back to Carnap,
+and has to be borrowed from type theory and category theory to get a grasp on proofs
+as objects. It covers the chosen angle, and it has to be reflected in the semantics used
+to expose the problem. Following Joyal, this is what enables the reviewers to judge “if
+the paper is interesting” for their community. In the language of mathematics, it should
+rather be named Derivation-Level Intension, to reflect that it covers the semantics of
+    8
+    Example of a section of such a chain of thought is: “As almost always the case for this kind of results,
+the argument of proof consists in applying a fixed point argument of Schauder type and requires therefore
+compactness properties. The main difficulty is the control of the time regularity of the evolving measure
+𝜇. This regularity is related with the time regularity of the optimal controls. In the first order case, it
+is not an issue because the optimal trajectories satisfy a Pontryagin maximum principle and thus are (at
+least) uniformly 𝐶 1 . In the second order setting, the Pontryagin maximum principle is not so simple to
+manipulate and a similar regularity for the controls would be much more heavy to express. We use instead
+the full power of semi-concavity of the value function combined with compactness arguments (see Lemma
+5.4 below). The main advantage of our approach is its robustness: for instance stability property of the
+solution is almost straightforward.” from (Cardaliaguet and Lehalle, 2018, Proof of Theorem 5.1).
+
+
+                                                     6
+arguments and proofs (without 𝛽-reduction). It is the derivation of the shared results,
+taken up to bureaucratic reordering of independent steps, together with the vocabulary
+of its intermediate statements. It answers: from which angle are these results presented?
+An example is the Pythagorean theorem: authors may choose to establish it via area
+dissection (a proof 𝑃1 ) or via similar triangles and segment ratios (a proof 𝑃2 ). These
+represent two distinct derivation-level intensions. Each choice mobilises a different field
+or modelling, even if both reach the conclusion that the theorem is true. Making the
+community aware of this choice is what makes further progress possible; it also informs
+perspectives in terms of applications.
+Directional Extension (DE, or explained scientific chain of thought). The in-
+tension is not the only aspect of the research requiring discussion with the community to
+foster progress: an important point is the structure of the reasoning, presented in such
+a way that it exposes the strengths and weaknesses of the results. Weaknesses are the
+links of the chain that prevent the result from being stronger; they tell the community
+where to put efforts to improve it. Strengths are links of the chain that are uniquely
+strong, so that in the authors’ view they can be reused for other results. Since the quali-
+fication of “weak” and “strong” is subjective, it is fruitful to share it with the community,
+via the scientific review process and talks at conferences, to get feedback and establish
+a collective view on these points. The language of logic and type theory suggests the
+name Directional Extension, a formal description of the proof with cuts, which I use as
+a synonym for scientific chain of thought. It describes a published proof through a se-
+quence of exposed cut-points, or lemmas, together with their axiomatic footprints and
+transport classes. It records which intermediate statements of the derivation the au-
+thor exposes as stand-alone lemmas, which hypotheses each of them uses, and in which
+other settings each can be transported. It answers: what can the community extend and
+reuse, and where? This does more than provide a convenient partition of the reasoning:
+it preserves a “message” by the authors, namely here are the weak links and here are the
+ones we believe to be reusable. Category theory is a suitable framework, since it allows
+cuts in a proof to be preserved, ideally in such a way that segments are as independent
+as possible in terms of the concepts and notions they use.
+How they fit. The DLI fixes the cut points that are available in the derivation; the
+DE selects which of them are published as lemmas. Two papers may share a DLI and
+still differ in DE (Proposition 2).
+What this paper does not claim. It does not claim that every pair of proofs differs
+in DLI, that DLI or DE are the only relevant invariants, or that either predicts a mathe-
+matician’s choice. It claims that once a background theory and a calculus are fixed, each
+notion is a definite object, so that a mathematician can say, in checkable terms: here is
+my goal in choosing to work on this theorem, and here is the structure of my proof, in
+such a way that the community can extend it and reuse it.
+
+3.3   Setting
+I am not an expert in the fields I mobilise to provide these attempts at definitions. The
+aim of this section is to propose definitions and to request comments and improvements.
+
+   Throughout, I fix a formal language 𝐿 , a set Σ of named axioms formulated in 𝐿 (the
+background theory), and a proof calculus 𝐾 (for instance natural deduction) equipped
+
+
+
+                                             7
+with cut elimination. Norm (𝐷) denotes the cut-free form of a derivation 𝐷 obtained by
+this procedure, which is assumed to have the Church–Rosser property.
+
+3.4   Derivations and Derivation-Level Intension
+Fix a language 𝐿 , a set of named axioms Σ in 𝐿 , and a deduction calculus 𝐾 satis-
+fying the Church–Rosser and strong normalization properties for cut elimination ( 𝛽-
+reduction). A derivation is a directed acyclic graph 𝐷 of formula occurrences, whose
+hyperedges (with ordered premise ports) are inference steps of 𝐾 and whose leaves
+are named axioms from Σ or hypotheses. Natural-deduction derivations are classically
+trees. Allowing a sub-derivation to be shared by several later steps gives the dag-like
+presentation standard in proof complexity, and graph-like presentations of proofs also
+appear in proof nets, combinatorial proofs and categorical coherence. The graph presen-
+tation lets parallel sub-arguments be combined, which both proofs below do.
+   A paper derivation is a derivation with a distinguished set 𝑅 of nodes, the shared
+results 𝑇1 , . . . , 𝑇𝑘 (a main theorem and its companions). Its trimmed form 𝐷 trim is the
+sub-DAG induced by the nodes of 𝐷 from which at least one node in 𝑅 is reachable.
+Definitions are kept folded: a defined symbol is an atom, and its defining axiom is a
+named leaf; we never unfold (𝛿 -unfold) a definition. For a formula 𝑆 , voc (𝑆) is the set of
+non-logical symbols of 𝐿 (primitive or defined) occurring in 𝑆 .
+
+Definition 1 (Derivation equivalence ≈). ≈ is the smallest equivalence relation on
+derivations with the same hypothesis and conclusion such that
+   1. isomorphic DAGs (preserving inference rules and the order of premises at each
+      inference hyperedge) are equivalent, so the chronological ordering of independent
+      sub-derivations is irrelevant;
+   2. removing a sub-derivation that does not reach any shared result (trimming, re-
+      placing 𝐷 by 𝐷 trim ) preserves the class;
+   3. cut with an identity derivation, re-association of cuts, and bureaucratic conjunc-
+      tion packaging (introducing and immediately projecting from a conjunction solely
+      to bundle parallel premises) preserve the class (the administrative laws of compo-
+      sition).
+≈ contains no general 𝛽-reduction (cut elimination) and no 𝛿-unfolding. Any choice of ≈
+meeting the stated minimal requirements (items 1–3, and contained in 𝛽-convertibility)
+is admissible; the framework is parametric in it.
+
+Definition 2 (Derivation-Level Intension). The Derivation-Level Intension of a paper
+derivation 𝐷 is its class
+                                 DLI (𝐷) = [𝐷] ≈ ,
+together with its derived invariant, the vocabulary of the angle
+                                           Ø
+                            𝐿𝐷 =                           voc (𝑆) ⊆ 𝐿.
+                                        𝑆 formula
+                                    occurrence in 𝐷 trim
+
+Since ≈ preserves formula occurrences in the trimmed form up to isomorphism (and
+bureaucratic conjunction packaging introduces no new non-logical symbols), 𝐿 𝐷 is a
+well-defined function of [𝐷] ≈ .
+
+   Write Norm (𝐷) for the ≈-class of the cut-free ( 𝛽-normal, 𝛿 -folded) form of 𝐷 .
+
+
+
+                                                 8
+Proposition 1. (i) DLI (𝐷 1 ) = DLI (𝐷 2 ) implies Norm (𝐷 1 ) = Norm (𝐷 2 ) . (ii) The
+converse fails: if 𝐷 contains a cut on a lemma 𝑆 whose vocabulary does not occur in
+the cut-free derivation 𝐷 ◦ , then Norm (𝐷) = Norm (𝐷 ◦ ) while voc (𝑆) ⊆ 𝐿 𝐷 \ 𝐿 𝐷 ◦ , so
+DLI (𝐷) ≠ DLI (𝐷 ◦ ) .
+
+Proof. (i) holds because ≈ is contained in 𝛽-convertibility, and Norm is invariant under
+𝛽-convertibility by the Church–Rosser property of 𝐾 . (ii) is immediate from the defini-
+tions of 𝐿 𝐷 and of cut elimination.                                                  □
+Plain-English meaning. Proposition 1 explains why a proof cannot be reduced to its
+fully expanded, cut-free form without losing its scientific point. Part (i) is a sanity check:
+if two proofs share the same Derivation-Level Intension (differing only in bureaucratic
+ways, such as the chronological order in which two independent steps are written down),
+then eliminating all intermediate lemmas reduces them to the exact same elementary
+derivation. Part (ii) states the crucial converse failure: when we eliminate cuts ( 𝛽-
+reduction) to normalize a proof 𝐷 into 𝐷 ◦ , we erase the intermediate lemmas 𝑆 and the
+conceptual vocabulary voc (𝑆) that the author introduced to bridge the problem. Two
+derivations can therefore collapse to the same low-level normal form while having gen-
+uinely different DLIs. Preserving the DLI prior to cut-elimination is what records the
+researcher’s chosen conceptual angle—the perspective that makes the proof intelligible
+and interesting to the community.
+   Two linear presentations of a proof of 𝐴∧𝐵 that only exchange the chronological order
+in which the independent sub-derivations of 𝐴 and 𝐵 are carried out yield isomorphic
+DAGs and have the same DLI, even though their linear proof scripts differ.
+
+3.5   From informal claims to formal objects: splittings, footprints
+      and Directional Extension
+The goal of this Section is to give some clarity by formally defining how a mathematician
+can tell the community what the paper is for and how it is built. Such statements are
+informal when made in prose, and the three definitions that follow (Definitions 3–5) are
+what turns each of them into a statement that is true or false of a formal object.
+
+Definition 3 (Proof category P (Σ) ). Objects are formulas of 𝐿 . A morphism 𝐴 → 𝐵 is a
+≈-class of derivations of 𝐵 from the single hypothesis 𝐴 using axioms in Σ. Composition
+is substitution (cut), and identities are trivial derivations. Several parallel premises
+are packaged as one conjunction (up to the bureaucratic conjunction packaging of Def-
+inition 1); no general categorical product property ( 𝛽/𝜂 for ∧) is assumed. The empty
+hypothesis is the formula ⊤, so a theorem 𝑇 is a morphism ⊤ → 𝑇 .
+
+Example 1. Write 𝑆alt for “the foot 𝐻 of the altitude lies strictly between 𝐵 and 𝐶 ,
+so 𝑑 + 𝑒 = 𝑐 ” and 𝑆sim for “the triangles 𝐴𝐵𝐶 , 𝐻𝐵𝐴, 𝐻 𝐴𝐶 are similar”. In a typical
+derivation of the Pythagorean theorem by similar triangles, the two are independent. A
+chain of three lemmas is
+                   𝑝1              𝑝2                                 𝑝3
+               ⊤ −−→ 𝑆alt ∧ 𝑆sim −−→ 𝑆alt ∧ (𝑎 2 = 𝑐𝑑) ∧ (𝑏 2 = 𝑐𝑒) −−→ 𝑇𝑁 ,
+
+where 𝑝 1 packages two parallel sub-arguments as one segment, 𝑝 2 is the passage from
+similarity to proportion, and 𝑝 3 is the final summation 𝑎 2 + 𝑏 2 = 𝑐(𝑑 + 𝑒) = 𝑐 2 . The
+theorem is the composite 𝑝 3 ◦ 𝑝 2 ◦ 𝑝 1 : ⊤ → 𝑇𝑁 .
+
+
+
+                                              9
+Definition 4 (Footprints). For a derivation 𝐷 in trimmed form 𝐷 trim , the presented
+footprint Ax (𝐷) ⊆ Σ is the set of axioms occurring as leaves of 𝐷 trim . Since trimming
+and the administrative laws of Definition 1 preserve the set of axiom leaves reaching
+the conclusion, Ax ( 𝑝) is well-defined on morphisms 𝑝 in P (Σ) . For a statement 𝑆 , the
+minimal footprints Min (𝑆) is the family of ⊆ -minimal Σ′ ⊆ Σ with Σ′ ⊢ 𝑆 . This family
+need not be a singleton, and we never select an element of it.
+
+    Minimal axiom sets are not unique, so no canonical “minimal hypotheses of 𝑇 ” is
+used. We use the footprint of the derivation as presented, which is canonical, and the
+family Min (𝑆) as a benchmark: a derivation 𝐷 of 𝑆 is footprint-minimal if Ax (𝐷) ∈
+Min (𝑆) , and it can be improved if some 𝐷 ′ has Ax (𝐷 ′) ⊊ Ax (𝐷) . Since cut elimination
+may discard vacuous leaves, Ax ( Norm (𝐷)) ⊆ Ax (𝐷) in general and the inclusion can be
+strict. The footprint is that of the derivation as written, which is what a reader reusing
+it sees.
+
+Definition 5 (Splitting and Directional Extension). Let 𝑝 : 𝑆0 → 𝑇 be a morphism of
+P (Σ) , with 𝑆0 = ⊤ when 𝑇 is proved from the axioms alone and 𝑆0 = 𝐻 when it is proved
+under a hypothesis 𝐻 . A splitting 𝜎 of 𝑝 is a factorization
+                          𝑝1       𝑝2        𝑝𝑛
+                     𝑆0 −−→ 𝑆1 −−→ · · · −−→ 𝑆 𝑛 = 𝑇,            𝑝 = 𝑝𝑛 ◦ · · · ◦ 𝑝1,
+in which each 𝑆𝑖 is a formula occurrence (or conjunction of parallel formula occurrences)
+of a trimmed representative derivation of 𝑝 , i.e. a cut point, such that 𝑆𝑖−1 occurs non-
+vacuously as a hypothesis leaf in 𝑝𝑖 . For each segment 𝑝𝑖 , let 𝐿 𝑝 𝑖 be its vocabulary and
+let
+
+ Dir ( 𝑝𝑖 ) = { 𝐼 : 𝐼 is an interpretation of (𝐿 𝑝 𝑖 , Ax ( 𝑝𝑖 )) in some context (𝐿 ′, Σ′) ∈ U },
+
+where U is a fixed universe of target theories. The Directional Extension of 𝑝 along 𝜎 is
+                                                                                 
+                          DE ( 𝑝, 𝜎) =      𝜎, ( Ax ( 𝑝𝑖 ))𝑖≤𝑛 , ( Dir ( 𝑝𝑖 ))𝑖≤𝑛 .
+   The transport functor 𝐼∗ : P (𝐿 𝑝 𝑖 , Ax ( 𝑝𝑖 )) → P (𝐿 ′, Σ′) has a well-defined source,
+and its functoriality is automatic: 𝐼∗ ( 𝑝 𝑗 ◦ · · · ◦ 𝑝𝑖 ) = 𝐼∗ ( 𝑝 𝑗 ) ◦ · · · ◦ 𝐼∗ ( 𝑝𝑖 ) for any single
+                     Ð𝑗            Ð𝑗              
+interpretation 𝐼 of    𝑘=𝑖 𝐿 𝑝 𝑘 ,  𝑘=𝑖 Ax ( 𝑝 𝑘 )   , because 𝐼∗ is a functor.
+
+Proposition 2. (i) (Composition of footprints.) For composable 𝑝 : 𝐴 → 𝐵 and 𝑞 : 𝐵 →
+𝐶 in P (Σ) where the hypothesis 𝐵 occurs non-vacuously in the trimmed representative of
+𝑞 , Ax (𝑞◦𝑝) = Ax ( 𝑝)∪Ax (𝑞) ; after cut elimination only Ax ( Norm (𝑞◦𝑝)) ⊆ Ax ( 𝑝)∪Ax (𝑞)
+holds. (ii) (DE is not determined by DLI.) A single 𝐷 admits several splittings, and their
+families of footprints differ in general.
+
+Proof. (i) Composition is substitution at the non-vacuous hypothesis leaves 𝐵 of 𝑞 , so
+every leaf of 𝑝 trim and of 𝑞 trim reaches 𝐶 in (𝑞 ◦ 𝑝) trim , giving Ax (𝑞 ◦ 𝑝) = Ax ( 𝑝) ∪
+Ax (𝑞) ; normalization may discard vacuous sub-derivations, leaving an inclusion. (ii)
+If 𝑝 = 𝑝 3 ◦ 𝑝 2 ◦ 𝑝 1 with Ax ( 𝑝 1 ) = {𝛼}, Ax ( 𝑝 2 ) = {𝛽}, and Ax ( 𝑝 3 ) = ∅, then the
+splitting 𝜎1 = ( 𝑝 1 , 𝑝 2 , 𝑝 3 ) has footprints ({𝛼}, {𝛽}, ∅) , the splitting 𝜎2 = ( 𝑝 1 , 𝑝 3 ◦ 𝑝 2 )
+has ({𝛼}, {𝛽}) , and the splitting 𝜎3 = ( 𝑝 2 ◦ 𝑝 1 , 𝑝 3 ) has ({𝛼, 𝛽}, ∅) . These families of
+footprints are distinct while DLI ( 𝑝) is the same.                                                  □
+Plain-English meaning. Proposition 2 captures what happens when authors organize
+their “scientific chain of thought” into published lemmas, exposing the weak links (to
+be improved) and strong links (to be reused). Part (i) shows that whenever two steps
+
+                                                    10
+𝑝 and 𝑞 are merged into a single step 𝑞 ◦ 𝑝 , their axiomatic hypotheses accumulate
+(Ax ( 𝑝) ∪ Ax (𝑞) ); moreover, if the written argument relies on an assumption that could
+have been avoided (so that it vanishes in Norm (𝑞 ◦ 𝑝) ), the presented footprint Ax still
+makes that dependency visible as a weak link. Part (ii) shows that even when the
+conceptual route (the DLI) is completely fixed, choosing how to slice the derivation into
+lemmas (the Directional Extension) changes what the community can do with it. In
+the proof ’s example, exposing the three segments ( 𝑝 1 , 𝑝 2 , 𝑝 3 ) separately reveals that
+𝑝 1 only requires axiom 𝛼, 𝑝 2 only requires 𝛽, and 𝑝 3 requires no axioms from Σ at all.
+If 𝛽 is a restrictive hypothesis, isolating it in 𝑝 2 flags 𝑝 2 as the weak link where the
+community should focus efforts to generalize the theorem, while exhibiting 𝑝 1 and 𝑝 3 as
+strong links that can be transported to other settings where 𝛽 does not hold. Bundling
+𝑝 1 and 𝑝 2 into a single lemma 𝑝 2 ◦ 𝑝 1 merges their footprints into {𝛼, 𝛽}, hiding both
+where the restrictive assumption is actually used and which sub-argument could have
+been reused independently.
+
+3.6   Reading weak and strong links
+The formalism makes the two kinds of links announced above visible. A segment 𝑝𝑖
+whose footprint Ax ( 𝑝𝑖 ) is larger than necessary (a derivation that can be improved in the
+sense of Definition 4) signals a potential weak link: assumptions might be weakened or
+the conclusion strengthened there. A segment with a small footprint and a rich Dir ( 𝑝𝑖 )
+signals a potential strong link: its lemma can be transported into different theories
+or mathematical domains. Which splitting is published, and which links are declared
+weak or strong, remains the author’s choice and is therefore exposed to the community’s
+criticism (Proposition 2(ii)). This is the formal counterpart of the two criticisms recalled
+in Section 2.2: a Lean script settles correctness, but neither declares a DLI nor exposes
+a DE.
+
+
+4     The five roles of AI in a research process
+I examine five roles AI can play in a research process, using the vocabulary of Section 3.
+Each of them changes who produces which part of the derivation, but none removes the
+need to declare the Derivation-Level Intension and the Directional Extension of a work.
+Potential transformative effects of these tools. The open question with the use
+of LLM or agentic systems is how much it will change the familiarity a community
+has with a component of a chain of thought. Likewise AlphaZero influenced human
+go players that are now accepting new openings as having chances to be won, whereas
+before such openings were considered to be loosing patterns (Zhou, 2018).
+
+4.1   Bilbiographical research
+By nature, AI systems can search and summarize. In the same way Google Search,
+followed by Google Scholar, short-cut the human walk on the shelves of libraries, these
+tools will be used to look for existing papers of interest for a given research. Similarly to
+automated searches, they are subject to biases (Akbar et al., 2022). There have always
+been strategies to improve the visibility of a paper, they will have to adapt.
+
+
+
+
+                                             11
+4.2   Computations and solving: preservation of DLI and DE
+A second use of such tool is, once the chain of thought has been established, to get the
+resolution (the proof) of some of its steps or components. This usage brings us back to the
+discussion about proofs in Lean. Nevertheless, for components of a chain of thought, one
+can guess that, in general, these Lean scripts will be short. Moreover, a clearly motivated
+scientific chain of thought, whose steps are all Lean-proved, remains understandable.
+    Indeed, this use of AI systems should not change the Derivation-Level Intension nor
+the Directional Extension of the paper. Two LLM-generated or Lean versions of the proof
+will be in such a case ≈-equivalent; the difference is administrative reordering. It shows
+the role of the two concepts, and especially of the Directional Extension for this kind of
+use of AI: the domain, the intension, the structure of the proof and the identification of
+weak and strong segments stays the same.
+
+4.3   Exploration of chains of reasoning: exploration of Directional
+      Extensions
+A third usage is the exploration of possible scientific chains of thought adapted to the
+intension. In our formal words it is programming an AI system to explore different
+Directional Extensions.
+    This use cannot be avoided but it is more questionable: the fixed cost for humans
+to put in place a reasonable chain of thought (or realistic DE) increases the probability
+that the intension has some consistence. The natural way to make a proof is to imagine
+the domain, the Derivation-Level Intension to be accurate, needed to solve it, and then
+to deploy different Directional Extensions, identifying dynamically the weak and strong
+segments, trying to aling as many string segments as possible. Sometimes the strategy,
+i.e. the Directional Extension has to be modified. It is in general when they are too
+many weak segments. Some other times the only horizon is to change the DLI.
+    Being abel to deploy plausible DE at will is part of the causes that make us say that
+we enter in a era of abundance of proofs. But before that, (Kontorovich, 2025, Section
+6) insists on this point: getting plausible proofs easily makes more difficult for readers
+to quickly judge the value of a paper. Before this easiness: the fixed costs of DE (the
+structure of the proof, and especially identified weak and string segments), offered a
+guarantee on the upper level: the DLI. This will probably be less the case when AI
+systems have been in the loop.
+    In other words: if the structure of the proof comes from a human long work, then
+the frame of the proof have good chances to be driven by an intense thinking. On the
+opposite, in a world where DE is free, I could assert a theorem and a DLI, and ask to
+an AI system to give me a DE that is true. There is good chances it is made of weak
+segments only: I will have obtained the weakest possible proof of this theorem, and
+nobody will know it.
+    The reader can answer that interacting with an AI tool may allow me to recover
+strong links, curating the proof only I obtain stringer links. This is correct, but it is
+indeed the use case of Section 4.2.
+    As a conclusion the community and journals have to find a way to scrutinise Derivation-
+Level Intension of papers very carefully. Editors should demand a clear description of
+the DE and its weal and string links, reviewers should focus on being sure weak links
+cannot be easily improved.
+
+
+
+
+                                            12
+4.4     Critical judgment
+The fourth usage is radically new: it is to get a judgment from a LLM over a reasoning.
+Appendix A gives an example. This is clearly an innovation: without such tools, judg-
+ment during the elaboration of a research was obtained in working groups of academic
+laboratories, from co-authors or trusted peers.
+   There is nevertheless a risk of uniformization of the production but the popularisa-
+tion of such an usage of AI-systems, but to some extend, journals’ role is very similar, the
+editing process is operating a standardization of the way papers published in a specific
+journal are delivering their message to the readers.
+   A tranformation of this role of journals may be implemented in AI systems (to start
+with: in prompts) that wil convey: first the description of the DLI and DE, then a map-
+ping of the DLI on the domains of the Journal, and finally a check of commonalities
+between segments of the DLI with segments of existing work in the community.
+
+4.5     Full production is a dream
+The last usage would be a full production of a paper, from the intension to the details of
+the components, including the scientific chain of thought. It never happened up to today,
+since, as previously detailed in this paper, the claimed successes of AI-based provers bor-
+rowed the intension (like “solving Navier-Stokes”) to the collective of mathematicians.
+It is difficult to imagine how a system could generate intension, without a prior human-
+triggered intension? A human input could be: “draft three possible models or theories
+that could answer to this specific problem?”. To shortcut this step, one should design a
+system that is systematically identifying problems in an ecosystem,9 and then launch
+inputs like the former ones. The intension will nonetheless belong to the humans who
+decided to design and run this system targeting this specific ecosystem.
+
+4.6     What remains human, that is useful
+The process of research is made of juggling between the feasibility of components of a
+scientific chain of thought (DE), and the design of this very chain of thought, under
+the premises of an intension (DLI). This is what allows science to progress thanks to
+a continuous positive criticism of researchers’ efforts. I have shown that the availability
+of LLMs and AI Systems is not changing this process, and a paper to be publish should
+particularly emphasis two points: the intension and the scientific chain of though. It
+should make available all elements enabling to check carefully the components of the
+chain of though.
+
+
+5       Concluding remarks
+I claim that AI is a tool, and that it changes neither the purpose of mathematicians nor
+their usefulness to society. It certainly changes the time spent on technicalities, but such
+shifts are not new: the field has absorbed printing, symbolic computation and numerical
+experiments without changing what it is for.
+    A result has always been the outcome of a dialogue between what the authors wish to
+produce and what they know to be possible. This dialogue is a closed loop: the statement
+    9
+    like “risk intermediation by a set of investment banks”, or to go away from the theme of the second
+part of this paper “electricity production in the area of a datacenter”.
+
+
+
+                                                  13
+is adjusted until it can be proved, and the proof in turn reshapes the statement. This
+will not change, even if more people become able to close such loops with the help of AI.
+    What does change is the cost of a proof. When proofs are cheap, they become abun-
+dant Tao (2026), and if we only attach importance to whether each of them is true or
+false, this abundance is a huge cloud of dust. Mathematicians as a community do more
+than certify truth. They choose which problems deserve to be stated, relative to a field,
+and they identify and discuss the weaknesses and strengths of the path chosen to solve
+them.
+    This is the only way to extend the realm of what mathematics can deal with towards
+the “outside”. If mathematics is the language of the possibles Bouveresse (1988), then
+attaching what is possible to important questions continues to be the way to foster sci-
+entific innovation, since all sciences use this language. These questions may lie inside
+the domain of mathematics or at its frontier, but solving them extends that frontier.
+    To capture what papers have always conveyed, and should continue to convey, I pro-
+posed two concepts and formalised them with some rigor: the Derivation-Level Intension
+(in short, the Intension), which is the choice of the problem and the angle from which it is
+exposed, and the Directional Extension, which in common language is a well-structured
+chain of reasoning exposing its weak and strong links. Whoever, or whatever, produces
+the derivations, a paper that declares these two elements remains open to the criticism
+of its community, and that criticism is how research is validated and how it moves for-
+ward.
+Disclosure. Large Language Models have been used for reformulation of some para-
+graphs, to improve their readability or their style. Most of the formalisation of Section 3
+have been done with the support of different LLMs; the “announcement subsection 3.2”
+have been enterily written by my self and different back and forth with LLMs (of the
+Directional Extension) have been attempted with different tool until I was happy with
+it. I then produced Lean version of Proposition 1 and 2 using a combination of LLMs
+that I then included in a noweb code available at github:DLIDE.
+
+
+References
+A. Akbar, S. Caton, and R. Bierig. Personalised filter bias with google and duckduckgo:
+  An exploratory study. In Irish Conference on Artificial Intelligence and Cognitive Sci-
+  ence, pages 502–513, Cham, 2022. Springer Nature Switzerland.
+
+A. Alombert. L’ia peut-elle nous échapper ? Interview on Les Matins de France Culture,
+  September 2026. Broadcasted radio interview.
+
+Anonymous. Claude-written lean proof claims the dying percolation conjecture 𝜃 ( 𝑝 𝑐 ) =
+ 0 in every dimension. Post-Cutoff, September 2026.
+
+K. Bansal, S. Loos, M. Rabe, C. Szegedy, and S. Wilcox. Holist: An environment for
+  machine learning of higher order logic theorem proving. In International Conference
+  on Machine Learning, pages 454–463. PMLR, 2019.
+
+Jacques Bouveresse. Le pays des possibles: Wittgenstein, les mathématiques et le
+  monde réel. 1988.
+
+G. Brumfiel. Ai solved one of math’s hardest problems. humanity learned nothing (so
+  far). NPR, September 2026.
+
+
+                                            14
+P. Cardaliaguet and C.-A. Lehalle. Mean field game of controls and an application to
+  trade crowding. Math. Financ. Econ., 12, 2018.
+
+K. Chemla and G. Shuchun. Les Neuf Chapitres : Le classique mathématique de la Chine
+  ancienne et ses commentaires. Dunod, Paris, 2004.
+
+N. G. de Bruijn. The mathematical language automath, its usage, and some of its exten-
+  sions. In M. Laudet, editor, Symposium on Automatic Demonstration, volume 125 of
+  Lecture Notes in Mathematics, pages 29–61. Springer-Verlag, Berlin, 1970.
+
+L. de Moura, S. Kong, J. Avigad, F. van Doorn, and J. von Raumer. The lean theorem
+  prover (system description). In A. P. Felty and J. Siekmann, editors, Automated Deduc-
+  tion – CADE-25, volume 9195 of Lecture Notes in Computer Science, pages 378–388,
+  Cham, 2015. Springer.
+
+ESAIM: Probability and Statistics Editorial Board.  Esaim: Probability and
+ statistics takes action to address increasing manuscript submissions, Octo-
+ ber 2026.       URL https://www.edpsciences.org/en/news-highlights/
+ 3058-esaim-probability-and-statistics-takes-action-to-address-increasing-
+
+Sanford J Grossman and Joseph E Stiglitz. On the impossibility of informationally
+  efficient markets. The American economic review, 70(3):393–408, 1980.
+
+J. M. Han, J. Rute, Y. Wu, E. W. Ayers, and S. Polu. Proof artifact co-training for theorem
+   proving with language models. arXiv preprint arXiv:2102.06203, 2021.
+
+E. Jiang, X. Liang, Y. Zhang, Y. Wan, M. Li, H. Deng, A. K. Taylor, J. Baker, R. Raghavan,
+  J. Zhang, and Y. N. Wu. From solvers to research: Large language model-driven formal
+  mathematics at the research frontier. arXiv preprint arXiv:2607.07779, 2026.
+
+André Joyal. Homotopy type theory: a new bridge between logic, category the-
+ ory and topology, December 2018. URL https://www.youtube.com/watch?v=
+ MxClaWFiGKw. Talk given at the New York City Category Theory Seminar.
+
+A. N. Kolmogorov. Foundations of the Theory of Probability. Chelsea Publishing Com-
+  pany, New York, 1956.
+
+Alex Kontorovich. The shape of math to come, 2025. URL https://arxiv.org/abs/
+  2510.15924.
+
+A. Lachapelle, J.-M. Lasry, C.-A. Lehalle, and P.-L. Lions. Efficiency of the price forma-
+  tion process in presence of high frequency participants: a mean field game analysis.
+  Mathematics and Financial Economics, 10(3):223–262, 2016.
+
+Terry Lyons.  Mathematics, artificial intelligence and the opportunities ahead.
+  Academy for the Mathematical Sciences, “Perspectives on AI” series, Octo-
+  ber 2026.  URL https://www.acadmathsci.org.uk/perspectives-on-ai/
+  mathematics-artificial-intelligence-and-the-opportunities-ahead/.
+
+OpenAI.    Finite time blowup for Navier–Stokes.    Technical report,
+ OpenAI,  September   2026.      URL   https://cdn.openai.com/pdf/
+ 32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf.         Ac-
+ companied by Lean 4 formalizations at https://github.com/openai/
+ NavierStokesAndEuler.
+
+
+                                            15
+Yehuda Rav. Why do we prove theorems? Philosophia mathematica, 7(1):5–41, 1999.
+
+G. Sanderson.    If math is more than proof, we need to better cel-
+  ebrate the rest of it.     Guest post on T. Tao’s blog,    Septem-
+  ber   2026.       URL  https://terrytao.wordpress.com/2026/09/18/
+  if-math-is-more-than-proof-we-need-to-better-celebrate-the-rest-of-it/.
+
+K. Shen, J. N. Crossley, and A. W.-C. Lun. The Nine Chapters on the Mathematical Art:
+  Companion and Commentary. Oxford University Press, 1999.
+
+H. A. Simon. The Sciences of the Artificial. MIT Press, 1969. URL https://mitpress.
+  mit.edu/9780262691918/the-sciences-of-the-artificial/.
+
+Terence Tao. Math 2.0. Public Lecture, California Institute of Technology (Cal-
+  tech) / American Institute of Mathematics (AIM) Public Lecture Series, Octo-
+  ber 2026. Slides available at https://teorth.github.io/tao-web/slides/
+  math-2-0-caltech-2026.pdf; Blog post at https://terrytao.wordpress.
+  com/2026/10/10/math-2-0/.
+
+A. Tarski, A. Mostowski, and R. M. Robinson. Undecidable Theories. North-Holland
+  Publishing Company, 1953.
+
+J. O. Weatherall and J. Wolfson. Correctness, artificial intelligence, and the epistemic
+   value of mathematical proof. arXiv preprint arXiv:2602.12463 [math.HO], 2026.
+
+R. Zach. Hilbert’s program. In E. N. Zalta, editor, The Stanford Encyclopedia of Philos-
+  ophy. Stanford University, winter 2020 edition, 2020.
+
+Y. Zhou. Rethinking opening strategy: AlphaGo’s impact on pro play. CreateSpace Inde-
+  pendent, 2018.
+
+
+
+A    Example of critical judgement prompt
+This is given as an illustration:
+
+
+
+
+                                          16
+Prompt
+Act as a rigorous, highly skeptical mathematical reviewer for a top-tier peer-reviewed journal. Evaluate thep rovided theorem, definitions, and proof with absolute logical
+precision.
+Structure your critique according to the following 5 analytical phases:
+
+      1. THEOREM STATEMENT & NOVELTY
+
+                • Clarity & Precision: Is the theorem statement precise, unambiguous, and mathematically sound? Identify any redundant conditions or undefined
+                  notation.
+                • Canonical Context: Is this result already known, or is it a minor variation of an established theorem? List well-known equivalent or closely related
+                  standard theorems (e.g., by name or standard textbook result).
+
+      2. LOGICAL RIGOR & PROOF MECHANICS
+
+                • Chain of Reasoning: Map out the core logical progression step-by-step.
+                • Flaws & Overclaims: Identify any logical gaps, circular reasoning, unjustified transitions, or mathematical errors.
+                • Stress Testing / Counterexamples: Attempt to construct edge cases or counterexamples (e.g., boundary conditions, zero/infinity, non-standard domains)
+                  where a specific step or claim in the proof fails.
+                • Step-Level Novelty: Are the underlying proof techniques standard textbook tricks, or do they introduce novel mechanisms?
+
+      3. LITERATURE & PRIOR ART
+
+                • Novelty of Approach: How novel is the proof strategy compared to established methods in the field?
+                • Prior Art Grounding: Identify specific existing results, standard papers, or foundational theorems that this proof relies on or mirrors. (Provide precise
+                  naming of standard theorems or known results rather than generic descriptions).
+
+      4. ASSUMPTION & DEFINITION AUDIT
+
+                • Assumption Mapping: Trace each stated assumption to the exact line/step in the proof where it is used.
+                • Redundant vs. Missing Assumptions: Are any explicit assumptions never actually used (superfluous)? Are there implicit assumptions required for
+                  the steps to hold that were omitted from the theorem statement (e.g., continuity, measurability, compactness)?
+                • Rigor of Definitions: Are all newly introduced concepts rigorously defined before being used?
+
+      5. EXPOSITION & READABILITY
+
+                • Hand-Waving vs. Over-Complication: Flag places where critical algebraic or logical steps are omitted (”left as an exercise to the reader”) or where
+                  simple steps are unnecessarily obscured by heavy notation/tables/recaps.
+                • Structural Flow: Assess whether non-standard notation, visual aids, or excessive formatting distract from or improve readability.
+
+Finally, render a definitive verdict: [ACCEPT / MAJOR REVISION / REJECT] with a concise summary of the primary reason for your decision.
+
+
+
+
+                                                                                   17
+

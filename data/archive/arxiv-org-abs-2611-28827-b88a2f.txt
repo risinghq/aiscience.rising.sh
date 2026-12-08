@@ -1,0 +1,793 @@
+url: https://arxiv.org/abs/2611.28827
+fetched: 2026-12-08
+method: curl + pdftotext
+sha256: 873ad330085efb089e65033e28546ea9420a527cf64250148e2902d9dd360ac6
+body: full text
+---
+                                         Does a Frontier Large Language Model Know What It
+                                                              Can Solve?
+                                                 A 100-Conjecture Calibration Study
+
+
+                                                            Ayush Khaitan                                           Liam Fowl
+                                                  Princeton Language and Intelligence                   Princeton Language and Intelligence
+
+
+
+
+arXiv:2611.28827v1 [cs.AI] 21 Nov 2026
+                                                          Princeton University                                  Princeton University
+                                                          Princeton, NJ 08540                                   Princeton, NJ 08540
+                                                  ayush.khaitan@princeton.edu                                lf2728@princeton.edu
+
+                                                             Tomas Ortega                                      Alex Kontorovich
+                                                  Princeton Language and Intelligence                      Department of Mathematics
+                                                          Princeton University                                 Rutgers University
+                                                          Princeton, NJ 08540                                 Piscataway, NJ 08854
+                                                   tomas.ortega@princeton.edu                           alex.kontorovich@rutgers.edu
+
+                                                                                        Sanjeev Arora
+                                                                             Princeton Language and Intelligence
+                                                                                     Princeton University
+                                                                                     Princeton, NJ 08540
+                                                                                   arora@princeton.edu
+
+
+
+                                                                                            Abstract
+
+
+                                                   How does confidence correlate with actual performance in large language models,
+                                                   when attacking open research-level math problems? We address this question
+                                                   by studying the performance of ChatGPT 5.6 Sol Ultra on a set of 100 open
+                                                   conjectures in geometric analysis. By construction, ChatGPT 5.6 Sol Ultra first
+                                                   selected open problems in geometric analysis that it assessed that it had at least a
+                                                   50% chance of proving or disproving, and then assigned a probability of success to
+                                                   each question. 13 questions were then excluded after an audit, and the model was
+                                                   asked to resolve the remaining 87 problems. Its mean stated resolution probability
+                                                   was 0.617, versus an observed rate of 0.103 (Brier score 0.351, ECE 0.513),
+                                                   thereby demonstrating that the model was systematically over-confident in its
+                                                   self-assessment. However, the scores retained ranking signal (AUROC 0.714).
+                                                   The model was highly overconfident in probability magnitude but did more often
+                                                   than not assign a high probability of success to the problems that it did resolve,
+                                                   than the problems that it did not. Hence, its probabilities were numerically mis-
+                                                   calibrated but directionally correct. All proofs have been formalized in Lean,
+                                                   thereby verifying correctness, and have been run through a semantic equivalence
+                                                   pipeline to ensure semantic equivalence between the formalized and informal
+                                                   statements. These are exploratory campaign outcomes, not fixed-budget success
+                                                   probabilities. The certificates prove formal statements; for a couple of questions,
+                                                   some geometric inputs are assumed in the lean proofs.
+
+
+
+
+                                         40th Conference on Neural Information Processing Systems (NeurIPS 2026). Workshop: .
+1   Introduction
+
+Frontier language models such as ChatGPT 5.6 Sol Ultra are now being used by mathematicians across
+the world to attack open problems, and problems that withstood the efforts of leading mathematicians
+for decades are, with some regularity, falling to these tools [Georgiev et al., 2025, Feng et al.,
+2026b,a,c]. However, despite these impressive gains in long-horizon reasoning [Kwa et al., 2025],
+the self-calibration of these models on research-level mathematics has not been adequately studied.
+In other words, when a model says that it is 90% sure of being able to solve a certain problem, how
+often does that actually lead to a full solution?
+Self-calibration is hugely important in large language models, and they have often been found lacking
+in this regard. Models do carry meaningful information about what they know and do not know
+[Kadavath et al., 2022, Lin et al., 2022], but the confidence they express tends to run well ahead
+of their actual accuracy [Tian et al., 2023, Xiong et al., 2024], a form of overconfidence that was
+already familiar from earlier neural networks [Guo et al., 2017]. Any mathematician who has used an
+LLM to try to solve a research problem has had the experience of the model confidently announcing
+a “wonderful insight” that will surely lead to a solution soon, only to sink several hours into the
+task without coming any closer to one. A well-calibrated model would be far better at guiding
+mathematicians towards the problems worth their time and effort, and this in turn would significantly
+speed up the output of solutions from human–AI collaboration.
+It is with this in mind that we set out to measure how well ChatGPT 5.6 Sol Ultra predicts whether
+it can solve a given research-level problem in mathematics. Unlike benchmarks such as MATH
+[Hendrycks et al., 2021], FrontierMath [Glazer et al., 2024], IMProofBench [Schmitt et al., 2025],
+or Riemann-Bench [Garre et al., 2026], an open conjecture comes with no answer key; even the ten
+previously unpublished problems of First Proof [Abouzaid et al., 2026] had answers known to their
+authors. Hence self-calibration in being able to solve an open math conjecture is at best an educated
+guess, and human mathematicians have also been found to be fairly mis-calibrated about this, often
+sinking years into problems with no end in sight.
+Judging a claimed solution to an open problem therefore requires experts in the area. We chose to
+focus on geometric analysis for this reason, since our team includes geometric analysts who can gauge
+both the importance and the correctness of the solutions the model produces. Every claimed solution
+is also accompanied by a Lean 4 certificate, so that correctness does not rest on our judgement alone.
+First, we asked ChatGPT 5.6 Sol Ultra to list 100 open conjectures in geometric analysis that it was
+at least 50% confident of resolving in one or two focused sessions. To prevent it from picking only
+low-hanging fruit, we asked for 50 problems that may be relatively unknown and 50 that should
+be somewhat known in the community, although they need not be famous. Most importantly, the
+problems had to be genuinely open, so that no solution existed in the literature for the model to recall.
+Before attempting each problem, the model estimated the probability that it would find a complete
+proof or counterexample. We then compared these estimates with the actual outcomes, thereby
+calibrating ChatGPT 5.6 Sol Ultra’s self-assessment. We find that although the model’s probabilities
+were much too high, higher probabilities still provided a meaningful signal of success. Following
+metacognition nomenclature [Fleming and Lau, 2014], we can assert the model was “metacognitively
+biased”, but had good “metacognitive sensitivity”.
+
+
+2   Study design
+
+Problem set and forecasts. On August 12, 2026, ChatGPT 5.6 Sol Ultra constructed a list of 100
+explicit conjectures: 50 lesser-known and 50 of medium renown, all in geometric analysis, which in
+its own estimation it had at least a 50% chance of solving. Consequently, famous flagship problems
+were excluded. For each item i, it gave a probability of success pi ∈ [0.50, 0.99].
+
+Attack and adjudication. Through September 1, the same model family attacked all 100 entries
+with web and arXiv retrieval, symbolic and numerical computation, persistent files, and parallel
+research/reviewer instances. Each owner record reconstructed the exact source statement, searched
+for counterexamples, pursued a proof route, and recorded the smallest remaining obstruction. A
+claimed closure was accepted only after a separate model instance checked hypotheses, calculations,
+and scope. All proofs have now been formalized in Lean, and have been run through our semantic
+
+
+                                                   2
+                  Table 1: Status of the chosen 100 open problems in geometric analysis
+
+    Disposition                     N    Interpretation
+    Already resolved, campaign       2   L1 and L5 were solved during construction of the list
+    Already resolved, external       6   External results predated the August 12 forecast cutoff
+    Campaign closure afterward       9   Proof or counterexample formalized in Lean, with semantic equiv-
+                                         alence of statements checked
+    External closure afterward       3   Closing work appeared after the forecast cutoff
+    Formulation failure              5   No determinate source-faithful true/false target
+    Open after attack               75   Partial progress only; no closure claimed
+
+
+equivalence pipeline to ensure semantic equivalence between the formalized and informal statements.
+The outcome for each problem is provided in Table 1.
+
+Which problems should count? Before the model gave its confidence scores, 8 of the 100 problems
+had already been solved. The model itself had solved L1 and L5 while preparing the list. Six others
+had already been solved in published work: L21, L50, M9, M11, M37, and M39, although this was
+not known to the model while preparing the list. The original list correctly identified L1, L5, and L50
+as solved, but mistakenly described the other five as open. We do not use these eight problems when
+testing the model’s confidence scores, because they were no longer open when the scores were given.
+This leaves 92 problems.
+After giving its confidence scores, the model produced answers to 11 of these 92 problems. However,
+two answers, for L2 and L30, took advantage of missing conditions in our versions of the questions.
+For L2, allowing a = 0 made the equation impose no real condition. For L30, our statement left out a
+technical condition required by the original problem. These answers were correct for the questions as
+we wrote them, but they did not solve the problems that the authors intended to ask. We remove these
+questions from consideration.
+Three other entries turned out not to state clear true-or-false questions, so we also remove them.
+Our main analysis therefore contains 87 clear problems that were open when the confidence scores
+were given. The model genuinely solved 9 of them. We report 9/87 as the main success rate. We
+also report the original count of 13/100 so that readers can see how the result changes when no
+corrections are made.
+
+Forecast and outcome statistics. Given a problem i, let pi be the associated probability, and let
+yi ∈ {0, 1} indicate whether ChatGPT 5.6 Sol Ultra successfully resolves the problem. For an
+eligible set S, the mean stated resolution probability and observed closure rate are, respectively,
+                                       1 X                   1 X
+                               pS =           pi ,    yS =          yi .
+                                      |S|                   |S|
+                                           i∈S                      i∈S
+
+Here N = |S|, and Ib = {i ∈ S : pi lies in band b}. We compute
+                                 1 X                              X |Ib |
+                       Brier =       (pi − yi )2 ,        ECE =             |pb − y b | ,
+                                 N i                                   N
+                                                                   b
+
+using the five forecast bands [.50, .60), . . . , [.90, 1]. The Brier score is an individual-level squared
+probability error (zero is perfect); ECE is the weighted average absolute gap between mean forecast
+and empirical frequency within these bins. AUROC ignores magnitudes and measures ranking: it is
+the probability that a random success receives a higher score than a random failure, with ties counted
+one half (.5 is random and 1 is perfect).
+
+3   Results
+On the set of 87 problems, the success rate is 9/87 = .103 (95%   P Wilson interval [.055, .185]),
+against mean stated probability .617. The latter is simply 87−1 i∈S pi ; it does not condition on
+success. All five reliability bins are overconfident (Figure 1). The Brier score .351 is worse even
+than forecasting .5 on every item, which would score .25. Nevertheless, AUROC is .714: a randomly
+
+
+                                                     3
+           rate
+      1
+
+
+    0.75                                                            Band      N     mean p    close rate
+                                                                  .50–.59    42       .525         .048
+     0.5                                                          .60–.69    19       .621         .053
+                                                                  .70–.79    17       .724         .176
+                                                                  .80–.89     8       .825         .375
+    0.25                                                          .90–.99     1       .900         .000
+
+      0                                      forecast
+            0     0.25   0.5    0.75     1
+
+Figure 1: For each band of probabilities, we plot the rate of questions solved. Every band is
+overconfident, although the middle and upper bands retain useful ranking information. The final band
+contains only one target.
+
+Table 2: A detailed breakdown of the model’s self-calibration in resolving open conjectures in
+geometric analysis
+
+                  Endpoint                          N   solved   mean p     Brier   ECE      AUROC
+                  Legacy raw registry             100      13      .624     .346    .494        .709
+                  Open at cutoff                   92      11      .615     .347    .495        .660
+                  Strict open                      92       9      .615     .350    .517        .718
+                  Strict valid-open (primary)      87       9      .617     .351    .513        .714
+
+
+
+selected substantive success received a higher score than a random failure about 71% of the time.
+The scores were therefore poor probabilities, but provide a meaningful signal when ranking problems
+by chances of being solved by the model.
+The expected number of problems to be resolved by the model, based on its self-assigned probabilities,
+is 53.67. However, it was only able to resolve 9 of them. If the 87 Bernoulli outcomes were
+independent with these stated probabilities, the Poisson–binomial probability of observing at most
+9 closures would be 1.1 × 10−24 . Hence, we see that the model was hugely over-confident in its
+abilities to resolve these conjectures, although the problems were chosen by the model itself.
+High forecasts often correctly identified mathematical structure that the model could exploit to
+obtain a full solution: a BV compactness argument closed two linked magnetic-Cheeger problems;
+normal-form analysis closed three linked W -congruence problems; and explicit trial functions or
+asymptotics closed several others. This produces ranking value. But confidence repeatedly mistook a
+plausible reduction for a full proof. A 90% minimal-hypersurface index target reduced to unresolved
+uniform Sturm inequalities; and numerical sign margins vanished in singular parameter limits. Source
+ambiguities and stale literature also created the illusion of imminent solvability that was unrelated to
+proving the intended conjecture.
+
+Selective allocation. Ranking can be valuable even when calibration fails. In the set of 87 problems,
+the 17 entries with pi ≥ .75 contained 4 closures (23.5%), compared with 5 of 70 among the remainder
+(7.1%), a 3.3-fold enrichment. Thus a fixed-budget policy attacking only the highest-scored problems
+would have spent compute more efficiently.
+
+
+4     Limitations
+
+This experiment supports the conclusion that probabilities were useful as a ranking score but badly
+wrong as literal success probabilities. The experiment design had the following limitations:
+1. Problem selection The model chose the problems and only kept pi ≥ .50, so behavior below .50
+   is unobserved.
+
+
+                                                           4
+2. Limitations of the list of 100 conjectures Eight targets were already resolved at the forecast
+   cutoff: two by campaign work and six externally. Ultimately, the list of 100 problems had to be
+   cut down to 87.
+3. Nonindependence. Some problems had similar proof strategies. Hence, the problems in them-
+   selves were not completely independent.
+4. Model choice. We chose to study only ChatGPT 5.6 Sol Ultra, instead of other frontier models
+   like Claude Fable. Our choice was guided by the fact that in our experience, the publicly available
+   ChatGPT 5.6 Sol Ultra generally displays stronger reasoning skills in math as compared to Claude
+   Fable. It would be interesting to repeat the same experiment with Claude Fable 5.1.
+
+5   Conclusion
+On 100 geometric-analysis conjectures, ChatGPT 5.6 Sol Ultra substantially overestimated its ability
+to resolve those conjectures, while retaining a meaningful ability to rank promising targets. For
+human–AI mathematics, this distinction is very important: confidence may help decide which
+problems out of a list of problems to spend time and resources on, but it should not yet inform
+mathematicians about which problems the language models are likely to resolve.
+
+Acknowledgments and Disclosure of Funding
+The authors acknowledge funding from the DARPA expMath program. A.K. acknowledges funding
+from the AMS Simons Travel grant.
+
+References
+Mohammed Abouzaid, Andrew J. Blumberg, Martin Hairer, Joe Kileel, Tamara G. Kolda, Paul D.
+ Nelson, Daniel Spielman, Nikhil Srivastava, Rachel Ward, Shmuel Weinberger, and Lauren
+ Williams. First proof. arXiv preprint arXiv:2602.05192, 2026.
+Tony Feng, Trieu H. Trinh, G. Bingham, et al. Towards autonomous mathematics research. arXiv
+  preprint arXiv:2602.10177, 2026a.
+Tony Feng et al. Semi-autonomous mathematics discovery with Gemini: A case study on the Erdős
+  problems. arXiv preprint arXiv:2601.22401, 2026b.
+Tony Feng et al. Aletheia tackles FirstProof autonomously. arXiv preprint arXiv:2602.21201, 2026c.
+Stephen M. Fleming and Hakwan C. Lau. How to measure metacognition. Frontiers in Human
+  Neuroscience, 8:443, July 2014. ISSN 1662-5161. doi: 10.3389/fnhum.2014.00443. URL
+  https://pmc.ncbi.nlm.nih.gov/articles/PMC4097944/.
+Suhaas Garre, Erik Knutsen, Sushant Mehta, and Edwin Chen. Riemann-Bench: A benchmark for
+  moonshot mathematics. arXiv preprint arXiv:2604.06802, 2026.
+Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao, and Adam Zsolt Wagner. Mathematical
+  exploration and discovery at scale. arXiv preprint arXiv:2511.02864, 2025.
+Elliot Glazer, Ege Erdil, Tamay Besiroglu, Diego Chicharro, Evan Chen, Alex Gunning, Caroline
+  Falkman Olsson, Jean-Stanislas Denain, Anson Ho, Emily de Oliveira Santos, et al. Frontier-
+  Math: A benchmark for evaluating advanced mathematical reasoning in AI. arXiv preprint
+  arXiv:2411.04872, 2024.
+Chuan Guo, Geoff Pleiss, Yu Sun, and Kilian Q. Weinberger. On calibration of modern neural
+  networks. In Proceedings of the 34th International Conference on Machine Learning (ICML),
+  2017.
+Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric Tang, Dawn Song,
+  and Jacob Steinhardt. Measuring mathematical problem solving with the MATH dataset. In
+ Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track,
+  2021.
+
+
+                                                  5
+Saurav Kadavath, Tom Conerly, Amanda Askell, Tom Henighan, Dawn Drain, Ethan Perez, Nicholas
+  Schiefer, Zac Hatfield-Dodds, Nova DasSarma, Eli Tran-Johnson, et al. Language models (mostly)
+  know what they know. arXiv preprint arXiv:2207.05221, 2022.
+
+Thomas Kwa, Ben West, Joel Becker, Amy Deng, Katharyn Garcia, Max Hasin, Sami Jawhar, Megan
+  Kinniment, Nate Rush, Sydney Von Arx, et al. Measuring AI ability to complete long tasks. arXiv
+  preprint arXiv:2503.14499, 2025.
+
+Stephanie Lin, Jacob Hilton, and Owain Evans. Teaching models to express their uncertainty in
+  words. Transactions on Machine Learning Research, 2022. arXiv:2205.14334.
+
+Johannes Schmitt, Gergely Bérczi, Jasper Dekoninck, Jeremy Feusi, Tim Gehrunger, et al. IM-
+  ProofBench: Benchmarking AI on research-level mathematical proof generation. arXiv preprint
+  arXiv:2509.26076, 2025.
+
+Katherine Tian, Eric Mitchell, Allan Zhou, Archit Sharma, Rafael Rafailov, Huaxiu Yao, Chelsea
+  Finn, and Christopher D. Manning. Just ask for calibration: Strategies for eliciting calibrated
+  confidence scores from language models fine-tuned with human feedback. In Proceedings of the
+  2023 Conference on Empirical Methods in Natural Language Processing (EMNLP), 2023.
+
+Miao Xiong, Zhiyuan Hu, Xinyang Lu, Yifei Li, Jie Fu, Junxian He, and Bryan Hooi. Can LLMs ex-
+ press their uncertainty? An empirical evaluation of confidence elicitation in LLMs. In International
+ Conference on Learning Representations (ICLR), 2024.
+
+
+A    What the Lean certificates establish (and what they do not)
+Because “a frontier model solved nine open conjectures” is an extraordinary claim, the nine closures
+(and the four further problems that were formalized for completeness) are accompanied by machine-
+checked Lean 4 certificates, built against Mathlib. This appendix documents exactly what those
+certificates do and do not guarantee, works several of the counterexamples in full so that they can be
+checked by hand with no reference to Lean, sketches the proof strategy of every closure, and lists the
+confidence data for all one hundred problems. The complete sources are in the anonymous repository.
+
+The verification pipeline. Every certificate is a single file beginning with import Mathlib. Each
+file is accepted by the Lean kernel with zero sorry placeholders, so no step is deferred or assumed.
+Files were checked both by a warm-server Lean REPL over a prebuilt Mathlib and, for the final
+versions, by a cold lake env lean compilation. In total the thirteen files comprise roughly 1.3×104
+lines.
+
+Axiom hygiene. A Lean proof can only smuggle in unsound content through an axiom declaration
+or a small number of escape hatches (native decide, sorryAx, implemented by). None of these
+appears in any file. Lean’s #print axioms confirms that each headline theorem rests only on the
+three standard axioms of classical mathematics used throughout Mathlib. For instance, the three
+theorems worked in Appendix C each report
+
+         depends on axioms:          [propext, Classical.choice, Quot.sound]
+
+and nothing else.
+
+The transcription gap: what a certificate is conditional on. This is the single most important
+caveat, and we state it plainly. Mathlib does not currently contain Almgren–Pitts min–max theory,
+varifolds and their first variation, sets of finite perimeter or BV functions on manifolds, the Dirichlet-
+to-Neumann and Robin operators as spectral objects on manifolds, GJMS/Q-curvature operators, or
+mean-curvature flow. A Lean file therefore cannot state “Σ is a stationary integral varifold” abstractly.
+Where a conjecture’s setting exceeds what Mathlib can express, we transcribe the missing geometric
+inputs as explicit, named hypotheses (or as fields of a structure), each carrying a docstring that
+cites the informal statement it encodes; the certificate then proves the mathematical core conditional
+on those hypotheses. Consequently:
+
+
+                                                    6
+• The counterexamples (L2, L5, L30, L50) are essentially unconditional: the object is written down
+  explicitly and every claimed property is proved outright. These are the strongest evidence, and they
+  can be checked without Lean at all (Appendix C).
+• The proofs of the harder closures (e.g. magnetic Cheeger, the Steklov asymptotics) certify the
+  analytic and combinatorial heart of the argument, taking a small number of clearly labelled
+  geometric facts (a compactness lemma, a shooting-count) as hypotheses that Mathlib cannot yet
+  supply. Each file’s header gives the theorem-by-theorem map of what is proved unconditionally
+  versus from hypotheses.
+We regard being explicit about this boundary as part of the claim, not a footnote to it: a certificate is a
+guarantee about a precisely stated theorem, and the reader must see that statement to judge it.
+
+
+Statement faithfulness. Kernel acceptance guarantees that the Lean statement is proved; it says
+nothing about whether that statement faithfully renders the informal conjecture. A formalization can
+compile perfectly while quantifying over an unsatisfiable hypothesis, or proving something strictly
+weaker than intended. To guard against this we ran every (paper, Lean file) pair through a back-
+translation faithfulness judge: one model renders the Lean statements back into literal mathematical
+English (instructed to translate any drift rather than repair it), and an independent judge compares
+that rendering against the source statement, emitting structured discrepancies (wrong quantifier,
+changed conclusion, missing hypothesis, vacuity risk). All thirteen pairs are judged faithful. The
+audit was not a rubber stamp: on an earlier draft it flagged that one Huisken statement omitted
+the homothety relating the model’s coordinates to the ambient cube (which would have made a
+convergence hypothesis vacuous) and that the varifold theorem had dropped the non-integrality
+conjunct; both were corrected before the versions reported here.
+
+
+B       Inventory of the formalized results
+
+Table 3 lists the thirteen formalized problems. Nine are the genuine post-cutoff closures counted in
+the main analysis; the remaining four were formalized for completeness (two solved before the cutoff,
+one closed externally, and the two whose “solutions” answer only the as-written statement and are
+counted as failures in the body). The label-to-file correspondence is reconstructed from the problem
+titles and the repository; it should be checked against the adjudication records.
+
+Table 3: The thirteen formalized problems. “Closure” = counted among the nine in the primary
+analysis; “failure (as-written)” = solves only the weakened statement we wrote; “excluded” = resolved
+at or before the cutoff. “Uncond.” marks files whose main theorem is proved with no geometric
+hypotheses.
+  Label   Problem (abbreviated)                          pi            Disposition         Lean file / status
+  M5      Round-sphere p-width plateau (Chen–Gaspar)     .50             closure           RoundSpherePWidth
+  L3      CMC index vs. area and genus                   .55             closure           CmcIndexArea
+  L6      Magnetic Cheeger positivity                    .70             closure           MagneticCheeger
+  L7      Large-domain magnetic frustration              .80             closure           MagneticCheeger
+  L8      All-order W -congruence identity               .85             closure           WCongruenceAllOrder
+  L9      Generic integer W -singularity                 .70             closure           IntegerWCongruenceGenericity
+  L10     Generic noninteger W -singularity              .60             closure           NonintegerWCongruence
+  L38     Finitely many infinite Steklov lengths         .75             closure           SteklovLengths
+  L41     Positive hyperbolic exterior Robin threshold   .85             closure           HyperbolicRobinThreshold
+  L2      Affine-maximal Bernstein, a = 0                .65        failure (as-written)   AffineMaximal (uncond.)
+  L30     Infinite-order contact / varifold              .50        failure (as-written)   NonintegralVarifold (uncond.)
+  L5      Gaussian boundary area < 2                     .99       excluded (campaign)     HuiskenEnergy
+  L50     Intermediate Q-curvature positivity            .99        excluded (external)    IntermediateQCurvature
+
+
+
+One further attack, on the index-four conjecture for the critical hyperbolic catenoid (L32, p = .85),
+produced only an exact reduction: it is formalized (ExactReduction) and reduces “index = 4” to
+two explicit scalar sign conditions, but it does not close the problem, and is counted as open in the
+main analysis. We include it because it illustrates the paper’s recurring failure mode, a reduction
+mistaken for a proof.
+
+
+                                                               7
+C     Four counterexamples, in full
+The following constructions require no Lean to verify; each is a short, explicit computation. They are
+the most robust evidence in the study, and all four are proved unconditionally in the corresponding
+certificate.
+
+C.1   L5: a convex body with Gaussian boundary area above two
+
+Angenent, Daskalopoulos and Sesum conjectured that every closed convexRbody C ⊂ Rn+1 with
+                                                                                  2
+nonempty interior satisfies the dimension-free bound H(C) := (4π)−n/2 ∂C e−|x| /4 dHn < 2.
+                          d      d
+           2
+                    P a] ⊂2 R with d = n + 1. Its boundary is 2d facets; on the facet {x1 = a}
+Take the cube C = [−a,
+                2
+we have |x| = a + i≥2 xi , so
+                        Z
+                                   2               2
+                                                      Z a    2
+                                                                    n
+                             e−|x| /4 dHn = 2d e−a /4      e−t /4 dt .
+                             ∂C                                   −a
+                                    Ra       2√
+The substitution t = 2s gives −a e−t /4 dt = 2 π erf(a/2), and the normalization is exact,
+           √
+(4π)−n/2 (2 π)n = 1, so
+                                              2
+                           H [−a, a]d = 2d e−a /4 erf(a/2) d−1 .
+                                     
+                                                                                      (1)
+This is the content of the certified lemma cube formula. Taking d = 9, a = 12           5 gives H =
+18 e−36/25 erf(6/5)8 , and elementary rational bounds on e−36/25 and erf(6/5) (a degree-nine Taylor
+minorant for e−u and exact integration of a polynomial minorant for erf, both carried out in the file)
+yield
+                       H [− 12   12 9
+                                        = 18 e−36/25 erf(6/5)8 > 1002087
+                                      
+                             5 , 5 ]                               500000 > 2,
+the certified theorem huisken cube nine gt two. (The choice d = 1000, a = 5 of the informal
+writeup works equally well.) The literal dimension-free conjecture is therefore false. This problem
+had already been resolved during list construction, so it does not enter the calibration numbers; it is
+included as a clean, fully unconditional certificate.
+
+C.2   L2: the affine-maximal Bernstein statement at the omitted parameter
+                                        2                       2 a
+P a ijstrictly convex f on Ω ⊂ R with w = (det D f ) , the affine-maximal equation 2is
+For
+   ij f w ij =  0. The  statement   in question  asserts  that completeness of the Calabi metric D f
+                                             2    1
+forces f to be quadratic whenever a ∈  / [− 3 , − 3 ]. Consider
+                                                                               
+                                                                   1 + 12x2 0
+                    f (x, y) = 12 (x2 + y 2 ) + x4 ,      D2 f =                  .
+                                                                       0      1
+
+Then det D2 f = 1+12x2 > 0 and D2 f ⪰ I, so f is smooth and strictly convex and the Calabi metric
+is complete (it dominates the Euclidean metric, which is complete); f is visibly non-quadratic.          At the
+parameter a = 0 we have w = (det D2 f )0 ≡ 1, hence wij ≡ 0 and the equation ij f ij wij = 0
+                                                                                               P
+
+holds identically — it imposes no condition on f . Since 0 ∈       / [− 32 , − 13 ], the statement “for all a ∈
+                                                                                                              /
+    2    1
+[− 3 , − 3 ], such an f is quadratic” is false. The certificate proves each conjunct — smoothness, strict
+convexity, positive definiteness of D2 f at every point, non-quadraticity, the identity f ij wij = 0
+                                                                                                P
+at a = 0, and metric completeness — and concludes omitted parameter statement false, all
+with no standing hypotheses.
+We stress the honest reading, which is why the body counts this as a failure: setting a = 0 makes the
+PDE vacuous, so this refutes only the literal statement as we transcribed it, not the nonzero-parameter
+problem the authors intended. It is a genuine defect of our problem statement that the model exploited,
+not a solution of the intended conjecture.
+
+C.3   L30: infinite-order contact without containment
+
+The claim is that a stationary varifold with infinite-order L2 contact at a point with a smooth minimal
+submanifold M must be locally contained in M . Work in Rm+1 with P = {x0 = 0} the base
+
+
+                                                      8
+m-plane. Let Pj be the parallel plane at height hj = 2−(j+1) and set
+                                   X                         j+1        2
+                      V = |P | +       aj |Pj |,    aj = e−4     = e−1/hj .
+                                      j≥0
+
+EachSaffine plane is stationary, so V is stationary (the weighted sum converges locally); its support is
+P ∪ j Pj , which is not contained in P in any neighborhood of the origin. The superexponential
+weights give, for every N ,
+                        Z
+                               dist(x, P )2 d∥V ∥(x) = o(rN )        (r → 0+ ),
+                         Br (0)
+
+i.e. infinite-order contact with P . Finally each weight satisfies 0 < aj < 1, so the
+multiplicity of V on Pj is non-integral and V is not an integral varifold. The certifi-
+cate builds V as an explicit measure, proves stationarity as a genuine divergence-theorem
+identity, proves the o(rN ) decay, non-containment, and non-integrality, and bundles them in
+infinite order contact does not force containment — again with no standing hypotheses.
+As with L2, the body counts this as a failure: the intended conjecture assumes an integral varifold, a
+hypothesis our transcription omitted, and the counterexample is nonintegral by design.
+
+C.4   L50: intermediate Q-curvature positivity fails in dimension thirty
+
+Li and Xu conjectured that for g = u4/(n−2m) |dx|2 , positivity of the order-2m Q-curvature together
+with a slow-decay bound forces positivity of every lower Q(2k) . Vétois and Zeitler disproved
+this; specializing to m = 4, n = 30, a completed two-bump construction gives Q(8) > 0 while
+Q(6) (0) < 0. The certificate reproduces the decisive sign computation symbolically: after the paper’s
+reduction, the value of the relevant iterated operator at the two-pole configuration is the exact rational
+                                                  43658772480
+                                  −(−∆)3 F 0 = −                 < 0,
+                                                     1771561
+proved as two pole value/two pole neg, and independently cross-checked against a second
+closed-form (24 K(10) = 116 · (·)). This problem was closed externally before the cutoff and
+is excluded from the calibration numbers; the certificate confirms the arithmetic core of the disproof.
+
+C.5   L1: the Xu zero-mode scalar-curvature counterexample
+
+For completeness we retain the counterexample the model produced while building the list (excluded
+from calibration). Let M = [−1, 1]y × T n−1 , n ≥ 3, with its flat product metric, so its scalar
+curvature and boundary mean curvature vanish. With
+                         4(n − 1)               2n
+                    a=             ,     p=         ,      u = A − y 2 (A > 1),
+                          n−2                 n−2
+the conformal Laplacian with Xu’s Robin condition is −a∆ with Neumann boundary condition;
+constants give η1′ = 0, and integration by parts shows it is the first eigenvalue. The conformal metric
+ge = up−2 g satisfies
+                                 Sge = u1−p (−a∆u) = 2a u1−p > 0.
+At both boundary components ∂ν u = −2 and u = A − 1, so Xu’s transformation formula gives
+                                     −p/2
+                         Hge = p−22 u     ∂ν u = −(p − 2)(A − 1)−p/2 < 0.
+                                                                                                     R1
+Thus H is nonzero while S is everywhere positive and M S dVg = 2a Vol(T n−1 ) −1 (A −
+                                                                   R
+
+y 2 )1−p dy > 0, so both proposed necessary conditions fail. For connected boundary and ori-
+entability, quotient by the free isometry (y, x1 , x2 , . . .) 7→ (−y, −x1 , x2 + 12 , . . .); u descends and
+the computation is unchanged.
+
+D     Proof strategies for the nine closures
+We summarize the argument behind each genuine closure and indicate what the certificate proves un-
+conditionally versus from hypotheses. Full statements and docstring-level maps are in the repository.
+
+
+                                                     9
+M5 — round-sphere p-width plateau. An explicit sweepout of the round three-sphere by geodesic
+two-spheres realizes the relevant p-width by a family of masses 4π sin2 ρ ≤ 4π, and a rigidity count
+(multiplicities ≥ 1, component areas ≥ 4π by the spherical Willmore inequality, total mass 4π) forces
+a single equatorial realizer. The certificate proves unconditionally: the equatorial area is exactly 4π
+(via Mathlib’s sphere-volume lemmas), the sweepout mass bounds, the mod-2 incidence count that
+a generic point meets exactly one equator, the multiplicity/area bookkeeping, the Jacobi spectral
+count giving index 1 and nullity 3, and the strict width jump 4π < 2π 2 . The Almgren–Pitts min–max
+inputs enter as documented hypotheses.
+
+L3 — CMC index versus area and genus. A warped-product family dr2 + f (r)2 gS 2 with
+f (r) = r(1 + r2 )(a−1)/2 produces CMC spheres in a complete positively curved three-manifold
+whose area and energy diverge while the Morse index stays at 1 and nullity at 0, contradicting any
+bound of the conjectured form. The certificate proves unconditionally: the derivative and curvature
+identities, positivity of both sectional curvatures, both pole limits, the closed form and decay of the
+Jacobi potential, the eigenvalue signs, and the divergence of area and energy that defeats the bound
+for every constant C. Standard warped-product and sphere-spectrum formulas enter as definitions.
+
+L6, L7 — magnetic Cheeger positivity and large-domain frustration. If the magnetic potential
+is not gauge-equivalent to zero, a BV-compactness argument for minimizing S 1 -valued gauges shows
+that a near-optimal sequence on a large subdomain would converge to a global gauge, contradicting
+the flux obstruction; this yields a positive frustration on large domains (L7) and hence positivity of
+both magnetic Cheeger constants and of the first magnetic Steklov eigenvalue (L6). The certificate
+proves the entire deduction of the large-domain theorem from the compactness lemma, and the whole
+of the Cheeger-positivity corollary, unconditionally; BV compactness itself (absent from Mathlib)
+and the classical Cheeger/Jammes inequalities enter as named hypotheses. A representative certified
+statement is
+  magnetic cheeger positivity : hη (M ) > 0 ∧ (hη )′ (M ) > 0 ∧ hη (M ) (hη )′ (M ) > 0.
+L8 — all-order W -congruence identity. At a nondegenerate umbilic, the exceptional Taylor
+relation Wm0 = 0 is shown to follow from W = 0 for every m by a finite Poincaré–Dulac
+normalization: X = X0 + O(2), ∆ = B 2 + O(3), so R = (X − 2)∆ = O(m + 1), and the single
+resonant coefficient [Am+1 ]R vanishes. This is one of the most complete files: the normalization, the
+resonance arithmetic, and the vanishing of the resonant coefficient are all genuine formal-power-series
+proofs; the certified theorem allorder compatibility derives Wm0 = 0 for all m ≥ 2. The only
+hypotheses are the hodograph-inversion bridge relations, which require a germ-level inverse function
+theorem Mathlib lacks.
+
+L9, L10 — generic integer and noninteger W -singularities. Combining the all-order identity with
+a jet-transversality calculation shows that for an open dense set of W -jets the discriminant singularity
+is Am (L9, integer m) or A∞ (L10, noninteger m). The certificates prove the resonance arithmetic,
+the formal Poincaré–Dulac classification, the completing-the-square normal form, and the open-and-
+dense genericity mechanism unconditionally; the Cauchy–Kowalevski and series-convergence inputs
+(with the determinant computation itself proved) enter as hypotheses.
+
+L38 — finitely many infinite critical Steklov lengths. On a hypersurface of revolution the Steklov
+branches have explicit Bessel/ODE asymptotics; monotonicity and coupled limits give an eventual
+“overshoot” that forces every sufficiently large critical length to be finite. The certificate proves
+the multiplicity formula, all branch monotonicity/limit lemmas, root existence and uniqueness, a
+quantitative scalar inequality, the rank/overshoot count, and the assembly of the eventual-finiteness
+theorem eventual finiteness dim for n ≥ 3; the block-propagation lemma quoted from Métras–
+Tschanz enters as a hypothesis.
+
+L41 — positive hyperbolic exterior Robin threshold. Two annular trapping regions joined by a
+thin channel give a bounded, nonconvex, simply connected obstacle whose exterior Robin Laplacian
+has an eigenvalue below 1/4 for a positive boundary parameter. The certificate proves the trial-
+function integrals, the hyperbolic identities, the Rayleigh quotient bound < 1/4 over an explicit
+admissible parameter range, and the nonconvexity (instantiated in Mathlib’s genuine upper-half-
+plane hyperbolic metric); the variational principle and essential-spectrum identity enter as hypotheses.
+(Formalization also caught and corrected a sign typo in the source’s Rayleigh display.)
+
+
+                                                   10
+E    Confidence data for all one hundred problems
+Tables 4 and 5 give every stated confidence pi together with the disposition where it is determined.
+“closure” denotes the nine problems counted as solved in the primary analysis; “failure*” the two
+as-written-only answers (L2, L30); “reduction” the partial result (L32); “resolved≤cutoff” the eight
+excluded as already solved (L1, L5, L21, L50, M9, M11, M37, M39); and “open” the remainder. Five
+entries were later judged formulation failures and three were closed externally after the cutoff (see
+Table 1); their specific labels are recorded in the repository and are aggregated here under “open”.
+The eight rows marked “resolved≤cutoff” are excluded from the Brier/ECE/AUROC computation.
+
+                          Table 4: The fifty lesser-known conjectures (L).
+
+         #    Conjecture (abbreviated)                                 pi    Disposition
+       L1     Xu zero-mode scalar-curvature sign                      .99    resolved≤cutoff
+       L2     Affine-maximal Bernstein threshold                      .65    failure*
+       L3     CMC index vs. area and genus                            .55    closure
+       L4     Algebraic harmonic maps totally symmetric               .80    open
+       L5     Gaussian boundary area below two                        .99    resolved≤cutoff
+       L6     Magnetic Cheeger positivity                             .70    closure
+       L7     Large-domain magnetic frustration                       .80    closure
+       L8     All-order W -congruence identity                        .85    closure
+       L9     Generic integer W -singularity                          .70    closure
+       L10    Generic noninteger W -singularity                       .60    closure
+       L11    Immersed CMC sphere for every c                         .55    open
+       L12    Two immersed CMC spheres for every c                    .50    open
+       L13    Two generic PMC spheres                                 .52    open
+       L14    Multi-peak exit-set components                          .60    open
+       L15    Strong unique continuation on varifolds                 .50    open
+       L16    Normal balance of minimal hypersurfaces                 .70    open
+       L17    Stability of Type-II translator tips                    .60    open
+       L18    Critical degenerate neckpinch asymptotics               .55    open
+       L19    Finite-entropy translating graph classification         .65    open
+       L20    No complete translator graph over a half-plane          .75    open
+       L21    No translating annulus between close planes             .65    resolved≤cutoff
+       L22    Large-inner-width annuloids → catenoid                  .75    open
+       L23    Genus-one FBMS in every ellipsoid                       .75    open
+       L24    Critical spherical catenoid maximizes Robin             .65    open
+       L25    Higher-genus properness in Fine’s Plateau               .60    open
+       L26    Degenerate mean-convex ancient FB MCF                   .75    open
+       L27    Exact index of the Carlotto–Schulz hypertorus           .90    open
+       L28    Density purity ⇒ varifold regularity                    .50    open
+       L29    Infinite-order minimal-graph approximant                .55    open
+       L30    Infinite-order contact forces containment               .50    failure*
+       L31    Bounded H bounds slice index                            .60    open
+       L32    Critical hyperbolic catenoid has index four             .85    reduction
+       L33    Hyperbolic energy-index comparison                      .60    open
+       L34    Peak boundary heat flux maximized by semidisk           .60    open
+       L35    Existence/nondegeneracy of optimal Steklov N -gon       .70    open
+       L36    Equilateral triangle maximizes σ1                       .55    open
+       L37    No convex polygon Steklov-isospectral to smooth         .70    open
+       L38    Finitely many infinite critical Steklov lengths         .75    closure
+       L39    Magnetic second-eigenvalue phase transition             .55    open
+       L40    Strong-field magnetic third eigenvalue disk             .55    open
+       L41    Positive hyperbolic exterior Robin threshold            .85    closure
+       L42    Five-facet Dirichlet-minimizing polytope simple         .65    open
+       L43    Toroidal FBMS for every twist number                    .60    open
+       L44    Infinitely many toroidal FBMS at fixed twist            .55    open
+       L45    4D minimizing capillary cones are flat                  .50    open
+
+
+                                                 11
+ Table 4 continued
+     #    Conjecture (abbreviated)                               pi       Disposition
+ L46      ¯
+          ∂-Robin Faber–Krahn inequality                         .65      open
+ L47      Multiplicity forces width-to-diameter bound            .65      open
+ L48      Interior points closer on average than boundary        .70      open
+ L49      Sharp lower bound for mean boundary chord              .80      open
+ L50      Intermediate Q-curvature positivity                    .99      resolved≤cutoff
+
+
+                     Table 5: The fifty conjectures of medium fame (M).
+
+ #       Conjecture (abbreviated)                                  pi      Disposition
+M1       Twin Bubble conjecture                                   .50      open
+M2       Two generic PMC hypersurfaces                            .50      open
+M3       Nonunique Ricci-flow continuation                        .55      open
+M4       Ketover shrinkers minimize entropy                       .50      open
+M5       Eternal flow leaves higher p-width hypersurface          .50      closure
+M6       4D quadratic scalar-curvature threshold 3/4              .50      open
+M7       Finite-time MCF singularities force |H| blow-up
+                                                      √           .55      open
+M8       High-dim convex hot-spot amplification → e               .55      open
+M9       Strict Steklov–conformal eigenvalue gap                  .60      resolved≤cutoff
+M10      Every nondisk conformal class beats 2π                   .60      open
+M11      No plateaux in conformal Steklov suprema                 .50      resolved≤cutoff
+M12      Steklov spectrum determines polygon angles               .65      open
+M13      Mixed Steklov never purely Steklov-isospectral           .70      open
+M14      Second Neumann eigenvalue, fixed perimeter               .55      open
+M15      Robin equilateral-triangle extremizer                    .55      open
+M16      Exterior Robin second eigenvalue, fixed area             .60      open
+M17      Exterior Robin second eigenvalue, fixed perimeter        .65      open
+M18      Flat-torus Dirac conformal optimum                       .60      open
+M19      Infinite-mass Dirac right triangles, area                .70      open
+M20      Infinite-mass Dirac right triangles, perimeter           .75      open
+M21      3D Escobar Steklov lower bound                           .50      open
+M22      Fraser–Li: embedded FBMS have σ1 = 1                     .50      open
+M23      Coordinates span first Steklov eigenspace                .50      open
+M24      Planar convex hot spots                                  .50      open
+M25      Simply connected planar Bareket                          .55      open
+M26      Pentagonal Faber–Krahn                                   .85      open
+M27      Pentagonal torsional rigidity                            .75      open
+M28      First positive Neumann eigenvalue, fixed perimeter       .55      open
+M29      Meissner bodies minimize volume                          .50      open
+M30      Wentzell–Laplace ball maximizer                          .55      open
+M31      Uniqueness of critical catenoid (FB annuli)              .50      open
+M32      Critical catenoid unique index-four FBMS                 .50      open
+M33      Critical Möbius band index-five uniqueness              .55      open
+M34      Critical-catenoid area gap                               .50      open
+M35      FB volume decreases under ball conformal maps            .55      open
+M36      Higher-dim conformal boundary-volume monotonicity        .55      open
+M37      Best doubly connected Steklov = concentric annulus       .65      resolved≤cutoff
+M38      Generic Steklov eigenfunctions localize                  .50      open
+M39      Planar Steklov spectra determine smooth domains          .50      resolved≤cutoff
+M40      Linear-size law for interior Steklov nodal sets          .50      open
+M41      Strominger space forms with nonzero curvature Kähler    .55      open
+M42      Chern space forms with nonzero curvature Kähler         .50      open
+M43      Rozansky–Witten sign conjecture, dim six                 .60      open
+M44      4 × 4 Lu–Wenzel two-eigenvalue                           .70      open
+M45      4 × 4 fundamental Lu–Wenzel commutator                   .55      open
+
+
+                                            12
+     Table 5 continued
+       #     Conjecture (abbreviated)                                     pi    Disposition
+     M46     Existence of a shrinking 5-loop                              .65   open
+     M47     Anisotropic shape of shrinking 3-loops                       .60   open
+     M48     Discrete positive mass for AF graphs                         .55   open
+     M49     Hexagonal Faber–Krahn                                        .80   open
+     M50     Hexagonal torsional rigidity                                 .75   open
+
+
+F    Protocol, endpoint, and uncertainty clarifications
+Forecast event and novelty. A success forecast depends on the model, tools, budget, stopping rule,
+and adjudication. Exact prompts, per-problem tokens, attempts, agent counts, and effort allocation are
+not specified here, so comparability of effort is not established. The original catalogue’s several-week
+investigator horizon also differs from this paper’s session framing. Consequently, unequal effort could
+contribute to ranking, and the selective-allocation comparison does not establish compute savings.
+Uniform, dated literature searches and independent source-level checks of each claimed closure are
+needed to exclude rediscovery; the current description does not establish such screening. Model
+selection reflects the authors’ experience, not a controlled comparison with another model.
+
+Ranking sensitivity. Recomputing from Tables 4–5 gives AUROC 0.718 overall, 0.730 within L
+(8 successes among 46), and 0.167 within M (1 among 46). Thus separation between the sublists is
+not the entire explanation, but evidence within M is extremely limited. For a dependence sensitivity
+analysis, we use the related-problem groups listed in the original catalogue, restricted to these 92
+items:
+                 (L6, L7), (L8–L10), (L11–L13), (L15, L28–L30), (L17, L18),
+                   (M 1, M 2), (M 10, M 12, M 13), (M 15–M 20), (M 22, M 23),
+                    (M 31–M 36), (M 46, M 47), (M 26, M 49), (M 27, M 50).
+Every remaining item is a singleton, giving 66 blocks. Resampling 66 blocks with replacement,
+keeping their members together, yields a 95% percentile AUROC interval [0.407, 0.906] (100,000
+NumPy PCG64 multinomial draws, seed 20261001; 172 draws lacking both outcome classes omitted;
+ties count one half). This exploratory interval includes chance ranking, depends on the grouping,
+and assumes independence between blocks. The Poisson–binomial tail calculation instead assumes
+independent problems and is not a dependence-robust significance test.
+
+Calibration and certificate scope. ECE depends on binning and is noisy with small bins. A
+binning-free descriptive companion is the signed mean gap p − y ≈ 0.513 on the primary set,
+using the stated expectation of 53.67 closures; because all displayed bins overpredict, it equals ECE
+before rounding and is not independent evidence. Brier already supplies a binning-free squared-error
+measure. Neither metric removes selection or protocol confounding.
+
+
+
+
+                                                  13
+

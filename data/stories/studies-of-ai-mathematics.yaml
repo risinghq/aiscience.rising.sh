@@ -1,0 +1,19 @@
+title: Studies of AI-produced mathematics
+fields: [math]
+summary: Two arXiv papers from November 2026. One measures how well a model knows which open problems it can solve. The other asks what a paper is for once proofs are cheap.
+entries:
+  - date: 2026-11-06
+    title: An essay argues a paper must carry the author's reasoning, not only a verified proof
+    kind: critique
+    summary: Charles-Albert Lehalle argues that a research paper is more than a verified statement. It holds the author's choice of problem and the chain of reasoning behind the result, and journals judge both. He proposes a way to split a proof into cut-points and read their axiomatic footprints, to show where a result could be strengthened. He examines five roles AI can play in research and says none removes the need to state the author's choices. He writes that if proofs become abundant, the scarce resource is a community's shared understanding of why a result matters.
+    who: [Charles-Albert Lehalle]
+    sources:
+      - {url: "https://arxiv.org/abs/2611.12943", outlet: "arXiv (Lehalle, When Proofs Are Abundant, What Is a Paper For?)", date: 2026-11-06, role: primary, checked: read}
+  - date: 2026-11-21
+    title: A study finds a model overconfident about 100 open conjectures but right about their ranking
+    kind: result
+    status: claimed
+    summary: Khaitan, Fowl, Ortega, Kontorovich and Arora asked ChatGPT 5.6 Sol Ultra to pick 100 open conjectures in geometric analysis that it gave at least a 50 percent chance of settling, and to state a probability for each. An audit removed 13. On the other 87 the mean stated probability was 0.617 and the observed rate of resolution was 0.103. The ranking was informative, with an AUROC of 0.714. The authors Lean-formalized every proof and ran a semantic equivalence check between the formal and informal statements. For a couple of questions the Lean proofs assume some geometric inputs. The authors call the outcomes exploratory, not fixed-budget success probabilities.
+    who: [GPT-5.6 Sol Ultra, OpenAI, Alex Kontorovich]
+    sources:
+      - {url: "https://arxiv.org/abs/2611.28827", outlet: "arXiv (Khaitan et al., 100-Conjecture Calibration Study)", date: 2026-11-21, role: primary, checked: read}

@@ -1,0 +1,27 @@
+title: OpenAI's biology results
+fields: [biology]
+summary: Three OpenAI posts from autumn 2026 on agents reading perturbation data, a wet-lab benchmark and protein design. Each is OpenAI's account of its own models.
+entries:
+  - date: 2026-10-21
+    title: OpenAI says GPT-Rosalind agents built a reasoning atlas from a whole-brain mouse CRISPR screen in 32 minutes
+    kind: result
+    status: claimed
+    summary: OpenAI, PerturbAI and Scripps Research ran thousands of GPT-Rosalind agents over a whole-brain mouse CRISPR perturbation atlas. The agents built a reasoning atlas in 32 minutes. OpenAI says they reproduced findings from human analyses, that the agents' assessments of novelty and value aligned with blinded experts' judgments, and that experts preferred reports from distributed agents over single-agent reports 75 percent of the time. The post names two leads, a link between cholesterol and neurodegeneration and different effects of two disease genes. They are hypotheses to test in the lab.
+    who: [OpenAI, GPT-Rosalind, PerturbAI, Scripps Research]
+    sources:
+      - {url: "https://openai.com/index/scaling-ai-research-for-complex-biological-data", outlet: OpenAI, date: 2026-10-21, role: primary, checked: read}
+  - date: 2026-11-06
+    title: OpenAI and Ligo release BioBasicsBench for routine wet-lab analysis
+    kind: release
+    summary: The benchmark has 100 tasks that use raw data from scientists' own experiments, such as gels, colony plates, microscopy and instrument readouts. Experts wrote the rubrics and two further reviewers checked each task. OpenAI tested seven models with five attempts per task. At the highest shared reasoning setting GPT-6 Astra scored 66.7 percent of the available credit, against 43.8 percent for GPT-5.6 Sol. OpenAI lists weak spots in reading images, checking controls and applying experimental context. OpenAI ran the evaluation.
+    who: [OpenAI, Ligo, GPT-6 Astra]
+    sources:
+      - {url: "https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science", outlet: OpenAI, date: 2026-11-06, role: primary, checked: read}
+  - date: 2026-11-24
+    title: OpenAI reports lab binding for protein designs made by GPT-6.2 with code and reasoning
+    kind: result
+    status: claimed
+    summary: OpenAI says GPT-6 models design protein structures and sequences with reasoning and general code, without calling specialized design models. Onava tested the designs. Of 322 minibinders based on GPT-6.2 structures, 35 (10.9 percent) bound one of five targets. Specialized models proposed the sequences and picked candidates. OpenAI says the original RFdiffusion study reported higher hit rates, and that rates depend on filtering and on the binding definition. When GPT-6.2 wrote the sequences, 14 of 107 designs for three unpublished shapes bound, and 128 of 182 redesigned antibody loops kept binding to IL-4Rα. OpenAI reports these as early evidence. The preprint and the lab data come from OpenAI and Onava.
+    who: [OpenAI, GPT-6.2, Onava]
+    sources:
+      - {url: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities", outlet: OpenAI, date: 2026-11-24, role: primary, checked: read}

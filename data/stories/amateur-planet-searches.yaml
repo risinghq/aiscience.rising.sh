@@ -1,0 +1,12 @@
+title: Amateur planet searches with Codex and Astra
+fields: [astronomy]
+summary: Two amateurs used OpenAI tools on public Kepler and TESS data and passed candidates to professional astronomers. No planet is confirmed.
+entries:
+  - date: 2026-11-24
+    title: Two amateurs report planet candidates found with Codex and Astra
+    kind: result
+    status: claimed
+    summary: OpenAI engineer Kevin Bond used Codex to build a transit search over about 100,000 Kepler stars. It flagged more than 200 signals, 10 of them from known planets. Two stood out, a 13.8-day dip on KIC 5689121 and a 4.8-day dip on KIC 6691030. An astronomer at the SETI Institute ran an independent search and found both. Another amateur found the first signal on his own. Ethan Byrd used Astra to design and run searches over about 19 million stars in TESS and other archives. They gave 49 candidates. He sent one to the TESS team, where it awaits analysis. OpenAI says confirming any of them could take months or years, and rival explanations such as eclipsing binaries remain.
+    who: [OpenAI, Codex, GPT-6 Astra, SETI Institute, Kevin Bond, Ethan Byrd]
+    sources:
+      - {url: "https://openai.com/index/searching-for-distant-planets-with-astra", outlet: OpenAI, date: 2026-11-24, role: primary, checked: read}

@@ -77,17 +77,27 @@ export const X_QUERIES = [
 
 const NOISE = /customer-stories|^Merge pull request|Lock pull request/;
 
+const WINDOW_DAYS = 60;
+
+/** A lead with a date we cannot read is kept, so a format change hides nothing. */
+function isRecent(lead: Lead): boolean {
+  const posted = Date.parse(lead.date);
+  if (Number.isNaN(posted)) return true;
+  return Date.now() - posted < WINDOW_DAYS * 24 * 60 * 60 * 1000;
+}
+
 /**
  * Fetches one source at a time, because two arXiv queries in parallel would
- * break its gap. A feed can hold years of posts, so only the newest 30 count.
- * A source that fails contributes nothing.
+ * break its gap. A feed can hold years of posts, so only the last
+ * WINDOW_DAYS days count. A count cut hid weeks of OpenAI science posts behind
+ * customer stories. A source that fails contributes nothing.
  */
 async function collectLeads(): Promise<Lead[]> {
   const leads: Lead[] = [];
   for (const fetchSource of SOURCES) {
     try {
       const fetched = await fetchSource();
-      leads.push(...fetched.slice(0, 30));
+      leads.push(...fetched.filter(isRecent));
     } catch {
       continue;
     }

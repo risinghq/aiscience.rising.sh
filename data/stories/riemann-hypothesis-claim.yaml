@@ -55,3 +55,12 @@ entries:
     who: [Scott Aaronson]
     sources:
       - {url: "https://scottaaronson.blog/?p=10379", outlet: "Shtetl-Optimized", date: 2026-11-25, role: primary, checked: read}
+  - date: 2026-12-07
+    title: Alpöge lists claimed results on abc, effective Mordell and Vojta, with statements and no proofs
+    kind: claim
+    status: claimed
+    summary: Levent Alpöge says that he and an unnamed colleague, working heavily with Claude, obtained eight results a couple of days after the GRH proof. They include abc over number fields with Szpiro, effective Roth, effective Mordell, Vojta's conjecture with Bombieri-Lang, effective Zilber-Pink, a new proof of the extended Riemann hypothesis, and a candidate notion of absolute shtuki. He says the key step was finding "the right definition". He says Scholze and collaborators were there first on the shtuki item. He released only a tarball of 41 Lean files, 7,424 lines in all, that state the theorems. The proofs are replaced by sorry, and the new definitions are not included. He says the full work will be out soon. No mathematician has checked any of it. The November proof came with a full Lean library.
+    who: [Levent Alpöge, Anthropic]
+    sources:
+      - {url: "https://x.com/__alpoge__/status/2130080183470411888", outlet: "Levent Alpöge on X", date: 2026-12-07, role: social, checked: read}
+      - {url: "https://officechai.com/ai/after-riemann-hypothesis-proof-anthropics-levent-alpoge-says-he-has-used-claude-to-prove-the-abc-conjecture-vojta-and-effective-mordell/", outlet: OfficeChai, date: 2026-12-08, role: press, checked: read}

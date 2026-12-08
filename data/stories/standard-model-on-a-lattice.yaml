@@ -1,0 +1,19 @@
+title: A lattice definition of the Standard Model
+fields: [physics]
+summary: A physicist and GPT-6 Astra propose a construction for a problem open for decades. Experts have not yet judged it.
+entries:
+  - date: 2026-10-06
+    title: Craig posts a candidate lattice definition of the Standard Model, with Astra leading the proof
+    kind: result
+    status: claimed
+    summary: Nathaniel Craig posted a preprint that constructs a gauge-invariant measure for overlap fermions on four-dimensional lattices, for a class of chiral gauge theories that includes the Standard Model. Lüscher solved the abelian case in 1999. The nonabelian case stayed open. Craig proposed comparing chiral projectors on successively finer grids. His acknowledgments say GPT-6 Astra led the proof, and that Astra ran the Lean verification and wrote some of the supplements. Craig says outside lattice theorists reviewed Astra's proof. The paper calls the result a candidate definition. A Lean check covers only the formal statements under their assumptions, and other AI agents reviewed whether those assumptions match the mathematics.
+    who: [Nathaniel Craig, GPT-6 Astra, OpenAI]
+    sources:
+      - {url: "https://arxiv.org/abs/2610.09093", outlet: "arXiv (Craig, gauge-invariant measure for lattice chiral fermions)", date: 2026-10-06, role: primary, checked: read}
+  - date: 2026-11-15
+    title: OpenAI publishes Craig's account of the work
+    kind: release
+    summary: In the first guest post on OpenAI's science blog, Craig describes the construction in plain terms. He says Astra suggested how to carry a set of force fields onto finer grids, showed that the comparisons converge, and led the detailed proof. He writes that the result is an answer in principle, not in practice, that experts must decide whether it has the properties wanted, and that he is checking whether it satisfies reflection positivity at finite lattice spacing.
+    who: [Nathaniel Craig, GPT-6 Astra, OpenAI]
+    sources:
+      - {url: "https://openai.com/index/step-toward-defining-the-standard-model", outlet: OpenAI, date: 2026-11-15, role: primary, checked: read}

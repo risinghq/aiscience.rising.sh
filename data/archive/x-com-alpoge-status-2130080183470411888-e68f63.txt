@@ -1,0 +1,138 @@
+url: https://x.com/__alpoge__/status/2130080183470411888
+fetched: 2026-12-08
+method: cap browser read
+sha256: 080f3f285db16babb29079ab35c07f7f00b2dc21d7b6f2bca820e732c963b8a6
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+levent en X: "a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude. 1. abc (over number fields, uniform, optimal to first order, Szpiro, …) 2. effective Roth (subspace, …) 3. effective Mordell (Shafarevich, …) 4. Vojta (Bombieri-Lang, …) 5. effective Zilber-Pink for all mixed Shimura varieties 6. a plausible candidate notion of absolute shtuki 7. a new proof of erh, artin, dedekind (i’ve a line towards rh for motives which i believe has worked for E/\Q, like with artin i expect automorphy via a particular converse theorem and continuing over the line) 8. [lots of corollaries further afield, e.g. Skolem decidability etc.] the key thing searched for and eventually found was the right definition, at which point everything was ready. in number theory we all felt some such thing must be behind the scenes somewhere, but i think it’s reasonable to say it’s quite sci-fi to actually have in hand. personally it feels like finally being able to meet the integers for the first time. certainly i think next year people will have fun revisiting all definitions and flying through the theory building! (I’ve been careful about contamination e.g. I don’t know the work but with things like 6. and perhaps a number of others I am certain Scholze and collaborators were there first!) the first hard-fought proof of grh i expect to teach us lots, but i think this one will be the one of the two that lasts, and certainly when i give talks im hoping to use this one, if i can fit stuff. (it’s also via stepanov, yes i love it, more weil-like ideas aren’t quite there yet) with respect to advances of this type in number theory, it’s a lot. clearly we’ve taken our time since last month ignoring rumour-and-then-repro potential, but it’ll be out soon. for now i’ve got https://t.co/VCG69O2d6K (less than last time but some garbage still in there, i am sorry, yes this is driving me fully crazy)."
+Conversación
+levent
+@__alpoge__
+Mostrar traducción
+a couple days after grh an anonymous-for-now colleague and i obtained the following heavily heavily using Claude.
+1. abc (over number fields, uniform, optimal to first order, Szpiro, …)
+2. effective Roth (subspace, …)
+3. effective Mordell (Shafarevich, …)
+4. Vojta (Bombieri-Lang, …)
+5. effective Zilber-Pink for all mixed Shimura varieties
+6. a plausible candidate notion of absolute shtuki
+7. a new proof of erh, artin, dedekind (i’ve a line towards rh for motives which i believe has worked for E/\Q, like with artin i expect automorphy via a particular converse theorem and continuing over the line)
+8. [lots of corollaries further afield, e.g. Skolem decidability etc.]
+
+the key thing searched for and eventually found was the right definition, at which point everything was ready. in number theory we all felt some such thing must be behind the scenes somewhere, but i think it’s reasonable to say it’s quite sci-fi to actually have in hand. personally it feels like finally being able to meet the integers for the first time. certainly i think next year people will have fun revisiting all definitions and flying through the theory building! (I’ve been careful about contamination e.g. I don’t know the work but with things like 6. and perhaps a number of others I am certain Scholze and collaborators were there first!)
+
+the first hard-fought proof of grh i expect to teach us lots, but i think this one will be the one of the two that lasts, and certainly when i give talks im hoping to use this one, if i can fit stuff. (it’s also via stepanov, yes i love it, more weil-like ideas aren’t quite there yet)
+
+with respect to advances of this type in number theory, it’s a lot. clearly we’ve taken our time since last month ignoring rumour-and-then-repro potential, but it’ll be out soon. for now i’ve got alpo.ge/statements_onl… (less than last time but some garbage still in there, i am sorry, yes this is driving me fully crazy).
+18:21 · 7 dic 2026
+·
+6,2 M
+Vistas
+1 mil
+5 mil
+23 mil
+7 mil
+Relevante
+Ver citas
+En respuesta a @__alpoge__
+
+
+Responder
+aizk ✡️
+@Aizkmusic
+15h
+CEO of math
+6
+18
+1 mil
+83 mil
+Rushbet Perú
+@RushbetPeru
+👀 ¿Champions con el Bayern o Mundial con Perú?
+
+¡Pizarro responde!
+00:00
+Deposita S/50 y recibe S/200
+Anuncio de rushbet.pe
+Más información
+8
+14
+85
+177 mil
+oso
+@osoleve
+15h
+Not to sound ungrateful, but any progress on updawg?
+23
+18
+1 mil
+187 mil
+signüll
+@signulll
+13h
+so one man + claude can basically solve all of math?
+36
+11
+1 mil
+54 mil
+Dima
+@shulkindima
+4h
+4
+137
+17 mil
+Manuel Suarez
+@srmanuelangel
+16h
+we got super human ai mathematics geniuses before we got actually reliable OCR over arbitrary pdf documents
+19
+26
+720
+93 mil
+Personas relevantes
+levent
+@__alpoge__
+Seguir
+idiot. one of the dumbest most baitable people on the internet. math is good. the SAFE development of ai is the principal thing that matters @anthropicai
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+Combina
+Deportes · Tendencia
+Arriba Alianza
+Tendencia en Perú
+Merecido
+Tendencia en Perú
+The Economist
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

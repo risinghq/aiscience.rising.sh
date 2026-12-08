@@ -11,6 +11,9 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { allSources } from "./archive.ts";
+import { Politeness } from "./polite.ts";
+
+const politeness = new Politeness();
 
 type Lead = { id: string; url: string; title: string; date: string; from: string };
 
@@ -18,12 +21,19 @@ const SEEN = join(import.meta.dir, "..", "data", "scout-seen.json");
 const SCIENCE = /\b(math|theorem|conjecture|proof|lean|erd[oő]s|physics|quantum|chemi|materials?|protein|biolog|drug|genom|astronom|telescope|climate|weather|discover|solv|breakthrough|science|scientist|crypto|lattice)/i;
 
 async function get(url: string): Promise<string> {
-  const proc = Bun.spawn(["curl", "-sfL", "--max-time", "30", "-H", "User-Agent: aiscience-scout", url], { stdout: "pipe", stderr: "pipe" });
-  const out = await new Response(proc.stdout).text();
-  return (await proc.exited) === 0 ? out : "";
+  return (await politeness.fetchPolitely(url, () => fetchOnce(url))) ?? "";
 }
 
-const tag = (xml: string, name: string) =>
+async function fetchOnce(url: string): Promise<string | null> {
+  const proc = Bun.spawn(["curl", "-sfL", "--max-time", "30", "-H", "User-Agent: aiscience-scout", url], { stdout: "pipe", stderr: "pipe" });
+  const out = await new Response(proc.stdout).text();
+  return (await proc.exited) === 0 && out.trim() ? out : null;
+}
+
+/** An entry cites arxiv.org/abs/ID, a feed lists arxiv.org/abs/IDvN. They name one paper. */
+const paperId = (url: string) => url.replace(/^(https?:\/\/arxiv\.org)\/(?:abs|pdf)\/([\d.]+)(?:v\d+)?(?:\.pdf)?$/, "$1/abs/$2");
+
+const tag =(xml: string, name: string) =>
   new RegExp(`<${name}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${name}>`).exec(xml)?.[1]?.trim() ?? "";
 
 async function feed(from: string, url: string): Promise<Lead[]> {
@@ -65,20 +75,43 @@ export const X_QUERIES = [
   "AI scientist (physics OR chemistry OR biology OR materials) discovery min_faves:300",
 ];
 
+const NOISE = /customer-stories|^Merge pull request|Lock pull request/;
+
+/**
+ * Fetches one source at a time, because two arXiv queries in parallel would
+ * break its gap. A feed can hold years of posts, so only the newest 30 count.
+ * A source that fails contributes nothing.
+ */
+async function collectLeads(): Promise<Lead[]> {
+  const leads: Lead[] = [];
+  for (const fetchSource of SOURCES) {
+    try {
+      const fetched = await fetchSource();
+      leads.push(...fetched.slice(0, 30));
+    } catch {
+      continue;
+    }
+  }
+  return leads;
+}
+
 if (import.meta.main) {
   const mark = process.argv.includes("--mark");
   const seen: string[] = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, "utf8")) : [];
   const known = new Set(seen);
-  const cited = new Set((await allSources()).map((s) => s.url));
-  // A feed can hold years of posts. Only the newest few matter between runs.
-  const found = (await Promise.all(SOURCES.map((s) => s().then((r) => r.slice(0, 30)).catch(() => [] as Lead[])))).flat();
-  const noise = /customer-stories|^Merge pull request|Lock pull request/;
-  const fresh = found.filter((l) => !known.has(l.id) && !cited.has(l.url) && !noise.test(l.url + " " + l.title));
+  const cited = new Set((await allSources()).map((s) => paperId(s.url)));
+  const found = await collectLeads();
+  const isNew = (lead: Lead) =>
+    !known.has(lead.id) && !cited.has(paperId(lead.url)) && !NOISE.test(`${lead.url} ${lead.title}`);
+  const fresh = found.filter(isNew);
   for (const l of fresh) {
     const flag = SCIENCE.test(l.title) ? "*" : " ";
     console.log(`${flag} ${l.date.slice(0, 10)}  [${l.from}] ${l.title.slice(0, 110)}\n    ${l.url}`);
   }
   console.log(`\n${fresh.length} new of ${found.length} fetched. * matches a science keyword.`);
   console.log("x-queries (search by hand):\n" + X_QUERIES.map((q) => `  ${q}`).join("\n"));
-  if (mark) writeFileSync(SEEN, JSON.stringify([...new Set([...seen, ...found.map((l) => l.id)])].sort(), null, 0) + "\n");
+  if (mark) {
+    const ids = new Set([...seen, ...found.map((lead) => lead.id)]);
+    writeFileSync(SEEN, `${JSON.stringify([...ids].sort())}\n`);
+  }
 }

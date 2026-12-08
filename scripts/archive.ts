@@ -13,6 +13,9 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { loadStories } from "./load.ts";
 import type { Source } from "./schema.ts";
+import { Politeness } from "./polite.ts";
+
+const politeness = new Politeness();
 
 export const ARCHIVE_DIR = join(import.meta.dir, "..", "data", "archive");
 
@@ -106,7 +109,10 @@ function looksLikePdf(url: string): boolean {
 }
 
 async function archive(source: Source): Promise<boolean> {
-  const text = looksLikePdf(source.url) ? await fetchPdf(paperUrl(source.url)) : await fetchPage(source.url);
+  const pdf = looksLikePdf(source.url);
+  const target = pdf ? rawUrl(paperUrl(source.url)) : source.url;
+  const fetchOnce = () => (pdf ? fetchPdf(paperUrl(source.url)) : fetchPage(source.url));
+  const text = await politeness.fetchPolitely(target, fetchOnce);
   if (text === null) return false;
   const keepBody = source.role !== "press";
   const header = [

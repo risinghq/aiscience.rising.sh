@@ -1,0 +1,179 @@
+url: https://x.com/eastdakota/status/2128329678633287903
+fetched: 2026-12-08
+method: cap browser read
+sha256: a88c4a34980c94ef08ba0ffc06fcec519e83fc932bb3e09f81de860b65b5ad94
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Matthew Prince 🌥 en X: "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards."
+Conversación
+Matthew Prince 🌥
+@eastdakota
+Mostrar traducción
+Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.
+Cloudflare
+@Cloudflare
+2 dic
+Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle, and SpaceX on transition to post-quantum cryptography:
+ 
+We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National
+ALT
+Hay una nueva versión de este post
+Califique las Notas de la comunidad propuestas
+22:25 · 2 dic 2026
+·
+16,7 M
+Vistas
+3 mil
+12 mil
+41 mil
+19 mil
+Relevante
+Ver citas
+En respuesta a @eastdakota
+
+
+Responder
+James McDonald
+@jamesm
+3 dic
+🆘
+GIF
+23
+6 mil
+@dwjorgeb
+@dwjorgeb
+2 dic
+When will the rest of the mortals be briefed in what is happening? We also have systems to maintain, would be appreciated if we were told what is or isn't affected.
+67
+123
+7 mil
+1 M
+Matthew Prince 🌥
+@eastdakota
+2 dic
+Assume anything that uses RSA or Elliptic Curve cryptography.
+Los lectores añadieron contexto que consideraron que tal vez otras personas quieran saber
+U.S. cyber agencies say AI companies disclosed discoveries that affect some encryption in use, but these do not present an immediate and widespread threat. They still urge a faster upgrade, including for RSA and most elliptic-curve systems.
+
+nsa.gov/Press-Room/Pre…
+media.defense.gov/2026/Dec/01/20…
+¿Te resultó útil?
+Califícala
+La información de contexto la escriben las personas que usan X y aparece cuando otras personas la califican como útil.  Obtener más información.
+1 mil
+4 mil
+14 mil
+7 M
+Mostrar respuestas
+Robare
+@robareback
+2 dic
+Ok. So day to day what does this mean to me a normal professional sending emails and using an iPhone?
+34
+9
+823
+505 mil
+Matthew Prince 🌥
+@eastdakota
+2 dic
+Hopefully nothing.
+81
+38
+1 mil
+475 mil
+Auday
+@auday_ai
+Anuncio
+Introducing 3 creative animated recording watch faces in Auday: Flourish, Longhand, and Tally.
+
+Many Apple Watch users recording all day don't want to see a standard recording screen every time they raise their wrist. So we built three animated recording watch faces right into Mostrar más
+Auday
+00:00
+Auday
+30
+33
+1 mil
+493 mil
+hibakod
+@hibakod
+2 dic
+oh shit here we go
+7
+1
+532
+416 mil
+Matthew Prince 🌥
+@eastdakota
+2 dic
+Yup.
+21
+7
+701
+396 mil
+Mostrar respuestas
+Riley Scott Jacob
+@RilScoJa
+2 dic
+What are the timelines like? How much urgency is really in play here?
+8
+136
+375 mil
+Matthew Prince 🌥
+@eastdakota
+2 dic
+We’ll post tomorrow morning with Cloudflare’s current status, plans, and timeline. That should give some indication of what we think the time frame is.
+63
+117
+1 mil
+386 mil
+Personas relevantes
+Matthew Prince 🌥
+@eastdakota
+Seguir
+A little bit geek, wonk, and nerd. Repeat entrepreneur, recovering lawyer, and former ski instructor. Co-founder & CEO of Cloudflare (NYSE: NET).
+Cloudflare
+@Cloudflare
+Seguir
+Cloudflare is the world’s leading #ConnectivityCloud, and we have our eyes set on an ambitious goal — to help build a #BetterInternet.
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+Delicioso
+Deportes · Tendencia
+Arriba Alianza
+Tendencia en Perú
+Registrado
+Tendencia en Perú
+The Economist
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

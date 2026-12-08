@@ -161,4 +161,6 @@
 - {name: Martin Shkreli, kind: person}
 - {name: Dan Roberts, kind: person, affiliations: [OpenAI]}
 - {name: Mark Chen, kind: person, affiliations: [OpenAI]}
+- {name: Cloudflare, kind: org}
+- {name: Matthew Prince, kind: person, affiliations: [Cloudflare]}
 - {name: Cryptography Incident Review Group, kind: group, aliases: [CIRG]}

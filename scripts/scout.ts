@@ -31,18 +31,53 @@ async function fetchOnce(url: string): Promise<string | null> {
 }
 
 /** An entry cites arxiv.org/abs/ID, a feed lists arxiv.org/abs/IDvN. They name one paper. */
-const paperId = (url: string) => url.replace(/^(https?:\/\/arxiv\.org)\/(?:abs|pdf)\/([\d.]+)(?:v\d+)?(?:\.pdf)?$/, "$1/abs/$2");
+/** Also drops a trailing slash, a fragment and a leading "www.", which differ between a feed and a citation. */
+export const paperId = (url: string) =>
+  url
+    .replace(/#.*$/, "")
+    .replace(/\/$/, "")
+    .replace(/^(https?:\/\/)www\./, "$1")
+    .replace(/^(https?:\/\/arxiv\.org)\/(?:abs|pdf)\/([\d.]+)(?:v\d+)?(?:\.pdf)?$/, "$1/abs/$2");
 
-const tag =(xml: string, name: string) =>
+const tag = (xml: string, name: string) =>
   new RegExp(`<${name}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${name}>`).exec(xml)?.[1]?.trim() ?? "";
 
-async function feed(from: string, url: string): Promise<Lead[]> {
-  const xml = await get(url);
+/** RSS gives "Tue, 08 Dec 2026 22:34:04 +0000", Atom and GitHub give ISO. A date we cannot read stays as it was. */
+export function isoDate(raw: string): string {
+  const parsed = Date.parse(raw);
+  return Number.isNaN(parsed) ? raw : new Date(parsed).toISOString();
+}
+
+export function parseFeed(xml: string, from: string): Lead[] {
   return [...xml.matchAll(/<(item|entry)[ >][\s\S]*?<\/\1>/g)].map(([block]) => {
     const link = tag(block, "link") || /<link[^>]*href="([^"]+)"/.exec(block)?.[1] || "";
-    const date = (tag(block, "pubDate") || tag(block, "updated") || tag(block, "published")).slice(0, 25);
-    return { id: link, url: link, title: tag(block, "title"), date, from };
+    const date = tag(block, "pubDate") || tag(block, "updated") || tag(block, "published") || tag(block, "dc:date");
+    return { id: link, url: link, title: tag(block, "title"), date: isoDate(date), from };
   }).filter((l) => l.url);
+}
+
+/** A sitemap has no dates here, so every page under `prefix` counts until a run marks it. The title is the slug. */
+export function parseSitemap(xml: string, from: string, prefix: string): Lead[] {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map(([, url]) => url!)
+    .filter((url) => url.startsWith(prefix))
+    .map((url) => ({ id: url, url, title: url.slice(prefix.length).replace(/[-/]+/g, " ").trim(), date: "", from }));
+}
+
+/** A listing page links its posts. Page order is newest first, and the date is unknown. */
+export function parseLinks(html: string, base: string, from: string, pattern: RegExp): Lead[] {
+  const hrefs = [...html.matchAll(/href="([^"#?]+)"/g)].map(([, href]) => new URL(href!, base).href);
+  return [...new Set(hrefs.filter((url) => pattern.test(url)))].map((url) => ({
+    id: url,
+    url,
+    title: new URL(url).pathname.split("/").filter(Boolean).pop()!.replace(/-/g, " "),
+    date: "",
+    from,
+  }));
+}
+
+async function feed(from: string, url: string): Promise<Lead[]> {
+  return parseFeed(await get(url), from);
 }
 
 async function githubCommits(from: string, repo: string): Promise<Lead[]> {
@@ -64,7 +99,16 @@ async function arxiv(from: string, query: string): Promise<Lead[]> {
 const SOURCES: (() => Promise<Lead[]>)[] = [
   () => githubCommits("openai/math", "openai/math"),
   () => feed("OpenAI news", "https://openai.com/news/rss.xml"),
+  async () => parseLinks(await get("https://openai.com/news/science/"), "https://openai.com", "OpenAI science", /openai\.com\/index\//),
   () => feed("Google DeepMind blog", "https://deepmind.google/blog/rss.xml"),
+  () => feed("Google Research blog", "https://research.google/blog/rss/"),
+  () => feed("Google AI blog", "https://blog.google/technology/ai/rss/"),
+  async () => {
+    const xml = await get("https://www.anthropic.com/sitemap.xml");
+    return ["research", "news"].flatMap((section) => parseSitemap(xml, "Anthropic", `https://www.anthropic.com/${section}/`));
+  },
+  () => feed("Terence Tao's blog", "https://terrytao.wordpress.com/feed/"),
+  () => feed("Quanta Magazine", "https://www.quantamagazine.org/feed/"),
   () => arxiv("arXiv: AI-found proofs", 'abs:"Lean" AND (abs:"language model" OR abs:"AI-generated" OR abs:"autoformaliz*")'),
   () => arxiv("arXiv: AI discovery", '(abs:"AI system" OR abs:"language model") AND (abs:"open problem" OR abs:"new result")'),
 ];

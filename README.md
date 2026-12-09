@@ -4,7 +4,8 @@ A timeline of AI in the basic sciences. Each entry says who claimed what, how
 it was checked and what happened next, and links its sources. The editors pick
 the entries, so the selection is theirs.
 
-Every entry carries sources. Nothing is automated yet.
+Every entry carries sources. A script lists new leads. The editors triage them
+by hand (see Scouting).
 
 ## Data
 
@@ -78,6 +79,28 @@ the original site a second fetch. Primary and social sources keep the full
 text. Press sources keep the header and hash only, because press text is
 copyrighted. `bun run check` fails on a source with no copy.
 
+### Scouting
+
+`bun scripts/scout.ts` lists leads that no entry cites and no one has triaged.
+Each line gives the date, the source, the title and the URL. A `*` marks a
+title that matches a science keyword.
+
+Sources are the `openai/math` commits, the OpenAI, Google DeepMind, Google
+Research, blog.google and Tao feeds, the OpenAI science listing, the Anthropic
+sitemap (`/research/` and `/news/`), Quanta and two arXiv queries
+(`SOURCES` in `scripts/scout.ts`). Only the last 60 days count. A lead without
+a readable date, such as a sitemap page, always shows until it is marked.
+Every fetch goes through `scripts/polite.ts`, which spaces requests per host
+and stops a host after three failures. A source that fails adds nothing.
+
+The script also prints three X queries. Run them by hand with `cap browser`.
+
+To triage:
+
+1. Open each lead's primary page. Write an entry from it, or drop the lead.
+2. Run `bun scripts/scout.ts --mark`. It records every lead it found in
+   `scout-seen.json`, so the next run shows only what is new.
+
 ## Site
 
 This repository holds the data and its validator. The site is
@@ -91,5 +114,6 @@ the Open Graph cards, the JSON export, the feed and the sitemap.
 ```sh
 bun run check   # validate every story file and its archive copies
 bun scripts/archive.ts   # save copies of sources that have none (needs cap browser)
-bun run test    # validator tests
+bun scripts/scout.ts [--mark]   # list new leads; --mark records them as triaged
+bun run test    # validator and scout tests
 ```

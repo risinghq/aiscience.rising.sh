@@ -53,3 +53,10 @@
   meaning: A fixed set of questions used to score AI models and compare them.
 - term: peer review
   meaning: Checking of a paper by independent experts before a journal publishes it.
+- term: Comparator
+  meaning: A Lean tool that checks two things about a finished proof. The proof states exactly the theorem it was meant to state, and Lean's checker accepts it.
+  url: https://github.com/leanprover/comparator
+- term: nanoda kernel
+  aliases: [nanoda]
+  meaning: A second, independent program that checks Lean proofs. Lean's own checker is the first, so a bug in one is unlikely to be repeated in the other.
+  url: https://github.com/ammkrn/nanoda_lib

@@ -26,7 +26,7 @@ entries:
     title: Lean FRO and Mathlib Initiative state that the formal proof checks
     kind: result
     status: confirmed
-    summary: The joint statement says "full confidence" that the formal proof is correct. It lists four checks. Mathlib's statement of the hypothesis was vetted. The library compiles, and dozens of people reproduced the build. Comparator and con-leche show the theorem equals Mathlib's statement. The Lean kernel and independent checkers accepted the export. This confirms the formal statement and the compile. The mathematical content has not been reviewed by humans.
+    summary: The joint statement says "full confidence" that the formal proof is correct. It lists four checks. Mathlib's statement of the hypothesis was vetted. The library compiles, and dozens of people reproduced the build. Two independent tools, Comparator and con-leche, show the theorem equals Mathlib's statement. The Lean kernel and independent checkers accepted the export. This confirms the formal statement and the compile. The mathematical content has not been reviewed by humans.
     who: [Lean FRO, Mathlib Initiative, Andrew Sutherland]
     sources:
       - {url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/", outlet: Lean community blog, date: 2026-11-21, role: primary, checked: read}

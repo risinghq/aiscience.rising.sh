@@ -1,0 +1,22 @@
+title: OpenAI's papers on the cost of Fourier transforms and integer multiplication
+fields: [math]
+summary: Two papers in OpenAI's 24 November release. Each claims to pin down how much work a basic calculation needs, and each comes with a Lean development that covers only part of it.
+entries:
+  - date: 2026-11-24
+    title: OpenAI posts a paper on the minimum work in a finite Fourier transform
+    kind: result
+    status: claimed
+    summary: The paper counts the additions a Fourier transform of size N needs when each step combines two values with any weights. It says the work per value is of order the square root of log N, and that a circuit reaches that order up to a small extra power of log N. The standard fast Fourier transform uses about log N steps per value. The paper says the same bound holds when one circuit handles many signals at once, and for multiplying polynomials. OpenAI's Lean note for family 379 says Lean proves the lower and upper bounds for finite abelian groups and the upper bound for polynomial multiplication. The lower bound for polynomial multiplication stays unformalized. No independent check was found.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf", outlet: "OpenAI (The logarithmic exponent of finite Fourier transforms)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/379.md", outlet: "OpenAI (Lean scope note, family 379)", date: 2026-11-24, role: primary, checked: read}
+  - date: 2026-11-24
+    title: OpenAI posts a paper on multiplying integers on a Turing machine
+    kind: result
+    status: claimed
+    summary: The paper builds one Turing machine, a simple model of a computer that moves along a tape, that multiplies two n-bit integers in about n times the square root of log n steps. It also shows that no machine can do better, but only if a widely believed hypothesis about 3-SAT, a classic hard search problem, is true. The paper says integer division and square roots have the same bounds. OpenAI's Lean note says Lean proves the machine and the conditional lower bound for the low bits of the product, and leaves division and square roots unformalized. No independent check was found.
+    who: [OpenAI]
+    sources:
+      - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf", outlet: "OpenAI (The logarithmic exponent of integer multiplication on tapes)", date: 2026-11-24, role: primary, checked: read}
+      - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/379.md", outlet: "OpenAI (Lean scope note, family 379)", date: 2026-11-24, role: primary, checked: read}

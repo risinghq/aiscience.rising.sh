@@ -1,0 +1,2204 @@
+url: https://raw.githubusercontent.com/openai/math/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf
+fetched: 2026-12-09
+method: curl + pdftotext
+sha256: 154dae469a87a0cd25e45e2867521ea3a21170fda03c5dc4918df2c501fcc895
+body: full text
+---
+                   The logarithmic exponent
+                  of finite Fourier transforms
+                                             OpenAI
+
+                                       November 24, 2026
+
+
+                                            Abstract
+         The minimum number of binary linear gates for a finite abelian Fourier transform
+     of order N is N (log N )1/2+o(1) . This holds over every field in which N is invertible
+     and which contains the required roots of unity. The same cost per transform holds for
+     any number of independent inputs, even when gates can mix them. Formal polynomial
+     multiplication has the same logarithmic exponent over every field, including for batches
+     of independent products.
+
+
+1    Introduction
+Each coefficient of a discrete Fourier transform is a weighted sum of all the input samples.
+Computing the sums separately takes quadratic work. The fast Fourier transform shares
+partial sums among frequencies and, at power-of-two lengths, computes all N outputs in
+O(N log N ) operations [19]. How much of that logarithmic work per sample is intrinsic? A
+linear circuit may choose arbitrary scalar coefficients and reuse any intermediate result.
+√ We prove that the optimal logarithmic exponent is 1/2. A circuit needs at least 1/2+ϵ order
+  log N gates per sample, and for every ϵ > 0 we construct circuits using Oϵ ((log N )      )
+gates per sample. The bounds hold for every finite abelian group whose order is invertible in
+the field and whose characters take values there. They also hold per sample when one circuit
+processes many independent signals, even if its gates combine values from different signals.
+     Write CK (T ) for the smallest number of gates in an acyclic linear circuit computing a
+matrix T over a field K. Each gate forms au + bv from two available values, with arbitrary
+a, b ∈ K. An output may select and scale a single input or gate value, or return zero. All
+logarithms in the paper are to base two.
+
+Theorem 1.1 (The Fourier exponent). Let G1 , . . . , GJ be finite abelian groups of common
+order N ≥ 2, where J ≥ 1. Suppose N is invertible in K and K contains a primitive root
+of unity of order exp(Gj ) for each j. Let T be the direct sum of their Fourier transforms,
+choosing the forward or inverse transform independently in each block. For an absolute c > 0
+and a constant Cϵ depending only on ϵ > 0,
+
+                               log N ≤ CK (T ) ≤ Cϵ JN (1 + log N )1/2+ϵ .
+                           p
+                    c JN
+
+
+
+
+                                                1
+The logarithmic exponent of finite Fourier transforms                                         2
+
+
+    Here exp(G) is the exponent of the group. The field condition gives one frequency for
+each character χ : G → K × . The forward transform sends a list (xg )g∈G to the list of sums
+P                                                     k
+   g∈G χ(g)xg , one for each χ. For example, on (Z/2Z) over C these are the Walsh–Hadamard
+sums, with coefficients +1 and√ −1. Each of J independent Walsh–Hadamard transforms of
+length 2k costs at least c 2k k gates on average, however fast J grows with k. Theorem 1.1
+leaves open an upper bound with ϵ = 0.
+    The exponent also governs formal polynomial convolution, the map that takes two
+lists of n coefficients to the coefficients
+                                          √ of their polynomial product. Over every field,
+J independent products require Ω(Jn log n) gates in a division-free arithmetic circuit,
+and Oϵ (Jn(1 + log n)1/2+ϵ ) gates suffice (Corollary 8.2). Here addition, subtraction and
+multiplication are binary operations, including multiplication by a prescribed scalar. For the
+Fourier transform itself, allowing products of intermediate polynomials in an exact formal
+circuit also gives the same exponent. Taking the linear part of each gate turns a product uv
+into u0 v1 + v0 u1 , where the subscripts denote constant and linear parts. Conversely, three
+field operations suffice for a weighted linear gate.
+
+1.1   A lower bound with feedback and errors
+The lower bound allows two further ways in which a circuit might save work. First, it may use
+feedback. A system of s scalar states specifies each state as a weighted sum of at most two
+inputs or states, with a unique solution for every input. Write Cs (h) for the h-input, h-output
+matrices computed in this way over K using at most s states and the readout convention
+above. Second, the system may leave behind a low-rank error and an error concentrated on a
+prescribed number of matrix entries. Each can couple all the blocks. Even a limit of these
+corrected systems obeys the lower bound.
+
+Theorem 1.2 (Robust lower bound). With T as in Theorem 1.1 and h = JN , there are
+absolute constants c, β, η > 0 with the following property. Suppose T belongs to the Zariski
+closure over K of all sums M + B + Z satisfying
+                                                                      √
+                 M ∈ Cs (h),      rank B ≤ βh,       | supp Z| ≤ ηh 2 log N /8 .
+            √
+Then s ≥ c h log N .
+
+    The support budget counts nonzero entries in the entire h × h matrix. Taking the
+closure of the sums lets the feedback matrix and both corrections vary together. Setting the
+corrections to zero and using an acyclic circuit gives the lower bound of Theorem 1.1.
+
+1.2   Earlier bounds for Fourier circuits
+The classical O(N log N ) count has two ingredients. Cooley and Tukey factor a transform of
+length ab into transforms along the two axes, with a diagonal scaling between them. Good’s
+factorization eliminates the scaling for coprime lengths [19, 20, 24]. Recursing on powers
+of two gives the familiar FFT. Bluestein’s reduction to convolution with a fixed quadratic
+phase, followed by padding to a power of two, gives the same asymptotic count for every
+complex transform length [11, 42].
+    Several classical lower bounds explain when this count is necessary. Papadimitriou proved
+optimality under restrictions on the paths in the computation graph [40]. Winograd counted
+The logarithmic exponent of finite Fourier transforms                                         3
+
+
+multiplications separately from additions [50]. For the unnormalized complex transform, the
+determinant has modulus N N/2 . Morgenstern showed that if scalar multipliers have modulus
+at most one, an addition can at most double the largest determinant modulus attainable from
+the available forms. At least 12 N log2 N additions are therefore necessary [33]. Normalizing
+the transform makes its determinant have modulus one. For this transform, Ailon proved an
+Ω(N log N ) lower bound for in-place two-coordinate unitary operations, and an Ω(N log N/R)
+bound for in-place rotations and scalings when every intermediate map has condition number
+at most R [1, 2]. Theorem 1.1 permits arbitrary scalar coefficients, intermediate storage and
+reuse.
+    For power-of-two lengths, Alman and Rao used matrix nonrigidity to reduce the leading
+operation counts to 23                                                                15
+                      24 N log2 N for Walsh–Hadamard transforms over a field and 4 N log2 N
+in real arithmetic for complex cyclic transforms, up to O(N ) terms [4]. Finite tensor
+constructions subsequently gave o(N log N ) circuits along a subsequence [35]. At every
+length, the algorithm of [34, Theorem 1.1] uses a finite network from [36, Proposition 8
+and Section 3.5] to save a fixed positive power of log N . It charges for array indexing
+and for preparing the scalars from a supplied root of unity of polynomial order. Sussman
+developed a recursion that handles several target maps together [47]. Kartal combined it
+with constructions of CubeJerry, Cinna Davis and Ali Romman, and Yao and Liu refined the
+resulting numerical bounds [28, 29, 51]. A subsequent construction gives a saving greater
+than 0.0039 in this complex arithmetic model [8]. The circuit size in Theorem 1.1 charges
+only for the binary linear gates.
+    Valiant related linear circuits to matrix rigidity, the number of entries that must change
+to reach a prescribed rank [48, 49]. Alman and Williams showed that the Walsh matrix
+fails Valiant’s rigidity criterion [5]. For every fixed δ > 0, Dvir and Liu reduce the rank
+of any sufficiently large complex abelian character table to o(N/ log log N ) by changing at
+most N 1+δ entries [22, Theorem 6.1]. Theorem 1.2, with one transform and no circuit states,
+gives√a lower bound in the same variables. Reducing the rank to βN requires more than
+ηN 2 log N /8 changes. For a smaller target rank, Alman showed that reducing a Walsh matrix
+over F3 to rank ⌊(log2 N )2 /80⌋ requires changing more than one percent of its entries [3].
+    For convolution, specializing one input turns a bilinear circuit into a linear one. Raz used
+specialization for bounded-coefficient matrix multiplication [44]. Bürgisser and Lotz proved
+an Ω(n log n) bound for complex cyclic convolution and ordinary polynomial multiplication
+in the bounded-coefficient bilinear model [15]. Corollary 8.2 uses a fixed operand over the
+algebraic closure to obtain a Fourier transform, giving a lower bound for division-free formal
+polynomial multiplication with arbitrary scalars over every field.
+
+1.3   Where the square root enters
+A geometric test for a small circuit. Rank and the number of nonzero entries each
+describe one way a matrix can be easy to compute. Neither by itself explains the Fourier
+bound. For example, over Q the map that adds the sum of all inputs to each input is dense
+and invertible, yet has a linear-size circuit. Part I tests rank and support together by placing
+the indices of a matrix at the corners of a rectangle. The construction uses the tensor prices
+of the companion geometry paper [37]. A wire sharing one of q labels between two sites costs
+their distance times log q. Placing the row label at both left corners and the column label at
+both right corners gives a price that reads log rank when the rectangle has height zero and
+log support size when it has width zero, per unit of the remaining length.
+The logarithmic exponent of finite Fourier transforms                                         4
+
+                                                                                √
+    At width one and height L the price of a character table is exactly (L + 1 + L2 ) log N
+(Theorem 2.2). A permutation matrix at the same placement costs (L + 1) log N . Both
+matrices have full rank. As the rectangle opens
+                                              √ up, their prices separate by approximately
+ 1 2
+ 2 L log N . Thus even at height of order 1/ log N the test detects a difference of constant
+size. To obtain the exact Fourier price, we use two diagonal character phases and changes
+of basis to exchange the two labels. The cost of this exchange forces the character table to
+attain the upper bound from supplying its labels through the center.
+    The circuit comparison applies the rectangle test to the list of both inputs and outputs
+of a transform. Pairing two copies of the list exposes the character table, and the resulting
+lower bound on the list survives a small fractional loss of rank. For a batch, eliminating a
+single rank correction that mixes the signals might seem to destroy every individual list. Row
+reduction and a scaling limit recover a separate projection on each block. Their rank losses
+add up to at most the original rank budget, so most blocks retain the lower bound.
+    Finally, repeat each scalar input and state along d time coordinates. A shift at every state
+leaves a copy of the desired transfer on each time diagonal. Changing the shift by a map of
+rank one kills every path that runs through d states. The short paths left behind reach at
+most 2d−1 inputs per output, √ while the total rank correction costs at most one dimension
+per state. With d of order log N , the list test rules out the resulting
+                                                                   √      combination of rank
+and support unless the circuit has at least a constant times JN log N states (Section 3).
+
+Predicting a product and repairing it exactly. The upper bound in Part II starts
+with the Walsh–Hadamard transform. We express a transform on many binary digits, up
+to permutations and scalings, as a product of m commuting operators. In their common
+frequency basis each operator multiplies by a sign. The product is determined by the parity
+of the number of negative signs. Run many independent inputs together and assign them all
+possible sign shifts in equal proportions. At each frequency the shifted count has√ a binomial
+distribution over the batch. Almost all counts lie in an interval of width O( m log m), on
+which a polynomial of that degree gives the parity sign exactly. Undoing the known shift
+gives the desired answer on those rows.
+     The exceptional rows depend on the frequency. Converting every input to the common
+basis to correct them would spend the work we are trying to save. Instead, send a small
+number of linear combinations of the rows into the frequency basis. There the exceptional
+positions are known, and interpolation recovers the corrections from those combinations. A
+fixed number of further predictor applications in ordinary coordinates then corrects every
+output (Theorem 4.1).
+   √A degree bound for the predictor still has to become a gate bound. We evaluate it in
+O( m log m) stages, each a matrix linear in the commuting operators. A stage may ask
+for short Fourier transforms in m different directions. The construction in Section 5 shares
+those calls among rows by factoring their routes through common source and destination
+maps. It uses different characteristics for the routing labels and the addresses, drawing on
+constructions in [6, 23, 36] and related ideas in index coding [7, 32]. For any fixed θ > 1/2, a
+finite choice of parameters then replaces a transform on Af digits by fewer than Aθ transforms
+on f -digit axes per input row, averaged over the batch. A single large transform already
+contains the independent inputs this step needs. Holding some digits fixed gives disjoint
+slices on which the remaining digits are transformed, and these slices fill the batches in
+the recursion. Iterating gives the exponent on prime tensor powers. In the binary case the
+The logarithmic exponent of finite Fourier transforms                                                 5
+
+
+construction also controls how errors in individual gates affect the normalized transform
+(Proposition 5.2). The tape multiplication paper uses this implementation [38].
+
+Returning to the given field. A general finite abelian group factors into cyclic groups of
+different orders. Even when the field contains every character of the original group, a fast
+algorithm may call for roots of unity at other lengths. Part III packs independent data into
+the coordinates of small field extensions and charges the operations there back to the base
+field. For formal convolution in characteristic zero, a single deformation parameter handles
+all cyclic factors at once. In positive characteristic, finite-field extensions supply roots with
+short Frobenius periods. The resulting multiplication circuits over the original field give fast
+evaluation and interpolation on geometric grids, of which every cyclic Fourier matrix is an
+instance (Theorems 7.1 and 8.1). In the reverse direction, fixing one operand of a polynomial
+product realizes a cyclic Fourier transform after diagonal scalings. Applying the Fourier
+lower bound to this specialization gives the convolution lower bound in Corollary 8.2.
+
+
+Contents
+1     Introduction   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .    1
+
+
+I     A joint test of rank and support                                                                6
+2     The spectral price of a character table    .   .   .   .   .   .   .   .   .   .   .   .   .    6
+3     The lower bound for independent transforms         .   .   .   .   .   .   .   .   .   .   .   11
+
+
+II    An exact algorithm on prime tensor powers                                                      15
+4     Prediction and exact spectral repair       .   .   .   .   .   .   .   .   .   .   .   .   .   15
+5     Fourier transforms on prime tensor powers          .   .   .   .   .   .   .   .   .   .   .   20
+
+
+III     All lengths over arbitrary fields                                                            26
+6     Synchronized operations on tensor products         .   .   .   .   .   .   .   .   .   .   .   26
+7     Polynomial convolution over arbitrary fields       .   .   .   .   .   .   .   .   .   .   .   30
+8     Geometric grids and the Fourier upper bound        .   .   .   .   .   .   .   .   .   .   .   36
+References       .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   .   39
+The logarithmic exponent of finite Fourier transforms                                         6
+
+
+Part I
+A joint test of rank and support
+2     The spectral price of a character table
+The lower bound needs a test that sees rank and sparsity at the same time. To build it,
+give a matrix two copies of its row index and two copies of its column index. For a nonzero
+N -by-N matrix M over the algebraic closure k of the coefficient field, this is the tensor of
+the diagonal operator
+                                 CM (ex ⊗ ey ) = Mxy ex ⊗ ey .
+Put the input legs at A, B and the output legs at A′ , B ′ . Bringing A to A′ and B to B ′
+exposes M across the two remaining sites. Bringing A to B and A′ to B ′ exposes a diagonal
+matrix with the entries of M on its diagonal. The two resulting ranks are rank M and
+| supp M |. Between these placements, the planar price from the companion paper [37] gives a
+continuous test of the same four-legged tensor. A character table attains the largest possible
+price at every rectangle (Theorem 2.2).
+
+2.1    Prices of placed tensors
+A price gives a lower bound on the cost of supplying a tensor by wires between sites, allowing
+linear operations at each site. A restriction is one such operation applied at every site, after
+grouping all indices there. On a fixed set of sites, tensor products group the corresponding
+factors and direct sums separate the summands at every site. In Strassen’s asymptotic
+spectrum a spectral point is a restriction-monotone semiring homomorphism from these
+tensors to R≥0 that preserves zero and one [46]. We use logarithms to base two.
+Theorem 2.1 (Spectral plane and copying). Over an algebraically closed field k of any
+characteristic there is an assignment of a real price H(T ; x) to each nonzero tensor T with
+legs at any finite list of positions x in the Euclidean plane. This assignment has the following
+properties.
+    1. A tensor at one site costs zero. For a finite set S of positive diameter we have
+       H(T ; x) = δ(S) log ΦS (T ), where ΦS is a spectral point and δ(S) is half the perimeter
+       of the convex hull of S. For a segment its perimeter is twice its length. The prices H
+       agree upon insertion of trivial legs.
+    2. A common label of q values on all sites of a nonempty S, represented by the diagonal
+       tensor qa=1 x∈S ea , costs δ(S) log q. In particular a wire of dimension q between
+              P     N
+
+       X, Y costs |X − Y | log q. Contracting tensor indices placed at a common site is a local
+       linear map.
+    3. The price of a fixed tensor is jointly convex and positively homogeneous in its positions
+       and invariant under simultaneous translation. At a fixed placement, its sublevel sets,
+       with the zero tensor adjoined, are Zariski closed in every finite tensor format.
+    4. Suppose a basis label of width q has the same value on legs at X and Y throughout the
+       support of T . An additional copy of that label at Z increases the price by at most
+                                1
+                                                                
+                                2   |X − Z| + |Y − Z| − |X − Y | log q.                    (2.1)
+The logarithmic exponent of finite Fourier transforms                                            7
+
+
+    For the construction and the copying inequality, see [37, Theorem 1.1, Section 2 and
+Propositions 3.3 and 5.2]. The closedness of spectral sublevels is also proved in [18]. If several
+pairs of matching labels join segments through O, we may copy all these labels to O at zero
+cost. A linear functional there multiplies the coefficients by any prescribed function of the
+labels. When the multiplier is nonzero on the support, the reciprocal gives price equality.
+    We write PM (A, B, A′ , B ′ ) = H(CM ; A, B, A′ , B ′ ) for M ̸= 0. To move a leg, introduce a
+wire of the same dimension and contract one end against the leg. The wire price bounds the
+cost of the move. For a tensor T put hT (x) = H(T ; x). Joint convexity and homogeneity
+give subadditivity in the positions. For sums of tensors at a single fixed placement, the
+appropriate subadditivity is instead
+                                        X                  X
+                                   ΦS           Tj ≤             ΦS (Tj ).                    (2.2)
+                                            j                j
+
+Indeed an ordinary sum is a restriction of the direct sum. Multiplicativity of the spectral
+point makes the price of a grouped product the sum of the prices of its factors.
+
+2.2   The rectangle test
+Put the row label x on the left side of a rectangle of height L and width W and the column
+label y on the right. The top corners are A = (−W/2, L/2) and B = (W/2, L/2), with
+A′ , B√
+      ′ directly below. Write P (L, W ) for the price of this placement, m = log N and
+                                 M
+D = L2 + W 2 for its diagonal length.
+     Between two sites, row and column operations turn a tensor of flattening rank r into a
+wire of dimension r. Collapsing a side of the rectangle therefore gives the rank and support
+readings
+                 PM (0, W ) = W log rank M,       PM (L, 0) = L log | supp M |.         (2.3)
+At the full rectangle the two different labels may both be copied to its center O, as in Figure 1.
+
+                    L=0                             L, W > 0                 W =0
+                                        A                            B         (x, y)
+                x           y
+                                                x                y
+                                                         O
+                     M                                                         (x, y)
+                                      A′                             B′
+
+Figure 1. At height zero the two-site matrix is M in its row and column labels. At width zero it is
+diagonal in the pair (x, y). In the middle, a common row label and a common column label supply the
+two shaded triangles. Each triangle has semiperimeter (L + D)/2, and a functional at O multiplies
+their coefficient by Mxy .
+
+   Sharing x among A, A′ , O and y among B, B ′ , O costs the sum of the two triangle prices.
+The local functional ex ⊗ ey 7→ Mxy at O supplies the entry for free. Consequently
+
+                                    PM (L, W ) ≤ (L + D)m                                     (2.4)
+
+even when some of the sites coincide.
+The logarithmic exponent of finite Fourier transforms                                         8
+
+
+Theorem 2.2 (Price on a rectangle). Let N√≥ 1 and L, W ≥ 0. Every nonzero N -by-N
+matrix over k has rectangle price at most (L + L2 + W 2 ) log N . For the full character table
+FG of any finite abelian group of order N invertible in k,
+                                                 p
+                            PFG (L, W ) = (L +       L2 + W 2 ) log N.
+
+More generally the supremum of the rectangle prices in any family satisfying Proposition 2.4
+equals this upper bound.
+   A permutation matrix, by comparison, uses one common label of size N on the four
+corners. After relabeling the legs its tensor is precisely that diagonal, of price (L + W )m. At
+unit width the excess for the character table is
+                                                        L2
+                          PFG (L, 1) − (L + 1)m =       √        m.
+                                                    1 + 1 + L2
+                                                    √
+This is a constant-order gap when L is of order 1/ m. Section 3 uses it to distinguish the
+Fourier input and output lists from sparse lists. The proof of Theorem 2.2 recovers the price
+at all aspect ratios from an algebraic operation implemented by two character tables.
+
+2.3   Why two character tables force the full price
+A weighted swap sends ex ⊗ ey to wxy ey ⊗ ex , with all wxy ̸= 0. Place its four legs at
+(p, r, −r, −p) for any unit vectors p, r. An ordinary swap is the product of two wires on
+diameters, one carrying x from p to −p and the other carrying y from r to −r. We can copy
+                                                                                       −1 .
+both labels to their intersection at zero extra cost and multiply there by wxy or by wxy
+Hence every weighted swap has the same price 4m at this placement.
+     Call CM a phase with matrix M . A two-phase construction applies CM and then CD to
+the same two registers, allowing separate maps U ⊗ V before, between and after them.
+Lemma 2.3 (A swap from two character tables). Let G be a finite abelian group of order N
+invertible in k, with all N characters defined over k. A two-phase construction with matrix
+FG at both phases realizes a weighted swap.
+Proof. Choose a symmetric nondegenerate bicharacter on G, taking the standard pairing
+on each cyclic factor, to identify the row and column indices of FG . Permutations of either
+index act separately on its two copies. In a character basis every translation Sx ey = ey+x is
+diagonal, with eigenvalues given by the characters at x up to inversion. Thus CFG , conjugated
+on the target register and with the character labels ordered appropriately, implements the
+controlled addition (x, y) 7→ (x, y + x). By symmetry of the bicharacter the second phase can
+use the other register as its control. Negating that control in the phase gives the subtraction
+(u, v) 7→ (u − v, v). After a negation of the first output we have
+
+                  (x, y) 7−→ (x, y + x) 7−→ (−y, x + y) 7−→ (y, x + y).
+
+The last pair differs from a swap by the translation Sy on its second register. In operator
+form the composite is U P , where P swaps the registers and U (ey ⊗ z) = ey ⊗ Sy z. Choose a
+character basis matrix Q that diagonalizes all translations simultaneously. Moving an input
+basis change through P gives
+
+                       (I ⊗ Q−1 )U P (Q ⊗ I) = (I ⊗ Q−1 )U (I ⊗ Q) P.
+                                                                        
+The logarithmic exponent of finite Fourier transforms                                            9
+
+
+The bracketed operator is diagonal and invertible. The two extra maps on the left act
+separately on the registers, as required.
+
+    On the diameters a swap uses the entire price 4m available for transporting the four legs
+from the origin. This equality constrains how much of the price the first phase must already
+carry. The next statement also applies to two-phase constructions with a weighted swap in
+their border.
+Proposition 2.4 (Price forced by a swap). Let A be a family of nonzero N -by-N matrices
+over k, with N ≥ 2 and m = log N . Suppose a fixed weighted swap belongs to the Zariski
+closure of the two-phase constructions whose first matrix lies in A and whose second matrix
+is arbitrary. At any positions A, B, A′ , B ′ in the plane,
+                                        m
+          sup PM (A, B, A′ , B ′ ) ≥      |A − A′ | + |B − B ′ | + |A − B ′ | + |B − A′ | .
+                                                                                         
+                                                                                              (2.5)
+          M ∈A                          2
+Proof. A tuple of vectors gi is a force on a nonzero tensor T if it gives a linear lower bound on
+the price at every placement, namely i gi · xi ≤ hT (x). Since hT is sublinear and continuous,
+                                          P
+
+it is the support function of its convex set of forces. Moving leg i bounds the price change by
+its displacement times the logarithm of its dimension. Thus |gi | is at most this logarithm
+                                                                P
+and the force set is compact. Translation invariance gives i gi = 0.
+     Two facts about forces describe the constraints at intermediate sites. First, a force on
+the output of a contraction lifts to forces on its constituents, cancelling in pairs along the
+contracted wires. Indeed, give the two ends of each wire the same arbitrary position. The
+sum of the constituent prices bounds the output price and is the support function of the
+image of the product of their force sets under addition at the shared sites. The output force,
+extended by zero at each internal wire, belongs to this compact convex image by separation.
+     Second, if a three-legged tensor has tensor rank at most q, the successive partial sums of
+any of its forces lie in a disk of diameter log q. Such a tensor is a restriction of a common
+q-valued label, so its price is bounded by half the triangle perimeter times log q. For any
+cyclic ordering of its three positions xi , this upper bound is the support function of the triples
+(ui − ui−1 )i∈Z/3 with |ui | ≤ 12 log q. Indeed, maximize each ui · (xi − xi+1 ) separately. Every
+force triple has this form by separation, and its partial sums are translates of the points ui .
+When two legs of a tensor are grouped at one site, the sum of their forces gives a force on
+the grouped leg by the defining inequality.
+     Fix unit vectors p, r and place the external legs at (p, r, −r, −p). There are two-phase
+constructions with prices arbitrarily close to 4m at this placement. Otherwise a closed price
+sublevel below 4m would contain the weighted swap. Supplying all four legs from the origin
+gives the matching upper bound 4m on every construction. Take a sequence whose prices tend
+to 4m and divide all forces by m. Pick a maximizing boundary force for each construction.
+Its four components are in the unit disk and their inner products with p, r, −r, −p sum to a
+quantity tending to four. The components therefore tend to p, r, −r, −p, respectively.
+     Lift these forces through the contraction. The separate maps on the registers may be
+absorbed on the legs of the phases. By restriction monotonicity, a force on a phase with these
+maps applied is also a force on the original phase. Along a subsequence the two bounded
+internal forces have limits. With the legs in input-output order, the limiting tuples on the
+first and second phases are
+
+                      (p, r, −a, −b),      (a, b, −r, −p),     a + b = p + r.
+The logarithmic exponent of finite Fourier transforms                                              10
+
+
+The last identity is the zero-sum property on the first phase. To locate a, b, group the two
+column legs of the first phase. The remaining three-legged tensor has rank at most N . Its
+term for row x has the single vector y Mxy e∗y ⊗ ey at the grouped site and one x-vector at
+                                       P
+
+each other site. Use the cyclic order A, A′ , (B, B ′ ) in the disk bound. Passing to the limit
+puts 0, p, p − a in a disk of diameter one. Since |p| = 1 its center must be p/2, so a is within
+1/2 of p/2.
+    In the second phase group the two row legs and use the order B ′ , B, (A, A′ ). Now
+0, −p, b − p lie in a disk with center −p/2 and radius 1/2, placing b in the same disk as
+a. Their midpoint (p + r)/2 is on its boundary because |r| = 1. Strict convexity forces
+a = b = (p + r)/2 (Figure 2).
+
+                                    p        r                        a+b
+                                                                       2
+                                        CM
+                                                               r/2
+                              −a                 −b
+                                                         0                p
+                                a                b              p/2
+                                        CD
+
+                                −r           −p
+
+Figure 2. A boundary force on the two-phase contraction lifts with opposite signs on each internal
+wire (left). The three-leg rank bounds put both internal vectors a, b in the disk with diameter [0, p]
+(right). Their midpoint is p/2 + r/2 on the supporting tangent, so both vectors coincide with it.
+
+   It remains to turn this constraint on the intermediate legs into distances at an arbitrary
+placement. Let Mj ∈ A be the first matrices on the chosen subsequence. Move the input
+copies of x, y out to Rp, Rr while leaving the output copies at A′ , B ′ . For each fixed R > 0
+the limiting first-phase forces give
+                             PMj (Rp, Rr, A′ , B ′ )
+                   lim inf                           ≥ 2R − 12 (p + r) · (A′ + B ′ ).
+                    j→∞              m
+We can implement the move by copying each matched pair to the new input site and then
+erasing its old input copy with an all-ones covector. By (2.1), the increase in price divided
+by m is at most
+               2R − 12 p · (A + A′ ) + r · (B + B ′ ) + |A − A′ | + |B − B ′ | + o(1),
+                                                                               
+
+using |Rp − X| = R − p · X + o(1) as R → ∞. Subtracting the cost of the move and letting
+R → ∞ gives
+             2PM (A, B, A′ , B ′ )
+         sup                       ≥ |A − A′ | + |B − B ′ | + p · (A − B ′ ) + r · (B − A′ ).
+        M ∈A        m
+The first two lengths come from the two pairs of matching labels in the copying inequality.
+Maximizing over the independent choices of p, r gives the two crossed lengths and proves
+(2.5). The first matrices used to bound the supremum may depend on p, r.
+
+Proof of Theorem 2.2. The case N = 1 has price zero at every placement. For N ≥ 2 the
+upper bound is (2.4). In Proposition 2.4 the two same-label distances on a rectangle are L
+and the two crossed distances are D. Its lower bound is therefore m(L + D). Lemma 2.3
+applies with the singleton A = {FG }.
+The logarithmic exponent of finite Fourier transforms                                          11
+
+
+Remark 2.5 (Convex quadrilaterals). The same price computation determines PFG on four
+sites in convex position. If d1 , d2 are the lengths of their hull diagonals, then
+
+                    PFG (A, B, A′ , B ′ ) = m       ′          ′            
+                                            2 |A − A | + |B − B | + d1 + d2 .
+
+The intersection O of the hull diagonals gives an upper bound by supplying the common
+labels on A, A′ , O and B, B ′ , O. The four distances from the vertices to O sum to d1 + d2 . If
+both diagonals join unlike labels, exchanging the two copies of one label if necessary places
+their lengths in the last two terms of (2.5). Exchanging these copies preserves the tensor
+under the coordinate identification of the basis with its dual. If the diagonals join like labels,
+their two wires give the tensor up to nonzero character weights, and both wires pass through
+O. The copying theorem then preserves their full price under reweighting.
+
+
+3     The lower bound for independent transforms
+A circuit can mix coordinates from all its input signals in a single state. A low-rank correction
+to its output can do the same. To obtain a bound proportional to the number of signals,
+we test the input coordinates and Fourier outputs of each signal together. The rectangle
+calculation in Section 2 gives a lower bound on this test even after a projection removes a
+small fraction of the dimensions. We then show that a projection of the whole batch must
+preserve most of these individual tests. Throughout the proof we work over the algebraic
+closure k of the coefficient field.
+
+3.1   A character table after projection
+For a matrix U with columns uj , its list tensor is D(U ) = j uj ⊗ ej ⊗ ej . The label j is
+                                                                P
+
+recorded twice so that we may place it at both ends of one side of a rectangle. Put the vector
+leg at the center O and the label legs on the left side as in Figure 1. Write V− (U ) for the
+spectral value ΦS (D(U )) at these three sites and V+ (U ) for its counterpart on the right. Set
+                                                                                    √
+V± (0) = 0. For a transform of order N , we use width one and height L = 3/ m, where
+m = log2 N . The triangle and rectangle have semiperimeters
+                                          p
+                             δ = 12 L +
+                                                 
+                                          1 + L2 ,      ∆ = 1 + L.
+
+For the matrix U = [IN H] the list contains the coordinate vectors and the columns of a
+character table. Its value on either triangle is at most 2N , the cost in spectral value of
+supplying the column label itself. The next estimate retains nearly this value on a single
+triangle after projection.
+
+Lemma 3.1 (Testing a projected character table). There is an absolute N0 with the following
+property. Let H be the character table, in symmetric character coordinates, of a split finite
+abelian group of order N ≥ N0 invertible in k. Put U = [IN H] and ε = 2−100 . Every linear
+map Q on the vector leg of rank at least (1 − ε)N satisfies V− (QU ) ≥ 1.8N .
+
+Proof. Choose a cyclic decomposition of the group and a primitive root on each axis. The
+resulting symmetric bicharacter gives H T = H and H T H = N P , where P represents g 7→ −g.
+The logarithmic exponent of finite Fourier transforms                                      12
+
+
+Put one copy of D(U ) on each triangle and contract their vector legs at O by the usual
+bilinear pairing. The rectangle tensor that remains is specified by the Gram matrix
+                                                                 !
+                                                   IN       H
+                                      U TU =                         .
+                                                   H        NP
+
+The two diagonal blocks together have rectangle value 2N , since they supply a single common
+label up to local permutations and nonzero scalings. The two off-diagonal blocks form a
+direct sum of character-table tensors. Theorem 2.2 gives each of these price 2δm and hence
+rectangle value 22δm/∆ . Subtracting the diagonal blocks from the Gram tensor and applying
+(2.2) bounds the Gram value from below. On the other hand, contracting at O gives a price
+at most the sum of the two triangle prices, by compatibility under insertion of trivial legs.
+Together these estimates give
+                                                δ/∆
+                               V− (U )V+ (U )          ≥ 2 22δm/∆ − 2N.
+
+Put a = m(2δ − ∆)/∆. As each triangle value is at most 2N , the value on either one divided
+by N is at least [2(1 − 2−a )]∆/δ /2. The choice of height makes the curvature term a tend to
+9/2, while ∆/δ → 2. The limiting lower bound is 2(1 − 2−9/2 )2 > 1.82.
+    It remains to control the part removed by Q. Choose a linear map E such that EQ
+projects onto a complement to ker Q and put W = (I − EQ)U . If its rank r is positive, place
+a supplier halfway from O to the midpoint of the left side. A common label of size 2N at the
+supplier and both left corners specifies a column of W . Carry its coordinates in a basis of
+im W along a wire of length 1/4 and   p dimension r to O. The triangle used by the common
+label has semiperimeter τ = L/2 + 1/16 + L2 /4. Thus
+
+                   δ log V− (W ) ≤ τ log(2N ) + 41 log r ≤ δm + 29 + τ − 25.
+
+The last inequality uses r ≤ 2−100 N and τ + 1/4 − δ ≤ L2 /2 = 9/(2m). Since δ → 1/2
+and τ → 1/4, this gives V− (W ) < 0.01N for all sufficiently large N . The estimate also
+holds when r = 0. Now U = EQU + W , so subadditivity and restriction at O imply
+V− (U ) ≤ V− (QU ) + V− (W ).
+
+3.2   Removing a rank correction from the whole batch
+Set V = V− and p = L/δ ∈ (0, 1). We can annihilate a global rank correction by projecting
+the output coordinates. This projection may mix the blocks of independent signals. The
+next lemma extracts one projection per block without increasing their total rank loss or their
+total list value.
+                                                                          L
+Lemma 3.2 (A row quotient across independent lists). Let A = i Ui have h rows, in blocks
+of sizes ni . Suppose A is in the closure of sums of a matrix of rank at most r < h and a
+matrix with at most T nonzero entries. There are ni -square matrices Qi such that
+                     X                                  X
+                          (ni − rank Qi ) ≤ r,              V (Qi Ui ) ≤ h(T /h)p .
+                      i                                 i
+
+Proof. For an actual sum B + P , choose h − r independent row vectors annihilating B and
+form the matrix Q with these rows. Decompose QP into contributions from the rows of P .
+The logarithmic exponent of finite Fourier transforms                                               13
+
+
+The contribution of row i has fixed vector leg, the ith column of Q, and two copies of a label
+ranging over the ti nonzero entries of that row. A wire of dimension ti and length L between
+the two label sites supplies this contribution, including its coefficients by a local map. Its
+list value is at most 2L log(ti )/δ = tpi when ti > 0, and zero when ti = 0. Subadditivity and
+concavity give                                          X p
+                         V (Q(B + P )) = V (QP ) ≤         ti ≤ h(T /h)p .
+                                                          i
+
+     The annihilator can vary as B + P approaches a border point. To see that some quotient
+still gives the same bound there, consider the Grassmannian of (h − r)-dimensional subspaces
+of (k h )∗ . On each standard chart a basis matrix Q depends regularly on the subspace. For
+a matrix M , the condition V (QM ) ≤ h(T /h)p is closed by Theorem 2.1, and changing the
+basis of the rows of Q preserves the list value. The chart conditions therefore define a closed
+incidence set in the product of the Grassmannian with matrix space. The Grassmannian is
+projective, so the image in matrix space is closed. In particular the target A admits such a
+Q.
+     At the block-diagonal target, put the rows of Q in echelon form and insert each into
+the row position of its pivot in a square matrix, filling the other rows with zeros. This
+replacement preserves the list value by local maps in both directions. The resulting matrix,
+still denoted by Q, is upper triangular. Each pivot contributes one to the rank of its diagonal
+block Qi = Qii , so i rank Qi ≥ h − r.
+                      P
+
+     The (i, j) block of QA is Qij Uj . Scale the vector block i by z −i and the label block j at
+one of its two sites by z j . These local maps are invertible for z ̸= 0. Each surviving block
+acquires a factor z j−i with nonnegative exponent. At z = 0 only the diagonal blocks remain
+(Figure 3). Closed sublevels and additivity on direct sums give i V (Qi Ui ) ≤ V (QA).
+                                                                    P
+
+
+
+                        Scaled quotient                         Independent lists
+                  Q1 U1      zB12   z 2 B13                   Q1 U1     0        0
+                                                z→0
+                    0       Q2 U2    zB23                       0     Q2 U2      0
+                    0         0      Q3 U3                      0       0      Q3 U3
+
+Figure 3. An echelon quotient of three independent lists. The mixed blocks Bij = Qij Uj vanish
+under scaling. Each pivot survives in a shaded diagonal block, and the three surviving list values add.
+
+
+
+3.3    Repeating the transfer on a time coordinate
+The quotient test charges independent Fourier lists. To turn the number of states into a rank
+budget for that test, we run the same transfer on d time coordinates. Making the time shift
+nilpotent changes one column in a suitable basis. This costs at most one unit of rank per
+state and truncates every dependency path at depth d, so each row of the resulting transfer
+has small support. For related time expansions of feedback circuits see [35, Sections 5–6].
+
+Lemma 3.3 (Time expansion). Let M ∈ Cs (h) be the transfer of a binary linear system and
+let d ≥ 1. Then Id ⊗ M belongs to the closure of sums of a matrix of rank at most s and a
+matrix with at most d2d−1 nonzero entries per row.
+The logarithmic exponent of finite Fourier transforms                                              14
+
+
+Proof. Write the state equations as v = Cv + Ax. Uniqueness at x = 0 implies that I − C is
+invertible. Pad with zero states to obtain exactly s states. Replace each state by d copies,
+writing C ′ = C ⊗ Id and A′ = A ⊗ Id , and after each state apply a shift on its d time values.
+Consider two choices for this shift. First take R = Id + D, where D sends ei to ei+1 and kills
+ed . The vectors e1 , Re1 , . . . , Rd−1 e1 form a basis in every characteristic, by triangularity. In
+this basis take R0 to act as R on the first d − 1 vectors and to kill the last. Then R0d = 0
+and rank(R − R0 ) = 1.
+     For S = R or R0 , put ZS = Is ⊗ S. The input-to-state map VS solves VS = ZS (C ′ VS + A′ ).
+For R, the equations are triangular in the original time coordinates with invertible diagonal
+blocks I − C. For R0 , ZR0 C ′ = C ⊗ R0 is nilpotent. Subtracting the two systems gives
+
+                      (I − ZR C ′ )(VR − VR0 ) = (ZR − ZR0 )(C ′ VR0 + A′ ).
+
+The right side has rank at most s, one per state. The same rank bound holds after the output
+readout, since any direct readout of an input is the same in both transfers.
+    In the transfer for R0 , any path visiting d states has zero contribution. Unroll a single
+readout into a binary dependency tree truncated after d − 1 state expansions along each path.
+At most 2d−1 leaves can be original input coordinates. Each such coordinate carries d time
+values, so the row has at most d2d−1 nonzeros.
+    In the original time basis the transfer for R is lower triangular in time with diagonal
+blocks M . Multiply each output time block i by ti−1 and each input time block j by t1−j .
+For t ̸= 0 this preserves rank and support. Sending t to zero removes the strictly lower blocks
+and leaves Id ⊗ M in the claimed closure.
+
+3.4    Comparing the two budgets
+                                                         √
+Proof of Theorem 1.2. Let h = JN , m = log2 N , d = ⌈ m/8⌉, and hd = dh. In symmetric
+character coordinates the inverse transform differs from the forward transform by a permuta-
+tion and a nonzero scalar. Such permutations and scalings preserve all three budgets, so take
+each block to be a forward transform Hj .
+    Suppose the target is in the geometric border of M + B + Z as in Theorem 1.2. For an
+actual sum, apply Lemma 3.3 to M and repeat B, Z on the d time coordinates. Transpose
+the result and adjoin Ihd as input columns. Transposition preserves the total number of
+nonzero entries, and the identity adds hd entries. This operation on M + B + Z is affine in
+the sum, so it maps the joint border into the closure of rank-plus-sparse sums with the same
+budgets. At the target the resulting list is, up to permutations, the direct sum of d copies of
+each [IN Hj ]. The rank and total support budgets are
+                                                                         √
+                     r = s + d⌊βh⌋,       T = hd (1 + d2d−1 ) + d⌊ηh 2 m/8 ⌋.
+
+    Take β = ε/400 and η ≤ 1. If s ≤ εhd /400, the sum of rank deficits in Lemma 3.2
+is at most εhd /200. At least a fraction 199/200 of the Jd blocks therefore retain rank
+at least (1 − ε)N . For all sufficiently large N , Lemma 3.1 gives total list value at least
+1.8(199/200)hd > 1.79hd . But Lemma 3.2 bounds it by hd (T /hd )p , where
+                                                   √
+                  (T /hd )p ≤ (1 + d2d−1 + 2 m/8 )p −→ 23/4 < 1.79.
+        √             √                                          √
+Indeed p m → 6 and d/ m → 1/8. This contradiction gives s > εh m/3200 uniformly in
+J and the field.
+The logarithmic exponent of finite Fourier transforms                                       15
+
+
+    For the finitely many smaller orders, we find two disjoint sets of input columns on which
+many output rows still have full rank. In each group choose a cyclic factor of order e ≥ 2
+and let ℓ = ⌊e/2⌋. The first ℓ exponent rows paired with either of two disjoint sets of ℓ nodes
+give invertible Vandermonde minors. Tensoring with the other cyclic factors and taking the
+direct sum over the groups gives a common set of u ≥ h/3 rows with full row rank on each of
+two disjoint column sets.
+    For any circuit readout, the direct-input part of each selected row misses at least one of
+the two column sets. A state readout has zero direct-input part and misses both. On at least
+u/2 rows one common column set is missed. The transfer restricted to these rows and that
+column set has rank at most s by factorization through the states. The corrections add at
+most βh + | supp Z| to the rank. There are finitely many choices of rows and column set at
+each size, so the union of √
+                           these rank conditions is closed. Full√row rank at the target now
+gives u/2 ≤ s + βh + ηh2 m/8 . Shrink η once so that β + η2 m/8 ≤ 1/12 for every order
+in this finite range. Then s ≥ h/12. Decreasing the absolute constant in the lower bound
+proves the assertion at all orders. An acyclic circuit of size s is a uniquely solvable system
+with s states. Taking B = Z = 0 gives the lower bound of Theorem 1.1.
+
+
+Part II
+An exact algorithm on prime tensor powers
+4    Prediction and exact spectral repair
+The Fourier construction in Section 5 expresses a large transform as a product of m commuting
+operators. Applying them one at a time would cost m stages. In a common eigenbasis their
+product acts by a single scalar at each frequency, but changing to that basis on every input
+row would itself be expensive. We use a low-degree predictor on a batch of independent rows.
+At each frequency it is exact on almost all rows, and a small number of linear checks recovers
+the product on the whole batch. The exceptional rows may change from one frequency to
+the next.
+   Let ℓ be prime, let ζ be a primitive complex ℓ-th root of unity, and set Rℓ = Z[1/ℓ, ζ].
+A row is an array indexed by a finite set, with coefficients in a commutative Rℓ -algebra.
+Suppose that one invertible change of coordinates S diagonalizes Q1 , . . . , Qm on this array.
+At frequency ν, operator Qj has multiplier ζ kj (ν) , and the exponents kj (ν) are given. Write
+F = m
+     Q
+       j=1 Qj .
+   We count two operations on a batch of W rows. A pencil stage combines the query powers
+with scalar matrices acting on the row index,
+                               m X
+                               X ℓ−1
+                    A0 ⊗ I +             Aja ⊗ Qaj ,   A0 , Aja ∈ MatW ×W .               (4.1)
+                               j=1 a=1
+
+A spectral table on h rows takes h forward conversions by S, applies one prescribed h × h
+scalar matrix at each frequency, and takes h inverse conversions. Pointwise linear maps
+combine rows at the same ordinary index. A pencil stage can contain all m queries. The
+next section bounds the cost of executing such a stage in the Fourier construction.
+The logarithmic exponent of finite Fourier transforms                                                      16
+
+
+Theorem 4.1 (Simultaneous spectral repair). For every m ≥ 2 there are a positive batch
+width W and a finite free cyclotomic extension of Rℓ , depending   p only on ℓ, m, over which
+a program computes F on W independent rows. It uses Oℓ ( m log(2m)) pencil stages,
+pointwise linear maps and one spectral table on 2s rows, with s ≤ W/(2m3 ). The table thus
+uses at most 4s full row conversions. Its matrix at frequency ν depends only on (kj (ν))m     j=1 .
+All row matrices and the finite list of spectral matrices are effectively constructible for fixed
+ℓ, m. The identities specialize to any commutative Rℓ -algebra after base change along the
+finite free extension.
+
+4.1    Predicting the product from an integer count
+Assign each row a shift β ∈ (Z/ℓZ)m , using every shift equally often. At a fixed ν, write
+qj = ζ kj (ν) and z = j qj for the desired multiplier. Let bj be the least nonnegative residue
+                      Q
+                             P
+                 and put c = j bj as an ordinary integer. On a row with shift β, it suffices
+of kj (ν) + βj , P
+            c−    β
+                  j j = z. Varying the shift makes the digits b uniform and independent at
+to predict ζ                                                    j
+every fixed frequency.
+    For three binary queries, for example, c is the Hamming weight of k + β. On the window
+1 ≤ c ≤ 2, the linear predictor (−1)|β| (2c − 3) gives the target sign (−1)|k| . The two shifts
+outside the window are 000, 111 at k = 000, but 001, 110 at k = 001.
+    In general, let r be the least integer with 2r ≥ 2m. Set
+                                            √
+         µ = m(ℓ − 1)/2,       B = (ℓ − 1)⌈ 2mr⌉,        u = ⌊µ − B⌋, v = ⌈µ + B⌉.
+
+These endpoints are computable by integer arithmetic. Hoeffding’s inequality [27, Theorem 2]
+bounds the fraction of rows outside this window at each frequency,
+                                                                       !
+                                                    2B 2                        1
+                         Pr[c ∈
+                              / [u, v]] ≤ 2 exp −                          ≤       .
+                         β                        m(ℓ − 1)2                    2m3
+The predictor will have degree at most the width D = v − u. We use integral interpolation
+so that its coefficients also make sense in positive characteristic.
+Lemma 4.2 (Integral interpolation on the count). For each shift β there is a polynomial
+Pβ over Rℓ , of degree at most D = v − u in the variables representing the query powers Qaj ,
+1 ≤ a < ℓ. At each frequency with c ∈ [u, v] this polynomial equals the multiplier of F .
+Proof. The indicator for the event bj = b is affine-linear in the query powers,
+                                                ℓ−1
+                                              1X
+                                     Ij,b =         ζ a(βj −b) qja .
+                                              ℓ a=0
+                                                                                       Pℓ−1 b 
+For h > 0, the coefficient of T h in (1 + T )bj is thus represented by                  b=0 h Ij,b . Use 1 for
+the constant coefficient. In the formal expansion
+                                                          m
+                                Lh = [T h ](1 + T )−u
+                                                          Y
+                                                              (1 + T )bj
+                                                          j=1
+
+each term uses a positive power of T from at most h query factors. It follows that Lh has
+a representation of degree at most h in the query powers. The fixed series (1 + T )−u has
+integer coefficients.
+The logarithmic exponent of finite Fourier transforms                                         17
+
+
+   Now take
+                                             P          D
+                                           u−        βj X
+                                 Pβ = ζ          j          (ζ − 1)h Lh .
+                                                      h=0
+
+On the window, 0 ≤ c − u ≤ D. The truncated
+                                         P     sum therefore evaluates the whole polynomial
+        c−u                            c− j βj
+(1 + T )    at T = ζ − 1 and returns ζ         = z after scaling.
+
+4.2   Evaluating a predictor on independent rows
+A polynomial of degree D can have many monomials. To evaluate it in Oℓ (D) pencil stages,
+increase the batch width and express the polynomial times the identity as a power of one
+matrix of affine-linear forms. The identity factor ensures that every coordinate of the matrix
+holds an independent input.
+    Childs studied such linearizations of forms through generalized Clifford algebras [17].
+For homogeneous forms over a field with a primitive root of the required order, see Bläser,
+Eisenbud and Schreyer [10, Theorem 2.1]. We give the construction over a localized cyclotomic
+ring to obtain a pencil that specializes in every characteristic allowed here.
+
+Lemma 4.3 (Matrix evaluation of a polynomial). Let p be a polynomial of degree at most b
+over Rℓ , where b = ℓa ≥ 2. If ξ is a primitive b-th root of unity, there is a square matrix L
+of affine-linear forms over Rℓ [ξ] such that Lb = pI.
+
+Proof. Write p = hi=1 b−1
+                  P     Q
+                           r=0 λir , padding each monomial with constant factors so that every
+λir is affine-linear. On the i-th copy of a free module with basis e0 , . . . , eb−1 , put
+
+                             Si er = λir er+1 mod b ,          Zer = ξ r er .
+
+Then Sib = (
+            Q
+               r λir )I and ZSi = ξSi Z. On the tensor product of the h modules take
+
+                                     h
+                                           Z ⊗(i−1) ⊗ Si ⊗ I ⊗(h−i) .
+                                     X
+                                L=
+                                     i=1
+
+Each summand V satisfies V U = ξU V for U the sum of the preceding summands. Potter’s
+identity [41] gives (U + V )b = U b + V b over the complex numbers. To see why it survives
+specialization, order the factors in the expansion of (U +V )b using V U = ξU V . The coefficient
+of U b−r V r is the Gaussian binomial polynomial
+                                           r
+                                    " #
+                                      b    Y 1 − X b−j+1
+                                         =
+                                      r X j=1 1 − X j
+
+evaluated at X = ξ, by the recurrence obtained on multiplying the ordered expansion by
+U + V . For 0 < r < b the denominators are nonzero at a complex primitive b-th root, while
+the numerator contains 1 − X b . Thus Φb (X) divides the Gaussian binomial in Z[X]. Every
+mixed coefficient vanishes over Rℓ [ξ] and under any specialization. The b-th power of L is
+therefore the sum of the b-th powers of its summands, which is pI.
+
+    Take b to be the least power of ℓ at least max(2, D). Apply Lemma 4.3 to every Pβ ,
+padding the monomial lists by zero terms to obtain matrices of one dimension. Give each
+shift a block of that many independent rows. On the direct sum of the blocks, b repetitions
+The logarithmic exponent of finite Fourier transforms                                       18
+
+
+of one pencil stage compute a predictor P . At each frequency P is diagonal in the individual
+rows. Write pi for its multiplier on row i. The exponent tuple specifies the set J = J(ν) of
+rows outside the window. It has size at most s = ⌊W/(2m3 )⌋ and contains every row where
+pi ̸= z.
+
+4.3   Sending the error through a small spectral table
+At each frequency the prediction error has at most s known positions. We can recover
+their values from s linear checks. Returning them to the correct ordinary rows poses a
+second problem. The set of destination rows changes with the frequency. Our lift from the
+inverse-transformed rows uses a fixed row matrix, which acts identically at every frequency.
+To make that lift work, we replace the predictor by a polynomial whose error vanishes to
+second order at the target multiplier.
+Lemma 4.4 (Full-rate Hermite repair). Work over a commutative ring in which ℓ is invertible
+and there are W elements with pairwise unit differences. Suppose that at each frequency F
+has the same multiplier z on all rows, with z ℓ = 1, and that P has known row multipliers pi
+agreeing with z off a known set J of size at most s. Then F on W independent inputs can be
+computed with at most ℓ + 2 applications of P , one spectral table on 2s rows and pointwise
+linear maps.
+Proof. If s = 0, P already gives F . Otherwise, choose the s × W Vandermonde matrix
+H with powers 0, . . . , s − 1 on the given nodes. Over a field these are the parity checks
+of a generalized Reed–Solomon code [45]. For j = |J| ≤ s, the first j rows of the column
+submatrix HJ give a Vandermonde determinant that is a unit. Hence HJ has a left inverse
+and HJT a right inverse.
+    On the batch X, form P X and convert the 2s check rows HP X, HX to spectral coordi-
+nates. At one frequency the error vector e satisfies
+
+                         ei = (pi − z)X
+                                      bi,               X − zH X.
+                                                He = H Pd      b
+
+The left inverse of HJ recovers eJ from He.
+   To correct the output, first replace the predictor by the polynomial g(P ), where
+
+                                  g(y) = y − ℓ−1 y(y ℓ − 1).
+
+At every allowed z, g(z) = z and g ′ (z) = 0. Dividing by the monic polynomial (y − z)2 gives
+g(y) − z = (y − z)2 Dz (y) over the ring. Use the right inverse of HJT to choose an s-vector a,
+linear in eJ , satisfying
+                                (H T a)i = Dz (pi )ei   (i ∈ J).
+The table returns the pair a, za. After inverse conversion and pointwise multiplication by
+H T , these are ordinary rows Z, F Z with Zb = H T a (Figure 4). Output g(P )X − P Z + F Z.
+Its error on row i at this frequency is
+                                                            
+                                   (pi − z) Dz (pi )ei − Zbi .
+
+The second factor vanishes on J, and the first vanishes outside J. Thus the entire batch is
+correct. We reuse the initial P X to form P ℓ+1 X for g(P )X, and apply P once more to Z.
+This totals ℓ + 2 predictor applications.
+The logarithmic exponent of finite Fourier transforms                                            19
+
+
+            Ordinary coordinates                               At one frequency ν
+
+             Form HX and HP X,                   S               Use H P
+                                                                       d X − zH X  b
+                each on s rows.               2s rows              to recover eJ .
+
+
+                                                                    Choose a so
+             Lift by H T to obtain              S −1
+                                              2s rows
+                                                                (H T a)i = Dz (pi )ei
+           Z and F Z on all W rows.
+                                                               on J. Return a and za.
+
+Figure 4. Repairing the predictor on W independent inputs. Only 2s rows cross into spectral
+coordinates and back. The table prescribes the lifted correction on J(ν). At every other row pi = z,
+so subtracting P Z − F Z has no effect there.
+
+
+Proof of Theorem 4.1. With W fixed, choose t ≥ 1 so that ℓt ≥ W and b | ℓt . Take a
+                                t−1                                                          t−1
+primitive ℓt -th root η with η ℓ = ζ. The cyclotomic degrees give the basis 1, η, . . . , η ℓ −1
+for R′ = Z[1/ℓ, η] over Rℓ . This ring contains the matrix coefficients and supplies W
+Vandermonde nodes from the powers of η. For the quotient ρ of any two distinct nodes, of
+order ℓh , the product of 1 − ρj over j prime to ℓ modulo ℓh is Φℓh (1) = ℓ. Each factor is a
+unit, so the nodes have pairwise unit differences.
+     Each predictor application takes b pencil stages. Hence Lemma 4.4 uses at most (ℓ + 2)b =
+     p
+Oℓ ( m log(2m)) stages and converts 2s rows in each direction. The bases, inverses and finite
+list of tables can be constructed in R′ from ℓ−1 and the indicated roots. These ring identities
+give the asserted program after base change to every commutative Rℓ -algebra.
+
+    The same construction applies to swaps of address fields. The following form of the pencil
+is used for integer multiplication on tapes [38].
+
+Corollary 4.5 (Simultaneous swaps in odd characteristic). Fix an odd prime p and a finite
+commutative ring K of characteristic p. Suppose Q1 , . . . , Qm interchange disjoint pairs of
+address fields of equal respective lengths. For somepfixed batch width W , their product on W
+independent arrays over K can be applied with O( m log(2m)) stages A0 ⊗ I + j Aj ⊗ Qj
+                                                                                   P
+
+and one spectral table on 2s ≤ W/m3 rows. Forward or inverse conversion of one row uses
+at most m individual swaps and address-dependent pointwise linear maps.
+
+Proof. Take ℓ = 2 and ζ = −1. On a two-point orbit of one swap, store the sum and
+difference in the two positions in a fixed order determined by that pair of address fields. A
+fixed point keeps its value. The two coordinates have eigenvalues +1, −1, and the inverse
+uses 1/2. Different swaps act on disjoint pairs, so these changes of coordinates commute.
+A full conversion uses one swapped copy and pointwise combinations for each pair. The
+resulting signs determine the repair table.
+    Specializing the extension in Theorem 4.1 gives the finite free K-algebra K ′ =
+           t−1
+K[Y ]/(Y 2     + 1), of rank d = 2t−1 . Pack d independent K-valued rows into one K ′ -
+valued row in the monomial basis. Each prescribed scalar multiplication becomes a fixed
+K-linear map on these d coordinates, while the swaps and spectral conversions act compo-
+nentwise. Expanding in this basis multiplies both the batch width and the table width by
+d, preserves the number of pencil stages and returns the swap product on all the original
+K-valued rows.
+The logarithmic exponent of finite Fourier transforms                                                       20
+
+
+5     Fourier transforms on prime tensor powers
+On k digits of radix ℓ, the Fourier matrix is the tensor product of k copies of a single ℓ × ℓ
+matrix. Applying the factors in succession takes Oℓ (kℓk ) operations. We reduce the power of
+k by applying the prediction and repair of Theorem 4.1 to a batch of independent transforms.
+   For a prime ℓ, let ζ = exp(2πi/ℓ), put Rℓ = Z[1/ℓ, ζ], and write Dℓ = (ζ xy )x,y∈Fℓ . The
+rows and columns of Dℓ⊗k are indexed by Fkℓ .
+
+Theorem 5.1 (Fourier transforms in a fixed prime radix). For each prime ℓ and every
+α > 1/2, there are effectively constructible Rℓ -linear circuits for Dℓ⊗k of size Oℓ,α (ℓk (1 + k)α ).
+The same bound counts exact ring operations, including scalar multiplications, and indexing
+on O(1 + k)-bit address words. Integer arithmetic, comparisons, lookup and digit extraction
+on a word have unit cost. For fixed ℓ, α the control depends only on k, and the coefficient
+identities specialize under every homomorphism from Rℓ .
+
+    Group the digits into A axes of f digits each. A call applies Dℓ⊗f along one axis of an
+array of ℓAf entries, at every choice of the other digits. The usual tensor product algorithm
+uses A calls per array. Fix 1/2 < θ ≤ α. Our goal at one recursion level is to transform
+W independent arrays in σ calls with σ/W < Aθ . The integers A, W, σ will depend on ℓ, θ
+and work for every f . The strict inequality leaves room to pad incomplete batches during
+recursion.
+    The large transform will be a product of m commuting queries up to a permutation and
+                                          √ map). The number of axes A will be of order m.
+diagonal scalings (together called a monomial
+Theorem 4.1 replaces the product by Oℓ ( m log m) pencil stages and full Fourier conversions
+on a small fraction of the rows. A pencil still contains all m queries. The construction below
+makes their Fourier calls shareable across queries and across the independent arrays in the
+batch.
+
+5.1    The product of queries
+Choose a large m ≡ 1 (mod ℓ). In each half of an address use m distinguished axes, one per
+query, and D − 1 auxiliary axes shared by all the queries. The routing will determine D. Put
+d = m + D − 1 and A = 2d. Read the address by columns. Its column c contains the c-th
+digit of each axis, hence a pair of d-vectors. Write Xc , Zc for the frequency coordinates in
+column c. The j-th query, 1 ≤ j ≤ m, has multiplier
+                                              Pf                     Pd
+                                                      (Xc,j Zc,j +                Xc,i Zc,i )
+                              Qj (X, Z) = ζ     c=1                       i=m+1                 .
+
+More precisely, Qj (X, Z) is the diagonal entry of SQj S −1 , where S = Dℓ⊗Af . Each distin-
+                                                         Q
+guished coordinate occurs once in the product F = j Qj , and each auxiliary coordinate
+occurs m ≡ 1 (mod ℓ) times. Thus its exponent is c Xc · Zc . Fourier inversion for one digit
+                                                       P
+
+pair gives the ordinary kernel from (x, y) to (s, t′ ),
+                                       ′                              ′                             ′   ′
+              ℓ−2         ζ (x−s)X+(y−t )Z+XZ = ℓ−1 ζ (x−s)(t −y) = ℓ−1 ζ −xy−st ζ xt +ys .
+                    X
+
+                    X,Z
+
+
+Consequently F gives ℓ−df Dℓ⊗Af up to diagonal phases and exchange of the two halves. The
+scalar ℓdf recovers the unnormalized transform.
+The logarithmic exponent of finite Fourier transforms                                       21
+
+
+    Apply Theorem 4.1 on R independent rows. A pencil has terms Bja ⊗ Qaj , 1 ≤ a < ℓ, and
+a pointwise term. The matrix Bja acts on the R rows. Across all stages there are Oℓ (m−3 R)
+full-row spectral conversions. The coefficients, row count and spectral tables are finite once
+m is fixed.
+
+5.2   Sharing the queries of a pencil
+Run the R-row program in parallel at each label v of a finite set V. The desired transfer on
+labels is the identity, so a source must contribute its query to its own destination only. To
+realize the identity, we route data through weighted rectangles of labels. A rectangle I × J
+sums the arrays from sources in I and sends the result to destinations in J.
+    Fix a query j and a power a. At each label v, choose input and output permutations
+Sv,j and Tv,j into a common coordinate system. We shall construct a kernel Ka in these
+                    −1
+coordinates with Tv,j  Ka Sv,j = Qaj . Routing with the label matrix M gives the operator block
+                         −1
+                    Mwv Tw,j Ka Sv,j     from source v to destination w.                  (5.1)
+
+Thus summing rectangle matrices to the identity cancels all off-diagonal transfers, even
+though labels use different permutations. The rectangles have two different costs. Some
+require a common Fourier computation for each query. On the others, the distinguished
+directions of every source and destination are orthogonal. This lets us reuse the same endpoint
+Fourier computations for all j.
+     Following the intersection representations of [6, 36], we use one matrix over Fℓ to choose
+directions and a second matrix over Z[1/ℓ] to choose rectangle weights. The rank of the
+first determines the number of auxiliary axes. The second bounds the number of rectangles
+charged separately for every query.
+     Fix an integer L ≥ ℓ and a power of two q. The label set V = {0, . . . , q − 1}L has
+cardinality q L . Write ∆(v, w) for Hamming distance and define the symmetric matrix
+
+                              Γ(v, w) = 1 − ∆(v, w)ℓ−1      in Fℓ .
+
+Its rank D is Oℓ,L (q ℓ−1 ). Indeed, expand in the indicators of matches in the L positions.
+A product of match indicators on a set of j ≤ ℓ − 1 positions has rank at most q j , by
+summing the indicator outer products for the common subwords. Give FVℓ the form with
+Gram matrix Γ and take its quotient by the radical. This gives a D-dimensional space D
+with a nondegenerate symmetric pairing and vectors dv such that ⟨dv , dw ⟩ = Γ(v, w). In
+particular ⟨dv , dv ⟩ = 1.
+    We now decompose the identity on V into rectangles over Z[1/ℓ]. All but a small number
+will satisfy ⟨dv , dw ⟩ = 0 throughout the rectangle. Put t = ⌊L/ℓ⌋ and
+                                             t
+                                             Y        k
+                                                        
+                                    p(k) =         1−    .
+                                             h=1
+                                                      ℓh
+
+For an integer k, p(k) belongs to Z[1/ℓ]. For every prime b ̸= ℓ and e ≥ 1, at least ⌊t/be ⌋
+of the factors ℓh − k are divisible by be , since h runs through consecutive residues and ℓ is
+invertible modulo be . This accounts for the b-part of t!. Expand p(k) in the basis L−k
+                                                                                            
+                                                                                          j ,
+0 ≤ j ≤ t. Evaluation at k = L, L − 1, . . . , L − t gives a unit triangular system, so its
+coefficients belong to the same ring. At k = ∆(v, w) the j-th binomial counts j-subsets of
+The logarithmic exponent of finite Fourier transforms                                              22
+
+
+equal positions. Fixing both the subset and its common letters gives in all OL (q t ) rectangles.
+We charge these rectangles separately for each query.
+    The difference between the identity and p(∆) is supported at distances nonzero modulo
+ℓ, since p(0) = 1 and p(ℓh) = 0 for 1 ≤ h ≤ t. At each such distance fix the set of unequal
+positions. Fix the common letters at the other positions. At each unequal position partition
+the ordered pairs of letters by their first differing bit, their common preceding prefix, and
+the order of the two differing bits. Each part is a rectangle. These products of rectangles,
+weighted by −p(∆), complete the identity. On each of them Γ|I×J = 0. We call them free
+rectangles because their Fourier operations can be shared over all the queries. For each label,
+the number of incidences on either side, including the charged rectangles, is OL ((1 + log q)L ).
+Indeed, at a fixed source or destination letter there is one equality choice and at most one
+choice for each possible first differing bit.
+
+5.3    The endpoint Fourier transforms
+For fixed j, use in each half the distinguished coordinate j and the D − 1 auxiliary coordinates
+m + 1, . . . , d. In the ordinary array coordinates of label v, identify both resulting D-vectors
+with D. Use dv in the distinguished direction, and a basis and its paired dual in d⊥    v for the
+two lists of auxiliary coordinates. At each label, both bases are fixed independently of j.
+They exist because ⟨dv , dv ⟩ = 1. Use these identifications on each of the f columns on input
+and output, and keep every spectator axis in its original order. The auxiliary digits belong
+to the address of the input array and carry data throughout. This defines Sv,j and Tv,j in
+Equation (5.1).
+    Since the two chosen bases are dual, the original dot product between the first and second
+halves becomes the pairing on D. In common coordinates Qaj has one-column kernel
+                                                         ′
+                      Ka (s, t′ ; x, y) = ℓ−D ζ ⟨x−s,t −y⟩/a ,            x, y, s, t′ ∈ D,
+
+by the same summation with aXZ in the exponent. The full Ka is its product over the
+columns, tensored with the identity on the unused axes. The local spectator digits depend
+on j.
+    For a charged rectangle the common-coordinate sum has R rows. Apply Ka to each row,
+distribute it to the destinations with the rectangle weight, and apply Bja across row indices.
+This costs at most 2DR calls at the specified j, a. The cross terms use D one-axis calls on
+each half, and the remaining factors are monomial maps.
+    For a free rectangle I × J, factor the common kernel into two partial transforms as
+in Figure 5. Set H = span{dw : w ∈ J} in common coordinates, and choose a vector
+space complement C to H in D. For the ordinary input coordinates write x = (xH , xC ),
+y = (yH , yC ) in a basis adapted to H, C. Write s = (s1 , s2 ), t′ = (t′1 , t′2 ) in the paired dual
+                                                                               ′
+basis. After extracting the initial and final diagonals ζ −⟨x,y⟩/a and ζ −⟨s,t ⟩/a , the cross term is
+                                          ′                     ′
+                                  ζ (xH ·t1 +yH ·s1 )/a ζ (xC ·t2 +yC ·s2 )/a .
+
+The first partial transform sums along H in each input at fixed xC , yC (and fixed values
+on spectator axes). Its intermediate coordinates are (xC , yC , s1 , t′1 ). The second partial
+transform produces (s2 , t′2 ) at fixed s1 , t′1 . In the transposed kernel this second transform
+sums along H ⊥ in the output, since the vectors dual to the C part span H ⊥ . This argument
+The logarithmic exponent of finite Fourier transforms                                                23
+
+
+                    Sum source arrays over I in common coordinates, then copy to J.
+
+                                          Reindex, scale and
+                                                                          Destination
+               Source v ∈ I                mix rows by B1a
+                                                                            w ∈ J
+               Partial Fourier                    ..
+                                                   .                      Complete the
+                 transform
+                                          Reindex, scale and             transform along
+                  along H
+                                          mix rows by Bma                 the dual axes
+
+               At each destination, sum the m contributions before its Fourier transform.
+
+Figure 5. Fourier calls for one free rectangle I × J and one power a. A source takes its partial
+transform once for all m queries. Between the endpoints the common coordinates are (xC , yC , s1 , t′1 )
+in each column. The transposed destination transform acts along H ⊥ . Both endpoint transforms use
+only auxiliary axes.
+
+
+uses a basis and its dual for the full nondegenerate pairing, and also applies when the
+restricted form on H is degenerate.
+    To share the first transform over j, express it in the coordinates of a source v ∈ I.
+Since H ⊆ d⊥  v , a coset of H can be represented using the distinguished coordinate and a
+complement to H inside d⊥    v . Summation along H then uses only auxiliary axes. Switching
+to the common representative from C permutes the cosets and scales the Fourier coefficients.
+For example, replacing a representative of x + H by that representative plus h ∈ H scales
+                                ′
+the coefficient at t′1 by ζ −h·t1 /a . This remains true with the initial diagonal phase included
+in the input. That phase factors into an auxiliary phase and a distinguished phase, since
+the two directions are orthogonal. The distinguished phase is constant on each coset and
+can be applied after the transform. What remains at the source is one auxiliary transform
+independent of j.
+    At a destination w ∈ J the analogous statement follows from H ⊥ ⊆ d⊥      w . In the transposed
+                                              ⊥
+kernel the final transform runs along H , hence also on auxiliary axes only. Between these
+two endpoint computations, each j uses just monomial changes of coordinates and pointwise
+mixing. The row matrix Bja commutes with the final transform, so the destination can sum
+over j before taking that transform. All partial transforms and monomial changes act column
+by column. Mixing by Bja acts across rows at each address. These operations therefore
+implement Equation (5.1) on the full Af -digit arrays.
+
+5.4    The finite saving and recursion
+Each endpoint uses at most 2D calls per row incident to the rectangle and per a. For charged
+rectangles there are OL (q t ) common transforms per j, a across all q L labels. The number of
+calls in a pencil divided by the total Rq L row count is therefore at most
+
+                                 Cℓ,L D (1 + log q)L + mq −(L−t) .
+                                                                    
+                                                                                                  (5.2)
+
+One full-row spectral conversion uses 2d calls, also for the inverse by frequency negation and
+scalar normalization. The repair conversions therefore contribute Oℓ (dm−3 ) calls per row.
+Choose q to be a power of two within a factor two of m1/(L−t) . Then mq −(L−t) = OL (1).
+The dimension estimate gives D = Oℓ,L (m(ℓ−1)/(L−t) ). Given 0 < η < min(1, θ − 1/2), choose
+L large enough to make (ℓ − 1)/(L − t) < η. The factor (1 + log q)L is then absorbed by the
+The logarithmic exponent of finite Fourier transforms                                          24
+
+
+remaining power of m, so Equation (5.2) is Oℓ,L (mη ) and D = o(m). Over all stages, the
+call count per row is at most
+                                        m log m mη + dm−3 = o(Aθ ).
+                                    p                      
+                             Oℓ,L
+Here A = 2(m + D − 1). We may now fix m ≡ 1 (mod ℓ) large enough to obtain the required
+strict saving at one recursion level.
+    The coefficients of the finite repair may lie in a fixed finite free extension of Rℓ . Expand
+each row in a basis of the extension. A pointwise multiplication becomes a fixed matrix
+over Rℓ . Every axis call acts separately on basis components. The target transform has
+base coefficients and the program accepts arbitrary extension-valued input. Hence each basis
+component carries an independent array over Rℓ and receives its own transform. Expanding
+the scalars multiplies both the call count and the number of input arrays by the extension
+rank. If W is the expanded number of rows and σ the expanded number of calls, we have
+proved
+                                           σ/W < Aθ .                                        (5.3)
+For every f ≥ 1, a batch contains W input and W output rows of ℓAf entries each. Each
+call acts on a single work row of ℓAf entries, applying Dℓ⊗f along one axis for all ℓ(A−1)f
+fibers. An arbitrary common set of spectator coordinates multiplies all these volumes equally.
+Outside calls there are a fixed number of work rows and of linear passes.
+    Fix r so large that b = (σ/W )(1 + W/ℓr ) < Aθ . For a single k-digit array take f =
+⌊(k − r)/A⌋ when positive. The k − Af inactive digits provide independent rows for the finite
+template. Batch these rows with padding at the last batch. Handle the bounded number
+k − Af < r + A of remaining digit transforms directly. The total work divided by ℓk satisfies
+                                         T (k) ≤ C + bT (f ).
+Indeed, each call runs the single-array algorithm independently on its fibers and covers one
+full work row. The padding factor satisfies ⌈ℓk−Af /W ⌉W/ℓk−Af ≤ 1 + W/ℓr . For bounded k
+use direct transforms. The ratio b(1 + f )θ /(1 + k)θ has limit b/Aθ < 1, so induction gives
+T (k) = O((1 + k)θ ).
+     For uniformity, store the f columns in positional layout. All index changes in the
+common-coordinate and representative conversions apply a fixed linear change to each
+column. Interchanging axes and changing strides in packing fibers also have known positional
+weights. Enumerate column prefixes, extending each partial address and its image by the
+next digit tuple times these weights. There are a constant number of extensions per prefix
+and O(ℓAf ) prefixes. Along the same enumeration accumulate the phase exponents and the
+m query exponents modulo ℓ. The query exponents specify the repair table. All fixed ring
+constants have fixed expressions in ζ, 1/ℓ with integer coefficients. Normalization powers
+depending on f take O(1 + log f ) ring operations. These procedures give linear work in
+local volume plus polynomial setup in the local exponent, absorbed in that volume. Packing
+and unpacking each batch requires a constant number of such traversals. Address words of
+O(k + 1) bits suffice, since the total number of gates and temporary addresses is polynomial
+in ℓk . This proves Theorem 5.1.
+
+5.5   Bit layout and stability for the Walsh–Hadamard transform
+At radix two, each recursive call transforms selected bits of an address and leaves the other
+bits available for independent inputs. The tape multiplication algorithm in [38] uses this
+The logarithmic exponent of finite Fourier transforms                                            25
+
+
+layout. The same template also computes the normalized Walsh–Hadamard transform. Its
+normalization can be absorbed into the recursive calls, giving a fixed coefficient set and a
+bound on the accumulation of numerical error.
+
+Proposition 5.2 (Binary implementations). Fix θ > 1/2 and the arity A, batch size W and
+call count σ of Equation (5.3) at ℓ = 2.
+
+  1. An unnormalized batch on Af bits uses, outside its recursive calls, pointwise linear maps
+     on a fixed number of row entries, row rewirings, and invertible F2 -linear reindexings
+     of the A bits within each column. Its coefficients are drawn from a fixed finite list of
+     dyadic rationals and from signed powers of two with exponent of magnitude O(f + 1).
+     Each call transforms a single f -bit axis independently at every setting of the other bits.
+     The A axes may occupy contiguous slots consisting of f blocks of K bits each. For any
+     fixed 0 ≤ ρ < K, the template can use just bit ρ of each block. All other bits retain
+     their addresses.
+
+  2. For even k, the normalized transform 2−k/2 D2⊗k has a uniform dyadic linear circuit
+     of size Oθ (2k (1 + k)θ ) with coefficients in a fixed finite list outside the recursive calls.
+     There are constants B, C, c > 0 depending only on the template with the following
+     property. If each gate value is multiplied by 1 + δg , where |δg | ≤ u ≤ c(1 + k)−B , the
+     perturbed and exact maps differ in Euclidean operator norm by at most Cu(1 + k)B .
+
+Proof. The coefficient ring R2 = Z[1/2] makes the fixed row operations dyadic after descent.
+Table lookups use sums modulo two of fixed column functions, and the phases are signs. The
+remaining coefficients are powers of two from the axis normalizations and from recovering
+the unnormalized target from the product F .
+    By binary elimination each column reindexing is a fixed sequence of additions from one
+axis to another, with an exchange implemented by three additions. If x and y are the source
+and destination slots for one such addition, the update is
+
+                      yρ+iK ←− yρ+iK + xρ+iK         in F2 ,    0 ≤ i < f.                    (5.4)
+
+Only the selected bits change. Fixing s inactive bits divides one array of Z entries into 2s
+independent streams of Z/2s entries each. Group these streams into batches of W , padding
+the last batch. The recursive calls process in total
+
+                            σ⌈2s /W ⌉ Z/2s ≤ (σ/W )(1 + W/2s )Z
+
+entries. This bound continues to hold for every slot width and offset.
+    For the normalized transform, take f to be the largest even integer at most (k − r)/A
+whenever this yields a positive child width. The remaining k − Af < r + 2A bits have even
+width and can be handled by normalized four-point butterflies, as can the bounded base
+cases. The padding bound and the strict saving in the recurrence still apply.
+    Use a normalized transform in each axis call. For a common kernel the 2D calls supply
+the entire factor (2−f /2 )2D = 2−Df . For a free rectangle the two partial transforms together
+use those same 2D axes. In a full spectral conversion the common normalization commutes
+through its row table and cancels with that of the inverse. Finally, F is already the normalized
+target up to phases and a permutation. Thus all scalars outside the recursive calls and the
+bounded remainder belong to a fixed finite dyadic list.
+The logarithmic exponent of finite Fourier transforms                                          26
+
+
+     Give the concatenated work rows their Euclidean norm. Each pointwise stage is a direct
+sum of fixed-size circuits with bounded coefficients, so its exact operator norm is bounded
+and perturbing its gates changes the stage by O(u) for u ≤ 1. Permutations, zero padding
+and restriction have norm at most one. Each recursive stage acts on independent fibers by
+unitary transforms. Its perturbation has norm bounded by the largest error on a fiber, even
+if different gates have different errors. The number of successive stages per recursion level
+is fixed. Telescoping their product therefore bounds the worst error e(k) by C0 (u + e(f ))
+whenever e(f ) ≤ 1, with a constant that includes the bounded remainder and base cases.
+The recursion has depth O(1 + logA (1 + k)). Iteration gives e(k) ≤ Cu(1 + k)B , and choosing
+c sufficiently small ensures the child bound e(f ) ≤ 1 at every level.
+              √
+     Over Q( 2) one can normalize odd widths as well. Remove one bit from an odd-width
+call, apply 2−1/2 D2 to that bit, and use the even-width circuit on the rest. One may equally
+normalize every axis call in a one-level template with arbitrary f , since its 2D factors still
+multiply to 2−Df . This retains the call count, the inactive coordinates and the columnwise
+reindexings. The scalars outside the calls now form a fixed finite algebraic list. They can be
+approximated to p binary places in time polynomial in p using dyadic arithmetic and the
+positive root of 2x2 = 1.
+
+
+Part III
+All lengths over arbitrary fields
+6     Synchronized operations on tensor products
+A finite abelian group may have many cyclic factors of unrelated orders. Applying a separate
+algorithm along each axis can charge for a full pass through the data each time. We construct
+circuits that perform the same kind of operation on many axes in one pass. This requires
+control of both the coefficients and the workspace. A shear with entries in the prime field
+acts separately on each base coordinate of an extension scalar. A transform that restores its
+scratch registers can borrow them from neighboring input arrays, even after those arrays
+have been transformed. These two facts let us synchronize transforms over an extension and
+charge their cost to the original data. They will be used first for polynomial multiplication
+in Section 7 and then for the Fourier upper bound in Section 8. For related synchronization
+and generation arguments see [35, Sections 2–3].
+
+6.1    Shears and permutations
+Put U = ( 10 11 ). It adds one coordinate to another. The iterated shear U ⊗j acts on 2j
+coordinates and gives the basic layer for combining operations on different axes.
+
+Lemma 6.1 (Tensor powers of a shear). For each β > 1/2 and every j ≥ 0, U ⊗j has a binary
+linear circuit of size Oβ (2j (1 + j)β ) over every field, with an implied constant independent of
+the field.
+
+Proof. Work first over an algebraic closure of the prime field. Use radix ℓ = 2 except in
+characteristic two, where we use ℓ = 3. On four coordinates consider the group generated by
+The logarithmic exponent of finite Fourier transforms                                              27
+
+
+invertible monomial matrices (permutations and diagonal scalings) and the Fourier matrix
+Dℓ on any ℓ of the coordinates, fixing the rest. This group is GL4 . To see this, consider
+the tangent spaces at the identity of its conjugates of the diagonal subgroup. They contain
+all diagonal directions. Given i ̸= j, choose a Fourier block containing i, j. Conjugating
+a diagonal matrix unit in the block by its Fourier matrix gives a matrix with a nonzero
+ij-entry, because all entries of the transform and its inverse are nonzero. Further conjugation
+by diag(x1 , . . . , x4 ) multiplies the ij-entry by xi /xj . The distinct off-diagonal characters and
+the constant character are linearly independent over the algebraic closure. Taking linear
+combinations of these conjugates therefore isolates the matrix unit in each off-diagonal
+position.
+    Choose finitely many of these tori whose tangent spaces span the space of 4 × 4 matrices.
+The multiplication map from their product to GL4 has surjective differential at the identity
+tuple. Its image contains a nonempty open subset. Any translate of this open subset meets it
+by irreducibility, so the generated subgroup equals GL4 . In particular U ⊗2 has a finite word
+in the generators. Inverses are again words, since Fourier inversion uses only a permutation
+and a diagonal scaling in addition to the forward transform.
+    The word length and the degree of its coefficient field over the prime field can be bounded
+uniformly. Choose one word in characteristic zero. Its coefficients lie in a number field and
+satisfy the matrix identity for U ⊗2 . Outside finitely many rational primes we may reduce all
+coefficients at a prime of that number field, preserving the identity and all nonzero scalars
+that are inverted. The residue degrees are bounded by the number-field degree. In each
+exceptional characteristic use the construction above.
+    For j = 2r, take the rth tensor power of this word over the compositum with the given
+base field. Each monomial letter remains monomial. A Fourier letter acts as Dℓ on a block
+and as the identity on its complement. Its tensor power is a direct sum of blocks Dℓ⊗k ,
+0 ≤ k ≤ r, obtained by fixing the positions and labels outside the Fourier block. Their
+dimensions sum to 4r . Theorem 5.1 therefore bounds the whole letter by Oβ (4r (1 + r)β )
+gates. Describing the bounded-degree extension in a base-field basis simulates every gate at
+constant cost. The output matrix has base-field entries. For odd j apply the remaining U on
+pairs of coordinates. The identity handles j = 0.
+
+    A word will be a sequence of invertible layers over an extension field E. A monomial
+layer permutes and rescales coordinates. A shear layer partitions the coordinates into blocks
+and applies U ⊗j to each block of size 2j , allowing a different j for each block. Singleton
+blocks are fixed. Permutations may arrange the coordinates into the required blocks.
+    Tensoring two monomial layers gives a monomial layer. Tensoring two shear blocks gives
+U ⊗(j1 +j2 ) , so tensoring shear layers gives a shear layer up to coordinate permutations. To
+tensor words of length at most D, assign a monomial slot and a shear slot to each step and
+put the identity into each unused slot. The synchronized word has length O(D), regardless
+of how many words are tensored. The same schedule works for disjoint calls. An inverse
+word also has length O(D), since U −1 is diagonally conjugate to U .
+    When E contains a primitive sth root for s = ℓj , radix recursion gives Fs a word of length
+O(1 + log s) on its s coordinates [19]. Each stage consists of disjoint ℓ-coordinate Fourier
+operations, diagonal scalings and permutations. Gaussian elimination expresses any invertible
+operation of this fixed size by a bounded number of monomial matrices and elementary
+shears. A nonzero scalar shear is diagonally conjugate to a unit shear.
+The logarithmic exponent of finite Fourier transforms                                        28
+
+
+6.2    Evaluation and interpolation on a geometric progression
+For q ∈ K × , the matrix Va (q) = (q ij )0≤i,j<a evaluates a polynomial in the power basis at
+1, q, . . . , q a−1 . The Newton basis converts both evaluation and interpolation into a bounded
+number of triangular Toeplitz operations over K.
+
+Lemma 6.2 (Geometric Newton factorization). Let V = Va (q) have distinct nodes over K.
+There is a lower triangular matrix L, diagonally equivalent over K to an invertible triangular
+Toeplitz matrix, such that with ∆ = diag(Lii ),
+
+                                           V = L∆−1 LT .                                   (6.1)
+
+Thus V and V −1 are bounded products of invertible diagonals and invertible triangular Toeplitz
+matrices.
+
+Proof. The jth Newton polynomial is s<j (X − q s ), where 0 ≤ s < j < a. Collect its
+                                            Q
+
+power-basis coefficients in column j of a unit upper triangular matrix P . Its values form
+column j of L = V P , and vanish above the diagonal. Write Hi = ik=1 (1 − q k ), with H0 = 1.
+                                                                Q
+
+Evaluating the product gives
+                                       j
+                        Lij = (−1)j q (2) Hi /Hi−j     (0 ≤ j ≤ i < a).
+
+Distinctness of the nodes makes each Hi nonzero. The lower triangular Toeplitz matrix with
+coefficients 1/Hk is therefore diagonally equivalent to L.
+    Now V = (L∆−1 )∆P −1 is a unit lower–diagonal–unit upper decomposition. Transposing
+and using uniqueness for the symmetric matrix V gives P −1 = (L∆−1 )T , proving (6.1). An
+invertible lower triangular Toeplitz matrix represents multiplication by a unit in K[X]/(X a ),
+whose reciprocal represents the inverse. Transposition gives the upper triangular case. For
+this Newton change of basis see [12, Section 5], for Vandermonde factorizations see [30, 39],
+and for their implementation in circuits see [34, 35].
+
+6.3    Using and restoring occupied workspace
+An axis transform will need scratch registers even when every coordinate already holds data.
+The condition T ⊕ I requires a word to send (x, z) to (T x, z) for every initial value of the
+scratch array z. The identity on z makes a neighboring fiber available as temporary storage.
+For earlier uses of restoration see [9, 14, 34].
+
+Lemma 6.3 (One factor with occupied workspace). Suppose 2a ≤ b ≤ 6a, E contains a
+primitive bth root u, and a word of length D acts as Fb ⊕ I on at most Cb registers, where
+Fb = Vb (u). Let T be an invertible triangular Toeplitz matrix of side a, a geometric evaluation
+matrix with distinct nodes, or the inverse of such an evaluation matrix, over E. A word of
+length O(D + 1) acts as T ⊕ I on O((C + 1)a) registers.
+
+Proof. First implement (x, y) 7→ (x, y + Ax) for an arbitrary Toeplitz matrix A of side a.
+Write A = RLJ, where J pads to b coordinates, R truncates to a, and L is a circulant. The
+2a − 1 Toeplitz diagonals occupy distinct residues modulo b. For L, transform the source
+and destination by Fb , add the scaled source entries using the diagonal Fb LFb−1 , and undo
+the two transforms. The additions take one layer of scalar shears, implemented by diagonal
+The logarithmic exponent of finite Fourier transforms                                         29
+
+
+conjugation and unit shears. For J and R the corresponding additions use disjoint unit
+shears.
+   For any two composable maps A1 , A2 , the updates
+
+            z ← z + A1 x,       y ← y + A2 z,      z ← z − A1 x,       y ← y − A2 z
+
+restore z and add A2 A1 x to y. The contributions from the original value of z cancel. Applying
+this identity twice implements the addition for RLJ, with a bounded number of length-b
+transforms and O((C + 1)b) registers.
+    To replace x by T x, first take T lower triangular Toeplitz. Its action is multiplication
+by a unit h in E[X]/(X a ). After dividing out the main diagonal we have h(0) = 1. Solve
+f (uX) = h(X)f (X) (mod X a ) with f (0) = 1. The coefficient fi is determined by the
+earlier coefficients since ui − 1 ̸= 0 for 1 ≤ i < a. Write S for multiplication by f and
+Du = diag(1, u, . . . , ua−1 ). The identity for f expresses T as Du SDu−1 S −1 .
+    The additions associated to S and S −1 are available since both matrices are Toeplitz. On
+two arrays they realize
+                    !             !         !          !
+              I S        I    0       I S       0 −I
+                           −1                              = B,   B = diag(S, S −1 ).
+              0 I       −S    I       0 I       I 0
+
+The last factor is a signed interchange. In (Du ⊕ I)B(Du−1 ⊕ I)B −1 the second block returns
+to its initial value and the first block undergoes T . Restore the main diagonal by scaling.
+Reversing coordinates handles upper triangular factors. For geometric factors and their
+inverses, successively apply the words for the factors of Lemma 6.2 using the same scratch
+registers.
+
+6.4   Borrowing registers across fibers
+Tensoring words that use Cai registers on the ith axis would allocate as many as C r ri=1 ai
+                                                                                         Q
+
+registers. Instead we borrow storage inside blocks of a fixed number of axes. A fiber along
+one axis consists of the entries with every other coordinate fixed.
+
+Lemma 6.4 (Synchronizing axis operations). For each i, suppose Ti acts on ai ≥ 2 coordinates
+and a word of length at most D acts as Ti ⊕ I on at most Cai registers. Put B = i ai . A
+                                                                                    Q
+
+word of length OC (D + 1) acts as ( i Ti ) ⊕ I on OC (B) registers.
+                                   N
+
+
+Proof. Put m = ⌈C⌉ and k = 1 + ⌈log2 m⌉. With at least k factors, form blocks of k to
+2k − 1 factors. Within one block, an axis of length a has at least 2k−1 ≥ m fibers. Partition
+them into sets of m to 2m fibers. Apply the axis word to one fiber in each set, drawing its
+scratch registers from the other fibers of that set. When the operation ends all borrowed
+entries are restored. It is therefore possible to process the next fiber even when the scratch
+space contains an earlier fiber’s output.
+    Process all sets in parallel and the OC (1) fibers per set in sequence. Repeat for the OC (1)
+axes of the block. This gives a word of length OC (D + 1) on exactly the coordinates of
+each block. Synchronizing their tensor product gives the same length bound on the B data
+coordinates. With fewer than k factors, simply transform one axis at a time, drawing disjoint
+scratch arrays from OC (B) additional registers for the simultaneous fiber calls. Every call
+restores its array.
+The logarithmic exponent of finite Fourier transforms                                              30
+
+
+7     Polynomial convolution over arbitrary fields
+Multiplying two polynomials of degree less than n amounts to computing the convolution
+of their two coefficient lists. If the field contains suitable roots of unity, one can evaluate
+both polynomials, multiply their values pointwise and interpolate. We will obtain the same
+logarithmic exponent over fields that may lack those roots.
+
+Theorem 7.1 (Formal polynomial multiplication). For every α > 1/2, a division-free
+circuit over K computes the 2n − 1 coefficients of the product of two length-n polynomials
+in Oα (n(1 + log n)α ) binary additions, subtractions and multiplications. The count includes
+multiplication by prescribed scalars and the implied constant is uniform over all fields K.
+
+    Each scalar in a root extension of degree e occupies e base-field coordinates. We use each
+coordinate to hold input coefficients or their products. The computation is a convolution on
+N cyclic addresses, carrying r extension scalars per address as the coefficients of a truncated
+polynomial. Its total dimension erN is comparable to the original length n. Multiplying at
+one address reduces to ordinary convolution over K at a length O(er) whose logarithm is
+much smaller than log n.
+    The choice of N supplies a grid of small prime axes. In positive characteristic the extension
+contains the required roots on every axis. In characteristic zero we adjoin roots of order
+p − 1 on an axis of prime length p. A change of basis and a polynomial deformation then
+give a pointwise multiplication using these shorter transforms. Cantor and Kaltofen gave a
+convolution algorithm over arbitrary algebras using O(n log n log log n) operations [16]. For
+smooth extension degrees and many-axis transforms in polynomial arithmetic see [25, 26].
+
+7.1    Packing the product without wraparound
+Suppose E = K(ξ) has degree e, and choose positive integers r, N with 8n ≤ erN ≤ 9n.
+Write Jh = E[z]/(z h ) for truncated polynomials of length h (jets). In Jr [X]/(X N − 1) the
+monomials ξ a z b X j , 0 ≤ a < e, 0 ≤ b < r, 0 ≤ j < N , form a K-basis. To pack the inputs,
+reserve half of the room on each axis for the growth in exponents when two monomials are
+multiplied. Take radices
+
+                          E0 = ⌈e/2⌉,       R = ⌈r/2⌉,        U = ⌈N/2⌉.
+
+Since E0 RU ≥ erN/8 ≥ n, each input fits in the lower part of this array. With 0 ≤ a < E0 ,
+0 ≤ b < R and 0 ≤ j < U , place its coefficients by the rule
+
+                                a + E0 b + E0 Rj     7−→    ξazbX j ,                           (7.1)
+
+padding unused positions with zeros. The inequality 2(⌈k/2⌉ − 1) < k applied at k = e, r, N
+shows that multiplying two occupied monomials adds their exponents without reduction by
+the minimal polynomial of ξ, by z r , or by X N − 1.
+    In the product, gather every coordinate (a, b, j) with 0 ≤ a < e, 0 ≤ b < r and 0 ≤ j < N
+by the integer a + E0 b + E0 Rj, retaining indices 0, . . . , 2n − 2. Different triples can contribute
+to the same index because of carries in the smaller radices. The index of each product
+monomial is the sum of its two input indices, so gathering gives ordinary convolution at all
+2n − 1 outputs. Packing and gathering cost O(erN ).
+The logarithmic exponent of finite Fourier transforms                                         31
+
+
+7.2   Choosing the cyclic length and the field extension
+Put T = ⌈log n⌉. There is an absolute C such that, with B = CT and for all sufficiently
+large T , there is a list of distinct odd primes pi ≤ B whose product exceeds n2 and
+
+                               log lcmi (pi − 1) = O(B 4/5 log B).
+
+We may omit any one forbidden prime. Shifted smooth primes have a similar role in matrix
+nonrigidity [22, Section 4]. To see the claim, count primes p ∈ [B/2, B] with p ≡ 1 mod q,
+summing over primes B 1/5 ≤ q ≤ B 1/4 . By the Bombieri–Vinogradov theorem [21], the sum
+is                               X
+              (Li(B) − Li(B/2))      1/(q − 1) + O(B/(log B)2 ) = Ω(B/ log B)
+                                   q
+
+by Mertens’ theorem. Each p is counted at most five times. All prime factors of each p − 1
+are at most B 4/5 , so there are at most B 4/5 prime powers (largest power for each prime) to
+include in the least common multiple, and each is at most B. Taking C large gives the claim.
+    Let ℓ = 2 except in characteristic two, where we take ℓ = 3. This makes the radix
+invertible in K. In positive characteristic also omit the characteristic from the list of primes.
+In characteristic zero take primitive roots of all orders pi − 1, and in positive characteristic
+take primitive roots of all orders pi . In both cases include a primitive root at the largest
+ℓ-power at most 8B. Its powers supply the smaller radix lengths. Let E = K(ξ), where ξ is
+a primitive root of order the least common multiple of all these orders, and put e = [E : K].
+    We claim that log e = O(B 4/5 log B). In characteristic zero the order of ξ bounds e, so the
+claim follows from the estimate on the least common multiple of the pi − 1. In characteristic
+b > 0, we can choose ξ ∈ FbD for
+
+                       D = lcmi (pi − 1) · φ(largest ℓ-power up to 8B).
+
+Indeed b is a unit modulo every required order. Its order modulo pi divides pi − 1, and its
+order modulo any required ℓ-power divides the indicated totient. Hence bD − 1 is divisible by
+all the orders. Since E ⊆ KFbD , we have e ≤ D, as required.
+    Take N = di=1 pi from the longest prefix with eN ≤ n/B. Since e = 2o(T ) while the full
+               Q
+
+product exceeds n2 , the prefix is nonempty and has a next prime for all large T . That prime
+is at most B and would violate the upper bound, so n/B 2 < eN ≤ n/B. Choose an integer
+r so that
+                                       8n ≤ erN ≤ 9n.
+The number d of axes is at most B, and B ≤ r ≤ 9B 2 . In particular
+
+                         erN = Θ(n),        log(6er) = O(T 4/5 log T ).
+
+The first estimate accounts for the storage used by the packing above. The second provides
+the saving in the recursive calls.
+
+7.3   Counting gates over the base field
+Let MK (j) denote the minimum circuit size of ordinary length-j polynomial convolution
+over K. To charge a family of shorter convolutions by its total operand length, put µK (s) =
+1 + max1≤j≤s MK (j)/j.
+The logarithmic exponent of finite Fourier transforms                                          32
+
+
+Lemma 7.2 (Multiplication and shifts in jet coordinates). Multiplication in Jh costs
+O(ehµK (2eh)) gates. In characteristic zero, for any fixed c ∈ K, the shift P (z) 7→ P (z + c)
+of a degree-< h polynomial over E costs O(ehµK (h)) gates.
+
+Proof. Represent the two jet inputs by bivariate polynomials of degrees < e in Y and < h in
+z. Substitute Y = w and z = w2e−1 . Raw product exponents in Y are at most 2e − 2, so the
+substitution separates the rows of the product. Each packed operand has length at most 2eh.
+Multiply as ordinary polynomials over K. Keep the first h rows and reduce each modulo the
+fixed monic minimal polynomial D of ξ over K. For a row V = DQ + S of degree < 2e with
+deg S < e, reversing at degrees 2e − 1, e, e − 1 gives
+
+                                 V rev ≡ Drev Qrev      (mod Y e ).                         (7.2)
+
+Truncate V rev modulo Y e , multiply there by the precomputed inverse of Drev , reverse the
+quotient, and subtract DQ. The two products per row have operand lengths at most e+1 ≤ 2e.
+This reduction uses only monicity and works over any coefficient ring. Together with the
+packed product, all these multiplications have total operand length O(eh).
+   For the shift, the new coefficient of z b is
+
+                                     1 h−1
+                                        X                cj−b
+                                            j! [z j ]P          .
+                                     b! j=b            (j − b)!
+
+After reversal this is one fixed convolution of length h per K-coordinate, together with fixed
+scalings.
+
+    A convolution with a fixed operand is a linear map at the same asymptotic cost, even
+when the available multiplication circuit is an arbitrary division-free circuit. Retain the
+constant and linear parts of each wire in the remaining input. At a product gate the linear
+part is a0 b1 + a1 b0 , where a0 , b0 are precomputed constants. The linear output is the required
+map.
+    Consider one layer of Section 6 on V = O(N ) registers with entries in Jh . A shear block of
+size 2j acts independently on the eh base-field coordinates of each entry. Since j = O(1 + T ),
+Lemma 6.1 bounds its cost by Oβ (2j eh(1 + T )β ) for β > 1/2. A monomial layer needs at
+most V multiplications by prescribed jet scalars. Summing the block sizes for the shear layer
+and applying Lemma 7.2 to the monomial layer bounds the cost in either case by
+
+                                Oβ V eh((1 + T )β + µK (2eh)) .
+                                                                    
+                                                                                            (7.3)
+
+For a tensor product of Fourier matrices of sides a ≤ B, suppose their orders are invertible
+and their roots are in E. On each axis take the least ℓ-power at least 2a, which is less than
+6a. The roots for this auxiliary length are in E by construction. Radix stages and Lemma 6.3
+give a word of O(1 + log B) layers on each axis with a bounded ratio of workspace to data.
+Lemma 6.4 synchronizes the axis words in the same depth and at constant total workspace
+overhead. Thus the cost of the whole transform is Equation (7.3) times O(1 + log B).
+
+Positive characteristic. Chinese remaindering identifies the cyclic N -address space with
+a p1 × · · · × pd grid under componentwise addition. Every axis order is invertible and E
+contains a primitive root of each order. Two forward transforms, N products in Jr , and one
+The logarithmic exponent of finite Fourier transforms                                          33
+
+
+inverse transform therefore compute cyclic convolution. Fix 1/2 < β < α. Since erN = Θ(n),
+this costs at most
+                           Oβ n(1 + log B)((1 + T )β + µK (6er)) .
+                                                                
+                                                                                     (7.4)
+The argument in characteristic zero will allow jets of length 3r, which accounts for the factor
+6 here.
+
+7.4    A binomial coordinate on a prime axis in characteristic zero
+We now pass from the prime axis of length p to an axis of length p − 1, whose roots lie in
+E. Fix a prime p from the list, put m = p − 1, and choose a primitive mth root ω ∈ E. Let
+A = E[x]/(1 + x + · · · + xp−1 ).
+
+Lemma 7.3 (Prime cyclic algebra in binomial coordinates). There is a λ ∈ E × and an
+isomorphism
+                      E[x]/(xp − 1) ≃ E × E[Y ]/(Y m − λ).
+The coordinate change in either direction has a word of O(1 + log p) layers on its p coordinates
+with O(p) restored workspace.
+
+Proof. The factors x − 1 and 1 + x + · · · + xp−1 are coprime since the second takes the nonzero
+value p at 1. Chinese remaindering gives a scalar coordinate by evaluation at 1 and a second
+coordinate in A. Choose a generator g of (Z/pZ)× . Order the nonzero residues by powers of
+                                                                           t
+g, as in Rader’s prime-length Fourier transform [43]. The powers xg for 0 ≤ t < m, with
+exponents taken modulo p, form a basis of A. They span since their sum is −1, and there
+are m = dimE A of them. The automorphism x 7→ xg permutes them cyclically. Its Fourier
+eigenbasis consists of the Lagrange resolvents
+                                      m−1
+                                                    t
+                                            ω −jt xg ,
+                                      X
+                               γj =                      0 ≤ j < m,
+                                      t=0
+
+with eigenvalues ω j and γ0 = −1. The algebra A is reduced because its defining polynomial
+has simple roots. Hence the nonzero element γ = γ1 has nonzero powers. In particular γ m
+belongs to the invariant line E · 1 and equals a nonzero scalar λ ∈ E × . Thus γ is a unit even
+when A is a product of fields. For 1 ≤ j < m we have γ j = κj γj for some κj ∈ E × . Thus
+Y 7→ γ identifies the binomial quotient with A.
+                                                             t
+    In the cyclic algebra write an input as v∗ + t vt xg and set wj = t ω jt vt . Fourier
+                                                     P                         P
+
+inversion gives its image in A as v∗ + m−1 j wj γj . The coordinate in the scalar factor, the
+                                             P
+
+constant coefficient in the binomial factor, and its positive-degree coefficients are respectively
+                                                         wj
+                      v ∗ + w0 ,      v∗ − w0 /m,              (1 ≤ j < m).
+                                                         mκj
+
+Lemma 6.3, using the least ℓ-power at least 2m as working length, applies the transform
+on its m coordinates with restored workspace while leaving v∗ in place. The remaining
+two-coordinate map has determinant −p/m, so it and its inverse have constant-length words
+by elementary elimination and the shear construction. The other steps are permutations and
+nonzero scalings. The inverse transform is a forward transform at ω −1 followed by scaling by
+1/m.
+The logarithmic exponent of finite Fourier transforms                                          34
+
+
+    For p = 3 the nonconstant eigenvector is γ = x − x2 . The relation x2 + x + 1 = 0 gives
+γ 2 = −3, so the binomial factor in this case is E[Y ]/(Y 2 + 3).
+    The Chinese remainder isomorphism on the address group sends X j to the monomial of
+exponents (j mod pν )ν . It identifies Jr [X]/(X N − 1) with the tensor product of the prime
+cyclic algebras over Jr by a permutation of coefficients. Apply Lemma 7.3 on all axes and
+distribute this tensor product over the scalar and binomial factors. The resulting blocks are
+indexed by subsets S ⊆ {1, . . . , d}. Writing mν = pν − 1, the block for S is
+
+                           TS = Jr [Yν : ν ∈ S]/(Yνmν − λν : ν ∈ S).
+                   Q               P          Q
+Its width is WS = ν∈S mν , and S WS = ν (1 + mν ) = N . By (7.3) and Lemma 6.4, both
+input conversions and the final inverse conversion fit within (7.4).
+
+7.5    Multiplying a block with one deformation parameter
+Fourier evaluation would multiply each block pointwise if its defining binomials split, but
+λν need not have an mν th root in E. We connect the block to one with relations Yνmν = 1
+by varying a single parameter t. We compute the product in a truncation at t = 0 long
+enough to recover its coefficients as polynomials in t, then take their Taylor expansions at
+t = 1. Li, Moreno Maza and Schost used a common parameter to deform relations in separate
+variables [31, Section 2.2, proof of Theorem 2]. Bostan, Chowdhury, van der Hoeven and
+Schost developed the method for triangular sets [13, Section 4.2, Proposition 7]. Here the
+inputs themselves carry r coefficients in the parameter, and each binomial relation adds at
+most one to the degree required for recovery.
+Lemma 7.4 (Multiplication through a split block). Let H = 2r + d. Multiplication in TS
+reduces to a tensor Fourier transform on each of two arrays over JH , one inverse tensor
+transform, WS pointwise products in JH , and a constant number of jet scalings and polynomial
+shifts per basis monomial. The Fourier axes have widths mν , ν ∈ S.
+Proof. Use the E[t]-algebra
+
+           A = E[t][Yν : ν ∈ S]/ Yνmν − fν (t) : ν ∈ S ,
+                                                        
+                                                               fν (t) = 1 + (λν − 1)t.
+
+Its basis over E[t] consists of the monomials whose exponent on each axis is less than
+mν , by successive division by the separate monic relations. Use this same basis after each
+specialization. For the p = 3 example above the relation is Y 2 = 1 − 4t. In the product
+(a + bY )(c + dY ) of two constant lifts, the scalar coefficient is ac + bd(1 − 4t). A single wrap
+changes its value from ac + bd at 0 to ac − 3bd at 1.
+    Use z1 = t − 1 for the parameter in Jr at t = 1, and z0 = t for the parameter in JH at
+t = 0. At the first endpoint, the map from the specialized algebra to TS sends the class of Yν
+to uν Yν , where um
+                  ν = fν (1 + z1 )/λν . At the second endpoint the target is the split block with
+                    ν
+
+Yν ν = 1. The corresponding map sends the class of Yν to vν Yν , where vνmν = fν (z0 ). Each
+  m
+
+right-hand side has constant term one. The root with constant term one exists and is unique,
+since the next unknown coefficient occurs with multiplier mν ∈ E × . These assignments
+respect the defining relations and multiply each basis monomial by a unit. We precompute
+that multiplier and its inverse for each monomial.
+    Start with two elements of TS and undo the isomorphism at t = 1. For each coefficient
+choose its degree-< r representative in z1 and substitute t − 1 for z1 . These coefficients
+The logarithmic exponent of finite Fourier transforms                                               35
+
+
+specify lifts of the two elements to A. In a product of basis monomials Y a Y b , the coefficient
+introduced by reduction is                 Y
+                                                   fν (t).
+                                         ν∈S: aν +bν ≥mν
+
+Each axis contributes at most one factor, so the coefficient polynomials of the lifted product
+have degree at most 2r − 2 + |S| < H. Consequently their residues modulo tH give every
+coefficient of the actual product polynomial. Reading these representatives in E[t] lets us
+evaluate at t = 1 + z1 even though the local calculation used only jet arithmetic at zero
+(Figure 6).
+
+                Inputs in TS                                              Output in TS
+                Yνmν = λν                                                 Yνmν = λν
+
+                        undo the unit scaling               substitute t = 1 + z1
+                         lift with z1 = t − 1                truncate and scale
+
+          Lifted coefficients in E[t]                             Product coefficients in E[t]
+             deg Pa , deg Qa < r                                    deg Ra ≤ 2r − 2 + |S|
+
+                          reduce modulo tH                 undo the unit scaling
+                        apply the unit scaling              read Ra (t) in E[t]
+
+            Inputs over E[t]/(tH )         Fourier evaluation        Product over E[t]/(tH )
+                 Yνmν = 1                   WS jet products               Yνmν = 1
+                                           and interpolation
+
+Figure 6. Multiplication in a binomial block using one parameter for all axes. The upper row uses
+length-r jets at t = 1 and the lower row uses length-H jets at t = 0. Each axis wraps at most once in a
+monomial product, so H = 2r + d captures every coefficient of the ordinary polynomial in the middle
+row. This degree bound justifies reading the polynomial before evaluating it at the other endpoint.
+
+    To compute these residues, pad the lifted coefficients to length H, apply the isomorphism
+at zero, and evaluate at the mν th roots of unity on every axis. This identifies the split
+algebra with a product of WS copies of JH because each Fourier evaluation is invertible over
+E. Multiply pointwise, invert the tensor evaluation, and undo the isomorphism at zero. Read
+the resulting length-H coefficient arrays as the actual product polynomials in t. Substitution
+of 1 + z1 followed by truncation modulo z1r specializes the product at the first endpoint. The
+isomorphism there returns the required product in TS . For S = ∅ the tensor evaluations are
+identities.
+
+    For the three tensor transforms in a block S, use (7.3) times O(log B), with volume
+V = WS , jet length H ≤ 3r. The return transforms use the same estimate as the forward
+transforms. The pointwise products and the scales and shifts in the deformation lemma
+also fit by Lemma 7.2 (shift by ±1). Summing over blocks proves the cyclic multiplication
+bound (7.4) in characteristic zero as well.
+
+Proof of Theorem 7.1. Packing our ordinary convolution gives, in every characteristic and
+for all large n,
+
+      MK (n)/n = Oβ ((1 + log T )((1 + T )β + µK (6er))),            log(6er) = O(T 4/5 log T ).
+The logarithmic exponent of finite Fourier transforms                                            36
+
+
+For large n we have 6er < n. Induct on n with the uniform bound MK (n)/n ≤ C ′ (1 + T )α .
+The direct layer term contributes Oβ ((1 + log T )(1 + T )β ) = o(T α ). Under the induction
+hypothesis the recursive term contributes at most
+                                                             
+                  Oβ (1 + C ′ )(1 + log T )(1 + T 4/5 log T )α = (1 + C ′ )o(T α ).
+
+Choose a threshold, independent of K and C ′ ≥ 1, at which these terms fit the claimed
+bound. Below it direct multiplication supplies the base cases after increasing C ′ .
+
+Corollary 7.5 (Fixed convolution and Toeplitz matrices). With α as above, any length-n
+fixed convolution, and hence any Toeplitz matrix on n coordinates, has binary linear circuits
+over the same field of size Oα (n(1 + log n)α ).
+
+Proof. Specialize one operand in Theorem 7.1 and retain the linear parts at the gates. For a
+Toeplitz matrix (ti−j )0≤i,j<n , multiply the input polynomial by n−1              k+n−1 after
+                                                                   P
+                                                                     k=−(n−1) tk X
+padding to length 2n − 1. The coefficient at i + n − 1 is the desired output at i. These fixed
+linear maps will supply the large axes in Section 8.
+
+
+8    Geometric grids and the Fourier upper bound
+The character table of a finite abelian group factors into cyclic character tables. The following
+result allows arbitrary geometric progressions on the axes, allows interpolation in place of
+evaluation, and admits triangular Toeplitz factors in the same product. Only the prescribed
+factors must be defined over the base field. Auxiliary Fourier transforms will take place in an
+extension whose coordinates hold independent fibers of the original input.
+
+Theorem 8.1 (Geometric grids and triangular Toeplitz factors). Let K be any field,
+a1 , . . . , ar ≥ 2, and N = i ai . For each i, let Ti be a matrix of side ai over K. It
+                               Q
+
+may be the geometric evaluation matrix Vai (qi ) = (qijk )0≤j,k<ai at distinct nodes with qi ∈ K × ,
+its inverse, or an invertible upper or lower triangular Toeplitz matrix. For every α > 1/2, the
+operator i Ti has a binary linear circuit over K of size Oα (N (1 + log N )α ), with an implied
+              N
+
+constant uniform in the field, the dimensions and the factors.
+
+Proof. Fix 1/2 < β < min(α, 1), put t = ⌈log2 N ⌉ and take c = 1/24. An axis of length
+a > N c can be handled individually. Corollary 7.5 applies a triangular Toeplitz factor on all
+N/a fibers for Oβ (N (1 + t)β ) gates. By the Newton factorization (Lemma 6.2), geometric
+evaluation and its inverse satisfy the same bound. There are at most 1/c such axes.
+    Group the smaller axes by multiplying their lengths until the product first reaches N c ,
+then start a new group. The last group may fall short. There are O(1/c) groups and each
+has volume B ≤ N 2c . Fix one group. The h = N/B choices of complementary coordinates
+supply h independent arrays, each of size B. Our two budgets for the group are a word of
+length O(1 + log t) on O(B) registers, and an extension of degree at most h. The first will
+bound the number of passes through these arrays. The second will let us fill the extension
+coordinates with data.
+
+Choosing auxiliary lengths. A Fourier word for one factor of size a ≤ N c needs a
+working length ba between 2a and 6a (Lemma 6.3). Directly padding to a power of the radix
+ℓ could introduce O(log a) successive stages. We choose ba with pairwise coprime factors of
+The logarithmic exponent of finite Fourier transforms                                        37
+
+
+size O(t2 ). Their cyclic transforms can then be synchronized and only the short factors need
+radix padding.
+    Use ℓ = 2 except in characteristic two, where ℓ = 3. List the primes in [t, t2 ], omitting ℓ
+and the characteristic. By the prime number theorem their product exceeds 2N for large t,
+even after the omissions. Let P be the product of the longest prefix with P < 2a, taking P = 1
+for the empty prefix. Set ba = P ℓj for the least j ≥ 0 with P ℓj ≥ 2a. Then 2a ≤ ba < 6a.
+The next available prime would have sufficed in place of ℓj , so ℓj ≤ 3t2 . The primes in P
+and this radix power give pairwise coprime factors d ≤ 3t2 . For each d ≥ 2, take the least
+power sd of ℓ with sd ≥ 2d, so 2d ≤ sd < 6d.
+    Let M be the least common multiple of the lengths ba , sd in this group and set E = K(ζM )
+for a primitive M th root. Every working length is prime to the characteristic and divides M .
+All the sd are powers of one radix and their maximum is O(t2 ). If the group has k axes, then
+2k ≤ B, giving a ba ≤ 6k B ≤ B 4 , with one factor per axis. Hence
+                Q
+
+
+                            e = [E : K] ≤ M = O(t2 B 4 ) ≤ N/B = h                         (8.1)
+
+for all sufficiently large N , since B ≤ N 1/12 .
+
+Constructing the word. Begin with the radix Fourier word of length O(1 + log t) on
+sd = O(t2 ) coordinates from Section 6. Lemma 6.3 with a = d, b = sd gives a word of
+the same order of length for Fd , with O(d) registers. Good’s prime-factor factorization [24]
+expresses Fba as the tensor product of these short transforms at appropriate primitive roots,
+up to the Chinese remainder permutations on the input and output indices. Lemma 6.4
+synchronizes them within the same length bound using O(ba ) registers.
+    Apply Lemma 6.3 a second time, now using Fba to implement the prescribed factor Ti
+with ai = a. Synchronize these axis words by Lemma 6.4. The result is the desired word of
+length O(1 + log t) on O(B) registers, acting as the tensor product of the prescribed factors
+and restoring its other registers. The original sizes ai may be divisible by the characteristic.
+Only the auxiliary Fourier lengths had to avoid it.
+
+Returning to the base field. Let T be the transform of this group of axes. Pack e
+independent input arrays x0 , . . . , xe−1 entrywise in the power basis of ζM . The intermediate
+word uses E-scalars, but T itself has entries in K. Thus each base coordinate returns its own
+answer,
+                                      e−1               e−1
+                                                !
+                                      X                 X
+                                             ν                 ν
+                                  T         ζM xν   =         ζM T xν .
+                                      ν=0               ν=0
+
+By (8.1), ⌈h/e⌉ ≤ 2h/e batches suffice, using zeros for unused coordinates of the last batch.
+    One monomial layer permutes or scales O(B) extension entries per batch. Multiplication
+by a prescribed E-scalar costs Oβ (e(1 + log e)β ) binary linear gates over K. Indeed, multiply
+in the power basis and reduce modulo the fixed monic minimal polynomial of ζM . The
+reversed quotient is a truncated product of the reversed high coefficients with the reciprocal
+of the reversed divisor. Subtracting the product of quotient and divisor gives the remainder.
+Each convolution has one fixed operand, so Corollary 7.5 supplies the stated bound. Over all
+batches the layer costs Oβ (N (1 + t)β ), since e ≤ h ≤ N .
+    A shear layer has blocks of total size O(B). On a block of size 2j the entries of U ⊗j lie
+in the prime field. The block therefore acts independently on the e base coordinates. By
+The logarithmic exponent of finite Fourier transforms                                          38
+
+
+Lemma 6.1, each costs Oβ (2j (1 + j)β ) gates. Since j = O(1 + t), the entire shear layer also
+costs Oβ (N (1 + t)β ) over all batches. There are O(1 + log t) layers per group and boundedly
+many groups. The factor 1 + log t is Oα,β ((1 + t)α−β ), which yields the claimed bound. Direct
+circuits cover the finitely many smaller N .
+                                                                               Q
+Completion of the proof of Theorem 1.1. Write a group as G = i Cai , and choose a primi-
+                                                                             N
+tive ai th root qi in the given splitting field. Its character transform is i Vai (qi ), up to the
+order of the characters and group elements. Its inverse is the tensor product of the inverse
+factors. Theorem 8.1 supplies a circuit of size Oα (N (1 + log N )α ) for either choice. Applying
+these circuits separately to the J independent blocks gives the upper bound with one constant
+for all J, all groups of the given order and all common splitting fields. Together with the
+lower bound this determines the exponent.
+
+8.1   The logarithmic exponent of formal convolution
+Fixing one operand of a polynomial product makes the output linear in the other operand.
+A suitable choice puts a cyclic Fourier transform among the output coefficients. Extracting
+the linear part at every gate then transfers the Fourier lower bound to division-free circuits
+for multiplication.
+Corollary 8.2 (Independent formal convolutions). For every field K, n ≥ 2 and J ≥ 1,
+let SK (J, n) be the minimum size of a binary division-free arithmetic circuit computing J
+independent products of polynomials of degree less than n. All coefficients of all products are
+required as formal outputs. Then there is an absolute c > 0 and, for each α > 1/2, a constant
+Cα such that
+                       cJn log n ≤ SK (J, n) ≤ Cα Jn(1 + log n)α .
+                           p
+
+In particular the logarithmic exponent for formal convolution is 1/2, uniformly in the field
+and the number of products.
+Proof. Theorem 7.1 supplies the upper bound by computing each product separately. For
+the lower bound, extend a size-s circuit from K to K. For n ≥ 8, choose m = ⌊n/2⌋ or
+m = ⌊n/2⌋ − 1 invertible in this field, and let q be a primitive mth root. Both lengths are
+comparable to n, and at most one is divisible by the characteristic.
+   Bluestein’s chirp identity [11] uses the integer b(k) = k(k − 1)/2, which satisfies b(i) +
+b(−j) − b(i − j) = ij. In each product set yj = q b(−j) xj for 0 ≤ j < m, using an independent
+vector x for each block. Fix the other operand in every block to the same polynomial H,
+with coefficients Hm−1+d = q −b(d) for |d| < m. Its 2m − 1 coefficients fit in length n. Padding
+with zeros as needed gives, in each block,
+                                                    
+                                          m−1
+                                          X                  m−1
+                                                             X
+                q b(i) [X m−1+i ] H(X)         yj X j  =         q ij xj ,   0 ≤ i < m.
+                                          j=0                j=0
+
+   Take the homogeneous linear part at each gate in all remaining variables together. Sums
+and differences combine the linear parts of their arguments. At a product uv the linear
+part is u(0)v1 + v(0)u1 , using one binary linear gate for the linear parts u1 , v1 , even if both
+depend on many blocks. Input and output scalings in the chirp identity can be absorbed into
+                                                            √s gates computes
+coefficients and readouts. Thus a linear circuit with at most                 √ J independent
+Fourier transforms on Cm . Theorem 1.1 gives s = Ω(Jm log m) = Ω(Jn log n). For the
+The logarithmic exponent of finite Fourier transforms                                            39
+
+
+finitely many smaller n, the J(2n − 1) output coefficients are distinct nonzero quadratic
+forms. Each needs a gate output distinct up to scalars from those for the others, which gives
+the required linear bound in Jn. The constants are uniform in J and K.
+
+
+References
+ [1] Nir Ailon. A lower bound for Fourier transform computation in a linear model over 2 × 2 unitary
+     gates using matrix entropy. Chicago Journal of Theoretical Computer Science, 2013. Article 12.
+
+ [2] Nir Ailon. An Ω((n log n)/R) lower bound for Fourier transform computation in the R-well
+     conditioned model. ACM Transactions on Computation Theory, 8(1):4:1–4:14, 2016.
+
+ [3] Josh Alman. Superlogarithmic-rank matrix rigidity for the Walsh–Hadamard transform.
+     arXiv:2608.06592, 2026.
+
+ [4] Josh Alman and Kevin Rao. Faster Walsh–Hadamard and discrete Fourier transforms from
+     matrix non-rigidity. In Proceedings of the 55th Annual ACM Symposium on Theory of Computing,
+     pages 455–462. ACM, 2023.
+
+ [5] Josh Alman and R. Ryan Williams. Probabilistic rank and matrix rigidity. In Proceedings of the
+     49th Annual ACM SIGACT Symposium on Theory of Computing, pages 641–652. ACM, 2017.
+
+ [6] Noga Alon. The Shannon capacity of a union. Combinatorica, 18(3):301–310, 1998.
+
+ [7] Ziv Bar-Yossef, Yitzhak Birk, T. S. Jayram, and Tomer Kol. Index coding with side information.
+     In Proceedings of the 47th Annual IEEE Symposium on Foundations of Computer Science, pages
+     197–206. IEEE Computer Society, 2006.
+
+ [8] Joseph Bebel. An exact DFT construction with 5590 transfers per call. Big O Speedrun, 2026.
+     Formal proof, November 24.
+
+ [9] Charles H. Bennett. Logical reversibility of computation. IBM Journal of Research and Develop-
+     ment, 17(6):525–532, 1973.
+
+[10] Markus Bläser, David Eisenbud, and Frank-Olaf Schreyer. Ulrich complexity. Differential
+     Geometry and its Applications, 55:128–145, 2017.
+
+[11] L. I. Bluestein. A linear filtering approach to the computation of discrete Fourier transform.
+     IEEE Transactions on Audio and Electroacoustics, 18(4):451–455, 1970.
+
+[12] Alin Bostan and Éric Schost. Polynomial evaluation and interpolation on special sets of points.
+     Journal of Complexity, 21(4):420–446, 2005.
+
+[13] Alin Bostan, Muhammad F. I. Chowdhury, Joris van der Hoeven, and Éric Schost. Homotopy
+     techniques for multiplication modulo triangular sets. Journal of Symbolic Computation, 46(12):
+     1378–1402, 2011.
+
+[14] Harry Buhrman, Richard Cleve, Michal Koucký, Bruno Loff, and Florian Speelman. Computing
+     with a full memory: Catalytic space. In Proceedings of the Forty-Sixth Annual ACM Symposium
+     on Theory of Computing, STOC ’14, pages 857–866. Association for Computing Machinery, 2014.
+
+[15] Peter Bürgisser and Martin Lotz. Lower bounds on the bounded coefficient complexity of bilinear
+     maps. Journal of the ACM, 51(3):464–482, 2004.
+
+[16] David G. Cantor and Erich Kaltofen. On fast multiplication of polynomials over arbitrary
+     algebras. Acta Informatica, 28(7):693–701, 1991.
+The logarithmic exponent of finite Fourier transforms                                             40
+
+
+[17] Lindsay N. Childs. Linearizing of n-ic forms and generalized Clifford algebras. Linear and
+     Multilinear Algebra, 5(4):267–278, 1978.
+
+[18] Matthias Christandl, Koen Hoeberechts, Harold Nieuwboer, Péter Vrana, and Jeroen Zuiddam.
+     Asymptotic tensor rank is characterized by polynomials. In Proceedings of the 57th Annual ACM
+     Symposium on Theory of Computing, pages 750–755. ACM, 2025. Full version arXiv:2411.15789.
+
+[19] James W. Cooley and John W. Tukey. An algorithm for the machine calculation of complex
+     Fourier series. Mathematics of Computation, 19(90):297–301, 1965.
+
+[20] James W. Cooley, Peter A. W. Lewis, and Peter D. Welch. Historical notes on the fast Fourier
+     transform. Proceedings of the IEEE, 55(10):1675–1677, 1967.
+
+[21] Harold Davenport. Multiplicative number theory. Springer, third edition, 2000. Revised by H. L.
+     Montgomery.
+
+[22] Zeev Dvir and Allen Liu. Fourier and circulant matrices are not rigid. Theory of Computing, 16
+     (20):1–48, 2020.
+
+[23] Peter Frankl and Richard M. Wilson. Intersection theorems with geometric consequences.
+     Combinatorica, 1(4):357–368, 1981.
+
+[24] I. J. Good. The interaction algorithm and practical Fourier analysis. Journal of the Royal
+     Statistical Society, Series B, 20(2):361–372, 1958.
+
+[25] David Harvey and Joris van der Hoeven. Faster polynomial multiplication over finite fields using
+     cyclotomic coefficient rings. Journal of Complexity, 54:101404, 2019.
+
+[26] David Harvey and Joris van der Hoeven. Polynomial multiplication over finite fields in time
+     O(n log n). Journal of the ACM, 69(2):12:1–12:40, 2022.
+
+[27] Wassily Hoeffding. Probability inequalities for sums of bounded random variables. Journal of
+     the American Statistical Association, 58(301):13–30, 1963.
+
+[28] Halit Ziya Kartal. Exact discrete Fourier transform and convolution with saving 312780997/1011 .
+     Big O Speedrun, 2026. Construction, contributor credits, and formal proof.
+
+[29] Halit Ziya Kartal. Exact DFT and convolution with saving π/1000. Big O Speedrun, formal
+     proof and construction credits, November 2026.
+
+[30] Alexey Kuznetsov. Using q-calculus to study LDLT factorization of a certain Vandermonde
+     matrix. Operators and Matrices, 12(3):773–777, 2018.
+
+[31] Xin Li, Marc Moreno Maza, and Éric Schost. Fast arithmetic for triangular sets: from theory
+     to practice. In Proceedings of the 2007 International Symposium on Symbolic and Algebraic
+     Computation, pages 269–276. Association for Computing Machinery, 2007.
+
+[32] Eyal Lubetzky and Uri Stav. Nonlinear index coding outperforming the linear optimum. IEEE
+     Transactions on Information Theory, 55(8):3544–3551, 2009.
+
+[33] Jacques Morgenstern. Note on a lower bound on the linear complexity of the fast Fourier
+     transform. Journal of the ACM, 20(2):305–306, 1973.
+
+[34] OpenAI. An explicit power saving for the exact discrete Fourier transform. OpenAI Math Release
+     preprint OAI:An-explicit-power-saving-for-the-exact-discrete-Fourier-transform-September-25-
+     2026, 2026.
+The logarithmic exponent of finite Fourier transforms                                               41
+
+
+[35] OpenAI. Finite tensor savings and exact Fourier circuits. OpenAI Math Release preprint
+     OAI:Finite-tensor-savings-and-exact-Fourier-circuits-September-25-2026, 2026.
+
+[36] OpenAI. Integer multiplication below n log n. OpenAI Math Release preprint OAI:Integer-
+     multiplication-below-n-log-n-September-23-2026, 2026.
+
+[37] OpenAI. Euclidean geometry in the asymptotic spectrum of tensors. OpenAI Math Re-
+     lease preprint OAI:Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026,
+     2026.
+
+[38] OpenAI. The logarithmic exponent of integer multiplication on tapes. OpenAI Math Release
+     preprint OAI:The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026,
+     2026.
+
+[39] Halil Oruç and George M. Phillips. Explicit factorization of the Vandermonde matrix. Linear
+     Algebra and its Applications, 315(1–3):113–123, 2000.
+
+[40] Christos H. Papadimitriou. Optimality of the fast Fourier transform. Journal of the ACM, 26(1):
+     95–102, 1979.
+
+[41] H. S. A. Potter. On the latent roots of quasi-commutative matrices. American Mathematical
+     Monthly, 57(5):321–322, 1950.
+
+[42] Lawrence R. Rabiner, Ronald W. Schafer, and Charles M. Rader. The chirp z-transform algorithm.
+     IEEE Transactions on Audio and Electroacoustics, 17(2):86–92, 1969.
+
+[43] C. M. Rader. Discrete Fourier transforms when the number of data samples is prime. Proceedings
+     of the IEEE, 56(6):1107–1108, 1968.
+
+[44] Ran Raz. On the complexity of matrix product. SIAM Journal on Computing, 32(5):1356–1369,
+     2003.
+
+[45] I. S. Reed and G. Solomon. Polynomial codes over certain finite fields. Journal of the Society for
+     Industrial and Applied Mathematics, 8(2):300–304, 1960.
+
+[46] Volker Strassen. The asymptotic spectrum of tensors. Journal für die reine und angewandte
+     Mathematik, 384:102–152, 1988.
+
+[47] Jacob Sussman. Mixed-target recursion for the exact discrete Fourier transform and convolution.
+     Big O Speedrun, 2026. Construction and formal proof.
+
+[48] Leslie G. Valiant. On non-linear lower bounds in computational complexity. In Proceedings of
+     the 7th Annual ACM Symposium on Theory of Computing, pages 45–53. ACM, 1975.
+
+[49] Leslie G. Valiant. Graph-theoretic arguments in low-level complexity. In Mathematical Founda-
+     tions of Computer Science 1977, volume 53 of Lecture Notes in Computer Science, pages 162–176.
+     Springer, 1977.
+
+[50] Shmuel Winograd. On the multiplicative complexity of the discrete Fourier transform. Advances
+     in Mathematics, 32(2):83–117, 1979.
+
+[51] Zhihao Yao and Sichao Liu. A numerical refinement of an exact discrete Fourier transform bound.
+     arXiv:2611.01257, 2026.
+

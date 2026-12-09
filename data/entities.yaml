@@ -192,3 +192,8 @@
 - {name: Ligo, kind: org}
 - {name: Kevin Bond, kind: person, affiliations: [OpenAI]}
 - {name: Ethan Byrd, kind: person}
+- {name: Gemini Deep Think, kind: model, affiliations: [Google DeepMind]}
+- {name: AlphaEvolve, kind: tool, affiliations: [Google DeepMind]}
+- {name: Bogdan Georgiev, kind: person}
+- {name: Javier Gómez-Serrano, kind: person}
+- {name: Adam Zsolt Wagner, kind: person}

@@ -1,0 +1,119 @@
+url: https://github.com/aw31/openai-imo-2025-proofs/
+fetched: 2026-12-09
+method: cap browser read
+sha256: 8cdb6f2f5741d381458d4187acc0410ec146dbee6675ecb190bbcfbcd6775086
+body: full text
+---
+Skip to content
+aw31
+openai-imo-2025-proofs
+Type / to search
+Repository navigation
+Code
+Issues
+6
+ (6)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+openai-imo-2025-proofs
+Public
+Watch
+6
+ (6)
+Fork26
+ (26)
+Star480
+ (480)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+aw31
+Initial commit
+9990fe8
+ · 
+History
+1 Commit
+Folders and files
+Name	Last commit message	Last commit date
+
+README.md
+	
+Initial commit
+	
+
+
+problem_1.txt
+	
+Initial commit
+	
+
+
+problem_2.txt
+	
+Initial commit
+	
+
+
+problem_3.txt
+	
+Initial commit
+	
+
+
+problem_4.txt
+	
+Initial commit
+	
+
+
+problem_5.txt
+	
+Initial commit
+	
+Repository files navigation
+README
+OpenAI IMO 2025 Proofs
+
+This repository hosts the proofs produced by our experimental reasoning LLM during its evaluation on the 2025 International Math Olympiad.
+
+About
+No description, website, or topics provided.
+Resources
+Readme
+Activity
+Stars
+480 stars
+Watchers
+6 watching
+Forks
+26 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+aw31Alexander Wei
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

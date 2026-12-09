@@ -2,6 +2,23 @@ title: AI math systems and competitions
 fields: [math]
 summary: Papers and company claims about systems that prove theorems, and how each result was checked.
 entries:
+  - date: 2025-07-19
+    title: OpenAI says an experimental model reached gold-medal level at IMO 2025
+    kind: claim
+    status: claimed
+    summary: Alexander Wei posted that an unreleased OpenAI reasoning model solved 5 of the 6 IMO 2025 problems, 35 of 42 points. He says it sat the exam under the contestants' rules, two 4.5 hour sessions with no tools or internet, and wrote natural-language proofs. OpenAI published the proofs in a GitHub repository. The post and the repository were read. The post does not say the IMO certified the score.
+    who: [OpenAI]
+    sources:
+      - {url: "https://x.com/alexwei_/status/1946477742855532918", outlet: Alexander Wei on X, date: 2025-07-19, role: primary, checked: read}
+      - {url: "https://github.com/aw31/openai-imo-2025-proofs/", outlet: GitHub, date: 2025-07-19, role: primary, checked: read}
+  - date: 2025-07-21
+    title: DeepMind says Gemini Deep Think scored 35 of 42 at IMO 2025, graded by the IMO
+    kind: result
+    status: claimed
+    summary: DeepMind says an advanced version of Gemini Deep Think solved 5 of the 6 problems for 35 points, working in natural language inside the 4.5 hour limit. It says IMO coordinators graded and certified the result with the criteria used for students, and quotes IMO president Gregor Dolinar confirming the score. In 2024 AlphaProof and AlphaGeometry 2 needed experts to translate problems into Lean and two to three days of compute. The IMO's certification is DeepMind's account; the entry stays claimed for that reason.
+    who: [Google DeepMind, Gemini Deep Think]
+    sources:
+      - {url: "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/", outlet: Google DeepMind, date: 2025-07-21, role: primary, checked: read}
   - date: 2025-11-12
     title: DeepMind publishes AlphaProof in Nature
     kind: release

@@ -1,12 +1,3 @@
-// Spaces out requests to one site, so a run never bursts. X answers a burst
-// with a temporary timeout, and arXiv asks API clients for three seconds
-// between calls.
-//
-// `Politeness` keeps one clock per host. `fetchPolitely` waits for the host's
-// gap, runs the fetch, and retries a failure after a growing pause. After three
-// failures in a row the host is skipped for the rest of the run, so a blocked
-// site is not hammered. The caller reports a skip as a failure.
-
 const GAPS_MS: Record<string, number> = {
   "x.com": 20_000,
   "twitter.com": 20_000,

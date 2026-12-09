@@ -1,11 +1,7 @@
 export type Term = {
-  /** The text as an entry writes it. Matching is case-sensitive. */
   term: string;
-  /** Other spellings that stand for the same term. */
   aliases?: string[];
-  /** One or two plain sentences, written for a reader who has not met the term. */
   meaning: string;
-  /** A page that explains the term at more length. */
   url?: string;
 };
 

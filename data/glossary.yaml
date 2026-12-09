@@ -1,10 +1,3 @@
-# Terms a reader may not know. The site links the first use of a term in each
-# summary to an in-page note and lists the notes under the entry.
-#   term     the text as a summary writes it (case-sensitive, whole words)
-#   aliases  other spellings of the same term
-#   meaning  one or two plain sentences
-#   url      a page that explains it at more length
-# A term that no summary uses is an error.
 - term: Lean
   meaning: A programming language and proof checker. A proof written in Lean is checked step by step by the computer, so a finished proof has no gaps.
   url: https://lean-lang.org/

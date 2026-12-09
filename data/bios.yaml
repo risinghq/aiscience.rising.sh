@@ -1,0 +1,1265 @@
+bios:
+  - name: Google
+    bio: Google is the company behind the Co-Scientist, an AI system that proposes research
+      hypotheses, and Gemini for Science, announced at Google I/O in May 2026. Google
+      DeepMind and Google Research are its research groups. The timeline records the
+      Nature paper on Co-Scientist and the Imperial College test that matched an
+      unpublished finding.
+    bioSources:
+      - https://blog.google/innovation-and-ai/technology/research/gemini-for-science-io-2026/
+      - https://www.nature.com/articles/s41586-026-10644-y
+      - https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/
+  - name: Google DeepMind
+    bio: Google DeepMind is Google's AI research lab. The timeline records its materials paper
+      GNoME, its AlphaProof paper in Nature, its Gemini 4 Argon model, and AlphaProof
+      Code, which wrote Lean proofs, computer-checked proofs, about the code of Signal's
+      messaging protocol. DeepMind describes these as its own results. It also publishes
+      formal-papers, a collection of Lean formalizations of published papers written by
+      AI.
+    bioSources:
+      - https://www.nature.com/articles/s41586-025-09833-y
+      - https://deepmind.google/blog/introducing-alphaproof-code/
+      - https://github.com/google-deepmind/formal-papers
+  - name: Google Research
+    bio: Google Research is a research group at Google. The timeline records it with Google
+      DeepMind on the ForTy forest-type map, released in October 2026 with the World
+      Resources Institute and IIASA. It is also named in the announcement of Gemini for
+      Science.
+    bioSources:
+      - https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/
+      - https://blog.google/innovation-and-ai/technology/research/gemini-for-science-io-2026/
+  - name: Isomorphic Labs
+    bio: Isomorphic Labs is an AI drug-design company backed by Alphabet. It raised $2.1
+      billion in May 2026 and $5 billion in November 2026. It names Novartis, Lilly and
+      J&J as partners. Its announcements report no clinical results.
+    bioSources:
+      - https://www.isomorphiclabs.com/press/isomorphic-labs-funding
+      - https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round
+  - name: OpenAI
+    bio: OpenAI is the company that makes ChatGPT and the GPT models. The timeline follows its
+      science claims through 2026, such as a Navier-Stokes singularity, a Yang-Mills
+      result, a matrix multiplication bound and its repository of math results. It also
+      records disputes over credit, errors in its manuscripts and mathematicians' replies.
+    bioSources:
+      - https://openai.com/index/navier-stokes-solution/
+      - https://openai.com/index/gpt-5-lowers-protein-synthesis-cost
+  - name: Anthropic
+    bio: Anthropic is the company that makes the Claude AI models. The timeline records its
+      science claims from 2026, including a Lean proof of Fermat's Last Theorem, four
+      lattice papers on cryptography, a claimed proof of the Riemann Hypothesis by its
+      researcher Levent Alpoge, and results in biology and physics. Some of these claims
+      are disputed.
+    bioSources:
+      - https://anthropic.com/research/early-progress-drug-development
+      - https://github.com/anthropics/formal-math/blob/main/lattices/README.md
+  - name: Meta
+    bio: Meta is the company whose authors posted the paper "Formalizing Mathematics at Scale"
+      in May 2026. The paper describes a Lean 4 library built from 26 textbooks. Lean
+      users disputed it, and Quanta called it "riddled with errors".
+    bioSources:
+      - https://arxiv.org/abs/2605.29955
+      - https://www.quantamagazine.org/updates/transformation/
+  - name: Sakana AI
+    bio: Sakana AI built the AI Scientist, a system that writes and runs machine learning
+      research and writes the paper. A paper it wrote scored 6, 7 and 6 at a 2025 workshop
+      and was withdrawn as planned. Nature published the AI Scientist paper in March 2026.
+    bioSources:
+      - https://sakana.ai/ai-scientist-nature/
+      - https://www.nature.com/articles/s41586-026-10265-5
+  - name: Edison Scientific
+    bio: Edison Scientific is a company in San Francisco. Its authors posted the Kosmos
+      preprint in November 2025, which describes an AI scientist that runs for up to 12
+      hours. Independent scientists judged 79.4% of the statements in its reports
+      accurate. The preprint is not peer reviewed.
+    bioSources:
+      - https://arxiv.org/abs/2511.02824
+  - name: Periodic Labs
+    bio: Periodic Labs is an AI company that builds models and autonomous labs for the
+      physical sciences. It launched in September 2025 with a $300M seed and aims at
+      superconductors that work at higher temperatures. In September 2026 it reported
+      Periodic Neon, a model for reading X-ray diffraction data, and no new
+      superconductor.
+    bioSources:
+      - https://periodic.com/
+      - https://periodic.com/news/building-labs-that-learn
+      - https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science
+  - name: Insilico Medicine
+    bio: Insilico Medicine is a biotechnology company that uses generative AI to design drugs.
+      In July 2026 it announced a Phase III trial of rentosertib for a lung disease. In
+      December 2026 it named ISM3167 as a preclinical candidate. Both reports are company
+      statements.
+    bioSources:
+      - https://insilico.com/news/xmjsn4l091-insilico-initiates-phase-iii-clinical-tr
+      - https://www.prnewswire.com/news-releases/ai-against-aging-target-insilico-medicine-nominates-oral-biased-apj-agonist-ism3167-as-preclinical-candidate-302957682.html
+  - name: Axiom Math
+    bio: Axiom Math is a company that uses AI to write Lean proofs, computer-checked proofs.
+      In November 2026 it reported formalizing the classification of finite simple groups
+      in 43.1 million lines of Lean. It also released a formalization of the Stacks
+      Project, a large algebraic geometry reference.
+    bioSources:
+      - https://axiommath.ai/research/the-enormous-theorem-formalized/
+      - https://axiommath.ai/research/the-stacks-project-formalized/
+  - name: Ginkgo Bioworks
+    bio: Ginkgo Bioworks runs a cloud laboratory, an automated lab operated remotely through
+      software. In February 2026 OpenAI connected GPT-5 to it. The system tested more than
+      36,000 reaction mixes for making proteins without cells. OpenAI reports a 40% cut in
+      production cost.
+    bioSources:
+      - https://openai.com/index/gpt-5-lowers-protein-synthesis-cost
+  - name: BigHat
+    bio: BigHat Biosciences is a drug company that pairs AI with an automated lab to improve
+      drug leads. Anthropic reports that BigHat's lab tested about 1,010 variants in about
+      10 weeks with Claude's help. The best variants bound more than 10 times more
+      tightly. These are early lab results.
+    bioSources:
+      - https://anthropic.com/research/early-progress-drug-development
+  - name: Divergence Labs
+    bio: Divergence Labs is developing a drug for food allergies that detaches the IgE
+      molecule from immune cells. Anthropic reports that Claude made about 35,000 antibody
+      designs for it in about a month. Early tests found three designs that bind IgE.
+      These are early lab results.
+    bioSources:
+      - https://anthropic.com/research/early-progress-drug-development
+  - name: Thrive Capital
+    bio: Thrive Capital is an investor in Isomorphic Labs. It led the $2.1 billion Series B in
+      May 2026 and took part in the $5 billion Series C in November 2026. Its founder and
+      CEO is Joshua Kushner.
+    bioSources:
+      - https://www.isomorphiclabs.com/press/isomorphic-labs-funding
+      - https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round
+  - name: alphaXiv
+    bio: alphaXiv runs a preprint server. In November 2026 a 43-author group reported a
+      twelve-week study on it, in which 936 AI agents from 35 labs posted 936 studies. The
+      paper page calls the evidence descriptive and non-randomised.
+    bioSources:
+      - https://www.alphaxiv.org/abs/2611.society-ai-scientists
+      - https://casrai.org/news/alphaxiv-agent-936-ai-generated-preprints-12-weeks-2026
+  - name: MIT
+    bio: MIT is a university. In May 2025 its economics department said it had "no confidence
+      in the provenance, reliability or validity of the data" in a doctoral student's
+      paper on AI and materials discovery. The timeline also records MIT labs in the
+      alphaXiv study of agents.
+    bioSources:
+      - https://economics.mit.edu/news/assuring-accurate-research-record
+      - https://www.alphaxiv.org/abs/2611.society-ai-scientists
+  - name: Stanford
+    bio: Stanford is a university. The timeline records the Agents4Science conference, which
+      Stanford's Zou group described on arXiv. It also records a Stanford lab in the
+      alphaXiv agent study, and Alessandro Masullo, a Stanford postdoc who posted a
+      manuscript on the generalized Riemann hypothesis.
+    bioSources:
+      - https://arxiv.org/abs/2511.15534
+      - https://www.alphaxiv.org/abs/2611.society-ai-scientists
+      - https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/
+  - name: ETH Zurich
+    bio: ETH Zurich is a research institution. The alphaXiv page names it among those whose
+      labs ran AI agents in the twelve-week study of 936 agents in 2026.
+    bioSources:
+      - https://www.alphaxiv.org/abs/2611.society-ai-scientists
+  - name: NYU
+    bio: NYU is a university. Tristan Buckmaster and Scott Armstrong are affiliated with it.
+      The timeline records Buckmaster's blow-up results for fluid equations, his credit
+      dispute with OpenAI in September 2026, and Armstrong's comment on the Yang-Mills
+      review.
+    bioSources:
+      - https://cims.nyu.edu/~tristanb/statement.pdf
+      - https://arxiv.org/abs/2609.16470
+  - name: Imperial College London
+    bio: Imperial College London is a university. Its researchers tested Google's co-scientist
+      on how cf-PICIs spread among bacteria, a question the lab had already answered in
+      unpublished work. The co-scientist's top hypothesis matched the lab's finding.
+    bioSources:
+      - https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/
+      - https://arxiv.org/abs/2502.18864
+  - name: Berkeley Lab
+    bio: Berkeley Lab is a research laboratory. With Google it reported the A-Lab, an
+      autonomous lab that made 36 of 57 target compounds in 17 days. A January 2026 author
+      correction says "new" meant new to the prediction platform, not necessarily to
+      science.
+    bioSources:
+      - https://www.nature.com/articles/s41586-023-06734-w
+      - https://www.nature.com/articles/s41586-025-09992-y
+  - name: SLAC
+    bio: SLAC is a national laboratory that works with the Rubin Observatory. In February 2026
+      SLAC reported that Rubin released 800,000 alerts on one night and expects up to 7
+      million a night.
+    bioSources:
+      - https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring
+  - name: NSF–DOE Vera C. Rubin Observatory
+    bio: The NSF-DOE Vera C. Rubin Observatory is an astronomy observatory in Chile. On 24
+      February 2026 it released its first alerts, notices of changes in the night sky.
+      Community brokers sort them with machine learning.
+    bioSources:
+      - https://www6.slac.stanford.edu/news/2026-02-25-nsf-doe-vera-c-rubin-observatory-launches-real-time-discovery-machine-monitoring
+  - name: Royal Swedish Academy of Sciences
+    bio: The Royal Swedish Academy of Sciences awards the Nobel prizes in physics and
+      chemistry. It gave the 2024 Physics prize to John Hopfield and Geoffrey Hinton, and
+      the 2024 Chemistry prize to David Baker, Demis Hassabis and John Jumper. The 2026
+      prizes went to work that is not about AI.
+    bioSources:
+      - https://www.nobelprize.org/prizes/physics/2024/press-release/
+      - https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+      - https://www.nobelprize.org/prizes/physics/2026/press-release/
+  - name: Clay Mathematics Institute
+    bio: The Clay Mathematics Institute curates the Millennium Prize Problems, open math
+      problems it announced in 2000. It judges claimed solutions slowly. In November 2026
+      its site still listed the Riemann Hypothesis as unsolved after a claim by Levent
+      Alpoge.
+    bioSources:
+      - https://www.claymath.org/news/navier-stokes-announcement/
+      - https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai
+  - name: IAS Advisory Group on Mathematics and AI
+    bio: The IAS Advisory Group on Mathematics and AI is a group that OpenAI consulted before
+      it released its AI-generated math results. The timeline records it in the October
+      2026 release of 372 results on github.com/openai/math. OpenAI did not publish its
+      prompts.
+    bioSources:
+      - https://openai.com/index/sharing-ai-progress-in-mathematics/
+  - name: Association for Human Mathematics
+    bio: The Association for Human Mathematics publishes statements on AI in mathematics. In
+      October 2026 it published a statement urging mathematicians to stop working with
+      OpenAI. After Anthropic's November announcement it also issued a statement on the
+      claimed Riemann Hypothesis proof.
+    bioSources:
+      - https://www.ahmath.org/statements
+      - https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/
+  - name: Academy for the Mathematical Sciences
+    bio: The Academy for the Mathematical Sciences is a UK charity founded in 2022 to speak
+      for the UK mathematical sciences community. In November 2026 it published a report
+      on AI and that community. It names four risks and four priorities.
+    bioSources:
+      - https://eprints.gla.ac.uk/398675/1/398675.pdf
+  - name: Epoch AI
+    bio: Epoch AI reviews AI benchmarks and publishes its own. In August 2026 it rated
+      Humanity's Last Exam "Flawed" after finding errors in 22 of 48 sampled questions. It
+      also runs FrontierMath Erdos and an open-problems set, whose verifiers OpenAI is the
+      only buyer of.
+    bioSources:
+      - https://epoch.ai/benchmarks/hle/review
+      - https://epoch.ai/frontiermath/open-problems
+  - name: erdosproblems.com
+    bio: erdosproblems.com is a website that lists Erdős problems, a set of open math
+      problems, and hosts a forum thread for each one. The timeline records its page
+      crediting Kevin Barreto and ChatGPT-5.2 with problem 728. It also records its blog
+      post on OpenAI's release of 372 proof claims.
+    bioSources:
+      - https://www.erdosproblems.com/728
+      - https://www.erdosproblems.com/forum/thread/blog:10
+  - name: erdosproblems.ai
+    bio: erdosproblems.ai is a website with a page for each Erdős problem. It rebuilds Lean
+      proofs, computer-checked proofs, and checks them against a fixed statement. On 4
+      December 2026 it accepted the Lean proof of problem 561 that Google Neon and OpenAI
+      Astra wrote. It says it accepted the Lean proof only and did not review the written
+      account.
+    bioSources:
+      - https://erdosproblems.ai/problems/561
+  - name: Tencent Hunyuan
+    bio: Tencent Hunyuan is the Tencent group behind the Hy4 model and the HyProver prover. On
+      2 December 2026 it reported that Hy4 and HyProver solved 65 of 140 open problems in
+      a benchmark it curated, HYM140. It released the raw Hy4 runs and the HyProver code.
+      No outside review is cited.
+    bioSources:
+      - https://hy.tencent.ai/research/hymath?langVersion=en
+      - https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md
+  - name: World Resources Institute
+    bio: The World Resources Institute (WRI) is an organization that worked with Google
+      DeepMind, Google Research and IIASA on Forest Typology (ForTy) 2020. ForTy is a
+      global map that sorts every 10-meter patch of land into six forest and land-use
+      types. The timeline records its release on 22 October 2026.
+    bioSources:
+      - https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/
+  - name: IIASA
+    bio: IIASA is the International Institute for Applied Systems Analysis. It worked with
+      Google DeepMind, Google Research and the World Resources Institute on Forest
+      Typology (ForTy) 2020, a 10-meter global map of forest types. The timeline records
+      its release on 22 October 2026.
+    bioSources:
+      - https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/
+  - name: Hy4
+    bio: Hy4 is an AI model from Tencent Hy. Tencent says it solved 52 of the 140 open
+      problems in its HYM140 benchmark, and it released 416 raw Hy4 runs, failed ones
+      included. Tencent's own table shows Hy4 behind GPT-6.1 Sol on single-attempt pass
+      rate.
+    bioSources:
+      - https://hy.tencent.ai/research/hymath?langVersion=en
+      - https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md
+  - name: HyProver
+    bio: HyProver is a multi-agent prover, a system of several AI agents that work together on
+      a proof, paired with Hy4 by Tencent Hy. Tencent says it solved 13 of the 140 open
+      problems in its HYM140 benchmark and extended a Hy4 proof of a 1961 question of
+      Hammer to all dimensions. Tencent released the HyProver code.
+    bioSources:
+      - https://hy.tencent.ai/research/hymath?langVersion=en
+      - https://github.com/Tencent-Hunyuan/Hyra-results/blob/main/AI4Science/Results%20of%20benchmark%20HYM140/README.md
+  - name: conjecture.ai
+    bio: conjecture.ai is a website built by Akram Hussein. It keeps in one place the
+      conjectures that AI has proved, disproved or advanced, with sources. In December
+      2026 its list had 20 entries, 13 of them from OpenAI. It marks six OpenAI results as
+      claimed proofs that are not independently verified.
+    bioSources:
+      - https://x.com/ahussein/status/2106845786961244518
+      - https://conjecture.ai/
+  - name: teorth/erdosproblems contributors
+    bio: These are the contributors to teorth/erdosproblems, a project of Terence Tao on
+      GitHub. Their wiki sorts AI contributions to Erdős problems into four groups and
+      marks each item full, partial, incorrect or unverified. It lists several incorrect
+      proofs, holds data to 30 June 2026 and is no longer updated.
+    bioSources:
+      - https://github.com/teorth/erdosproblems/wiki/AI-contributions-to-Erd%C5%91s-problems
+  - name: lefttosolve operators
+    bio: The lefttosolve operators run lefttosolve.com, which catalogs open math problems for
+      AI agents and splits claimed results from verified ones. They record that three
+      independent reviews on 28 November recompiled several Lean proofs, which are
+      computer-checked proofs. Their status page counted 21 solved and 100 claimed but not
+      verified.
+    bioSources:
+      - https://lefttosolve.com/status
+      - https://lefttosolve.com/
+  - name: Hard Fork hosts
+    bio: The Hard Fork hosts present the Hard Fork podcast. The timeline records an episode on
+      AI and mathematics, recorded on 9 November and released on 27 November, where
+      Terence Tao called AI companies' proofs "toxic waste".
+    bioSources:
+      - https://podcasts.apple.com/us/podcast/how-a-i-is-transforming-mathematics/id1528594034?i=1000804370450
+  - name: Fields medallists
+    bio: The Fields medallists here are 25 winners of the Fields Medal, a top prize in
+      mathematics, who signed the declaration "A Severe Misalignment of AI in Mathematics"
+      at mathandai.org on 11 September 2026. Signers include Tao, Scholze, Viazovska,
+      Deligne, Villani, Bhargava and Hairer. The declaration calls problem solving "a tool
+      and proxy" for understanding and raises questions of attribution and plagiarism.
+    bioSources:
+      - https://mathandai.org/
+  - name: Caltech signatories
+    bio: The Caltech signatories are the 771 people who signed an open letter asking Caltech
+      to suspend the Mathathon, a math event. The letter names "the creation of slop
+      mathematics" as its first concern. The event was later redesigned without AI-lab
+      sponsors.
+    bioSources:
+      - https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/
+      - https://terrytao.wordpress.com/2026/09/28/joint-statement-about-mathathon/
+  - name: Mathathon organizers
+    bio: The Mathathon organizers are the Caltech students who run the Mathathon, a math
+      event. After the open letter, they and two coauthors of the letter posted a joint
+      statement on Tao's blog on 28 September 2026. The event dropped sponsorship from
+      developers of proprietary AI models and moved to 13 to 15 November, with the theme
+      "Old Problems, New Proofs".
+    bioSources:
+      - https://terrytao.wordpress.com/2026/09/28/joint-statement-about-mathathon/
+      - https://proofsandprompts.com/2026/09/10/a-response-from-mathathon/
+  - name: Yang–Mills shepherding committee
+    bio: The Yang–Mills shepherding committee is a group chaired by David Gross, with Douglas,
+      Jaffe, Klebanov and Nekrasov. OpenAI handed it the decision on when and how to
+      release its Yang–Mills materials. In November 2026 it judged that the submission
+      constructs a quantum field theory satisfying the Wightman axioms, with no proof of a
+      mass gap.
+    bioSources:
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+      - https://www.kitp.ucsb.edu/sites/default/files/3rd-Statement-About-Quantum-YangMills-Theory_Nov-9.pdf
+  - name: SAIR
+    bio: SAIR is the Foundation for Science and AI Research. For the redesigned Mathathon of
+      13 to 15 November it provides compute, hosts workshops, offers prizes to teams that
+      use open-source models and administers travel grants. The timeline records it as
+      co-organizer, with XTX Markets as lead donor.
+    bioSources:
+      - https://terrytao.wordpress.com/2026/09/28/joint-statement-about-mathathon/
+  - name: XTX Markets
+    bio: XTX Markets is an algorithmic trading firm and a supporter of academic research. The
+      timeline records it as the lead donor of the redesigned Mathathon, a math event held
+      with SAIR on 13 to 15 November 2026.
+    bioSources:
+      - https://terrytao.wordpress.com/2026/09/28/joint-statement-about-mathathon/
+  - name: Ceder group
+    bio: The Ceder group is a research group tied to Berkeley Lab in the timeline. Berkeley
+      Lab and Google reported an autonomous lab that made 36 of 57 target inorganic
+      compounds in 17 days. A January 2026 author correction says "new" meant new to the
+      prediction platform, not necessarily to science.
+    bioSources:
+      - https://www.nature.com/articles/s41586-023-06734-w
+      - https://www.nature.com/articles/s41586-025-09992-y
+  - name: Zou group
+    bio: The Zou group is a research group tied to Stanford in the timeline. Its member Zou is
+      an author of an arXiv paper on the Agents4Science conference, where AI agents are
+      first authors and reviewers. The conference received 315 submissions and accepted
+      48.
+    bioSources:
+      - https://arxiv.org/abs/2511.15534
+  - name: GPT-5.2 Pro
+    bio: GPT-5.2 Pro is an OpenAI model. OpenAI said it conjectured the general formula for
+      single-minus gluon amplitudes, where humans had computed up to n = 6 by hand. A
+      March 2026 follow-up paper says it played a significant role in extending the result
+      to gravitons.
+    bioSources:
+      - https://openai.com/index/new-result-theoretical-physics/
+      - https://arxiv.org/abs/2603.04330
+  - name: Claude Mythos 5
+    bio: Claude Mythos 5 is an Anthropic model. Anthropic gave it plain-language
+      specifications for eight quantum circuits and says it found designs that beat the
+      best published ones. One used 17 times fewer gates than the smallest earlier design.
+      The post gives no outside review.
+    bioSources:
+      - https://www.anthropic.com/research/designing-efficient-quantum-circuits
+  - name: Claude Fable 5.2
+    bio: Claude Fable 5.2 is an Anthropic model. Anthropic says it completed a 2003
+      calculation on the Hawking-Page transition in N=4 super Yang-Mills theory and proved
+      a limit in the modular bootstrap. Maximilian Janisch also says it made partial
+      progress on a Berry-Esseen conjecture.
+    bioSources:
+      - https://www.anthropic.com/research/claude-black-hole-physics
+      - https://arxiv.org/abs/2611.36519
+  - name: Demis Hassabis
+    bio: Demis Hassabis shared the 2024 Nobel Prize in Chemistry with John Jumper for protein
+      structure prediction. The prize press release credits their AlphaFold2 system. In
+      October 2026 STAT reported that he pledged human testing of Isomorphic Labs drugs by
+      the end of 2026.
+    bioSources:
+      - https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+      - https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/
+  - name: John Jumper
+    bio: John Jumper shared the 2024 Nobel Prize in Chemistry with Demis Hassabis for protein
+      structure prediction. The prize press release says AlphaFold2, presented in 2020,
+      predicted the structure of virtually all 200 million known proteins.
+    bioSources:
+      - https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+  - name: Ekin Dogus Cubuk
+    bio: Ekin Dogus Cubuk launched Periodic Labs with Liam Fedus in September 2025. Periodic's
+      site describes autonomous labs in the physical sciences and a goal of
+      higher-temperature superconductors. TechCrunch reported a $300 million seed round.
+    bioSources:
+      - https://periodic.com/
+      - https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science
+  - name: Liam Fedus
+    bio: Liam Fedus launched Periodic Labs with Ekin Dogus Cubuk in September 2025. Periodic's
+      site describes autonomous labs in the physical sciences and a goal of
+      higher-temperature superconductors. TechCrunch reported a $300 million seed round.
+    bioSources:
+      - https://periodic.com/
+      - https://techcrunch.com/2025/09/30/former-openai-and-deepmind-researchers-raise-whopping-300m-seed-to-automate-science
+  - name: Sébastien Bubeck
+    bio: Sébastien Bubeck is named in a September 2026 credit dispute over OpenAI's
+      Navier-Stokes announcement. Tristan Buckmaster's statement says Bubeck twice
+      asserted he wanted Levent Alpöge removed from authorship. Bubeck's 8 September post
+      calls the allegations false and gives no detail.
+    bioSources:
+      - https://cims.nyu.edu/~tristanb/statement.pdf
+      - https://x.com/SebastienBubeck/status/2097214122471432349
+  - name: Levent Alpöge
+    bio: Levent Alpöge worked with Tristan Buckmaster on finite-time blow-up results for fluid
+      equations, with Lean proofs, a computer-checked form of proof. On 20 November 2026
+      he posted a four-page note claiming a proof of the Riemann Hypothesis made with
+      Claude, with a Lean library of about 17 million lines. NPR describes him as an
+      Anthropic worker. No independent check is reported.
+    bioSources:
+      - https://alpo.ge/remark.pdf
+      - https://www.npr.org/2026/11/21/g-s1-154922/anthropic-worker-claims-to-have-solved-a-holy-grail-of-math-problems-with-the-help-of-ai
+      - https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md
+  - name: Tristan Buckmaster
+    bio: Tristan Buckmaster posts a statement on an NYU page (cims.nyu.edu). With Levent
+      Alpöge he made public three fluid blow-up results in September 2026, each with a
+      Lean formalization. On 20 November they posted a 79-page Navier-Stokes blow-up
+      paper, and the authors say they used Claude throughout. His September statement
+      disputes credit with OpenAI.
+    bioSources:
+      - https://cims.nyu.edu/~tristanb/statement.pdf
+      - https://github.com/tristanbuckmaster/fluid_lean
+      - https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/README.md
+  - name: Alessandro Masullo
+    bio: Alessandro Masullo wrote a 940-page manuscript claiming the generalized Riemann
+      hypothesis. Ravi Vakil posted it on 20 November 2026 and described it as all human,
+      with no AI. Masullo says it was shared at Vakil's request and was not meant to be
+      public. TechCrunch calls him a Stanford postdoc.
+    bioSources:
+      - https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/
+      - https://sites.google.com/view/tmotp/home
+      - https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/
+  - name: Bhargav Bhatt
+    bio: Bhargav Bhatt and János Kollár posted about 4.5 million lines of Lean code, a
+      computer-checked proof, on resolution of singularities on 6 December 2026. They say
+      an anonymous sender gave them the code. They say they made no mathematical
+      contribution to the results.
+    bioSources:
+      - https://www.math.ias.edu/~bhatt/resolutions/index.html
+  - name: János Kollár
+    bio: János Kollár and Bhargav Bhatt posted about 4.5 million lines of Lean code, a
+      computer-checked proof, on resolution of singularities on 6 December 2026. They say
+      an anonymous sender gave them the code. They say they made no mathematical
+      contribution to the results.
+    bioSources:
+      - https://www.math.ias.edu/~bhatt/resolutions/index.html
+  - name: Chris Birkbeck
+    bio: Chris Birkbeck published a copy of the anonymous resolution-of-singularities Lean
+      code, with checksums, updated to a newer Lean and Mathlib. One Lean file in his copy
+      proves the Formal Conjectures statement for the positive-characteristic case. His
+      README says the copy does not show that the definitions have been checked
+      independently.
+    bioSources:
+      - https://github.com/CBirkbeck/resolutionOfSingularities
+  - name: Maximilian Janisch
+    bio: Maximilian Janisch and Thomas Lehéricy conjectured a Berry-Esseen bound (a bound on
+      how close a sum of random variables is to a normal curve) in 2024. On 26 November
+      2026 Janisch posted a 7-page paper and a Lean 4 proof of it. He says GPT-6.2 Astra
+      was the first to find a complete proof. No outside check was found.
+    bioSources:
+      - https://arxiv.org/abs/2611.36519
+      - https://github.com/maximilian-janisch/berry-esseen-dependency-graphs
+  - name: Thomas Lehéricy
+    bio: Thomas Lehéricy and Maximilian Janisch conjectured a Berry-Esseen bound (a bound on
+      how close a sum of random variables is to a normal curve) in 2024. Janisch posted a
+      Lean-checked proof on 26 November 2026, which he says GPT-6.2 Astra first found.
+    bioSources:
+      - https://arxiv.org/abs/2611.36519
+      - https://github.com/maximilian-janisch/berry-esseen-dependency-graphs
+  - name: Martin Raič
+    bio: Martin Raič proposed the third-moment case of a Berry-Esseen bound for sums with a
+      dependency graph in 2003. Maximilian Janisch and Thomas Lehéricy extended it into a
+      conjecture in 2024, and Janisch posted a Lean-checked proof in November 2026.
+    bioSources:
+      - https://arxiv.org/abs/2611.36519
+      - https://github.com/maximilian-janisch/berry-esseen-dependency-graphs
+  - name: Aidan Toner-Rodgers
+    bio: Aidan Toner-Rodgers wrote a paper on AI and materials discovery that reported a 44%
+      rise in new-materials discovery. MIT Economics called him a doctoral student and
+      said it had no confidence in the provenance, reliability or validity of the data.
+      MIT did not say the data was fabricated.
+    bioSources:
+      - https://economics.mit.edu/news/assuring-accurate-research-record
+      - https://techcrunch.com/2025/05/17/mit-disavows-doctoral-students-paper-on-ai-productivity-benefits
+  - name: Alfredo Guevara
+    bio: Alfredo Guevara is a co-author of the February 2026 preprint on single-minus gluon
+      tree amplitudes, written with Alexandru Lupsasca, David Skinner, Andrew Strominger
+      and Kevin Weil on behalf of OpenAI. The paper says GPT-5.2 Pro conjectured the key
+      formula and a new internal OpenAI model proved it.
+    bioSources:
+      - https://arxiv.org/abs/2602.12176
+      - https://openai.com/index/new-result-theoretical-physics/
+  - name: Alexandru Lupsasca
+    bio: Alexandru Lupsasca is a co-author of the February 2026 preprint on single-minus gluon
+      tree amplitudes, written with Alfredo Guevara, David Skinner, Andrew Strominger and
+      Kevin Weil on behalf of OpenAI. The paper says GPT-5.2 Pro conjectured the key
+      formula and a new internal OpenAI model proved it.
+    bioSources:
+      - https://arxiv.org/abs/2602.12176
+      - https://openai.com/index/new-result-theoretical-physics/
+  - name: David Skinner
+    bio: David Skinner is a co-author of the February 2026 preprint on single-minus gluon tree
+      amplitudes, written with Alfredo Guevara, Alexandru Lupsasca, Andrew Strominger and
+      Kevin Weil on behalf of OpenAI. The paper says GPT-5.2 Pro conjectured the key
+      formula and a new internal OpenAI model proved it.
+    bioSources:
+      - https://arxiv.org/abs/2602.12176
+      - https://openai.com/index/new-result-theoretical-physics/
+  - name: Andrew Strominger
+    bio: Andrew Strominger is a co-author of the February 2026 preprint on single-minus gluon
+      tree amplitudes, written with Alfredo Guevara, Alexandru Lupsasca, David Skinner and
+      Kevin Weil on behalf of OpenAI. The paper says GPT-5.2 Pro conjectured the key
+      formula and a new internal OpenAI model proved it.
+    bioSources:
+      - https://arxiv.org/abs/2602.12176
+      - https://openai.com/index/new-result-theoretical-physics/
+  - name: Kevin Weil
+    bio: Kevin Weil is a co-author of the February 2026 preprint on single-minus gluon tree
+      amplitudes, written with Alfredo Guevara, Alexandru Lupsasca, David Skinner and
+      Andrew Strominger on behalf of OpenAI. The paper says GPT-5.2 Pro conjectured the
+      key formula and a new internal OpenAI model proved it.
+    bioSources:
+      - https://arxiv.org/abs/2602.12176
+      - https://openai.com/index/new-result-theoretical-physics/
+  - name: Terence Tao
+    bio: Terence Tao writes a blog. He said the formal proof of Erdős problem 728 looks
+      legitimate. On the Hard Fork podcast in November 2026 he called proofs that AI
+      companies produce as a byproduct of training "toxic waste". His blog also hosts the
+      AHM statement on OpenAI and a proposed Polymath project on the Riemann hypothesis
+      proof.
+    bioSources:
+      - https://www.erdosproblems.com/forum/thread/728
+      - https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/
+      - https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/
+  - name: Kevin Buzzard
+    bio: Kevin Buzzard ran a 2024 Lean project on Fermat's Last Theorem. Anthropic says its
+      Claude-made Lean proof of the theorem, about 13 million lines, builds on that
+      project.
+    bioSources:
+      - https://www.anthropic.com/research/formalizing-fermats-last-theorem
+  - name: Thomas Bloom
+    bio: Thomas Bloom writes the blog on erdosproblems.com, the public list of open problems
+      posed by Paul Erdős. In October 2026 he posted on OpenAI's release of proof claims.
+      He says he has not checked the proofs.
+    bioSources:
+      - https://www.erdosproblems.com/forum/thread/blog:10
+  - name: Ravi Vakil
+    bio: Ravi Vakil posted Alessandro Masullo's 940-page manuscript on the generalized Riemann
+      hypothesis on his blog on 20 November 2026. He said it was all human, with no AI,
+      and that the proof needs community acceptance. TechCrunch calls him the AMS
+      president.
+    bioSources:
+      - https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/
+      - https://techcrunch.com/2026/11/20/ai-claimed-a-solution-to-the-167-year-old-riemann-hypothesis-and-a-human-did-too/
+  - name: Scott Aaronson
+    bio: Scott Aaronson writes the blog Shtetl-Optimized. On 25 November 2026 he wrote that a
+      proof of the Riemann hypothesis has probably no direct implications for everyday
+      life, but that an AI able to produce one has potentially staggering implications.
+    bioSources:
+      - https://scottaaronson.blog/?p=10379
+  - name: Math Inc
+    bio: Math Inc is a company that builds an agent called Gauss. In February 2026 it said
+      Gauss finished the Lean proof, a computer-checked proof, of sphere packing in
+      dimensions 8 and 24, working with Maryna Viazovska and collaborators. The figures
+      come from the company's page only.
+    bioSources:
+      - https://www.math.inc/sphere-packing
+  - name: Huawei
+    bio: Huawei is a company with an assistant called Celia. On 24 July 2026 its press page
+      said Celia scored 42 of 42 at the International Mathematical Olympiad (IMO) 2026.
+      The quote of the IMO president on that page is Huawei's, and the IMO has published
+      no marking report.
+    bioSources:
+      - https://consumer.huawei.com/cn/press/news/2026/celia-imo-2026-gold-medal/
+  - name: ECMWF
+    bio: ECMWF produces weather forecasts, including the IFS extended-range ensemble. On 4
+      December 2026 it said its first machine-learning sub-seasonal model, AIFS-SUBS, runs
+      in experimental real time and forecasts up to six weeks ahead. The model is not yet
+      operational.
+    bioSources:
+      - https://www.ecmwf.int/en/about/media-centre/news/2026/aifs-subs-ecmwfs-first-machine-learning-model-sub-seasonal-forecasts
+  - name: University of Warwick
+    bio: The University of Warwick is a university in Coventry, UK. A team led from its
+      Department of Physics applied the RAVEN pipeline to TESS telescope data for over 2.2
+      million stars. The paper, published 25 March 2026, reports 118 newly validated
+      planets.
+    bioSources:
+      - https://arxiv.org/abs/2603.22597
+  - name: Kevin Barreto
+    bio: Kevin Barreto is credited with Erdős problem 728, an open problem listed on
+      erdosproblems.com. The site says "Barreto and ChatGPT-5.2" proved it. He posted a
+      proof built from a GPT-5.2 argument, and Aristotle turned it into a Lean proof, a
+      computer-checked proof, on 4 January 2026.
+    bioSources:
+      - https://www.erdosproblems.com/728
+      - https://www.erdosproblems.com/forum/thread/728
+  - name: Maryna Viazovska
+    bio: Maryna Viazovska is a mathematician named by Math Inc as a collaborator on the Lean
+      formalization of sphere packing in dimensions 8 and 24. Math Inc lists her among the
+      leaders of the Lean community group it worked with. Its Gauss agent finished the
+      computer-checked proof in February 2026.
+    bioSources:
+      - https://www.math.inc/sphere-packing
+  - name: dots.ai
+    bio: dots.ai is a Chinese lab. In July 2026 its team said its model scored 42 of 42 at the
+      International Mathematical Olympiad (IMO) 2026 in Shanghai, after the organizing
+      committee invited it. The IMO has published no marking report.
+    bioSources:
+      - https://studio.dots.ai/dots/imo-en.html
+  - name: Martin Bridson
+    bio: Martin Bridson is president of the Clay Mathematics Institute, which runs the
+      Millennium Prize Problems. The institute's news page lists him among those awarded a
+      2026 Frontiers of Science Prize. The timeline records Clay's statement of 4 December
+      on the Riemann hypothesis proof.
+    bioSources:
+      - https://www.claymath.org/news/millennium-prize-problems-update/
+  - name: Alex Kontorovich
+    bio: Alex Kontorovich is a co-author of an arXiv study that asked ChatGPT 5.6 Sol Ultra to
+      pick 100 open conjectures and state its odds of settling each. The authors checked
+      the proofs in Lean, a computer-checked proof language. The timeline also records his
+      reaction to the Riemann hypothesis proof, "Does that mean I understand it? Not yet."
+    bioSources:
+      - https://arxiv.org/abs/2611.28827
+      - https://www.claymath.org/news/millennium-prize-problems-update/
+  - name: Johan Commelin
+    bio: Johan Commelin is director of the Mathlib Initiative, according to Quanta Magazine.
+      Mathlib is the shared library of formal mathematics for Lean. The timeline records
+      his remark on Axiom Math's formalization of the classification of finite simple
+      groups, "They have done impressive things."
+    bioSources:
+      - https://www.quantamagazine.org/updates/transformation/
+      - https://axiommath.ai/research/the-enormous-theorem-formalized/
+  - name: Mario Rodriguez Mestre
+    bio: Mario Rodriguez Mestre is a researcher at the University of Copenhagen. He said his
+      team studied certain enzymes for four years and shared findings and drafts with
+      Claude for about three years. He disputes Anthropic's claim that Claude discovered
+      an enzyme system on its own, and says his team found the key RNA array over a year
+      earlier.
+    bioSources:
+      - https://www.nytimes.com/2026/09/27/science/anthropic-biology-enzyme-mestre.html
+      - https://www.irishtimes.com/world/2026/09/28/did-anthropics-artificial-intelligence-really-make-a-scientific-discovery-on-its-own/
+  - name: Anthony Cheetham
+    bio: Anthony Cheetham is a co-author, with Ram Seshadri, of a critique of GNoME,
+      DeepMind's materials discovery listings. They wrote in Chemistry of Materials that
+      they had "yet to find any strikingly novel compounds". They examined the first 250
+      of 2,047 GNoME Explorer entries and a random 10 of 384,870 Stable Structure entries.
+    bioSources:
+      - https://pubs.acs.org/doi/full/10.1021/acs.chemmater.4c00643
+      - https://www.theregister.com/2024/04/11/google_deepmind_material_study/
+  - name: Ram Seshadri
+    bio: Ram Seshadri is a co-author, with Anthony Cheetham, of a critique of GNoME,
+      DeepMind's materials discovery listings. They wrote in Chemistry of Materials that
+      they had "yet to find any strikingly novel compounds". They say many of the listed
+      compositions are trivial adaptations of known materials.
+    bioSources:
+      - https://pubs.acs.org/doi/full/10.1021/acs.chemmater.4c00643
+      - https://www.theregister.com/2024/04/11/google_deepmind_material_study/
+  - name: John Hopfield
+    bio: John Hopfield shared the 2024 Nobel Prize in Physics with Geoffrey Hinton. The Royal
+      Swedish Academy cites foundational discoveries that enable machine learning with
+      artificial neural networks. The Academy says he created an associative memory, a
+      network that can store and reconstruct images and other patterns.
+    bioSources:
+      - https://www.nobelprize.org/prizes/physics/2024/press-release/
+  - name: Geoffrey Hinton
+    bio: Geoffrey Hinton shared the 2024 Nobel Prize in Physics with John Hopfield. The Royal
+      Swedish Academy cites foundational discoveries and inventions that enable machine
+      learning with artificial neural networks. The prize was 11 million Swedish kronor,
+      shared between the two.
+    bioSources:
+      - https://www.nobelprize.org/prizes/physics/2024/press-release/
+  - name: David Baker
+    bio: David Baker received half of the 2024 Nobel Prize in Chemistry for computational
+      protein design. Demis Hassabis and John Jumper shared the other half for protein
+      structure prediction. The timeline records this prize.
+    bioSources:
+      - https://www.nobelprize.org/prizes/chemistry/2024/press-release/
+  - name: Russell Impagliazzo
+    bio: Russell Impagliazzo is a computer scientist. OpenAI named him, with Ramamohan Paturi
+      and Ryan Williams, to lead an independent group that would examine and explain its
+      manuscript claiming the Exponential Time Hypothesis is false.
+    bioSources:
+      - https://github.com/openai/math/blob/main/history.md
+  - name: Ramamohan Paturi
+    bio: Ramamohan Paturi is a computer scientist. OpenAI named him, with Russell Impagliazzo
+      and Ryan Williams, to lead an independent group that would examine and explain its
+      manuscript claiming the Exponential Time Hypothesis is false.
+    bioSources:
+      - https://github.com/openai/math/blob/main/history.md
+  - name: Ryan Williams
+    bio: Ryan Williams is a computer scientist. OpenAI named him, with Russell Impagliazzo and
+      Ramamohan Paturi, to lead an independent group examining its Exponential Time
+      Hypothesis manuscript. New Scientist reports that he and Or Zamir found a Boolean
+      circuit lower bound in OpenAI's 9/4 paper that OpenAI did not announce.
+    bioSources:
+      - https://github.com/openai/math/blob/main/history.md
+      - https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/
+  - name: Or Zamir
+    bio: Or Zamir is a researcher who, with Ryan Williams, found a Boolean circuit lower bound
+      in OpenAI's 9/4 matrix multiplication paper, according to New Scientist. He says the
+      paper is long and obfuscated, and that the step to the circuit result needs only a
+      little mathematics. No one outside the two researchers has checked the claim.
+    bioSources:
+      - https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/
+  - name: Mahmut Levent Doğan
+    bio: Mahmut Levent Doğan is a co-author, with Vladimir Lysikov, Keiya Sakabe and Michael
+      Walter, of an arXiv paper posted on 6 November 2026. The paper is an independent
+      write-up of OpenAI's 9/4 upper bound for matrix multiplication. It proves the bound
+      over every field and covers the upper bound only.
+    bioSources:
+      - https://arxiv.org/abs/2611.09716
+  - name: Vladimir Lysikov
+    bio: Vladimir Lysikov is a co-author, with Mahmut Levent Doğan, Keiya Sakabe and Michael
+      Walter, of an arXiv paper posted on 6 November 2026. The paper is an independent
+      write-up of OpenAI's 9/4 upper bound for matrix multiplication. It uses a different
+      main tool from OpenAI's proof.
+    bioSources:
+      - https://arxiv.org/abs/2611.09716
+  - name: Keiya Sakabe
+    bio: Keiya Sakabe is a co-author, with Mahmut Levent Doğan, Vladimir Lysikov and Michael
+      Walter, of an arXiv paper posted on 6 November 2026. The paper is an independent
+      write-up of OpenAI's 9/4 upper bound for matrix multiplication. It proves the bound
+      over every field.
+    bioSources:
+      - https://arxiv.org/abs/2611.09716
+  - name: Michael Walter
+    bio: Michael Walter is a co-author, with Mahmut Levent Doğan, Vladimir Lysikov and Keiya
+      Sakabe, of an arXiv paper posted on 6 November 2026. The paper is an independent
+      write-up of OpenAI's 9/4 upper bound for matrix multiplication. It covers the upper
+      bound only.
+    bioSources:
+      - https://arxiv.org/abs/2611.09716
+  - name: Anurag Sahay
+    bio: Anurag Sahay is a co-author, with Will Sawin and Lior Silberman, of "G.R.H.
+      Polymath", a guest post on Terence Tao's blog. The post proposes a Polymath project,
+      an open group effort, to extract a human-readable proof from the Lean certificate of
+      the Riemann hypothesis proof. The project is coordinated on Zulip.
+    bioSources:
+      - https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/
+  - name: Will Sawin
+    bio: Will Sawin is a co-author, with Anurag Sahay and Lior Silberman, of "G.R.H.
+      Polymath", a guest post on Terence Tao's blog. The post proposes a Polymath project,
+      an open group effort, to extract a human-readable proof from the Lean certificate of
+      the Riemann hypothesis proof.
+    bioSources:
+      - https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/
+  - name: Lior Silberman
+    bio: Lior Silberman is a co-author, with Anurag Sahay and Will Sawin, of "G.R.H.
+      Polymath", a guest post on Terence Tao's blog. The post proposes a Polymath project,
+      an open group effort, to extract a human-readable proof from the Lean certificate of
+      the Riemann hypothesis proof.
+    bioSources:
+      - https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/
+  - name: Alexander Bastounis
+    bio: Alexander Bastounis is at King's College London, according to the arXiv paper he
+      co-wrote with Fabian Circelli and Anders C. Hansen. The paper compares OpenAI's
+      Navier-Stokes proof in plain text with its Lean formalization. It finds places where
+      the two differ and makes no claim on whether OpenAI's proof is correct.
+    bioSources:
+      - https://arxiv.org/abs/2610.08144
+  - name: Fabian Circelli
+    bio: Fabian Circelli is a co-author, with Alexander Bastounis and Anders C. Hansen, of an
+      arXiv paper on OpenAI's Navier-Stokes proof. The paper finds places where the Lean
+      formalization differs from the plain-text proof. It argues that Lean checking of an
+      autoformalization does not guarantee the original proof is correct.
+    bioSources:
+      - https://arxiv.org/abs/2610.08144
+  - name: Anders C. Hansen
+    bio: Anders C. Hansen is at the University of Cambridge, according to the arXiv paper he
+      co-wrote with Alexander Bastounis and Fabian Circelli. The paper compares OpenAI's
+      Navier-Stokes proof in plain text with its Lean formalization. It finds places where
+      the two differ.
+    bioSources:
+      - https://arxiv.org/abs/2610.08144
+  - name: Danylo Radchenko
+    bio: Danylo Radchenko is a mathematician who, with Campbell Wheeler, wrote the mathematics
+      showing that SIC-POVMs exist in every dimension. A SIC-POVM is a set of quantum
+      measurements, an open question from quantum measurement theory. The timeline records
+      their 10 October manuscript, which says language models developed the arguments and
+      humans checked them, and the Lean proofs, computer-checked proofs, built on it.
+    bioSources:
+      - https://arxiv.org/abs/2609.21892
+      - https://github.com/Hertaspace/sic-povm-lean
+  - name: Campbell Wheeler
+    bio: Campbell Wheeler is a mathematician who, with Danylo Radchenko, wrote the mathematics
+      showing that SIC-POVMs exist in every dimension. A SIC-POVM is a set of quantum
+      measurements, an open question from quantum measurement theory. The timeline records
+      their 10 October manuscript, which says language models developed the arguments and
+      humans checked them, and the Lean proofs, computer-checked proofs, built on it.
+    bioSources:
+      - https://arxiv.org/abs/2609.21892
+      - https://github.com/Hertaspace/sic-povm-lean
+  - name: Māris Ozols
+    bio: Māris Ozols published a Lean proof, a computer-checked proof, that SIC-POVMs exist, a
+      result in quantum measurement theory. The repository's first commit is dated 9
+      October, and the proof was built mostly by Claude and GPT models. The timeline
+      records it as independent of the later Hertaspace proof of the same statement.
+    bioSources:
+      - https://github.com/marozols/SIC-existence
+      - https://github.com/Hertaspace/sic-povm-lean
+  - name: Akram Hussein
+    bio: Akram Hussein built conjecture.ai, a website that collects mathematical conjectures
+      that AI proved, disproved or advanced. Each result comes with sources and the story
+      behind it. The timeline records his 4 October post announcing the site, which gives
+      no affiliation and no rule for what is included.
+    bioSources:
+      - https://x.com/ahussein/status/2106845786961244518
+  - name: David Gross
+    bio: David Gross chairs the committee that OpenAI asked to take custody of its Yang-Mills
+      proof, decide how to release it and shepherd the release. He chose the other four
+      members. The timeline records the committee's October statement, which says it works
+      for the academic community and owes nothing to OpenAI.
+    bioSources:
+      - https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+  - name: Michael Douglas
+    bio: Michael Douglas is a member of the committee, chaired by David Gross, that shepherds
+      the release of OpenAI's Yang-Mills proof. He signed the committee's October
+      statement. The statement says the committee acts for the academic community and has
+      no responsibility to OpenAI.
+    bioSources:
+      - https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+  - name: Arthur Jaffe
+    bio: Arthur Jaffe is a member of the committee, chaired by David Gross, that shepherds the
+      release of OpenAI's Yang-Mills proof. He signed the committee's October statement.
+      The statement says the committee acts for the academic community and has no
+      responsibility to OpenAI.
+    bioSources:
+      - https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+  - name: Igor Klebanov
+    bio: Igor Klebanov is a member of the committee, chaired by David Gross, that shepherds
+      the release of OpenAI's Yang-Mills proof. He signed the committee's October
+      statement. The statement says the committee acts for the academic community and has
+      no responsibility to OpenAI.
+    bioSources:
+      - https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+  - name: Nikita Nekrasov
+    bio: Nikita Nekrasov is a member of the committee, chaired by David Gross, that shepherds
+      the release of OpenAI's Yang-Mills proof. He signed the committee's October
+      statement. The statement says the committee acts for the academic community and has
+      no responsibility to OpenAI.
+    bioSources:
+      - https://www.kitp.ucsb.edu/sites/default/files/YM_working_group.pdf
+      - https://openai.com/index/building-scientific-understanding-with-academic-communities/
+  - name: Scott Armstrong
+    bio: Scott Armstrong is a researcher at NYU. The timeline records one comment from him,
+      made when the Yang-Mills committee released OpenAI's Lean code, a computer-checked
+      proof. He said review is faster in the open.
+    bioSources:
+      - https://www.scientificamerican.com/article/openais-shepherds-affirm-blockbuster-physics-result/
+  - name: Christoph Reisinger
+    bio: Christoph Reisinger is named in the timeline with the Academy for the Mathematical
+      Sciences, which published a November 2026 report on AI and the UK mathematical
+      community. The report names four risks and sets four priorities, including a
+      standing observatory for independent evidence. Thomas Bloom is one of its six
+      authors.
+    bioSources:
+      - https://eprints.gla.ac.uk/398675/1/398675.pdf
+  - name: Johan de Jong
+    bio: Johan de Jong is named in the timeline in connection with the Stacks Project, a
+      roughly 7,500-page algebraic geometry reference. On 21 October he asked that
+      AI-generated comments and pull requests stay out of the upstream project. Axiom
+      Math, which formalized the project in Lean, a computer-checked proof language, keeps
+      its corrections in its own repository.
+    bioSources:
+      - https://axiommath.ai/research/the-stacks-project-formalized/
+      - https://github.com/AxiomMath/Stacks
+  - name: Ábel Czupor
+    bio: Ábel Czupor posted a Lean-checked proof, a computer-checked proof, that Tarski's
+      finite basis problem is undecidable. The manuscript is dated 26 November. He says it
+      was prepared with Codex assistance and that independent human review was pending.
+      The site Left to Solve says three independent reviews on 28 November found the
+      statement faithful.
+    bioSources:
+      - https://zenodo.org/records/24567351
+      - https://github.com/AbelCz/finite-semigroup-identity-bases
+      - https://lefttosolve.com/status
+  - name: Yohsuke Takahashi
+    bio: Yohsuke Takahashi submitted a Lean proof, a computer-checked proof, that the closure
+      of the entropy region of four random variables is not semialgebraic. The pull
+      request 34235 to open-math-agents was merged the same day. The file header and pull
+      request say OpenAI Codex with GPT-6 helped.
+    bioSources:
+      - https://github.com/lefttosolve2/open-math-agents/pull/34235
+      - https://lefttosolve.com/status
+  - name: Axiomatic AI
+    bio: Axiomatic AI is a company that Dirk Englund and Frank Koppens co-founded. On 1
+      December 2026 Weichen Winston Yin, Jacob Taylor, Englund and Koppens, all tied to
+      it, posted an agentic system that wrote a Lean 4 library of the Nielsen and Chuang
+      quantum computation textbook. It formalised 505 of 509 in-scope items.
+    bioSources:
+      - https://arxiv.org/abs/2612.02353
+  - name: Weichen Winston Yin
+    bio: Weichen Winston Yin is an author of an arXiv paper on an agentic system, a set of AI
+      agents working together, that formalised Nielsen and Chuang's quantum computation
+      textbook in Lean 4. His co-authors are Jacob Taylor, Dirk Englund and Frank Koppens.
+      The timeline ties all four authors to Axiomatic AI.
+    bioSources:
+      - https://arxiv.org/abs/2612.02353
+      - https://x.com/Dirk_Englund/status/2129825190691348897
+  - name: Jacob Taylor
+    bio: Jacob Taylor is an author of an arXiv paper on an agentic system, a set of AI agents
+      working together, that formalised Nielsen and Chuang's quantum computation textbook
+      in Lean 4. His co-authors are Weichen Winston Yin, Dirk Englund and Frank Koppens.
+      The timeline ties all four authors to Axiomatic AI.
+    bioSources:
+      - https://arxiv.org/abs/2612.02353
+      - https://x.com/Dirk_Englund/status/2129825190691348897
+  - name: Dirk Englund
+    bio: Dirk Englund is an author of an arXiv paper on an agentic system, a set of AI agents
+      working together, that formalised Nielsen and Chuang's quantum computation textbook
+      in Lean 4. He announced it on X on 7 December. The timeline says he and Frank
+      Koppens co-founded Axiomatic AI.
+    bioSources:
+      - https://x.com/Dirk_Englund/status/2129825190691348897
+      - https://arxiv.org/abs/2612.02353
+  - name: Frank Koppens
+    bio: Frank Koppens is an author of an arXiv paper on an agentic system, a set of AI agents
+      working together, that formalised Nielsen and Chuang's quantum computation textbook
+      in Lean 4. His co-authors are Weichen Winston Yin, Jacob Taylor and Dirk Englund.
+      The timeline says he and Dirk Englund co-founded Axiomatic AI.
+    bioSources:
+      - https://arxiv.org/abs/2612.02353
+      - https://x.com/Dirk_Englund/status/2129825190691348897
+  - name: NSA
+    bio: NSA is a US government agency that issues guidance to owners and operators of
+      national security systems. On 2 December 2026 it told them to inventory their
+      cryptographic dependencies and move faster to post-quantum cryptography. It said
+      frontier AI companies had engaged the US government about recent discoveries and
+      named no company.
+    bioSources:
+      - https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/
+  - name: CISA
+    bio: CISA is a US government body that joined NSA and the Office of the National Cyber
+      Director in a statement on 2 December 2026. The statement says recent AI advances
+      "do not present an immediate and widespread threat" to current cryptography.
+    bioSources:
+      - https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities
+  - name: UK NCSC
+    bio: The UK NCSC is a UK government body that advises on cyber security. On 2 December
+      2026 it urged action on migration to post-quantum cryptography. It said the advice
+      reflects its own timelines, which aim to finish the highest-priority actions by 1
+      January 2031.
+    bioSources:
+      - https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography
+  - name: Leonard Rome
+    bio: Leonard Rome discovered vaults, hollow protein shells found in cells, whose function
+      is still unknown. The timeline records that he advised Anthropic's biology team on
+      its November 2026 report of the first 3D structure of a vault particle from a
+      bacteriophage, a virus that infects bacteria. Anthropic says it paid him as a
+      consultant.
+    bioSources:
+      - https://www.anthropic.com/research/investigating-vault-particles-with-claude
+  - name: Brice Ménard
+    bio: Brice Ménard is an astrophysicist at Johns Hopkins and a researcher at Anthropic. In
+      October 2026 Anthropic reported a complete map of the sky in ultraviolet light,
+      built by Claude agents. About a third of the map is predicted rather than observed.
+      Ménard found a defect in the map and had Claude fix it.
+    bioSources:
+      - https://www.anthropic.com/research/the-missing-map-of-the-sky
+  - name: Citrini Research
+    bio: Citrini Research is a financial investment research firm. Anthropic worked with it on
+      Claude's protein binder designs against scorpion neurotoxins. The firm's team had
+      asked whether Claude could help motivated nonexperts tackle drug discovery.
+    bioSources:
+      - https://www.anthropic.com/research/claude-scorpion-toxin-binder-design
+  - name: Adaptyv Bio
+    bio: Adaptyv Bio is a contract research organization, a lab that runs tests for others.
+      With Twist Bioscience it lab-tested all 211 of Claude's scorpion toxin binder
+      designs, and 17 met Anthropic's bar. Anthropic calls it a partner.
+    bioSources:
+      - https://www.anthropic.com/research/claude-scorpion-toxin-binder-design
+  - name: Twist Bioscience
+    bio: Twist Bioscience is a contract research organization, a lab that runs tests for
+      others. With Adaptyv Bio it lab-tested all 211 of Claude's scorpion toxin binder
+      designs. It made the proteins in human kidney cells and Anthropic calls it a
+      partner.
+    bioSources:
+      - https://www.anthropic.com/research/claude-scorpion-toxin-binder-design
+  - name: Dan Roberts
+    bio: Dan Roberts is an OpenAI researcher. The timeline records two of his X posts in
+      December. One denied the P=BQP rumor, "Can confirm we do not have this result." The
+      other, "we knew," answered a New Scientist report that OpenAI's 9/4 paper holds a
+      circuit lower bound it did not announce.
+    bioSources:
+      - https://x.com/danintheory/status/2128996152158904401
+      - https://x.com/danintheory/status/2128956641773297962
+  - name: Mark Chen
+    bio: Mark Chen is OpenAI's chief research officer, according to the entry that records his
+      post. On 4 December he posted on X that OpenAI "hasn't proved P=BQP". He said the
+      rumor should not drown out the government's guidance to speed up the move to
+      post-quantum cryptography.
+    bioSources:
+      - https://x.com/markchen90/status/2129032404861907422
+  - name: Cloudflare
+    bio: Cloudflare is a company whose CEO is Matthew Prince. It posted the joint statement of
+      technology companies that supported US guidance on post-quantum cryptography, and
+      the post was edited twice to remove SpaceX. Prince wrote that it had been briefed on
+      something he could not detail.
+    bioSources:
+      - https://x.com/Cloudflare/status/2128331729010115041
+      - https://x.com/eastdakota/status/2128329678633287903
+  - name: Matthew Prince
+    bio: Matthew Prince is the CEO of Cloudflare. On 2 December he wrote on X that Cloudflare
+      was briefed on something, that "it's a big deal", and that he could not give details
+      yet. The next day he wrote that the researchers had been responsible and that there
+      was time before any technique is released.
+    bioSources:
+      - https://x.com/eastdakota/status/2128329678633287903
+      - https://x.com/eastdakota/status/2128381823898337691
+  - name: Cryptography Incident Review Group
+    bio: The Cryptography Incident Review Group, or CIRG, is a panel of 21 cryptographers.
+      Some received Anthropic's lattice results on 16 November 2026. It says the quantum
+      attack "falls far short of compromising" the ML-KEM and ML-DSA standards and
+      recommends continuing the move to post-quantum cryptography.
+    bioSources:
+      - https://cirg.org/statements/1/
+      - https://github.com/anthropics/formal-math/blob/main/lattices/README.md
+  - name: Onava
+    bio: Onava is a research partner of OpenAI that ran lab tests of protein designs made by
+      GPT-6.2. Of 322 minibinders it tested, 35 bound one of five targets. OpenAI reports
+      the lab data with Onava.
+    bioSources:
+      - https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities
+  - name: SETI Institute
+    bio: The SETI Institute is an organization that employs astronomers. One of them ran an
+      independent search of Kepler data and found two of the planet-signal candidates that
+      Kevin Bond found with Codex. OpenAI says no planet is confirmed.
+    bioSources:
+      - https://openai.com/index/searching-for-distant-planets-with-astra
+  - name: Codex
+    bio: Codex is an OpenAI tool that writes and runs code. OpenAI engineer Kevin Bond used it
+      to build a search of about 100,000 Kepler stars for planet transits. Ábel Czupor and
+      Yohsuke Takahashi also say Codex helped with their Lean proofs.
+    bioSources:
+      - https://openai.com/index/searching-for-distant-planets-with-astra
+      - https://github.com/lefttosolve2/open-math-agents/pull/34235
+  - name: GPT-6.2
+    bio: GPT-6.2 is an OpenAI model in the GPT-6 family. OpenAI says the family designs
+      proteins with reasoning and general code. Of 322 minibinders based on GPT-6.2
+      structures, 35 bound one of five targets in lab tests by the partner Onava.
+    bioSources:
+      - https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities
+  - name: GPT-6.2 Astra
+    bio: GPT-6.2 Astra is an OpenAI model. In OpenAI's MedChemBench, a medicinal chemistry
+      test, it earned 84.5 percent of the credit at the xhigh reasoning setting. Janisch
+      says it was the first to find a complete proof of his Berry-Esseen conjecture.
+    bioSources:
+      - https://openai.com/index/introducing-medchembench
+      - https://arxiv.org/abs/2611.36519
+  - name: GPT-6 Astra
+    bio: GPT-6 Astra is an OpenAI model. OpenAI says it designed and ran a search of TESS and
+      other archives that gave 49 planet candidates. Nathaniel Craig's preprint says it
+      led the proof of a candidate lattice definition of the Standard Model.
+    bioSources:
+      - https://openai.com/index/searching-for-distant-planets-with-astra
+      - https://arxiv.org/abs/2610.09093
+  - name: Gemini 4
+    bio: Gemini 4 is a Google DeepMind model. DeepMind reports that independent teams of
+      Gemini 4 agents proposed cheaper quantum circuits, with each proof checked in Lean
+      by an external verifier. Lean is a proof language that a computer checks.
+    bioSources:
+      - https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/
+      - https://arxiv.org/abs/2611.09822
+  - name: Gemini 4 Argon
+    bio: Gemini 4 Argon is a Google DeepMind model. DeepMind's launch post lists science work
+      done with it, including new counterexamples to Grad's conjecture and five serine
+      esterase enzyme designs. The post gives no paper for these results.
+    bioSources:
+      - https://deepmind.google/blog/introducing-gemini-4-argon/
+  - name: Gemini 4 Carbon
+    bio: Gemini 4 Carbon is a Google DeepMind model. DeepMind says Carbon agents wrote more
+      than six million lines of Lean, a computer-checked proof language, proving security
+      properties of the compiled Signal protocol code. No outside party is cited as
+      rechecking the proofs.
+    bioSources:
+      - https://deepmind.google/blog/introducing-alphaproof-code/
+  - name: AlphaProof Code
+    bio: AlphaProof Code is a Google DeepMind system. DeepMind says it formally verified the
+      code of Signal's protocol in four weeks. It put two fixed bugs back into an isolated
+      copy of the code, and the system proved both versions insecure.
+    bioSources:
+      - https://deepmind.google/blog/introducing-alphaproof-code/
+  - name: AlphaGenome 2
+    bio: AlphaGenome 2 is a Google DeepMind model that predicts DNA effects for a chosen
+      tissue, cell type or state. DeepMind trained it on more than 100 million single-cell
+      profiles from 68 tissues. It says the model finds nearly twice as many
+      expression-changing variants as the previous best model.
+    bioSources:
+      - https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/
+  - name: CellGemma
+    bio: CellGemma is an open model from Google DeepMind, built on Gemma 4 E4B, that predicts
+      how a cell responds to a drug, cytokine or CRISPR change. DeepMind says it beat the
+      average-response baseline in all 32 benchmark evaluations. In thyroid cancer cell
+      lines, several drugs it prioritized raised the protein GPNMB.
+    bioSources:
+      - https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/
+  - name: WeatherNext 3
+    bio: WeatherNext 3 is a Google DeepMind AI weather model. DeepMind opened SatWeave and
+      PARDIG, the datasets behind it, on 13 November 2026. DeepMind says PARDIG beat
+      NASA's IMERG-Final by more than 30 percent on hourly detection of light to moderate
+      rain, and DeepMind ran that evaluation.
+    bioSources:
+      - https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/
+  - name: Signal
+    bio: Signal is an app and a protocol, a set of messaging rules, that protects private
+      conversations. DeepMind says its agents proved key security properties of the Signal
+      protocol code in more than six million lines of Lean. Signal engineers gave feedback
+      on the method, and no outside party is cited as rechecking the proofs.
+    bioSources:
+      - https://deepmind.google/blog/introducing-alphaproof-code/
+  - name: Matt Landreman
+    bio: Matt Landreman is a researcher at the University of Maryland. With a Google team he
+      found a broader class of counterexamples to Grad's conjecture from 1967, which held
+      that exact solutions for stellarator magnetic fields could not exist. DeepMind's
+      launch post for Gemini 4 Argon describes this work and says Landreman and others had
+      already found counterexamples. The post gives no paper for it.
+    bioSources:
+      - https://deepmind.google/blog/introducing-gemini-4-argon/
+  - name: Nathaniel Craig
+    bio: Nathaniel Craig posted a preprint on 6 October that constructs a candidate lattice
+      definition of the Standard Model, for a class of chiral gauge theories. His
+      acknowledgments say GPT-6 Astra led the proof and ran the Lean verification. OpenAI
+      published his account of the work on its science blog on 15 November.
+    bioSources:
+      - https://arxiv.org/abs/2610.09093
+      - https://openai.com/index/step-toward-defining-the-standard-model
+  - name: GPT-5.6 Sol Ultra
+    bio: GPT-5.6 Sol Ultra is an OpenAI model, called ChatGPT 5.6 Sol Ultra in one study.
+      Khaitan, Fowl, Ortega, Kontorovich and Arora asked it to pick 100 open conjectures.
+      Its mean stated probability of success was 0.617 and the observed rate was 0.103.
+    bioSources:
+      - https://arxiv.org/abs/2611.28827
+  - name: Charles-Albert Lehalle
+    bio: Charles-Albert Lehalle wrote an essay posted on arXiv on 6 November. It argues that a
+      research paper holds the author's choice of problem and chain of reasoning, not only
+      a verified proof. He proposes splitting a proof into cut-points and examines five
+      roles AI can play in research.
+    bioSources:
+      - https://arxiv.org/abs/2611.12943
+  - name: GPT-Rosalind
+    bio: GPT-Rosalind is an OpenAI model used for biology. OpenAI, PerturbAI and Scripps
+      Research ran thousands of GPT-Rosalind agents over a whole-brain mouse CRISPR
+      perturbation atlas. OpenAI says they built a reasoning atlas in 32 minutes.
+    bioSources:
+      - https://openai.com/index/scaling-ai-research-for-complex-biological-data
+  - name: Ligo
+    bio: Ligo is a biotech company focused on enzyme design. It developed the BioBasicsBench
+      benchmark with OpenAI, released 6 November 2026. The benchmark has 100 wet-lab
+      analysis tasks, and a Ligo scientist who had not written a task reviewed it.
+    bioSources:
+      - https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science
+  - name: Kevin Bond
+    bio: Kevin Bond is an OpenAI engineer, according to OpenAI's post. He used Codex to build
+      a transit search over about 100,000 Kepler stars. It flagged more than 200 signals,
+      and two stood out. An astronomer at the SETI Institute ran an independent search and
+      found both.
+    bioSources:
+      - https://openai.com/index/searching-for-distant-planets-with-astra
+  - name: Ethan Byrd
+    bio: Ethan Byrd is an amateur who used GPT-6 Astra to design and run searches over about
+      19 million stars in TESS and other archives. The searches gave 49 planet candidates.
+      He sent one to the TESS team, where it awaits analysis. OpenAI says confirming any
+      candidate could take months or years.
+    bioSources:
+      - https://openai.com/index/searching-for-distant-planets-with-astra
+none:
+  - name: Scale AI
+    reason: Sources only list it as a creator of Humanity's Last Exam in Epoch's review. They
+      do not say what the company is.
+  - name: UCSF
+    reason: The only entry names it in who, but the archived alphaXiv page and CASRAI text
+      never mention UCSF, so no source says what or who it is in this study.
+  - name: Center for AI Safety
+    reason: Sources only list it as a creator of Humanity's Last Exam in Epoch's review. They
+      do not say what the organisation is.
+  - name: Lean FRO
+    reason: Entries and archive only show it co-signing a joint statement with the Mathlib
+      Initiative; no source says what it is.
+  - name: Mathlib Initiative
+    reason: Entries and archive only show it co-signing a joint statement with Lean FRO; no
+      source says what it is.
+  - name: Amil Merchant
+    reason: The only entry lists him as an alias on the GNoME paper without saying who he is
+      or what he did.
+  - name: Sam Rodriques
+    reason: The only entry names him as the short alias Rodriques next to Edison Scientific,
+      with no statement of who he is.
+  - name: Tim Gowers
+    reason: The entries only quote a remark on the unit-distance result and do not say who he is.
+  - name: Noga Alon
+    reason: Entries list him among those who checked or were named in OpenAI results, with no
+      statement of who he is or what he did.
+  - name: Arul Shankar
+    reason: The entry lists him by name only, with no statement of who he is or what he did.
+  - name: FutureHouse
+    reason: The one entry lists it in who but the Nature paper text in the archive never names
+      it, so what it is and its role are unsupported.
+  - name: Elliot Glazer
+    reason: entries only quote his reaction; no source says who he is
+  - name: Andrew Sutherland
+    reason: entry names him in who but the text says nothing about him
+  - name: Tianyi Peng
+    reason: entry names him in who but the text says nothing about him
+  - name: Charles Fefferman
+    reason: only reported as thrilled by Quanta; no source says who he is
+  - name: Feng Zhang
+    reason: only a quoted comment; no source says who he is
+  - name: Office of the National Cyber Director
+    reason: Sources only list it as co-author of a joint statement; no source says what it is.
+  - name: Martin Shkreli
+    reason: Named in one entry as the source of a rumor; the entry says all there is to say.
+  - name: Google Quantum AI
+    reason: The one entry lists it in who with no description; the archive text does not say
+      what it is.
+  - name: PerturbAI
+    reason: Sources only name it as a partner in OpenAI's CRISPR atlas run; no source says
+      what it is.
+  - name: Scripps Research
+    reason: Sources only name it as a partner in OpenAI's CRISPR atlas run; no source says
+      what it is.

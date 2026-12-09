@@ -10,6 +10,10 @@ export async function loadEntities(): Promise<unknown> {
   return Bun.YAML.parse(await Bun.file(join(import.meta.dir, "..", "data", "entities.yaml")).text());
 }
 
+export async function loadBios(): Promise<unknown> {
+  return Bun.YAML.parse(await Bun.file(join(import.meta.dir, "..", "data", "bios.yaml")).text());
+}
+
 export async function loadGlossary(): Promise<unknown> {
   return Bun.YAML.parse(await Bun.file(join(import.meta.dir, "..", "data", "glossary.yaml")).text());
 }

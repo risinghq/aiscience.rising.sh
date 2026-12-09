@@ -68,6 +68,19 @@ test("a bio needs sources, and each source must be cited by an entry", () => {
   ]);
 });
 
+test("bios.yaml gives every entity a bio or a reason, and names only entities", () => {
+  const list = [{ name: "Demis Hassabis", kind: "person" }];
+  const merge = (file: object) => validateDataset(named(["Demis Hassabis"]), list, file);
+  const bio = { name: "Demis Hassabis", bio: "A person.", bioSources: ["https://example.org/a"] };
+  const merged = merge({ bios: [bio] });
+  expect(merged.errors).toEqual([]);
+  expect(merged.registry.resolve("Demis Hassabis")?.bio).toBe("A person.");
+  expect(merge({ none: [{ name: "Demis Hassabis", reason: "One mention." }] }).errors).toEqual([]);
+  expect(merge({}).errors).toEqual(["bios: Demis Hassabis has neither a bio nor a reason it has none"]);
+  expect(merge({ bios: [bio], none: [{ name: "Demis Hassabis", reason: "x" }] }).errors).toEqual(["bios: Demis Hassabis appears twice"]);
+  expect(merge({ bios: [bio, { ...bio, name: "Ghost" }] }).errors).toEqual(['bios: "Ghost" is not an entity name']);
+});
+
 test("an entity no entry names is rejected", () => {
   const errors = validateDataset(named(["Demis Hassabis"]), [...entities, { name: "Nobody", kind: "person" }]).errors;
   expect(errors).toEqual(["entities: Nobody is not named by any entry"]);

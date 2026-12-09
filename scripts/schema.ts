@@ -171,9 +171,10 @@ export function buildRegistry(list: unknown): Registry {
  * Validates the whole dataset: each story, its `who` names, and the entity list.
  * An entity that no entry names, directly or through an affiliation, is an error.
  */
-export function validateDataset(stories: (Story & { file: string })[], entityList: unknown) {
-  const registry = buildRegistry(entityList);
-  const errors = [...registry.errors];
+export function validateDataset(stories: (Story & { file: string })[], entityList: unknown, biosFile?: unknown) {
+  const merged = biosFile === undefined ? { list: entityList, errors: [] as string[] } : mergeBios(entityList, biosFile);
+  const registry = buildRegistry(merged.list);
+  const errors = [...merged.errors, ...registry.errors];
   const used = new Set<string>();
   for (const story of stories) {
     errors.push(...validateStory(story.file, story), ...validateWho(story.file, story, registry));
@@ -193,6 +194,47 @@ export function validateDataset(stories: (Story & { file: string })[], entityLis
     if (!used.has(entity.name) && !reachable.has(entity.name)) errors.push(`entities: ${entity.name} is not named by any entry`);
   }
   return { registry, errors };
+}
+
+/**
+ * Joins bios.yaml into the entity list. Every entity needs a bio or a reason it has none,
+ * and every name in the file must be an entity.
+ */
+export function mergeBios(entityList: unknown, biosFile: any): { list: unknown; errors: string[] } {
+  const errors: string[] = [];
+  if (!Array.isArray(entityList)) return { list: entityList, errors };
+  const bios = new Map<string, { bio?: string; bioSources?: string[] }>();
+  const none = new Map<string, string>();
+  for (const [i, raw] of (Array.isArray(biosFile?.bios) ? biosFile.bios : []).entries()) {
+    const where = `bios[${i + 1}]`;
+    text(errors, where, "name", raw?.name);
+    text(errors, where, "bio", raw?.bio);
+    if (typeof raw?.name !== "string") continue;
+    if (bios.has(raw.name) || none.has(raw.name)) errors.push(`bios: ${raw.name} appears twice`);
+    bios.set(raw.name, { bio: raw.bio, bioSources: raw.bioSources });
+  }
+  for (const [i, raw] of (Array.isArray(biosFile?.none) ? biosFile.none : []).entries()) {
+    const where = `none[${i + 1}]`;
+    text(errors, where, "name", raw?.name);
+    text(errors, where, "reason", raw?.reason);
+    if (typeof raw?.name !== "string") continue;
+    if (bios.has(raw.name) || none.has(raw.name)) errors.push(`bios: ${raw.name} appears twice`);
+    none.set(raw.name, raw.reason);
+  }
+  const names = new Set<string>();
+  const list = entityList.map((entity: any) => {
+    names.add(entity?.name);
+    if (entity?.bio !== undefined || entity?.bioSources !== undefined) {
+      errors.push(`entities: ${entity.name} carries a bio; bios live in bios.yaml`);
+    }
+    const found = bios.get(entity?.name);
+    if (!found && !none.has(entity?.name)) errors.push(`bios: ${entity?.name} has neither a bio nor a reason it has none`);
+    return found ? { ...entity, ...found } : entity;
+  });
+  for (const name of [...bios.keys(), ...none.keys()]) {
+    if (!names.has(name)) errors.push(`bios: "${name}" is not an entity name`);
+  }
+  return { list, errors };
 }
 
 /** A bio needs sources, and every source must be one an entry already cites and the archive holds. */

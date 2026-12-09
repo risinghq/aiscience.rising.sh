@@ -62,11 +62,12 @@ dangling affiliation and an entity no entry names. A page for an entity lists
 the entries that name it or anyone affiliated to it, so Google DeepMind's page
 includes its researchers' entries.
 
-An entity may carry a `bio`: two or three plain sentences on who it is, with
-`bioSources`, the URLs they rest on. Write a bio from the entries and the
-sources they cite, not from an encyclopedia, and state only facts a cited
-source supports. `bun run check` fails on a bio without sources and on a
-source that no entry cites.
+`data/bios.yaml` gives every entity a `bio` (two or three plain sentences on who
+it is) with `bioSources`, the URLs they rest on, or lists it under `none` with
+the reason it has no bio. Write a bio from the entries and the sources they
+cite, not from an encyclopedia, and state only facts a cited source supports.
+`bun run check` fails on an entity with neither, on a bio without sources, on a
+source that no entry cites, and on a bio written inline in `entities.yaml`.
 
 ### Archive
 

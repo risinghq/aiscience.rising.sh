@@ -6,7 +6,7 @@ Run these from the repository root. Bun installs the dependencies.
 bun install
 bun run check                   # validate every story, name, bio, term and archive copy
 bun run test                    # validator, glossary, politeness and scout tests
-bun scripts/archive.ts          # save copies of sources that have none (needs cap browser)
+bun scripts/archive.ts          # save copies of sources that have none (needs a browser)
 bun scripts/scout.ts [--mark]   # list new leads; --mark records them as triaged
 ```
 

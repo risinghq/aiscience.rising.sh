@@ -1,13 +1,3 @@
-// Saves a text copy of each source, so an edit at the original site cannot
-// change what an entry was written from, and so readers need not re-fetch.
-//
-//   bun scripts/archive.ts            fetch every source with no copy yet
-//   bun scripts/archive.ts --list     print sources with no copy
-//   bun scripts/archive.ts URL...     fetch these URLs again (replaces the copy)
-//
-// Primary and social sources keep the full text. Press keeps only a header
-// with the fetch date and a hash of the text, because press text is
-// copyrighted and the repo is public.
 import { mkdirSync, existsSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
@@ -69,7 +59,6 @@ async function fetchPdf(url: string): Promise<string | null> {
   return text.ok && text.out.trim() ? text.out : null;
 }
 
-/** Raw GitHub files are plain text. Fetching them needs no browser tab. */
 async function fetchRaw(url: string): Promise<string | null> {
   const got = await run(["curl", "-sfL", "--max-time", "60", url]);
   return got.ok && got.out.trim() ? got.out : null;
@@ -83,8 +72,8 @@ async function fetchPage(source: string): Promise<string | null> {
   if (!open.ok) return null;
   const read = await run(["cap", "browser", "--host", "workspace", "read"]);
   if (!read.ok) return null;
-  // The browser tab is shared. A page from another origin means another
-  // session moved it between open and read.
+  // The tab is shared. A page from another origin means another session
+  // moved it between open and read.
   const origin = /origin=(\S+)/.exec(read.out)?.[1];
   if (!origin) return null;
   // A site may redirect to another host, such as deepmind.google to
@@ -137,7 +126,6 @@ export async function allSources(): Promise<Source[]> {
     for (const entry of story.entries ?? []) {
       for (const source of entry.sources ?? []) {
         const prior = seen.get(source.url);
-        // A primary role wins when a URL is cited under two roles.
         if (!prior || (prior.role !== "primary" && source.role === "primary")) seen.set(source.url, source);
       }
     }

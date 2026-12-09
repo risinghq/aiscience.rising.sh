@@ -11,7 +11,7 @@ bun scripts/archive.ts URL...     # fetch these URLs again and replace their cop
 ```
 
 The script prints `saved` or `FAILED` for each URL, and exits 1 when any
-failed. A page is read with `cap browser`, so the script needs it. A PDF is
+failed. A page is read in a browser, so the script needs one. A PDF is
 fetched with `curl` and `pdftotext`, and so is an arXiv abstract link, which the
 script turns into the paper's PDF. A `raw.githubusercontent.com` file is fetched with `curl`.
 
@@ -21,10 +21,10 @@ The name comes from the URL: its host and path, then six characters of its
 SHA-1. The header says where the text came from.
 
 ```
-url: https://www.ahmath.org/statements
+url: https://arxiv.org/abs/2611.09716
 fetched: 2026-12-07
-method: cap browser read
-sha256: 6f8ed15e96b423e41b7b6d353cb8a1f7c1592246b886cbcd3980778790c7bdbf
+method: curl + pdftotext
+sha256: dec736a844ad10f965cf2774574356c7e3d0d0e98d59f38e4a9d86ee681e658c
 body: full text
 ---
 ```

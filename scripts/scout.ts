@@ -1,13 +1,3 @@
-// Lists new items from sources that need no browser, so an editor can triage
-// them into stories. A lead is not a source: read the primary page before
-// writing an entry.
-//
-//   bun scripts/scout.ts            print leads not triaged yet
-//   bun scripts/scout.ts --mark     print them, then record them as triaged
-//
-// State is data/scout-seen.json. Items whose URL an entry already cites are
-// skipped. X has no feed here. The `x-queries` printed at the end are searched
-// by hand with `cap browser`.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { allSources } from "./archive.ts";
@@ -30,8 +20,10 @@ async function fetchOnce(url: string): Promise<string | null> {
   return (await proc.exited) === 0 && out.trim() ? out : null;
 }
 
-/** An entry cites arxiv.org/abs/ID, a feed lists arxiv.org/abs/IDvN. They name one paper. */
-/** Also drops a trailing slash, a fragment and a leading "www.", which differ between a feed and a citation. */
+/**
+ * An entry cites arxiv.org/abs/ID and a feed lists arxiv.org/abs/IDvN. They name one paper.
+ * A trailing slash, a fragment and a leading "www." also differ between a feed and a citation.
+ */
 export const paperId = (url: string) =>
   url
     .replace(/#.*$/, "")
@@ -132,9 +124,9 @@ function isRecent(lead: Lead): boolean {
 
 /**
  * Fetches one source at a time, because two arXiv queries in parallel would
- * break its gap. A feed can hold years of posts, so only the last
- * WINDOW_DAYS days count. A count cut hid weeks of OpenAI science posts behind
- * customer stories. A source that fails contributes nothing.
+ * break its gap. A feed can hold years of posts, so only the last WINDOW_DAYS
+ * days count. A cut by count would let customer stories push science posts out.
+ * A source that fails contributes nothing.
  */
 async function collectLeads(): Promise<Lead[]> {
   const leads: Lead[] = [];

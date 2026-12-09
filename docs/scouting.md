@@ -32,9 +32,11 @@ sitemap (`/research/` and `/news/`), Quanta and two arXiv queries.
 - Every fetch goes through [`scripts/polite.ts`](../scripts/polite.ts). It
   spaces requests per host (20 seconds for X, 4 for arXiv, 3 for the GitHub API,
   2.5 for the rest). It retries a failure after 10 and 45 seconds, and skips a
-  host after three failures in a row.
+  host after three failures in a row. X answers a burst of requests with a
+  temporary timeout, and arXiv asks API clients to wait three seconds between
+  calls.
 
-The script also prints three X queries. Run them by hand with `cap browser`.
+The script also prints three X queries. Search them by hand in a browser.
 
 ## Triage
 

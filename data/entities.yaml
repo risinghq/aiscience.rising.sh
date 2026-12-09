@@ -7,7 +7,15 @@
 - {name: Google, kind: org}
 - {name: Google DeepMind, kind: org, affiliations: [Google]}
 - {name: Google Research, kind: org, affiliations: [Google]}
-- {name: Isomorphic Labs, kind: org}
+- name: Isomorphic Labs
+  kind: org
+  bio: >-
+    Isomorphic Labs is an AI drug-design company backed by Alphabet. It raised
+    $2.1 billion in May 2026 and $5 billion in November 2026. It names Novartis,
+    Lilly and J&J as partners. Its announcements report no clinical results.
+  bioSources:
+    - https://www.isomorphiclabs.com/press/isomorphic-labs-funding
+    - https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round
 - {name: OpenAI, kind: org}
 - {name: Anthropic, kind: org}
 - {name: Meta, kind: org}
@@ -99,7 +107,14 @@
 - {name: Tim Gowers, kind: person}
 - {name: Noga Alon, kind: person}
 - {name: Arul Shankar, kind: person}
-- {name: Thomas Bloom, kind: person}
+- name: Thomas Bloom
+  kind: person
+  bio: >-
+    Thomas Bloom writes the blog on erdosproblems.com, the public list of open
+    problems posed by Paul Erdős. In October 2026 he posted on OpenAI's release
+    of proof claims. He says he has not checked the proofs.
+  bioSources:
+    - https://www.erdosproblems.com/forum/thread/blog:10
 - {name: Ravi Vakil, kind: person}
 - {name: Scott Aaronson, kind: person}
 - {name: Math Inc, kind: org}

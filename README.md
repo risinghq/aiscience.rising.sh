@@ -62,6 +62,12 @@ dangling affiliation and an entity no entry names. A page for an entity lists
 the entries that name it or anyone affiliated to it, so Google DeepMind's page
 includes its researchers' entries.
 
+An entity may carry a `bio`: two or three plain sentences on who it is, with
+`bioSources`, the URLs they rest on. Write a bio from the entries and the
+sources they cite, not from an encyclopedia, and state only facts a cited
+source supports. `bun run check` fails on a bio without sources and on a
+source that no entry cites.
+
 ### Archive
 
 `data/archive/` holds one text copy of every source, named from the URL. The

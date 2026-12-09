@@ -92,6 +92,10 @@ export type Entity = {
   aliases?: string[];
   /** Names of the orgs or groups this entity belongs or belonged to. */
   affiliations?: string[];
+  /** Two or three plain sentences on who this is, written from the entries and their sources. */
+  bio?: string;
+  /** Source URLs the bio rests on. Each must also be a source of some entry. */
+  bioSources?: string[];
 };
 
 export type IndexedEntity = Entity & { slug: string };
@@ -180,6 +184,7 @@ export function validateDataset(stories: (Story & { file: string })[], entityLis
       }
     }
   }
+  errors.push(...validateBios(stories, registry));
   const reachable = new Set<string>();
   for (const name of used) {
     for (const entity of registry.entities) if (registry.family(entity.name).has(name)) reachable.add(entity.name);
@@ -188,6 +193,28 @@ export function validateDataset(stories: (Story & { file: string })[], entityLis
     if (!used.has(entity.name) && !reachable.has(entity.name)) errors.push(`entities: ${entity.name} is not named by any entry`);
   }
   return { registry, errors };
+}
+
+/** A bio needs sources, and every source must be one an entry already cites and the archive holds. */
+export function validateBios(stories: (Story & { file: string })[], registry: Registry): string[] {
+  const errors: string[] = [];
+  const cited = new Set<string>();
+  for (const story of stories) {
+    for (const entry of story.entries ?? []) for (const source of entry?.sources ?? []) cited.add(source?.url);
+  }
+  for (const entity of registry.entities) {
+    const label = `entities: ${entity.name}`;
+    if (entity.bio === undefined && entity.bioSources === undefined) continue;
+    if (typeof entity.bio !== "string" || entity.bio.trim() === "") errors.push(`${label} has bioSources but no bio`);
+    if (!Array.isArray(entity.bioSources) || entity.bioSources.length === 0) {
+      errors.push(`${label} has a bio but no bioSources`);
+      continue;
+    }
+    for (const url of entity.bioSources) {
+      if (!cited.has(url)) errors.push(`${label}: bioSources url ${url} is not a source of any entry`);
+    }
+  }
+  return errors;
 }
 
 /** Problems in the `who` lists of a story: every name must be a known entity, once. */

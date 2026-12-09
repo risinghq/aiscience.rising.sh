@@ -57,6 +57,17 @@ test("one entity named twice in an entry is rejected", () => {
   expect(errors).toContain("s.yaml entry 1: who names Google DeepMind twice");
 });
 
+test("a bio needs sources, and each source must be cited by an entry", () => {
+  const withBio = (extra: object) => [{ name: "Demis Hassabis", kind: "person", ...extra }];
+  const errors = (extra: object) => validateDataset(named(["Demis Hassabis"]), withBio(extra)).errors;
+  expect(errors({ bio: "A person.", bioSources: ["https://example.org/a"] })).toEqual([]);
+  expect(errors({ bio: "A person." })).toEqual(["entities: Demis Hassabis has a bio but no bioSources"]);
+  expect(errors({ bioSources: ["https://example.org/a"] })).toEqual(["entities: Demis Hassabis has bioSources but no bio"]);
+  expect(errors({ bio: "A person.", bioSources: ["https://example.org/x"] })).toEqual([
+    "entities: Demis Hassabis: bioSources url https://example.org/x is not a source of any entry",
+  ]);
+});
+
 test("an entity no entry names is rejected", () => {
   const errors = validateDataset(named(["Demis Hassabis"]), [...entities, { name: "Nobody", kind: "person" }]).errors;
   expect(errors).toEqual(["entities: Nobody is not named by any entry"]);

@@ -1,0 +1,20 @@
+title: AlphaEvolve on open problems in mathematics
+fields: [math]
+summary: A coding agent that searches for constructions, tried on dozens of open problems.
+entries:
+  - date: 2025-05-14
+    title: DeepMind announces AlphaEvolve
+    kind: release
+    status: claimed
+    summary: DeepMind describes AlphaEvolve, an agent that evolves programs with Gemini models and automated checkers. On more than 50 open problems in analysis, geometry, combinatorics and number theory it says it rediscovered the best known solution in about 75% of cases and improved it in about 20%. Examples are a new lower bound for the kissing number in 11 dimensions (593 spheres) and a way to multiply 4x4 complex matrices with 48 scalar multiplications. The results are DeepMind's own, in a blog post.
+    who: [Google DeepMind, AlphaEvolve]
+    sources:
+      - {url: "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/", outlet: Google DeepMind, date: 2025-05-14, role: primary, checked: read}
+  - date: 2025-11-03
+    title: Tao and DeepMind authors test AlphaEvolve on 67 problems
+    kind: result
+    status: claimed
+    summary: Georgiev, Gómez-Serrano, Tao and Wagner report AlphaEvolve on 67 problems in analysis, combinatorics and geometry. It matched the best known bound in most and improved several. The paper says it was not able to match earlier results in all cases and that some improvements could likely have been matched by conventional methods. It is built to construct examples, so it gives bounds in one direction only. For the finite field Kakeya problem, AlphaEvolve found a general construction, Deep Think derived a proof and a size formula, and AlphaProof formalized the proof in Lean. That last step worked only where the proof used steps already in mathlib.
+    who: [Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao, Adam Zsolt Wagner, AlphaEvolve, Gemini Deep Think]
+    sources:
+      - {url: "https://arxiv.org/abs/2511.02864", outlet: arXiv, date: 2025-11-03, role: primary, checked: read}

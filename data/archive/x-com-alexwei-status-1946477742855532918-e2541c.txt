@@ -1,0 +1,208 @@
+url: https://x.com/alexwei_/status/1946477742855532918
+fetched: 2026-12-09
+method: cap browser read
+sha256: 103e4c9b4e192eedf56dd82460c356b5835c5b251565e8d35ab668f3374eed2c
+body: full text
+---
+Para ver los atajos de teclado, pulsa el signo de interrogación Ver atajos de teclado
+Saltar a la cronología de inicio
+Saltar a Tendencias
+Inicio
+Explorar
+Notificaciones
+Chat
+Llamadas
+Grok
+Historia
+Estudio para creadores
+Artículos
+Premium
+Perfil
+Más opciones
+Post
+David
+@totallynotdavid
+Post
+Alexander Wei en X: "1/N I’m excited to share that our latest @OpenAI experimental reasoning LLM has achieved a longstanding grand challenge in AI: gold medal-level performance on the world’s most prestigious math competition—the International Math Olympiad (IMO)."
+Conversación
+Alexander Wei
+@alexwei_
+Mostrar traducción
+1/N I’m excited to share that our latest @OpenAI experimental reasoning LLM has achieved a longstanding grand challenge in AI: gold medal-level performance on the world’s most prestigious math competition—the International Math Olympiad (IMO).
+2:50 · 19 jul 2025
+·
+5,7 M
+Vistas
+391
+2 mil
+7 mil
+2 mil
+Relevante
+Ver citas
+En respuesta a @alexwei_ y a @OpenAI
+
+
+Responder
+Alexander Wei
+@alexwei_
+19 jul 2025
+2/N We evaluated our models on the 2025 IMO problems under the same rules as human contestants: two 4.5 hour exam sessions, no tools or internet, reading the official problem statements, and writing natural language proofs.
+14
+41
+825
+157 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+3/N Why is this a big deal? First, IMO problems demand a new level of sustained creative thinking compared to past benchmarks. In reasoning time horizon, we’ve now progressed from GSM8K (~0.1 min for top humans) → MATH benchmark (~1 min) → AIME (~10 mins) → IMO (~100 mins).
+3
+34
+766
+141 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+4/N Second, IMO submissions are hard-to-verify, multi-page proofs. Progress here calls for going beyond the RL paradigm of clear-cut, verifiable rewards. By doing so, we’ve obtained a model that can craft intricate, watertight arguments at the level of human mathematicians.
+9
+67
+884
+193 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+5/N Besides the result itself, I am excited about our approach: We reach this capability level not via narrow, task-specific methodology, but by breaking new ground in general-purpose reinforcement learning and test-time compute scaling.
+10
+100
+984
+277 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+6/N In our evaluation, the model solved 5 of the 6 problems on the 2025 IMO. For each problem, three former IMO medalists independently graded the model’s submitted proof, with scores finalized after unanimous consensus. The model earned 35/42 points in total, enough for gold! 🥇
+7
+35
+716
+158 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+7/N HUGE congratulations to the team—@SherylHsu02, @polynoamial, and the many giants whose shoulders we stood on—for turning this crazy dream into reality! I am lucky I get to spend late nights and early mornings working alongside the very best.
+7
+16
+637
+113 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+8/N Btw, we are releasing GPT-5 soon, and we’re excited for you to try it. But just to be clear: the IMO gold LLM is an experimental research model. We don’t plan to release anything with this level of math capability for several months.
+43
+341
+1 mil
+523 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+9/N Still—this underscores how fast AI has advanced in recent years. In 2021, my PhD advisor @JacobSteinhardt had me forecast AI math progress by July 2025. I predicted 30% on the MATH benchmark (and thought everyone else was too optimistic). Instead, we have IMO gold.
+6
+57
+743
+122 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+10/N If you want to take a look, here are the model’s solutions to the 2025 IMO problems! The model solved P1 through P5; it did not produce a solution for P6. (Apologies in advance for its … distinct style—it is very much an experimental model 😅)
+GitHub - aw31/openai-imo-2025-proofs
+De github.com
+18
+73
+785
+151 mil
+Alexander Wei
+@alexwei_
+19 jul 2025
+11/N Lastly, we'd like to congratulate all the participants of the 2025 IMO on their achievement! We are proud to have many past IMO participants at @OpenAI and recognize that these are some of the brightest young minds of the future.
+38
+16
+685
+102 mil
+AI Notkilleveryoneism Memes ⏸️
+@AISafetyMemes
+19 jul 2025
+So what's the next goalpost?
+
+What's the next thing LLMs will never be able to do?
+28
+5
+249
+49 mil
+Manifold
+@ManifoldMarkets
+19 jul 2025
+Congrats on this result! You know it's impressive when the graph looks like this:
+2
+4
+147
+16 mil
+Burny - Effective Curiosity
+@burny_tech
+19 jul 2025
+So public AI models are bad at IMO, while internal models are getting gold medals? Fascinating
+5
+1
+128
+19 mil
+Chubby♨️
+@kimmonismus
+19 jul 2025
+Absolutely fantastic
+2
+1
+114
+16 mil
+Burny - Effective Curiosity
+@burny_tech
+19 jul 2025
+lmao
+3
+87
+10 mil
+En directo en X
+John Hammond
+ es anfitrión
+1,1 mil
+1,1 mil espectadores
+nemesIIS
+Personas relevantes
+Alexander Wei
+@alexwei_
+Seguir
+Reasoning @OpenAI 🍓
+
+@UCBerkeley PhD '23 | @Harvard '20
+OpenAI
+@OpenAI
+Seguir
+OpenAI’s mission is to ensure that artificial general intelligence benefits all of humanity. We’re hiring: openai.com/jobs
+¿Qué está pasando?
+Tendencias del momento
+Tendencia en Perú
+#URGENTE
+Tendencia en Perú
+Batalla de Ayacucho
+Tendencia en Perú
+Guede
+Tendencia en Perú
+Genio
+Mostrar más
+Términos
+·
+Privacidad
+·
+Cookies
+·
+Accesibilidad
+·
+Información sobre anuncios
+·
+Más opciones
+© 2026 X Corp.

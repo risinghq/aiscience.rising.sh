@@ -1,10 +1,13 @@
 import { existsSync } from "node:fs";
 import { allSources, archivePath } from "./archive.ts";
-import { loadEntities, loadStories } from "./load.ts";
+import { validateGlossary } from "./glossary.ts";
+import { loadEntities, loadGlossary, loadStories } from "./load.ts";
 import { validateDataset } from "./schema.ts";
 
 const stories = await loadStories();
 const { registry, errors } = validateDataset(stories, await loadEntities());
+const summaries = stories.flatMap((story) => [story.summary, ...(story.entries ?? []).map((entry) => entry.summary)]);
+errors.push(...validateGlossary(await loadGlossary(), summaries));
 const entries = stories.reduce((sum, story) => sum + (story.entries?.length ?? 0), 0);
 
 for (const source of await allSources()) {

@@ -14,7 +14,7 @@ entries:
     title: Birkbeck mirrors the code and proves the Formal Conjectures statement from it
     kind: result
     status: claimed
-    summary: Chris Birkbeck published the sources with checksums and ported them to Lean 4.37.0-rc1 and a newer Mathlib. A file in his repository proves the positive-characteristic conjecture resolution_of_singularities from Formal Conjectures with no hypotheses. It uses only Desingularization.resolutionOverPerfectField and one source lemma, and reports only the axioms propext, Classical.choice and Quot.sound. The README says the mirror is not a claim that the definitions or foundations have been checked independently. It says an independent check should inspect all definitions and hypotheses of the final theorems.
+    summary: Chris Birkbeck published a copy of the anonymous code with checksums, and updated it to Lean 4.37.0-rc1 and a newer Mathlib. One Lean file in his copy proves the Formal Conjectures statement resolution_of_singularities, the positive-characteristic case, with no extra assumptions. The file relies on one theorem from the anonymous code, Desingularization.resolutionOverPerfectField, and one lemma from it. Lean reports that the proof depends only on the three standard axioms propext, Classical.choice and Quot.sound, so it contains no sorry. The README says the copy does not show that the definitions or foundations have been checked independently. An independent check should read all definitions and hypotheses of the final theorems.
     who: [Chris Birkbeck]
     sources:
       - {url: "https://github.com/CBirkbeck/resolutionOfSingularities", outlet: GitHub, role: primary, checked: read}

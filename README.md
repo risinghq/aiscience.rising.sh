@@ -30,6 +30,27 @@ source gives none, the summary says where the date came from.
 X and other social posts are leads. They go in as sources only when a named
 person or lab said something on the record.
 
+### Writing summaries
+
+A summary is read by someone outside the field.
+
+- Open with what happened, in plain words, and who did it.
+- Name every thing. Write "the 20 November Riemann hypothesis proof", not
+  "the November proof".
+- Describe a file or code by what it is: "an archive of 41 Lean files", not
+  "a tarball".
+- Explain a specialist term once in plain words, or add it to the glossary.
+- Keep a number only when it carries the claim.
+
+### Glossary
+
+`data/glossary.yaml` lists terms a reader may not know. A term has `term`,
+optional `aliases`, a plain `meaning` and an optional `url`. Matching is
+case-sensitive and whole-word. The site links the first use of each term in an
+entry summary to a note under the entry. `bun run check` fails on a duplicate
+term or alias, a missing meaning, a url that is not https and a term no
+summary uses.
+
 ### People and groups
 
 `data/entities.yaml` registers every person, org, group, model and tool an

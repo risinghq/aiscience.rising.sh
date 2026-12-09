@@ -1,0 +1,32 @@
+# Terms a reader may not know. The site links the first use of a term in each
+# summary to an in-page note and lists the notes under the entry.
+#   term     the text as a summary writes it (case-sensitive, whole words)
+#   aliases  other spellings of the same term
+#   meaning  one or two plain sentences
+#   url      a page that explains it at more length
+# A term that no summary uses is an error.
+- term: Lean
+  meaning: A programming language and proof checker. A proof written in Lean is checked step by step by the computer, so a finished proof has no gaps.
+  url: https://lean-lang.org/
+- term: Mathlib
+  meaning: The shared library of mathematics written in Lean. Its definitions and theorems are what most Lean proofs build on.
+  url: https://mathlib.org/
+- term: sorry
+  meaning: A placeholder in a Lean proof that stands for a step nobody has proved yet. Lean accepts the file but warns, so a theorem proved with sorry is not proved.
+  url: https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/
+- term: axioms
+  aliases: [axiom]
+  meaning: Basic assumptions Lean accepts without proof. Lean can list the axioms a theorem depends on. Three standard ones (propext, Classical.choice and Quot.sound) are normal in mathematics, and a proof that uses only those is complete.
+  url: https://lean-lang.org/doc/reference/latest/Axioms/
+- term: Formal Conjectures
+  meaning: A Google DeepMind collection of open conjectures written as Lean statements, so that a computer can check a claimed proof of each one.
+  url: https://github.com/google-deepmind/formal-conjectures
+- term: arXiv
+  meaning: A free website where researchers post papers before a journal reviews them.
+  url: https://arxiv.org/
+- term: preprint
+  aliases: [preprints]
+  meaning: A paper posted publicly before peer review, so its claims are not yet checked by other experts.
+- term: LLM
+  aliases: [LLMs]
+  meaning: Large language model, the kind of AI behind ChatGPT and Claude.

@@ -30,3 +30,26 @@
 - term: LLM
   aliases: [LLMs]
   meaning: Large language model, the kind of AI behind ChatGPT and Claude.
+- term: post-quantum cryptography
+  meaning: Encryption designed to stay secure against quantum computers. The US standards body NIST has published standards for it.
+  url: https://csrc.nist.gov/projects/post-quantum-cryptography
+- term: lattice problems
+  meaning: Hard maths problems about points on a high-dimensional grid. Several post-quantum encryption standards stay secure only while these problems stay hard.
+- term: ML-KEM
+  aliases: [ML-DSA]
+  meaning: The post-quantum standards for key exchange (ML-KEM) and digital signatures (ML-DSA) that NIST published in 2024. Both rest on lattice problems.
+  url: https://csrc.nist.gov/projects/post-quantum-cryptography
+- term: Erdős problems
+  aliases: [Erdős problem]
+  meaning: A public list of open problems posed by the mathematician Paul Erdős, kept by Thomas Bloom at erdosproblems.com. AI systems are often tried on it because each problem has a precise statement.
+  url: https://www.erdosproblems.com/
+- term: IMO
+  meaning: The International Mathematical Olympiad, a yearly maths contest for school students. Full marks is 42 points.
+  url: https://www.imo-official.org/
+- term: FrontierMath
+  meaning: A set of very hard maths problems, made by Epoch AI, used to score AI models.
+  url: https://epoch.ai/frontiermath
+- term: benchmark
+  meaning: A fixed set of questions used to score AI models and compare them.
+- term: peer review
+  meaning: Checking of a paper by independent experts before a journal publishes it.

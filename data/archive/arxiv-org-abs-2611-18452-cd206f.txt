@@ -1,0 +1,945 @@
+url: https://arxiv.org/abs/2611.18452
+fetched: 2026-12-10
+method: curl + pdftotext
+sha256: 7bc30bd15275b72c308f949a29ff26237e519a6ec0741a231d28cbdfbfa3c470
+body: full text
+---
+                                                 Draft version November 16, 2026
+                                                 Typeset using LATEX twocolumn style in AASTeX7.0.1
+
+
+
+
+                                                              Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS
+                                                  Te Han     ,1 Jeroen Audenaert       ,1 Avi Shporer      ,1 Daniel Muthukrishna         ,1, 2 and George R. Ricker        1
+
+
+                                                     1 MIT Kavli Institute for Astrophysics and Space Research, Massachusetts Institute of Technology, Cambridge, MA, USA
+                                                               2 Center for Astrophysics | Harvard & Smithsonian, 60 Garden Street, Cambridge, 02138, MA, USA
+
+
+
+                                                                                                        ABSTRACT
+                                                          We report a blind search for trans-Neptunian objects (TNOs) in Transiting Exoplanet Survey Satel-
+
+
+
+
+arXiv:2611.18452v1 [astro-ph.EP] 13 Nov 2026
+                                                       lite (TESS) full-frame images from 2018 July 25 through 2026 November 6. We search 572 CCD
+                                                       fields near the ecliptic across 95 TESS sectors. After modeling and subtracting Gaia stars with the
+                                                       TESS-Gaia Light Curve package, we stack the residuals along curved trial paths and link detections
+                                                       across sectors. We identify eleven new TNOs, each detected blindly in two to five TESS sectors and
+                                                       independently in archival ground-based images, with arcs of 2–20 years. They have V = 20.8–22.1,
+                                                       heliocentric distances of 25–57 au, inclinations of 16◦ –27◦ , and diameters of about 120–910 km for an
+                                                       assumed albedo of 0.08. They lie 9◦ –26◦ from the ecliptic, and the largest is 5◦ from the Galactic plane.
+                                                       Eight additional objects linked across two or three TESS sectors lack secure independent recovery in
+                                                       the archives examined and remain candidates. The search recovers 314 known TNOs and Centaurs,
+                                                       with an empirical recovery fraction of 50% at V = 21.6 before quality cuts. Nine were discovered
+                                                       after TESS imaged them, including 2026 ED138 6.8 years before its discovery by Rubin. These results
+                                                       demonstrate the effectiveness of TESS for finding bright outer Solar System objects and extending
+                                                       their observational arcs.
+
+
+                                                       Keywords: Trans-Neptunian objects (1705) — Kuiper belt (893) — Astrometry (80) — Surveys (1671)
+
+
+                                                                1. INTRODUCTION                                    single FFI reaches a depth of only V ≈ 16–17. A month
+                                                 The trans-Neptunian region provides a record of how               of FFIs stacked along an object’s path reaches V ≈ 21.6
+                                               the giant planets formed and migrated, and its census is            (Section 3.2), but the path of an undiscovered object
+                                               still growing. Of the 498 known trans-Neptunian objects             is not known, so a blind search has to try every path
+                                               (TNOs) with absolute magnitude H ≤ 6, 102 received                  that such an object could take. Distant objects are well
+                                               their designations in 2025 and 2026 (JPL Small-Body                 suited to this search methodology, because they move
+                                               Database, 2026 November). The Vera C. Rubin Ob-                     only a few TESS pixels (21′′ ) per day and can remain in
+                                               servatory (Ž. Ivezić et al. 2019) also began to survey            one camera for the whole sector.
+                                               the sky and published its first dwarf-planet candidate,                TESS images have been searched for moving objects
+                                               2026 ED138 (M. Jurić et al. 2026; M. J. Holman et al.              before. D. F. Woods et al. (2021) detect asteroids in the
+                                               2026).                                                              FFIs without prior ephemerides. For the much fainter
+                                                 The Transiting Exoplanet Survey Satellite (TESS;                  TNOs, M. J. Holman et al. (2019) and M. J. Payne et al.
+                                               G. R. Ricker et al. 2015) has four cameras, each with               (2019) showed that stacking a sector of FFIs along trial
+                                               four CCDs that cover 12◦ × 12◦ , which together image a             paths can reach about 22nd magnitude and predicted
+                                               24◦ × 96◦ strip of sky. It takes a full-frame image (FFI)           hundreds of detectable objects. M. Rice & G. Laugh-
+                                               of the strip every 200–1800 s and stares at it for one sec-         lin (2020) searched two sectors along the Galactic plane
+                                               tor of about 27 days (about 55 days in Sectors 97 and               in this way and listed 17 candidates at 80–200 au, but
+                                               98). Since 2018 TESS has covered nearly the whole sky,              follow-up of two of the most distant ones with the 4.2 m
+                                               and it returns to most fields about every two years. A              William Herschel Telescope did not recover them (C. de
+                                                                                                                   la Fuente Marcos et al. 2022). Later pipelines recov-
+                                                                                                                   ered known TNOs (V. Ganapathi 2022) and detected
+                                               Corresponding author: Te Han                                        more than a thousand faint asteroids (T. Nguyen et al.
+                                               tehan@mit.edu                                                       2024) in TESS images. From the ground, stacking six
+2                                                         Han et al.
+
+
+
+
+                   50
+
+
+
+
+                   25
+
+
+
+
+ecliptic y (au)
+                    0
+
+
+
+
+                  −25
+
+
+
+
+                  −50
+
+
+
+                                                                                                     new TNOs (1-11)
+                                                                                                     posterior orbits
+                                                                                                     ground-based observations
+                  −75                                                                                known TNOs
+
+
+
+
+                   25
+
+
+
+
+ecliptic z (au)
+                    0
+
+
+
+
+                  −25
+
+
+
+                        −75   −50       −25              0              25              50              75             100
+                                                             ecliptic x (au)
+
+Figure 1. Orbits of the eleven new TNOs seen from (a) above and (b) along the ecliptic, on the same scale. Each curve is a
+fitted orbit with 50 posterior draws, which nearly coincide at this scale, because the orbits are precisely measured. Points mark
+TESS detections and crosses ground-based observations; numbers follow Table 1. Gray points are known TNOs and Centaurs.
+                                              TNOs discovered by TESS                                                    3
+
+years of images of the Zwicky Transient Facility (ZTF;         we fitted the model to every FFI and averaged the resid-
+E. C. Bellm et al. 2019) along trial orbits recovers known     uals. We then compared this with fitting the model to
+objects without their ephemerides (A. Geringer-Sameth          the FFIs averaged over 3 hr: the residual noise differs by
+et al. 2025). However, no confirmed new TNO has pre-           only 0.3%, because the model is linear in the ePSF, and
+viously come from TESS. Near the Galactic plane a sin-         the number of fits drops by a factor of 6–54, depend-
+gle TESS pixel holds several Gaia stars, whose residuals       ing on the FFI cadence. We adopted this for all other
+dominate the stacks. We recently showed that model-            sectors.
+ing and subtracting Gaia DR3 stars (Gaia Collabora-              To suppress stationary residuals, we subtract from
+tion et al. 2016, 2023) with the TESS-Gaia Light Curve         each pixel its temporal median over the bins 1.5–3 days
+package (TGLC; T. Han & T. D. Brandt 2023) revealed            earlier and later, a “donut” template in the sense of M.
+2026 ED138 in all five TESS sectors that observed it,          Alexandersen et al. (2026). Spatial high-pass filtering
+even at 7–21 Gaia sources per pixel (T. Han et al. 2026).      and column-median subtraction remove remaining back-
+  In this Letter we extend the precovery of 2026 ED138         ground structure. We assign inverse-variance weights
+to a blind search of the TESS archive for TNOs and             and discard bins dominated by scattered light. Slow
+discover eleven new TNOs (Figure 1; Table 1), which            sources lose flux in the median subtraction, but a sim-
+we call TESS TNO-1 to TESS TNO-11. Section 2 de-               ulated point source keeps 90% of its flux at 1 pixel per
+scribes the method, Section 3 presents the TNO survey          day and over 99% above 1.5 pixels per day.
+results, and Section 4 discusses why these objects had
+been missed and how the TESS archive complements                                  2.2. Shift and stack
+Solar System surveys such as Rubin.                              At each position we search about 11,500 velocities: 1–
+                                                               6 pixels per day within 30◦ of the parallactic direction,
+                     2. METHODS                                in steps of 0.04 pixel per day in both components. Each
+  We designed the search for objects with V ≲ 21.5 that        path includes the curvature of a circular orbit with the
+move 1–6 TESS pixels per day. These are too faint to           corresponding mean motion, which can be calculated
+see in a single FFI but can be detected by stacking a          analytically. For each path we sum the weighted bins
+sector of FFIs. We accept prograde orbits with inclina-        under a Gaussian matched filter (σ = 0.8 pixel) and
+tions up to 60◦ . These rates correspond approximately         normalize the S/N by the scatter of random paths in
+to heliocentric distances of 22–150 au if calculated near      the field. A GPU searches one CCD in one sector in
+opposition. TESS’s usual footprint at ecliptic latitudes       about 90 s (NVIDIA H200).
+6◦ –30◦ favors inclined objects, and several TESS sectors
+pointed along the ecliptic also sample the low-inclination                 2.3. Detections and false alarms
+belt.                                                             We keep paths with S/N ≥ 7: among the 5 × 1010
+                                                               trial paths of a field, Gaussian noise alone would ex-
+         2.1. Images, star models and cleaning                 ceed this level at most 0.06 times. Every such detection
+   We use all available FFIs calibrated by the TESS Im-        must pass automated tests. We split each sector into
+age CAlibrator (TICA; M. M. Fausnaugh et al. 2020)             six segments of about four days and require the detec-
+from the start of the mission through 2026 November            tion’s six fluxes to agree (χ2 per degree of freedom below
+6, including a partial Sector 110, and select CCDs with        2.5, allowing 30% scatter in addition to measurement
+at least one fifth of their area within 30◦ of the ecliptic.   noise) and the detection to keep 60% of its S/N without
+In the 18 sectors that we searched first, between 56 and       its strongest segment. 98% of the detections of known
+88, we used all CCDs of cameras 1 and 2, which adds 76         objects pass this test. We also reject stationary sig-
+fields farther from the ecliptic. This results in 572 CCD      nals, bright-star residuals and edge artifacts. The mea-
+fields in 95 sectors. TGLC models each image as the sum        sured motion must admit a prograde orbit at 8–400 au
+of all Gaia DR3 sources (Gaia Collaboration et al. 2016,       with inclination ≤ 60◦ . We also reject 61 detections
+2023), each at its Gaia position with its predicted TESS       repeated at the same detector row and motion across
+flux, convolved with an effective point spread function        multiple CCDs, most likely an instrumental systematic.
+(ePSF) that is fitted to the image itself, plus a smooth       Finally we renormalize the S/N by the scatter of the
+background (T. Han & T. D. Brandt 2023). Subtract-             paths within 50 pixels (the local S/N, typically 0.84 of
+ing this model leaves noise, imperfectly modeled stars,        the field-wide value; Tables 2 and 3 list it for the objects
+remaining scattered light, and also moving objects.            reported here).
+   The search works on 3 hr bins, over which the fastest          A pair of detections needs one clear member, which
+searched object moves 0.75 pixel. In the first 18 sectors      fixes where a weaker partner can be: detections with
+4                                                      Han et al.
+
+local S/N ≥ 5.5 enter the cross-match between TESS                           2.5. Archival confirmation
+sectors (Section 2.4), and one member of each pair must         We searched five public archives along the paths pre-
+exceed 6.5. A control search along the time reverse of        dicted by the posterior of each object’s TESS orbit. Two
+every path, with the same tests and limits, counts the        give cataloged single-exposure detections: the NOIRLab
+false alarms. It yields 3,610 detections against the 4,064    Source Catalog DR2 (NSC; D. L. Nidever et al. 2021),
+of the search that match no known TNO or Centaur, and         from Dark Energy Camera (DECam; B. Flaugher et al.
+no S/N limit can make a single-sector detection reliable.     2015), Mosaic-3 and 90Prime (A. Dey et al. 2019) im-
+For the cross-match the control predicts 5.5 chance links     ages of 2012–2019, and the Pan-STARRS1 (K. C. Cham-
+among the 56,809 pairs of new detections, 4.3 of them         bers et al. 2016) DR2 detections of 2009–2015 (H. A.
+with a member below 6.5, where we find no link (Ap-           Flewelling et al. 2020; E. A. Magnier et al. 2020). We
+pendix B).                                                    kept detections inside the posterior that the catalog does
+  Some artifacts pass these tests at high S/N. In the         not see repeatedly at one position, as it does stars; Pan-
+ecliptic sectors, electronic crosstalk copies Uranus and      STARRS1 detections must also form pairs within a night
+Neptune onto other parts of their CCDs, and main-             that move as the orbit does. In two others we measured
+belt asteroids near their stationary points, which those      positions ourselves: on pipeline-calibrated DECam im-
+sectors see 50◦ –60◦ from opposition, move as slowly as       ages from the NOIRLab Astro Data Archive, using
+TNOs do for a few weeks. Cross-sector orbital consis-         their astrometry, and on Canada–France–Hawaii Tele-
+tency and independent ground evidence are therefore           scope (CFHT) MegaCam (O. Boulade et al. 2003) im-
+both required for confirmation.                               ages found with the Solar System Object Image Search
+                                                              (S. D. J. Gwyn et al. 2012), tied to Pan-STARRS1 stars
+                                                              in the field. A source must be absent from its position
+                                                              in the images of other nights, which excludes stars and
+          2.4. Cross-matching TESS sectors                    galaxies. In the fifth archive, ZTF, the objects are be-
+  The cross-match is between detections in different          low the depth of single exposures, so we stack its public
+TESS sectors; ground-based data are compared with the         difference images (F. J. Masci et al. 2019) along the pre-
+resulting orbits only afterwards (Section 2.5). Each sec-     dicted tracks, as in the TESS images (Appendix D). A
+tor supplies a position at its reference epoch and the        stack gives a detection without single positions, so it
+mean sky motion of the detected track. For each ge-           enters the orbit fits as images, like TESS (Section 2.6);
+ometrically compatible pair of sectors we solve Lam-          for TESS TNO-2, TESS TNO-3, TESS TNO-5 and
+bert’s problem (R. R. Bate et al. 1971), varying the two      TESS TNO-6 the stacks also narrowed the orbits with
+observer-to-object distances. The resulting orbit pre-        which we searched the other archives.
+dicts four motion components, which we compare with             We then fit one orbit to all candidate positions, with
+the measurements using uncertainties of 0.05 pixel per        the TESS posterior as a prior, by least squares that
+day (the 0.04 pixel per day step of the velocity grid plus    down-weight outliers, drop positions more than both 4σ
+measurement error; pairs of detections of one known ob-       and 0.5′′ from the orbit, and refit until the set no longer
+ject scatter half as much). We accept χ2 < 4 for two          changes. Table 4 lists the positions that remain, on 1–13
+nominal degrees of freedom, requiring a bound prograde        nights for each of the eleven TNOs.
+orbit with e < 0.9, perihelion beyond 15 au and inclina-
+tion ≤ 60◦ .                                                                         2.6. Orbits
+  We measure the odds of a chance link in two ways. A            The orbit calculations use Barycentric Dynamical
+pair that includes a control detection cannot be real: 18     Time (TDB) epochs, taking TICA exposure midpoints
+of 184,550 such pairs meet the criterion (Appendix B),        directly and converting Pan-STARRS1 TAI and other
+one in 10,000, and each of them has a member with local       ground-based UTC midpoints to TDB.
+S/N below 7.2. Two different real objects can also link          Each linked object first gets a two-body orbit from
+by chance, at any S/N: 10 of 13,038 pairs of different        TESS alone, which only supplies the tracks for the
+known objects do, one in 1,300. A link therefore re-          archival searches. For TESS TNO-1 to TESS TNO-8 we
+mains a candidate until independent archival detections       fitted it directly to the TESS images; for TESS TNO-
+confirm it. We exclude three linked objects because           9 to TESS TNO-11 and the candidates we drew it
+ZTF stacks do not recover the signals expected from           from the orbits that the TESS cross-match allows, ac-
+their TESS brightnesses (Section 2.5; Appendix D). All        cording to the χ2 of the linked pairs. In the image
+of their detections have local S/N above 8, so a higher       fit, for nonnegative independent sector fluxes and fixed
+TESS limit alone would not have removed them.                 Gaussian noise, the matched-filter profile likelihood is
+                                             TNOs discovered by TESS                                                  5
+
+ln L = 12 s max(S/Ns , 0)2 . We parametrize the orbit
+           P
+                                                                       3. TESS TNO SURVEY RESULTS
+by the object’s position and distance in two of its sec-                 3.1. New TNOs and candidates
+tors, include the light travel time (G. Bernstein & B.
+Khushalani 2000), and sample the posterior with emcee           The search of 572 CCD fields in 95 sectors yields 23
+(D. Foreman-Mackey et al. 2013).                             linked objects without a designation. Archival ground-
+   All eleven confirmed TNOs then get the same final         based detections confirm eleven of them as new TNOs
+fit, to all of their data together, with planetary per-      (Table 1; Figures 1 and 2; Appendix A). Of the oth-
+turbations: the TESS images and the ground-based             ers, eight lack ground-based confirmation and remain
+data, including the ZTF stacks. These are the orbits         candidates, three are excluded (Section 2.4), and one
+of Table 1. We integrate a test particle under the Sun       matches a recently reported Neptune Trojan candidate
+and eight planets, using the built-in astropy ephemeris      (Section 4). The confirmed TNOs span 25–57 au in he-
+(Astropy Collaboration et al. 2022), with a barycentric      liocentric distance and inclinations of 16◦ –27◦ .
+state at JD 2460000.5 and topocentric light-time cor-           Among the 4,064 detections that match no known
+rections. For each survey with at least four positions, a    TNO or Centaur there are 56,809 possible cross-sector
+shared-within-night error component is marginalized in       pairs, of which 67 meet the linking criterion (Sec-
+the Gaussian likelihood; its amplitude has a log-uniform     tion 2.4). Of these links, 38 join detections of the eleven
+prior from 0.001′′ to 3′′ . A ZTF stack enters as the TESS   confirmed TNOs, 10 links join the eight candidates and
+images do, with ln L = 12 max(S/N, 0)2 along the orbit’s     four links join the three excluded objects; the others
+track as seen from Palomar. A common offset of that          belong to Neptune’s moon Nereid and to the Trojan
+track is free, with a Gaussian prior of 0.1′′ , just above   candidate.
+the 0.045′′ –0.085′′ accuracy of the ZTF astrometric cal-       We confirmed the eleven TNOs by detecting them
+ibration (F. J. Masci et al. 2019). The same posterior       from the ground, in the archives of Pan-STARRS1, DE-
+supplies elements, ephemerides and orbit clones. Two         Cam, Mosaic-3, 90Prime, CFHT and ZTF (Table 4; Ap-
+independently initialized ensembles agree in the medi-       pendix D). The first five hold 195 positions of them be-
+ans of a, e and i within 0.2 posterior widths.               tween 2003 and 2025, and ZTF detects five of them in
+   We validate predictions by omitting each ground-          stacks along their orbits. With the orbits fitted to all
+based night in turn and predicting it from the rest: 68      of these data together (Section 2.6), the positions of the
+of 73 omitted nights fall within 2σ of the prediction in     eleven in 2026 November are uncertain by at most 8.9′′
+both sky coordinates (91% expected for Gaussian er-          (1σ).
+rors), with a median residual of 0.09′′ . This shows that       TESS TNO-2 is the largest under a common albedo as-
+the orbits do not hinge on any single night and that         sumption. It has HV = 3.6 and lies 57 au from the Sun,
+the residuals largely agree with the stated uncertainties.   only 5◦ from the Galactic plane at declination +39◦ .
+TESS TNO-10 has only one ground night and is ex-             Albedos of 0.04–0.25 give a diameter of 520–1300 km (P.
+cluded. Detailed residuals and the rejected astrometric      Pravec & A. W. Harris 2007). This illustrative range
+association are given in Appendix C.                         spans dark to moderately reflective TNO surfaces, as
+   For the candidates we have no ground-based positions,     adopted for 2026 ED138 by M. J. Holman et al. (2026)
+and their orbits in Table 1 are TESS cross-match orbits.     and is not a measured size interval. For a representative
+                                                             albedo pV = 0.08 (T. Müller et al. 2020), the diameter
+                                                             is about 910 km. Pan-STARRS1 recorded it on three
+                                                             nights from 2010 to 2014, and a stack of ZTF difference
+                                                             images shows it with an S/N of 22 (Section 2.5).
+                                                                The remaining objects span a range of orbital proper-
+                    2.7. Photometry                          ties and observational arcs (Table 1). TESS TNO-4 has
+  The matched-filter flux of each detection converts to      a nearly circular orbit; TESS TNO-5 has the longest arc
+V with an offset calibrated on the recovered known ob-       of 20 years, extended to 2003 by CFHT MegaCam im-
+jects; the offset scatters by 0.24 mag from object to ob-    ages; and TESS TNO-11, the nearest and smallest for
+ject, including differences in color. We compute HV          the adopted albedo, has its perihelion at 24.8 au, well
+with the distances from the orbit and a phase coeffi-        inside Neptune’s orbit. The ground-based evidence is
+cient of 0.14 mag deg−1 , typical of TNOs (I. N. Belskaya    weakest for TESS TNO-10, which rests on one night of
+et al. 2003), and the diameter from HV and an assumed        DECam images and a stack of ZTF images. It is in 22
+albedo (P. Pravec & A. W. Harris 2007). A true di-           DECam exposures taken over 78 minutes on one night
+ameter needs a measured albedo, so our values are only       of 2021, moving at the rate that TESS predicts, and in a
+indicative.
+6                                                               Han et al.
+
+                                       Table 1. New TNOs and candidates found in TESS images
+
+         Name                Sectors      Arc       a            e                i            q          r      V     HV       D
+
+                                          (yr)     (au)                         (deg)         (au)       (au) (mag) (mag)      (km)
+
+
+             Confirmed: linked by the cross-match in two or more TESS sectors and detected in archival ground-based images
+
+    TESS TNO-1       7, 34, 61, 88 (99)   13.2 58.619(4)    0.36451(3)  21.929865(19) 37.2520(3) 37.6           21.7   5.9   170–430
+    TESS TNO-2       19, 59, 73           13.1 62.645(20)   0.45106(17)  16.40040(10)  34.388(6)  56.9          21.1   3.6   520–1300
+    TESS TNO-3       20, 47                9.1  53.993(5)    0.31112(5)  27.13479(5)  37.1951(13) 39.7          22.1   6.1    160–410
+    TESS TNO-4       1, 28, 68, 95        10.2 41.474(4)    0.01843(7)    22.71127(5)  40.709(6)  42.2          21.6   5.4   230–560
+    TESS TNO-5       19, 60, 73           20.3 46.1087(14) 0.316839(18) 24.298777(6) 31.49968(15) 31.6          21.2   6.2   150–380
+    TESS TNO-6       17, 42, 43, 57, 70   13.1 46.4014(25)   0.16518(4)  26.31337(9)  38.7368(12) 42.5          22.0   5.7    190–480
+    TESS TNO-7       13, 67, 105           8.0 43.695(26)    0.1140(6)  22.74206(10)   38.716(8)  40.5          20.8   4.7   310–770
+    TESS TNO-8       7, 88                 6.1 43.943(10)    0.0994(26)    25.903(5)   39.58(11)  42.2          21.6   5.4   220–560
+    TESS TNO-9       67, 94                2.1   39.22(7)   0.2394(27)     16.702(3)   29.83(5)   31.2          21.7   6.7   120–300
+    TESS TNO-10      8, 89, 100            7.1  55.251(9)    0.3034(6)    27.2303(6)   38.49(3)   46.6          22.0   5.3   230–580
+    TESS TNO-11      69, 96, 107          9.2   39.010(6)   0.36401(8)    21.64038(4) 24.8099(5) 25.0           22.1   8.0    66–170
+
+                  Candidates: linked by the cross-match in two or more TESS sectors, not yet detected from the ground
+
+    Candidate-1      94, 105              1.0     64+53
+                                                    −14      0.54 ± 0.22        18.6         29 ± 4      34.6   21.9   6.4   140–340
+    Candidate-2      94, 95, 105          1.0     37+28
+                                                    −6       0.46 ± 0.28        29.1         20+6
+                                                                                               −4        30.4   21.9   7.0   110–260
+    Candidate-3      67, 95, 105          3.0    173 ± 23   0.846 ± 0.019       21.2      26.52 ± 0.08   26.6   21.9   7.6   82–200
+    Candidate-4      67, 95               2.1     63+63
+                                                    −9        0.47+0.31
+                                                                  −0.17         37.2         33 ± 5      38.3   22.0   6.1   160–400
+    Candidate-5      2, 29                2.1     50+25
+                                                    −6       0.39+0.26
+                                                                 −0.19          24.0         31 ± 5      36.9   22.2   6.5   140–340
+    Candidate-6      6, 45                3.0     59+59
+                                                    −10      0.44 ± 0.31        12.1         33 ± 7      52.1   21.8   4.6   320–810
+    Candidate-7      94, 105              1.0     47+37
+                                                    −8       0.45 ± 0.27        15.5         26 ± 4      31.3   21.8   6.8   120–290
+    Candidate-8      95, 105              1.0     59+66
+                                                    −11      0.48 ± 0.30        23.6         31 ± 6      41.0   22.1   5.9   180–440
+
+    Note—A sector in parentheses is a recovery on the predicted track instead of the blind search. Elements are barycentric, in the
+     ecliptic J2000 frame. For the confirmed objects they are osculating at JD 2460000.5 (Section 2.6), with the 68% uncertainty of the
+     last digits in parentheses; for the candidates they are medians and 68% intervals of the orbits that the links allow (within 0.12◦
+     for i). r and V are means over the TESS detections, HV carries a calibration uncertainty of 0.24 mag, and D assumes albedos of
+     0.25–0.04.
+
+
+
+
+stack of ZTF images along the orbit through that night                      sitions; the others have too few possible ground detec-
+(Section 2.5; Appendix D).                                                  tions to establish an association. Their orbital intervals
+   None of the eleven TNOs is a designated object in                        in Table 1 are conditional on the TESS links being real.
+the JPL Small-Body Database. We compared each of
+them with the JPL small-body predictions within 0.5◦                            3.2. Recovery of known TNOs in TESS images
+of its TESS detections, down to V = 26, and their final
+                                                                               JPL Horizons (J. D. Giorgini et al. 1996) predicts
+orbits with 9,423 cataloged TNO and Centaur orbits
+                                                                            19,116 appearances of known TNOs and Centaurs
+(2026 November 10), using orbital plane, heliocentric
+                                                                            within our searched velocity range. The blind search re-
+distance and position. The only case passing the broad
+                                                                            covers 314 objects (294 TNOs and 20 Centaurs), includ-
+plane, distance and position filters, 2014 RS86 , lies 4.2◦
+                                                                            ing Makemake, Haumea, Quaoar, Orcus, and objects as
+from TESS TNO-4 on a different orbit. The same po-
+                                                                            distant as Eris at 96 au; 176 appear in multiple sectors.
+sitional queries recover known objects within 6′′ –38′′ of
+                                                                            It recovers 110 of 113 TNO appearances brighter than
+their TESS detections. We find no earlier report of the
+                                                                            V = 20.5, falling to 50% at V = 21.6 (Figure 3c).
+eleven TNOs.
+                                                                               For this comparison, recovery requires a blind detec-
+   The eight candidates have blind detections in two or
+                                                                            tion on the JPL track with local S/N ≥ 7.95, the level
+three TESS sectors, with local S/N of 6.6–9.7, but no se-
+                                                                            above which the control search of our first 18 sectors
+cure independent ground-based archival recovery. Four
+                                                                            left no detection; we keep it only as a fixed definition
+lie in crowded fields with poorly constrained earlier po-
+                                                                            of recovery. Of 655 such detections, 515 (79%) pass the
+                                                          TNOs discovered by TESS                                                                            7
+
+
+
+             S7, 2019 Jan    S34, 2021 Jan   S61, 2023 Jan    S88, 2025 Jan      S99, 2026 Jan        Pan-STARRS1    Blanco/DECam
+               S/N 12.2         S/N 9.1         S/N 8.9          S/N 7.7          S/N 4.2 (P)           2 images       30 images
+
+
+
+    TESS
+   TNO-1
+                 20           20               20              20                  20                   500            500
+
+
+
+
+            S19, 2019 Dec    S59, 2022 Dec   S73, 2023 Dec      Pan-STARRS1             ZTF stack
+              S/N 10.3         S/N 10.6         S/N 9.5           8 images              S/N 22.0
+
+
+
+    TESS
+   TNO-2
+                 20           20               20                   500                 1000
+
+
+
+
+             S20, 2020 Jan   S47, 2022 Jan      Pan-STARRS1    CFHT/MegaCam Mayall/Mosaic-3            Bok/90Prime     ZTF stack
+                S/N 8.7         S/N 9.5          3/4 images       4 images    4 images                   1 image       S/N 16.1
+
+
+
+    TESS
+   TNO-3
+                 20           20                    500             500                 500             500           1000
+
+
+
+
+             S1, 2018 Aug    S28, 2020 Aug   S68, 2023 Aug    S95, 2025 Aug        Blanco/DECam
+                S/N 7.4         S/N 8.7        S/N 10.2         S/N 12.8             12 images
+
+
+
+    TESS
+   TNO-4
+                 20           20               20              20                       500
+
+
+
+
+            S19, 2019 Dec    S60, 2023 Jan   S73, 2023 Dec      Pan-STARRS1        CFHT/MegaCam         ZTF stack
+              S/N 13.9         S/N 11.8        S/N 11.1         20/22 images          2 images          S/N 27.2
+
+
+
+    TESS
+   TNO-5
+                 20           20               20                   500                 500            1000
+
+
+
+
+             S17, 2019 Oct   S42, 2021 Sep   S43, 2021 Oct    S57, 2022 Oct      S70, 2023 Oct        Pan-STARRS1    Blanco/DECam CFHT/MegaCam   ZTF stack
+                S/N 6.6         S/N 7.0         S/N 6.4          S/N 8.3            S/N 8.2            8/9 images       7 images     5 images    S/N 11.7
+
+
+
+    TESS
+   TNO-6
+                 20           20               20              20                  20                   500            500            500        1000
+
+
+
+
+                                                                          Ground-based stacks: individual gray scales; N up, E left
+           −12         −6            0              6          12
+                              TESS stack S/N
+
+
+Figure 2. Detections of TESS TNO-1 to TESS TNO-6. TESS panels show each sector stacked along the fitted orbit, with
+its S/N; (P) marks a recovery on the predicted track instead of a blind recovery. Ground-based panels show the images of
+each instrument stacked on the object; a fraction gives the images stacked out of the positions measured. The CFHT stack of
+TESS TNO-3 includes a bad detector column. Figure 4 shows TESS TNO-7 to TESS TNO-11.
+
+quality cuts. The TESS cross-match links 669 of 847                                            on the blind-search TESS track than on the JPL predic-
+same-object pairs (79%).                                                                       tion, illustrating the value of TESS precovery for short-
+  Nine of the recovered objects were designated only af-                                       arc orbits.
+ter TESS imaged them. They include 2026 ED138 , which
+the search detects in Sector 12 (2019 June), 6.8 years be-                                                            4. DISCUSSION
+fore its discovery (M. J. Holman et al. 2026), and again
+                                                                                                 The new TNOs occupy regions poorly covered by
+in 2021, 2023 and 2025 (T. Han et al. 2026). Several
+                                                                                               many deep surveys: TESS observed them 9◦ –26◦ from
+recently designated objects are recovered more strongly
+                                                                                               the ecliptic, and several lie in northern or crowded fields
+8                                                                                                             Han et al.
+                                                                     searched fields         known recovery     pre-discovery recovery                 new TNO        candidate
+
+                                      60
+
+
+                                                                                                                                                                                                                   900
+
+
+
+
+    ecliptic latitude (deg)
+                                                                                                                                                                                                                         diameter (km; pV = 0.08)
+                                      30
+                                                                                5         3
+                                                                            2                                                                                                                                      700
+                                                    6
+
+                                       0
+                                                                                                                                                                                                                   500
+                                                                                             8
+                                                                                                                                                                                   9
+                                                                                         1                                                                                7                 4          11
+                                                                                                     10
+                               −30                                                                                                                                                                                 300
+
+
+
+                                                                                                                                                                                                                   100
+                               −60
+                                            0                   60                        120                       180                               240                      300                           360
+                                                                                                     ecliptic longitude (deg)
+
+                                            (b)                                                                                                (d)
+                                                                                                                                         0.6
+                                                                                       known, recovered
+                                      50
+                                                                                       known, not recovered
+
+
+
+
+                   S/N on the track
+                                                                                                                                                                                                              2
+                                      20
+                                                                                                                                         0.4
+
+
+
+
+                                                                                                                          eccentricity
+                                                                7           5                                                                                11                                        1
+                                      10                                2           4 1          3                                                                             5                3 10
+                                                                                    8 9       1011
+                                                                                               6
+                                                                                                                                                             9
+                                       5
+                                                                                                                                         0.2
+                                                                                                                                                                               6
+                                      1.0
+                                                                                       V50 = 21.57            (c)                                                         7
+recovered                                                                                                                                                                  8
+                                      0.5
+ fraction
+                                                                                                                                                                      4
+                                                                                                                                         0.0
+                                      0.0
+                                                  20.0   20.5        21.0       21.5         22.0    22.5       23.0                             30              40                    50               60           70
+                                                                       V (mag)                                                                                    semimajor axis (au)
+
+Figure 3. TESS TNO Survey coverage and recovery. (a) Searched fields, new TNOs (numbered, colored by diameter for
+pV = 0.08), candidates (open squares) and pre-discovery recoveries (stars). (b) S/N on the track versus V for known TNOs and
+for the new TNOs (numbered, at the mean of their sectors); the dashed line marks the recovery limit of 7.95 in local S/N. (c)
+Recovered fraction with a logistic fit. (d) Eccentricity versus semimajor axis, with Neptune’s resonances and perihelia of 30 and
+38 au.
+(Figure 3a; J.-M. Petit et al. 2011; M. T. Bannister                                                                               TESS and Rubin can be complementary in the search
+et al. 2018; P. H. Bernardinelli et al. 2022). Their lo-                                                                         for TNOs. Rubin reaches several magnitudes deeper
+cations plausibly explain why they remained unidenti-                                                                            with much better resolution, but TESS covers the north-
+fied. TGLC star modeling is particularly useful near the                                                                         ern sky that Rubin cannot reach. For the objects Rubin
+Galactic plane and in other crowded fields, where the                                                                            does find, the TESS archive already holds observations
+residuals of unsubtracted stars would otherwise domi-                                                                            from as early as 2018 for immediate follow-up, as the
+nate the stacks.                                                                                                                 precoveries in Section 3.2 show.
+   All eleven TESS TNOs were nevertheless already in                                                                               Our TNO search in TESS can be taken further with
+ground-based archives, most of them on several nights.                                                                           injection–recovery tests. Known-object recovery mea-
+TESS links between sectors provide the orbital con-                                                                              sures an empirical sensitivity; the full discovery com-
+straints needed to associate these scattered observations,                                                                       pleteness also depends on the quality cuts, the linking
+which then improve astrometric precision significantly                                                                           and the archival coverage. Injecting synthetic objects
+over TESS alone. The eight candidates lack compara-                                                                              before cleaning and recovering them through the whole
+ble independent support in the archives examined and                                                                             pipeline would quantify these losses, especially for slow
+demand further targeted ground observations.                                                                                     sources, and would let us turn the detections into an
+                                            TNOs discovered by TESS                                                 9
+
+occurrence rate for bright TNOs at high ecliptic lati-      stitutions. We used Pan-STARRS1 survey products
+tude. Until then we make no population estimate for         served by STScI through MAST; the PS1 consortium,
+undiscovered objects.                                       NASA, NSF and the Gordon and Betty Moore Founda-
+   The TESS cross-match also links a recently reported      tion supported the surveys and their public archive.
+Neptune Trojan candidate. Our measured orbit (a =             The      CFHT       images   were     obtained     with
+30.034 au, e = 0.065, i = 20.3◦ ) closely resembles can-    MegaPrime/MegaCam, developed jointly by CFHT and
+didate GCT0044, reported by G. Cerati (2026). The           CEA. CFHT is operated jointly by Canada’s National
+identity remains provisional because that report with-      Research Council, France’s CNRS/INSU and the Uni-
+holds positions. It is also detected from the ground:       versity of Hawaii. Access was provided by the Canadian
+Pan-STARRS1, DECam and 90Prime give 28 positions            Astronomy Data Centre, run by the National Research
+on 14 nights between 2010 and 2025, and a ZTF stack         Council of Canada with Canadian Space Agency sup-
+shows it with an S/N of 32. In a 1 Myr REBOUND inte-        port. The ZTF observations were made with Palomar’s
+gration (H. Rein & S.-F. Liu 2012) with the four giant      Samuel Oschin telescope; NSF and the ZTF partner in-
+planets, all 200 posterior clones librate around L4, with   stitutions support the project, with operations carried
+amplitude 8.1+0.1
+               −0.2 deg and period 9.3 kyr. This estab-     out by Caltech Optical Observatories, IPAC and the
+lishes libration over the tested interval only.             University of Washington. We retrieved ZTF products
+   TESS and archival ground imaging together provide a      through IRSA, the NASA-funded archive operated at
+practical route to identifying bright outer Solar System    Caltech. We also used the JPL Small-Body Database
+objects and recovering their earlier positions.             and Horizons.
+                                                              We used Claude Opus 5.5 and Fable 5.2 (Anthropic),
+                                                            and GPT-6 Astra through Codex (OpenAI), for assis-
+               ACKNOWLEDGMENTS                              tance with analysis code, figures and manuscript prepa-
+                                                            ration; the authors reviewed the results and take respon-
+This paper includes data collected by the TESS mis-
+                                                            sibility for the content.
+sion, funded by NASA’s Science Mission Directorate,
+and data from the ESA mission Gaia, processed by
+                                                              Facilities: TESS, Gaia, PO:1.2m (ZTF), Blanco
+the Gaia Data Processing and Analysis Consortium
+                                                            (DECam), Mayall (Mosaic-3), Bok (90Prime), PS1,
+(DPAC), funded by national institutions, in particular
+                                                            CFHT (MegaCam), MAST, IRSA, CADC, Astro Data
+those in the Gaia Multilateral Agreement. We thank
+                                                            Lab
+the observing, processing and archive teams whose work
+made these archival measurements possible.                    Software: astropy (Astropy Collaboration et al.
+  The NOIRLab Source Catalog, Astro Data Lab and            2022), emcee (D. Foreman-Mackey et al. 2013), RE-
+Astro Data Archive supplied catalogs and images for this    BOUND (H. Rein & S.-F. Liu 2012), TGLC (T. Han &
+work. AURA operates NSF NOIRLab under an agree-             T. D. Brandt 2023), tess-point (C. J. Burke et al. 2020),
+ment with the U.S. National Science Foundation. DE-         SEP (K. Barbary 2016; E. Bertin & S. Arnouts 1996),
+Cam was built by the Dark Energy Survey collaboration,      NumPy (C. R. Harris et al. 2020), SciPy (P. Virtanen
+with support from the U.S. Department of Energy, NSF,       et al. 2020), CuPy (R. Okuta et al. 2017), Matplotlib
+international funding agencies and the participating in-    (J. D. Hunter 2007)
+
+                                                     APPENDIX
+
+
+                  A. DETECTIONS                             the orbit by more than our tolerance. We also measure
+  Figure 4 continues Figure 2. Tables 2 and 3 list every    the rate of chance links, using pairs that cannot be real.
+TESS detection of the eleven TNOs and of the candi-         Of 184,550 pairs in which one detection comes from the
+dates.                                                      control search, 18 are links, which scales to 5.5 among
+                                                            the 56,809 pairs of new detections. Every link in this
+             B. SURVEY DIAGNOSTICS
+                                                            control sample includes a weak detection. Where the
+                                                            weaker detection of the pair has a local S/N below 6.5,
+  We use the known objects to calibrate this survey. Of     the control predicts 4.3 links and we find none among the
+847 pairs of detections of the same known object, 669       new detections; between 6.5 and 7.2 it predicts 1.2 and
+pass the linking criterion, so the TESS cross-match links   we find ten; above 7.2, where 57 of our 67 links lie, not
+79% of the same-object pairs detected in two sectors. In    one of the 184,550 control pairs is a link. The control’s
+the others the measured motions differ from those of
+10                                                                              Han et al.
+
+
+
+                S13, 2019 Jul    S67, 2023 Jul   S105, 2026 Jun   Blanco/DECam
+                  S/N 7.8          S/N 16.2         S/N 15.4         9 images
+
+
+
+      TESS
+     TNO-7
+                    20            20               20                  500
+
+
+
+
+                S7, 2019 Jan     S88, 2025 Jan     Blanco/DECam
+                  S/N 7.7           S/N 8.5           8 images
+
+
+
+      TESS
+     TNO-8
+                    20            20                    500
+
+
+
+
+                S67, 2023 Jul    S94, 2025 Jul     Blanco/DECam
+                  S/N 8.4          S/N 8.5           40 images
+
+
+
+      TESS
+     TNO-9
+                    20            20                    500
+
+
+
+
+                S8, 2019 Feb     S89, 2025 Feb S100, 2026 Feb     Blanco/DECam           ZTF stack
+                   S/N 6.7          S/N 9.5       S/N 8.3           22 images             S/N 8.2
+
+
+
+       TESS
+     TNO-10
+                    20            20               20                  500              1000
+
+
+
+
+               S69, 2023 Sep     S96, 2025 Sep S107, 2026 Aug     Blanco/DECam
+                  S/N 8.2           S/N 8.5       S/N 7.5            6 images
+
+
+
+       TESS
+     TNO-11
+                    20            20               20                  500
+
+
+
+
+                                                                             Ground-based stacks: individual gray scales; N up, E left
+              −12           −6           0              6         12
+                                  TESS stack S/N
+
+
+                            Figure 4. Detections of TESS TNO-7 to TESS TNO-11, in the format of Figure 2.
+
+links join two detections each, except for one family of                                       night of TESS TNO-5, 2.8σ for TESS TNO-4 and 2.5σ
+five detections in two fields and one control detection                                        for TESS TNO-9. TESS TNO-2 and TESS TNO-9 have
+that links to two real detections of 2026 ED138 . One                                          only three ground-based nights, so that leaving one out
+pair of new detections meets every condition except the                                        leaves little, and their omitted nights miss by up to 1.4′′
+inclination: its orbit is inclined by 85◦ , and it is the                                      and 1.3′′ . The 2010 night of TESS TNO-2 misses along
+weakest pair of all (local S/N 6.7 and 5.8). The same is                                       the track and agrees to 0.06′′ across it; when we sample
+true of three pairs of the control.                                                            the posterior without that night, it lies 2.9σ from the
+                                                                                               prediction. For TESS TNO-10, a refit to the TESS and
+                         C. ORBIT VALIDATION
+                                                                                               ZTF images alone misses the sole ground night by 2.8′′ .
+   As a test of the orbits and of their uncertainties, we re-                                  This is an observed residual; the formal uncertainty of
+fit each orbit without each of its ground-based nights in                                      that orbit is not validated by this local approximation.
+turn and predict that night (73 nights of the ten TNOs                                         Its independent DECam motion and ZTF detection sup-
+that have more than one). The omitted night lies a                                             port the association, but its single ground night provides
+median of 0.09′′ from its prediction, and within twice                                         weaker validation than the multiple-night cases. The
+the local predicted uncertainty in both sky coordinates                                        test also rejected one position. A DECam source of 2024
+for 68 of the 73. The largest deviations are 4.0σ for the                                      May that we had first attributed to TESS TNO-7 lies
+2010 night of TESS TNO-2, 3.3σ for one Pan-STARRS1
+                                              TNOs discovered by TESS                                                                11
+
+                                         Table 2. TESS detections of the new TNOs
+
+      Name        Sector         Dates (UT)          Camera-CCD      Found      Local S/N   S/N on         Flux        r      ∆
+
+                                                                                 (blind)    the orbit    (e− s−1 )    (au)   (au)
+  TESS TNO-1      7        2019 Jan 8–31             1-1              blind       11.8        12.2      0.62 ± 0.05   37.3    36.4
+                  34       2021 Jan 14–Feb 8         1-1              blind       7.9          9.1      0.47 ± 0.05   37.4    36.5
+                  61       2023 Jan 19–Feb 12        1-1              blind        8.4         8.9      0.45 ± 0.05   37.6    36.7
+                  88       2025 Jan 17–Feb 10        1-1              blind        9.3         7.7      0.54 ± 0.07   37.8    36.9
+                  99       2026 Jan 9–30             1-4            predicted       –          4.2      0.28 ± 0.07   37.9    37.0
+  TESS TNO-2      19       2019 Nov 28–Dec 22        1-4              blind       10.1        10.3      0.81 ± 0.08   57.8    56.9
+                  59       2022 Nov 27–Dec 23        1-4              blind       9.7         10.6      0.88 ± 0.08   56.7    55.7
+                  73       2023 Dec 7–2024 Jan 3     1-3              blind        8.8         9.5      1.02 ± 0.11   56.3    55.3
+  TESS TNO-3      20       2019 Dec 25–2020 Jan 20   1-1              blind       8.9          8.7      0.33 ± 0.04   39.5    38.6
+                  47       2022 Jan 2–27             1-1              blind        9.3        9.5       0.39 ± 0.04   39.9    39.0
+  TESS TNO-4      1        2018 Jul 25–Aug 22        1-2              blind        8.9         7.4      0.55 ± 0.07   42.2    41.3
+                  28       2020 Jul 31–Aug 21        1-1              blind       9.1          8.7      0.59 ± 0.07   42.2    41.3
+                  68       2023 Jul 29–Aug 21        1-2              blind       9.3         10.2      0.44 ± 0.04   42.2    41.3
+                  95       2025 Jul 27–Aug 19        1-2              blind       11.6        12.8      0.61 ± 0.05   42.2    41.3
+  TESS TNO-5      19       2019 Nov 28–Dec 22        1-1              blind       14.5        13.9      0.83 ± 0.06   31.5    30.6
+                  60       2022 Dec 24–2023 Jan 18   1-2              blind       12.1        11.8      0.80 ± 0.07   31.6    30.7
+                  73       2023 Dec 7–2024 Jan 3     1-1              blind       11.9        11.1      0.77 ± 0.07   31.7    30.8
+  TESS TNO-6      17       2019 Oct 8–29             1-3              blind        6.7         6.6      0.47 ± 0.07   42.8    41.9
+                  42       2021 Aug 21–Sep 12        3-4              blind        7.4         7.0      0.39 ± 0.06   42.6    41.9
+                  43       2021 Sep 22–Oct 10        1-2              blind        8.2         6.4      0.40 ± 0.06   42.6    41.6
+                  57       2022 Sep 30–Oct 29        1-4              blind       10.8        8.3       0.33 ± 0.04   42.4    41.4
+                  70       2023 Sep 21–Oct 15        3-1              blind        8.9         8.2      0.39 ± 0.05   42.3    41.4
+  TESS TNO-7      13       2019 Jul 4–17             1-1              blind       11.1         7.8      1.48 ± 0.19   40.2    39.2
+                  67       2023 Jul 1–25             1-1              blind       15.4        16.2      1.33 ± 0.08   40.5    39.5
+                  105      2026 Jun 16–Jul 11        1-4              blind       13.5        15.4      1.05 ± 0.07   40.8    39.8
+  TESS TNO-8      7        2019 Jan 8–25             1-4              blind        8.5         7.7      0.58 ± 0.07   42.4    41.5
+                  88       2025 Jan 17–Feb 10        1-4              blind        6.9         8.5      0.54 ± 0.06   41.9    41.0
+  TESS TNO-9      67       2023 Jul 1–25             1-3              blind        8.9         8.4      0.57 ± 0.07   31.0    30.0
+                  94       2025 Jun 30–Jul 24        1-3              blind        9.8         8.5      0.47 ± 0.06   31.3    30.4
+  TESS TNO-10     8        2019 Feb 4–27             1-1              blind        7.2        6.7       0.36 ± 0.05   47.7    46.9
+                  89       2025 Feb 13–Mar 10        1-1              blind        8.2        9.5       0.44 ± 0.05   46.2    45.3
+                  100      2026 Feb 5–26             1-4              blind        8.7         8.3      0.39 ± 0.05   45.9    45.0
+  TESS TNO-11     69       2023 Aug 26–Sep 17        1-1              blind        8.5         8.2      0.40 ± 0.05   24.9    23.9
+                  96       2025 Aug 22–Sep 14        1-2              blind        9.3         8.5      0.35 ± 0.04   25.0    24.1
+                  107      2026 Aug 9–Sep 7          1-3              blind        8.5        7.5       0.38 ± 0.05   25.1   24.3
+
+ Note—“Predicted” means a recovery on the track from the other sectors. r and ∆ are the distances from the Sun and from TESS at
+  mid-sector. Scattered light flagged and removed 37% of the Sector 99 images.
+
+
+
+
+10′′ (11σ) from where the rest of the data put the object,         represent weak or non-Gaussian directions; it does not
+and with it the orbit missed the object in Sector 105 by           replace posterior sampling of each omission.
+1.4 pixels; without it, one orbit fits the remaining 18
+coordinates (χ2 = 2) and all three TESS sectors, and                     D. ARCHIVAL DETECTIONS FROM THE
+we exclude it. On the final orbits the five ZTF stacks                                         GROUND
+have S/N of 7.8–26.5, against 8.2–27.2 at the maxima                 Table 4 lists the ground-based observations. For NSC
+of their searches (Appendix D), and the fitted offsets of          positions we add 0.05′′ in quadrature to the catalog un-
+their tracks are at most 0.10′′ .                                  certainty. For the others the centroid uncertainty is the
+  For the omitted-night test we fix the error-component            seeing FWHM over 2.35 times the S/N (assuming 1.2′′
+amplitudes at their full-fit medians and approximate the           seeing for Pan-STARRS1), plus 0.06′′ in quadrature for
+refitted covariance locally. This diagnostic can under-            Pan-STARRS1 and the reference-star scatter for CFHT,
+12                                                         Han et al.
+
+                                         Table 3. TESS detections of the candidates
+
+                 Name       Sector         Dates (UT)          Camera-CCD      Local S/N       Flux        r        ∆
+
+                                                                                 (blind)     (e− s−1 )    (au)     (au)
+              Candidate-1   94       2025 Jun 30–Jul 24             1-3            9.7      0.49 ± 0.05   34.7      33.7
+                            105      2026 Jun 15–Jul 11             1-3            8.5      0.41 ± 0.05   34.5      33.6
+              Candidate-2   94       2025 Jun 30–Jul 24             1-2            9.5      0.43 ± 0.05   30.4      29.5
+                            95       2025 Jul 27–Aug 19             1-1            7.2      0.41 ± 0.06   30.4      29.5
+                            105      2026 Jun 16–Jul 11             1-2            8.8      0.45 ± 0.05   30.2      29.4
+              Candidate-3   67       2023 Jul 1–25                  1-2            7.6      0.46 ± 0.06   26.6      25.7
+                            95       2025 Jul 27–Aug 19             1-1            9.2      0.47 ± 0.05   26.5      25.6
+                            105      2026 Jun 16–Jul 11             1-2            9.4      0.40 ± 0.04   26.5      25.8
+              Candidate-4   67       2023 Jul 1–25                  1-2            7.5      0.43 ± 0.06   37.9      37.0
+                            95       2025 Jul 27–Aug 19             1-4            9.1      0.40 ± 0.04   38.7      37.7
+              Candidate-5   2        2018 Aug 23–Sep 17             1-1            7.9      0.33 ± 0.04   37.1      36.2
+                            29       2020 Aug 26–Sep 17             1-1            7.8      0.34 ± 0.04   36.8      35.9
+              Candidate-6   6        2018 Dec 17–2019 Jan 6         1-3            7.7      0.53 ± 0.07   52.2      51.2
+                            45       2021 Nov 8–Dec 2               2-4            6.6      0.43 ± 0.07   52.0      51.4
+              Candidate-7   94       2025 Jun 30–Jul 24             1-3            7.0      0.44 ± 0.06   31.1      30.1
+                            105      2026 Jun 15–Jul 11             1-3            7.6      0.51 ± 0.07   31.5      30.6
+              Candidate-8   95       2025 Jul 27–Aug 19             1-1            7.5      0.36 ± 0.05   41.1      40.2
+                            105      2026 Jun 16–Jul 11             1-2            7.2      0.37 ± 0.05   40.9     40.1
+
+             Note—All detections are blind. Fluxes are along the search path; r and ∆ are from the linked orbit.
+
+
+
+
+and at least 0.08′′ for DECam. The uncertainties range               mate the noise from the image scatter, mask strong sub-
+from 0.07′′ to 0.28′′ .                                              traction residuals, and combine the fluxes with inverse-
+   The weakest cases are the following. TESS TNO-2                   variance weights. We maximize the S/N over 1500 pos-
+has Pan-STARRS1 positions on only three nights, 5◦                   terior orbits and offsets of up to 6′′ in each coordinate,
+from the Galactic plane; ZTF also detects it, and its                and repeat the search at 192 displaced locations 25′′ –
+orbit, fitted without the images of Sector 73, put it                140′′ away; a detection must exceed every one of its dis-
+within a pixel of where the blind search found it there.             placed searches and an S/N of 8, about the highest value
+TESS TNO-7 is only in DECam images of a crowded                      that the displaced searches of the detected objects reach
+field, on three nights in 2018 and two in 2021; a posi-              (their maxima are 5.3–8.1). The stacks of TESS TNO-2,
+tion on a sixth night, in 2024, failed the omitted-night             TESS TNO-3, TESS TNO-5 and TESS TNO-6 use r-
+test (Appendix C) and is not used. TESS TNO-8 is                     band images near a TESS observing season and survive
+seen in one DECam season of 55 days. TESS TNO-9,                     the removal of any single night; adding their likelihood
+TESS TNO-10 and TESS TNO-11 were recovered last,                     to that of the TESS images narrowed the orbits with
+from orbits that only the TESS cross-match constrained,              which we searched the other archives. For TESS TNO-
+for which we take the TESS positions to be uncertain by              10 the trial orbits pass through its DECam night, and its
+one pixel. TESS TNO-9 is on three nights in 2025, the                70 usable images (42 in r, 26 in g, two in i) give an S/N
+second predicted from the other two to 0.3′′ and found               of 8.2, the r images alone 7.9; removing any one night
+0.27′′ away; TESS TNO-11 is on six nights in 2017 and                leaves at least 7.7. The final orbit fits use the exposures
+2023, one predicted from two others to 1.9′′ × 1.0′′ and             of these stacks (Section 2.6). The three excluded objects
+found 0.31′′ away; TESS TNO-10 is on one night. Orbits               reach S/N 5.1, 8.5 and 5.8 in such mixed-filter stacks,
+fitted to these positions with only the cross-match as the           below the maxima of their displaced searches (5.9, 9.7
+TESS constraint give the TESS images of TESS TNO-9                   and 7.9), where their TESS brightnesses predict 28, 19
+and TESS TNO-11 an S/N of 7.5–8.5 in every sector, as                and 17. Colors, variability and incomplete orbital cov-
+in the final fits (Table 2), and those of TESS TNO-10                erage can affect such a nonrecovery.
+4.5–6.9.
+   For the ZTF stacks we filter the public difference
+images with a Gaussian matched to their seeing, esti-
+                                                TNOs discovered by TESS                                                               13
+
+                                      Table 4. Ground-based observations of the new TNOs
+
+     Name               Telescope            Camera         Positions     Nights          Dates (UT)             Filters     Magnitude
+ TESS TNO-1       Pan-STARRS1 1.8 m      Pan-STARRS1            2            1     2012 Nov 7                  i             21.5–21.6
+                  Blanco 4 m             DECam                 30            7     2015 Mar 7–2024 Mar 5       r, i, z, VR   21.5–22.1
+ TESS TNO-2       Pan-STARRS1 1.8 m      Pan-STARRS1            8            3     2010 Nov 17–2014 Dec 3      g, r, i       20.8–22.1
+                  Palomar 1.2 m          ZTF               stack of 38      29     2019 Nov 3–2020 Jan 31      r               21.45
+ TESS TNO-3       Pan-STARRS1 1.8 m      Pan-STARRS1            4            2     2012 Dec 31–2015 Jan 11     i             21.3–21.5
+                  Mayall 4 m             Mosaic-3               4            4     2016 Mar 11–2017 Mar 11     z             21.4–21.8
+                  CFHT 3.6 m             MegaCam                4            3     2017 Dec 23–26              r             21.9–22.4
+                  Bok 2.3 m              90Prime                1            1     2018 Jan 18                 r                21.7
+                  Palomar 1.2 m          ZTF              stack of 107      59     2019 Oct 10–2020 Mar 7      r               22.43
+ TESS TNO-4       Blanco 4 m             DECam                 12           7      2015 Jun 6–2020 Nov 25      g, r, i, z    20.8–22.7
+ TESS TNO-5       CFHT 3.6 m             MegaCam                2            1     2003 Sep 21                 r             21.3–21.7
+                  Pan-STARRS1 1.8 m      Pan-STARRS1           22           10     2010 Nov 18–2013 Dec 25     g, r, i, z    20.7–22.2
+                  Palomar 1.2 m          ZTF               stack of 80      50     2019 Sep 14–2020 Mar 7      r               21.56
+ TESS TNO-6       Pan-STARRS1 1.8 m      Pan-STARRS1            9            4     2010 Sep 17–2014 Dec 8      r, i          21.3–22.4
+                  Blanco 4 m             DECam                  7           7      2014 Aug 11–2018 Oct 17     g, r, z       21.3–23.1
+                  CFHT 3.6 m             MegaCam                5            2     2016 Oct 22–2018 Jan 16     gri           22.0–22.3
+                  Palomar 1.2 m          ZTF               stack of 23      21     2021 Jul 7–Nov 22           r               22.27
+ TESS TNO-7       Blanco 4 m             DECam                  9            5     2018 Jul 21–2021 Apr 26     r, i, Y       20.6–20.9
+ TESS TNO-8       Blanco 4 m             DECam                  8            7     2019 Dec 11–2020 Feb 4      g, i, VR      21.5–22.2
+ TESS TNO-9       Blanco 4 m             DECam                 40           3      2025 Apr 3–Jun 2            g, r, i, z    21.7–22.6
+ TESS TNO-10      Blanco 4 m             DECam                 22            1     2021 Apr 13                 r             22.0–22.2
+                  Palomar 1.2 m          ZTF               stack of 70      60     2021 May 1–2025 Dec 21      g, r, i          ···
+ TESS TNO-11      Blanco 4 m             DECam                  6           6      2017 Jul 2–2023 Aug 27      r, z          21.7–22.2
+
+Note—Pan-STARRS1, Mosaic-3 and 90Prime positions are cataloged detections, MegaCam positions are measured on images, and DECam
+ positions are of both kinds. Magnitudes are in the filters listed, not in V ; gri is the wide MegaCam filter. ZTF rows are stacks; the
+ mixed-filter stack of TESS TNO-10 has no magnitude.
+
+
+
+
+                                                          REFERENCES
+Alexandersen, M., Holman, M. J., & Payne, M. J. 2026,                    Boulade, O., Charlot, X., Abbon, P., et al. 2003, in Proc.
+  PSJ, 7, 192, doi: 10.3847/PSJ/ae8a4d                                     SPIE, Vol. 4841, Instrument Design and Performance for
+Astropy Collaboration, Price-Whelan, A. M., Lim, P. L.,                    Optical/Infrared Ground-based Telescopes, 72–81,
+  et al. 2022, ApJ, 935, 167, doi: 10.3847/1538-4357/ac7c74                doi: 10.1117/12.459890
+Bannister, M. T., Gladman, B. J., Kavelaars, J. J., et al.
+                                                                         Burke, C. J., Levine, A., Fausnaugh, M., et al. 2020,
+  2018, ApJS, 236, 18, doi: 10.3847/1538-4365/aab77a
+                                                                           TESS-Point: High precision TESS pointing tool,
+Barbary, K. 2016, JOSS, 1, 58, doi: 10.21105/joss.00058
+                                                                           Astrophysics Source Code Library, record ascl:2003.001.
+Bate, R. R., Mueller, D. D., & White, J. E. 1971,
+                                                                           http://ascl.net/2003.001
+  Fundamentals of Astrodynamics (New York: Dover)
+Bellm, E. C., Kulkarni, S. R., Graham, M. J., et al. 2019,               Cerati, G. 2026, arXiv e-prints, arXiv:2611.14330,
+  PASP, 131, 018002, doi: 10.1088/1538-3873/aaecbe                         doi: 10.48550/arXiv.2611.14330
+Belskaya, I. N., Barucci, A. M., & Shkuratov, Y. G. 2003,                Chambers, K. C., Magnier, E. A., Metcalfe, N., et al. 2016,
+  EM&P, 92, 201,                                                           arXiv e-prints, arXiv:1612.05560,
+  doi: 10.1023/B:MOON.0000031938.00224.32                                  doi: 10.48550/arXiv.1612.05560
+Bernardinelli, P. H., Bernstein, G. M., Sako, M., et al.
+                                                                         de la Fuente Marcos, C., de la Fuente Marcos, R.,
+  2022, ApJS, 258, 41, doi: 10.3847/1538-4365/ac3914
+                                                                           Vaduvescu, O., & Stănescu, M. 2022, MNRAS, 513, L78,
+Bernstein, G., & Khushalani, B. 2000, AJ, 120, 3323,
+                                                                           doi: 10.1093/mnrasl/slac036
+  doi: 10.1086/316868
+Bertin, E., & Arnouts, S. 1996, A&AS, 117, 393,                          Dey, A., Schlegel, D. J., Lang, D., et al. 2019, AJ, 157, 168,
+  doi: 10.1051/aas:1996164                                                 doi: 10.3847/1538-3881/ab089d
+14                                                           Han et al.
+
+Fausnaugh, M. M., Burke, C. J., Ricker, G. R., &                   Jurić, M., Holman, M. J., Bernardinelli, P. H., et al. 2026,
+  Vanderspek, R. 2020, RNAAS, 4, 251,                                Minor Planet Electronic Circulars, 2026-U85. https:
+  doi: 10.3847/2515-5172/abd63a                                      //www.minorplanetcenter.net/mpec/K26/K26U85.html
+Flaugher, B., Diehl, H. T., Honscheid, K., et al. 2015, AJ,        Magnier, E. A., Schlafly, E. F., Finkbeiner, D. P., et al.
+  150, 150, doi: 10.1088/0004-6256/150/5/150                         2020, ApJS, 251, 6, doi: 10.3847/1538-4365/abb82a
+Flewelling, H. A., Magnier, E. A., Chambers, K. C., et al.         Masci, F. J., Laher, R. R., Rusholme, B., et al. 2019, PASP,
+  2020, ApJS, 251, 7, doi: 10.3847/1538-4365/abb82d                  131, 018003, doi: 10.1088/1538-3873/aae8ac
+Foreman-Mackey, D., Hogg, D. W., Lang, D., & Goodman,              Müller, T., Lellouch, E., & Fornasier, S. 2020, in The
+  J. 2013, PASP, 125, 306, doi: 10.1086/670067                       Trans-Neptunian Solar System, ed. D. Prialnik, M. A.
+Gaia Collaboration, Prusti, T., et al. 2016, A&A, 595, A1,           Barucci, & L. Young (Elsevier), 153–181,
+  doi: 10.1051/0004-6361/201629272                                   doi: 10.1016/B978-0-12-816490-7.00007-2
+Gaia Collaboration, Vallenari, A., et al. 2023, A&A, 674,          Nguyen, T., Woods, D. F., Ruprecht, J., & Birge, J. 2024,
+  A1, doi: 10.1051/0004-6361/202243940                               AJ, 167, 113, doi: 10.3847/1538-3881/ad20e0
+Ganapathi, V. 2022, arXiv e-prints, arXiv:2209.09848,              Nidever, D. L., Dey, A., Fasbender, K., et al. 2021, AJ, 161,
+  doi: 10.48550/arXiv.2209.09848                                     192, doi: 10.3847/1538-3881/abd6e1
+Geringer-Sameth, A., Golovich, N., & Iwabuchi, K. 2025,            Okuta, R., Unno, Y., Nishino, D., Hido, S., & Loomis, C.
+  arXiv e-prints, arXiv:2509.25428,                                  2017, in Proceedings of Workshop on Machine Learning
+  doi: 10.48550/arXiv.2509.25428                                     Systems (LearningSys) in The Thirty-first Annual
+Giorgini, J. D., Yeomans, D. K., Chamberlin, A. B., et al.           Conference on Neural Information Processing Systems
+  1996, BAAS, 28, 1158                                               (NIPS). http:
+Gwyn, S. D. J., Hill, N., & Kavelaars, J. J. 2012, PASP,             //learningsys.org/nips17/assets/papers/paper 16.pdf
+  124, 579, doi: 10.1086/666462                                    Payne, M. J., Holman, M. J., & Pál, A. 2019, RNAAS, 3,
+Han, T., Audenaert, J., Muthukrishna, D., Holman, M., &              172, doi: 10.3847/2515-5172/ab5641
+  Ricker, G. R. 2026, RNAAS, 10, 332,                              Petit, J.-M., Kavelaars, J. J., Gladman, B. J., et al. 2011,
+  doi: 10.3847/2515-5172/aec006                                      AJ, 142, 131, doi: 10.1088/0004-6256/142/4/131
+Han, T., & Brandt, T. D. 2023, AJ, 165, 71,                        Pravec, P., & Harris, A. W. 2007, Icarus, 190, 250,
+  doi: 10.3847/1538-3881/acaaa7                                      doi: 10.1016/j.icarus.2007.02.023
+Harris, C. R., Millman, K. J., van der Walt, S. J., et al.         Rein, H., & Liu, S.-F. 2012, A&A, 537, A128,
+  2020, Natur, 585, 357, doi: 10.1038/s41586-020-2649-2              doi: 10.1051/0004-6361/201118085
+Holman, M. J., Jurić, M., Napier, K. J., et al. 2026, arXiv       Rice, M., & Laughlin, G. 2020, PSJ, 1, 81,
+                                                                     doi: 10.3847/PSJ/abc42c
+  e-prints, arXiv:2610.38693,
+                                                                   Ricker, G. R., Winn, J. N., Vanderspek, R., et al. 2015,
+  doi: 10.48550/arXiv.2610.38693
+                                                                     JATIS, 1, 014003, doi: 10.1117/1.JATIS.1.1.014003
+Holman, M. J., Payne, M. J., & Pál, A. 2019, RNAAS, 3,
+                                                                   Virtanen, P., Gommers, R., Oliphant, T. E., et al. 2020,
+  160, doi: 10.3847/2515-5172/ab4ea6
+                                                                     NatMe, 17, 261, doi: 10.1038/s41592-019-0686-2
+Hunter, J. D. 2007, CSE, 9, 90, doi: 10.1109/MCSE.2007.55
+                                                                   Woods, D. F., Ruprecht, J. D., Kotson, M. C., et al. 2021,
+Ivezić, Ž., Kahn, S. M., Tyson, J. A., et al. 2019, ApJ, 873,
+                                                                     PASP, 133, 014503, doi: 10.1088/1538-3873/abc761
+  111, doi: 10.3847/1538-4357/ab042c
+

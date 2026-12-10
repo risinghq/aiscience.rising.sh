@@ -1,0 +1,5 @@
+url: https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/
+fetched: 2026-12-10
+method: cap browser read
+sha256: ac1fd870d4fd9bc2435a67921f3a3cbcb549555a63e37cfcc08c8ec193631e8d
+body: withheld, press text is copyrighted

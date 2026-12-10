@@ -1,7 +1,21 @@
-title: Amateur planet searches with Codex and Astra
+title: Planet searches in public data with AI agents
 fields: [astronomy]
-summary: Two amateurs used OpenAI tools on public Kepler and TESS data and passed candidates to professional astronomers. No planet is confirmed.
+summary: People searching on their own have used Claude and OpenAI tools on public telescope data and report planet and dwarf planet candidates. None is confirmed.
 entries:
+  - date: 2026-11-10
+    title: Wolk, DePue and Farritor report a dwarf planet candidate found with Claude
+    kind: result
+    status: claimed
+    summary: |-
+      Software engineers Joshua Wolk and Luke Farritor and AI researcher Will DePue report a dwarf planet candidate, 2017 HT119, about 600 km across. They used Claude to write code that searched early Vera C. Rubin Observatory data near the crowded plane of the Milky Way.
+
+      The object is 78.6 times farther from the Sun than Earth is. The team linked it on six nights in Rubin data and found it again in older images from two other telescopes, covering 2013 to 2019. Those older positions alone predict the 2025 Rubin sightings to within 0.3 arcseconds.
+
+      Mario Jurić, who leads Rubin's solar system team, ran the data through Rubin's checks and found the object is probably real. The Minor Planet Center has designated it. The International Astronomical Union has not recognized it as a dwarf planet.
+    who: [Joshua Wolk, Will DePue, Luke Farritor, Claude]
+    sources:
+      - {url: "https://skydex.org/2017-ht119", outlet: Skydex, date: 2026-11-10, role: primary, checked: read}
+      - {url: "https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/", outlet: Scientific American, date: 2026-11-29, role: press, checked: read}
   - date: 2026-11-24
     title: Two amateurs report planet candidates found with Codex and Astra
     kind: result
@@ -15,3 +29,17 @@ entries:
     who: [OpenAI, Codex, GPT-6 Astra, SETI Institute, Kevin Bond, Ethan Byrd]
     sources:
       - {url: "https://openai.com/index/searching-for-distant-planets-with-astra", outlet: OpenAI, date: 2026-11-24, role: primary, checked: read}
+  - date: 2026-12-08
+    title: Claude finds a dwarf planet candidate in TESS data that an MIT team also found
+    kind: result
+    status: claimed
+    summary: |-
+      Nolan Koblischke, an astrophysics PhD student at the University of Toronto, asked Claude Fable 5.2 in early November to look for Planet Nine or a dwarf planet in public data. In just under five hours, Claude wrote code that stacks images along possible orbits and found a bright candidate in TESS images from 2019.
+
+      Claude recovered the object in later TESS data and in two ground surveys. It was also where predicted in an older Subaru telescope image. Koblischke estimates it is 700 to 900 km across, about a third of Pluto's diameter.
+
+      An MIT-led team had found the same object, which it calls TESS TNO-2, without AI driving the search. Their paper lists it among eleven new objects beyond Neptune. Combining both sets of data made the orbit about four times more precise, and the team invited Koblischke to join the paper.
+    who: [Nolan Koblischke, Claude Fable 5.2, MIT]
+    sources:
+      - {url: "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data", outlet: Anthropic, date: 2026-12-08, role: primary, checked: read}
+      - {url: "https://arxiv.org/abs/2611.18452", outlet: arXiv, date: 2026-11-13, role: primary, checked: read}

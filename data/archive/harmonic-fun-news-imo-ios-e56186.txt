@@ -1,0 +1,101 @@
+url: https://www.harmonic.fun/news/imo-ios/
+fetched: 2026-12-10
+method: cap browser read
+sha256: fc7621873f2a3bc175c1ebf137e91f4009ed30323feb7e351ac1977cc1255589
+body: full text
+---
+Skip to content
+ARISTOTLE
+CASE STUDIES
+ABOUT
+NEWS
+CAREERS
+SIGN IN
+TRY ARISTOTLE
+
+RESEARCH · JUL 28, 2025
+
+Aristotle Achieves Gold Medal-Level Performance at the International Mathematical Olympiad, iOS App Beta Launch
+
+Today we announced live on X that our advanced formal reasoning model Aristotle achieved Gold Medal-level performance at the 2025 International Mathematical Olympiad, widely regarded as the world’s most prestigious mathematics competition. We are releasing Aristotle’s full proofs, which critically did not require human checking since they were formally verified, publicly on Github. This result places Aristotle at the forefront of advanced mathematical reasoning performance among frontier AI models.
+
+As the world is witnessing an explosion in AI-generated content, from news articles to computer code, an unintended side-effect of this has been to turn the people using these AI tools from creators into human verifiers. In technical fields like software engineering, this means engineers spend less time coding and more time confirming the correctness of AI-generated code. We call this the verification problem, and believe it is a major bottleneck in scaling the usefulness of AI tools.
+
+Aristotle overcomes this by design. Every solution it generates is formally verified down to foundational axioms using the Lean4 proof assistant, providing a machine-checkable guarantee of correctness. We’re starting to deploy this technology with mathematics, and we’re already working on expanding support to dependent disciplines such as physics and software engineering.
+
+As an early look into what we expect this new verified AI technology to look like, we are launching Aristotle for iOS in Beta. When someone asks Aristotle a complex question, they not only see the solution in English but also the corresponding Lean code that verifies the correctness. Aristotle for iOS also supports photo-based solving and solving multiple questions in parallel, all with just a couple taps. Users can sign up for our waitlist now, with the rollout already underway.
+
+Live Announcement on X
+
+Press inquiries: pr@harmonic.fun
+
+Continue reading
+VIEW ALL
+
+DEC 8, 2026
+ENGINEERING
+
+Proving libcrux-ml-kem Against FIPS 203 With Aristotle
+COPY LINK
+PROVING LIBCRUX-ML-KEM AGAINST FIPS 203 WITH ARISTOTLE
+
+NOV 23, 2026
+RESEARCH
+
+2,843 Frames and Not One Less
+
+Aristotle proved that the fastest Celeste Classic run can't be beaten, and found the fastest possible Gemskip run on PICO-8.
+
+COPY LINK
+2,843 FRAMES AND NOT ONE LESS
+
+NOV 16, 2026
+COMPANY
+
+Aristotle Expands Into Rust
+
+We’re excited to announce Aristotle’s expansion into Rust, one of the fastest-growing programming languages for high-stakes software.
+
+COPY LINK
+ARISTOTLE EXPANDS INTO RUST
+
+NOV 12, 2026
+ENGINEERING
+
+Aristotle Goes Multiclock
+
+Aristotle now supports multiple clock domains, latches and clock gating. We put it to work on an asynchronous FIFO.
+
+COPY LINK
+ARISTOTLE GOES MULTICLOCK
+
+Mathematical Superintelligence™
+
+Harmonic
+About
+Careers
+News
+Aristotle
+Overview
+Case studies
+MCP
+Docs
+Legal
+Privacy
+Terms
+CA AB 2013 Disclosure
+Contacts
+Press · pr@harmonic.fun
+Sales · Talk to our team
+Support · aristotle@harmonic.fun
+LinkedIn
+X
+YouTube
+
+© 2026 Harmonic. All rights reserved.
+
+Ask an AI about this page.
+ChatGPT
+Claude
+Gemini
+Perplexity

@@ -606,6 +606,31 @@ bios:
       come from the company's page only.
     bioSources:
       - https://www.math.inc/sphere-packing
+  - name: ByteDance
+    bio: ByteDance is a company whose Seed team builds Seed Prover, a model that writes
+      proofs in Lean, a computer-checked language. In July 2025 it said the model scored 30
+      points at the International Mathematical Olympiad (IMO).
+    bioSources:
+      - https://seed.bytedance.com/en/blog/bytedance-seed-prover-achieves-silver-medal-score-in-imo-2025
+  - name: Seed Prover
+    bio: Seed Prover is a ByteDance model that proves mathematical statements in Lean, a
+      computer-checked language. ByteDance says it fully solved 4 of the 6 IMO 2025
+      problems during the contest.
+    bioSources:
+      - https://seed.bytedance.com/en/blog/bytedance-seed-prover-achieves-silver-medal-score-in-imo-2025
+  - name: Harmonic
+    bio: Harmonic is the company that builds Aristotle, a model that writes proofs checked
+      in Lean, a computer-checked language. In July 2025 it said Aristotle reached
+      gold-medal level at the International Mathematical Olympiad (IMO).
+    bioSources:
+      - https://www.harmonic.fun/news/imo-ios/
+  - name: Aristotle
+    bio: Aristotle is a Harmonic model that proves mathematical statements in Lean, a
+      computer-checked language. Harmonic says it solved 5 of the 6 IMO 2025 problems. It
+      also turned a proof of Erdős problem 728 into Lean.
+    bioSources:
+      - https://www.harmonic.fun/news/imo-ios/
+      - https://www.erdosproblems.com/forum/thread/728
   - name: Huawei
     bio: Huawei is a company with an assistant called Celia. On 24 July 2026 its press page
       said Celia scored 42 of 42 at the International Mathematical Olympiad (IMO) 2026.

@@ -19,6 +19,30 @@ entries:
     who: [Google DeepMind, Gemini Deep Think]
     sources:
       - {url: "https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/", outlet: Google DeepMind, date: 2025-07-21, role: primary, checked: read}
+  - date: 2025-07-23
+    title: ByteDance says Seed Prover reached a silver-medal score at IMO 2025 with Lean proofs
+    kind: result
+    status: claimed
+    summary: |-
+      ByteDance Seed says its Seed Prover model took part in IMO 2025 by official invitation and fully solved 4 of the 6 problems in three days, and partly solved a fifth. It says the IMO certified a score of 30 points, a silver medal level.
+
+      The proofs are written in Lean, a language in which a computer checks each step, after people translated the problem statements by hand. A geometry engine solved Problem 2. ByteDance says more search after the contest completed a proof of Problem 1, for 5 of 6.
+    who: [ByteDance, Seed Prover]
+    sources:
+      - {url: "https://seed.bytedance.com/en/blog/bytedance-seed-prover-achieves-silver-medal-score-in-imo-2025", outlet: ByteDance Seed, date: 2025-07-23, role: primary, checked: read}
+  - date: 2025-07-28
+    title: Harmonic says Aristotle reached gold-medal level at IMO 2025 with Lean proofs
+    kind: result
+    status: claimed
+    summary: |-
+      Harmonic says its Aristotle model solved 5 of the 6 IMO 2025 problems, a gold-medal level, and published the proofs on GitHub. It did not solve Problem 6.
+
+      The proofs are written in Lean, so a computer checks each step. Harmonic's technical report, posted in October, says people translated the problem statements into Lean by hand. Neither the announcement nor the report says the IMO graded the result.
+    who: [Harmonic, Aristotle]
+    sources:
+      - {url: "https://www.harmonic.fun/news/imo-ios/", outlet: Harmonic, date: 2025-07-28, role: primary, checked: read}
+      - {url: "https://github.com/harmonic-ai/IMO2025", outlet: GitHub, role: primary, checked: read}
+      - {url: "https://arxiv.org/abs/2510.01346", outlet: arXiv, date: 2025-10-01, role: primary, checked: read}
   - date: 2025-11-12
     title: DeepMind publishes AlphaProof in Nature
     kind: release

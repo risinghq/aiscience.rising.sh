@@ -101,6 +101,10 @@
 - {name: Ravi Vakil, kind: person}
 - {name: Scott Aaronson, kind: person}
 - {name: Math Inc, kind: org}
+- {name: ByteDance, kind: org}
+- {name: Seed Prover, kind: model, aliases: [Seed-Prover], affiliations: [ByteDance]}
+- {name: Harmonic, kind: org}
+- {name: Aristotle, kind: model, affiliations: [Harmonic]}
 - {name: Huawei, kind: org}
 - {name: FutureHouse, kind: org}
 - {name: ECMWF, kind: org}

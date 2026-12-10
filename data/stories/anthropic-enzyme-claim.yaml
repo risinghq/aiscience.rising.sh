@@ -14,7 +14,7 @@ entries:
     title: Anthropic says Claude discovered an enzyme system
     kind: claim
     status: disputed
-    summary: Anthropic said Claude "autonomously discovered" an enzyme system tied to a DNA repeat array, similar in pattern to CRISPR, with unknown function. It rests on a reverse transcriptase found in a jumbo phage, which the post says was identified in earlier studies. Feng Zhang called it "genuinely intriguing and merits further investigation". The date comes from search.
+    summary: Anthropic said Claude "autonomously discovered" an enzyme system of unknown function, tied to a DNA repeat array similar to CRISPR. The system rests on a reverse transcriptase, an RNA-to-DNA copying enzyme, found in a jumbo phage (a large virus that infects bacteria). The post says earlier studies had already identified that enzyme. Feng Zhang called it "genuinely intriguing and merits further investigation". The date comes from search.
     who: [Anthropic, Feng Zhang]
     sources:
       - {url: "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system", outlet: Anthropic, date: 2026-09-23, role: primary, checked: read}
@@ -22,7 +22,10 @@ entries:
     title: A Copenhagen researcher disputes the claim
     kind: dispute
     status: disputed
-    summary: Mario Rodriguez Mestre of the University of Copenhagen said his team studied these enzymes for four years and shared findings and drafts with Claude over about three years. He worries they were used for training but cannot be sure Anthropic relied on his work. Anthropic said it knew of no earlier published work and that Claude was not trained on user transcripts. It says Claude's key contribution was finding the RNA array and a linked protein. Mestre says his team found that over a year earlier.
+    summary: |-
+      Mario Rodriguez Mestre of the University of Copenhagen said his team studied these enzymes for four years and shared findings and drafts with Claude over about three years. He worries Anthropic used them to train Claude, though he cannot be sure it relied on his work.
+
+      Anthropic said it knew of no earlier published work and did not train Claude on user transcripts. It says Claude's key contribution was finding the RNA array and a linked protein. Mestre says his team found that over a year earlier.
     who: [Mario Rodriguez Mestre, Anthropic]
     sources:
       - {url: "https://www.nytimes.com/2026/09/27/science/anthropic-biology-enzyme-mestre.html", outlet: "The New York Times (Carl Zimmer)", date: 2026-09-27, role: press, checked: read}

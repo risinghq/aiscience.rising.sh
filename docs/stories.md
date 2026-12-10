@@ -35,6 +35,21 @@ Every entry needs a `title`, a `summary`, a non-empty `who` and at least one
 source. A source needs `url`, `outlet`, `role` and `checked`. Its `date` is
 optional. The values are defined in [`scripts/schema.ts`](../scripts/schema.ts).
 
+## Summaries
+
+Order each entry summary from what happened and who did it, to the result or
+mechanism, to how it was checked, its limits, or what followed. Keep each
+paragraph to one idea and at most 90 words (`bun run check` fails above that
+limit). When an entry needs more than one paragraph, write `summary: |-` and
+separate paragraphs with a blank line:
+
+```yaml
+    summary: |-
+      First paragraph: what happened and who did it.
+
+      Second paragraph: the result, check, or limit.
+```
+
 ## Status
 
 `status` marks a claim as of the latest source. An entry that reports an event

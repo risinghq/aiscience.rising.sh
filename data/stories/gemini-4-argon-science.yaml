@@ -6,7 +6,12 @@ entries:
     title: DeepMind says Gemini 4 Argon found new counterexamples to Grad's conjecture and designed working enzymes
     kind: result
     status: claimed
-    summary: The launch post lists science work done with Argon. A Google team with Matt Landreman of the University of Maryland found a broader class of counterexamples to Grad's conjecture from 1967, which held that exact solutions for stellarator magnetic fields could not exist. Landreman and others had already found counterexamples. DeepMind says the new ones give simulation codes benchmarks. In a few hours Argon picked data, tuned a model and chose filters to produce five new serine esterase designs, and DeepMind says lab tests confirmed catalytic activity in all five. Argon wrote a Lean-verified arcsin circuit for quantum simulation whose spacetime cost is more than 100 times below a published CORDIC baseline. In xTB, a quantum chemistry package, Argon made structure prediction up to 2.3 times faster and conformer search 1.8 times, and DeepMind contributed the changes upstream. Gamow Labs says Argon found a chromosomal rearrangement in newborn genomes that routine software had missed. The post gives no paper for the counterexamples, the enzymes or the Gamow case.
+    summary: |-
+      Google DeepMind's launch post lists science results built with Gemini 4 Argon. With Matt Landreman of the University of Maryland, a Google team found a broader class of counterexamples to Grad's 1967 conjecture that exact stellarator magnetic fields cannot exist. Landreman and others had found earlier counterexamples. DeepMind says the new ones serve as benchmarks for simulation codes.
+
+      In a few hours, Argon selected data, tuned a model, and chose filters to generate five new serine esterase enzyme designs. DeepMind says lab tests confirmed catalytic activity in all five. Argon also wrote a Lean-verified arcsin circuit for quantum simulation whose spacetime cost is more than 100 times below a published CORDIC baseline.
+
+      In xTB, a quantum chemistry package, Argon sped up structure prediction by up to 2.3 times and conformer search by 1.8 times, and DeepMind contributed the changes upstream. Gamow Labs says Argon found a chromosomal rearrangement in newborn genomes that routine software had missed. The post gives no paper for the counterexamples, the enzymes, or the Gamow case.
     who: [Google DeepMind, Gemini 4 Argon, Matt Landreman]
     sources:
       - {url: "https://deepmind.google/blog/introducing-gemini-4-argon/", outlet: Google DeepMind, date: 2026-10-13, role: primary, checked: read}

@@ -6,14 +6,19 @@ entries:
     title: OpenAI reports how 1,819 scientists used ChatGPT and what they expect from it
     kind: result
     status: claimed
-    summary: OpenAI's Economic Research team studied 580,186 scientific messages from 1,819 users of the ChatGPT for Academic Researchers pilot, between 20 August and 22 September 2026. It also surveyed participants, and 251 answered. Reading and learning took 28 percent of messages and writing 27 percent. 68 percent of scientists used ChatGPT to develop research ideas. In those messages the scientist led 35 percent of the time, developed an idea with ChatGPT 36 percent and asked ChatGPT to suggest a question 23 percent. Respondents estimated that work done with AI would have taken 1.9 times as long without it. 98 percent of those who answered expected AI to speed up discovery in their field. OpenAI says productivity is self-reported, discovery figures are expectations, and the findings do not show causal effects.
+    summary: |-
+      OpenAI's Economic Research team studied 580,186 scientific messages from 1,819 users of the ChatGPT for Academic Researchers pilot between 20 August and 22 September 2026. The team also surveyed participants, and 251 answered.
+
+      Reading and learning took 28 percent of messages, and writing took 27 percent. Overall, 68 percent of scientists used ChatGPT to develop research ideas. In those messages, the scientist led 35 percent of the time, developed an idea with ChatGPT 36 percent, and asked ChatGPT to suggest a question 23 percent.
+
+      Survey respondents estimated that work done with AI would have taken 1.9 times as long without it, and 98 percent expected AI to speed up discovery in their field. OpenAI says productivity is self-reported, discovery figures are expectations, and the findings do not show causal effects.
     who: [OpenAI]
     sources:
       - {url: "https://openai.com/index/science-at-the-frontier/", outlet: OpenAI, date: 2026-11-16, role: primary, checked: read}
   - date: 2026-11-16
     title: OpenAI expands free ChatGPT access for academic researchers to up to 200,000 people
     kind: release
-    summary: The program began as a pilot in July. 20,000 researchers in 33 countries have joined. Applications for the next round open on 23 November, with 50,000 new grants awarded first come, first served. Each grant gives the recipient and up to two collaborators ChatGPT Plus. The pilot gave Pro. OpenAI says most participants would have stayed within Plus limits. It does not train on program data by default.
+    summary: OpenAI is expanding free ChatGPT access for academic researchers to up to 200,000 people, building on a July pilot that 20,000 researchers in 33 countries joined. Applications for 50,000 new grants open on 23 November on a first-come, first-served basis. Each grant gives the recipient and up to two collaborators ChatGPT Plus instead of the pilot's Pro tier. OpenAI says most participants would have stayed within Plus limits, and it does not train on program data by default.
     who: [OpenAI]
     sources:
       - {url: "https://openai.com/index/expanding-chatgpt-for-academic-researchers/", outlet: OpenAI, date: 2026-11-16, role: primary, checked: read}

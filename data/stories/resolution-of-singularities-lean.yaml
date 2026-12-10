@@ -6,7 +6,10 @@ entries:
     title: Bhatt and Kollár post an anonymous 4.5-million-line Lean proof of resolution of singularities in positive characteristic
     kind: claim
     status: claimed
-    summary: Bhargav Bhatt and János Kollár say an anonymous sender gave them Lean code for resolution of singularities and semistable reduction in positive and mixed characteristic. The sender allowed them to share it. The code is about 4.5 million lines and compiled on their computer over several days. They posted it as eight tarballs, with PDF expositions that an LLM generated from the Lean code. They do not guarantee the PDFs are correct. They say they made no mathematical contribution to the results. The page does not say who wrote the code or whether an AI did.
+    summary: |-
+      Bhargav Bhatt and János Kollár say an anonymous sender gave them Lean code for resolution of singularities, a technique that smooths sharp points on geometric shapes, and semistable reduction in positive and mixed characteristic. With the sender's permission, they posted the roughly 4.5-million-line codebase as eight compressed archives after compiling it on their computer over several days.
+
+      They also posted PDF expositions that an LLM generated from the Lean code, though they do not guarantee the PDFs are correct. Bhatt and Kollár say they made no mathematical contribution to the results. Their web page does not say who wrote the code or whether an AI produced it.
     who: [Bhargav Bhatt, János Kollár]
     sources:
       - {url: "https://www.math.ias.edu/~bhatt/resolutions/index.html", outlet: "Bhargav Bhatt and János Kollár, IAS", date: 2026-12-06, role: primary, checked: read}
@@ -14,7 +17,10 @@ entries:
     title: Birkbeck mirrors the code and proves the Formal Conjectures statement from it
     kind: result
     status: claimed
-    summary: Chris Birkbeck published a copy of the anonymous code with checksums, and updated it to Lean 4.37.0-rc1 and a newer Mathlib. One Lean file in his copy proves the Formal Conjectures statement resolution_of_singularities, the positive-characteristic case, with no extra assumptions. The file relies on one theorem from the anonymous code, Desingularization.resolutionOverPerfectField, and one lemma from it. Lean reports that the proof depends only on the three standard axioms propext, Classical.choice and Quot.sound, so it contains no sorry. The README says the copy does not show that the definitions or foundations have been checked independently. An independent check should read all definitions and hypotheses of the final theorems.
+    summary: |-
+      Chris Birkbeck published a copy of the anonymous code with checksums and updated it to Lean 4.37.0-rc1 and a newer Mathlib. One Lean file proves the positive-characteristic case of the Formal Conjectures statement resolution_of_singularities with no extra assumptions. It relies on one theorem (Desingularization.resolutionOverPerfectField) and one lemma from the anonymous code.
+
+      Lean reports that the proof depends only on the three standard axioms (propext, Classical.choice, and Quot.sound), so it contains no sorry. Birkbeck's README notes that this copy does not show anyone has checked the definitions or foundations independently. An independent check must read every definition and hypothesis in the final theorems.
     who: [Chris Birkbeck]
     sources:
       - {url: "https://github.com/CBirkbeck/resolutionOfSingularities", outlet: GitHub, role: primary, checked: read}

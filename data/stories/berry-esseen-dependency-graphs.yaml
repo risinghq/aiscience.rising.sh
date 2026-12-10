@@ -6,7 +6,12 @@ entries:
     title: Janisch posts a Lean-checked proof of his and Lehéricy's conjecture, found by GPT-6.2 Astra
     kind: result
     status: claimed
-    summary: Maximilian Janisch and Thomas Lehéricy conjectured in 2024 a Berry-Esseen bound for sums of random variables with a dependency graph of maximum degree D. The bound on the distance to a normal curve is C(D+1)^(δ-1) times the sum of the δ-th moments over σ^δ, for 2 < δ ≤ 3 and one absolute constant C. Martin Raič proposed the third-moment case in 2003. Janisch says that GPT-6 Astra and Claude Fable 5.2 made partial progress and that GPT-6.2 Astra was the first to find a complete proof. The 7-page arXiv paper uses Stein's method, a deterministic inequality for adjacent pairs, and induction on the number of summands. The GitHub repository holds a Lean 4 proof with verification instructions. No outside check of the paper or the Lean statement was found.
+    summary: |-
+      Maximilian Janisch reports that GPT-6.2 Astra found the first complete proof of a probability conjecture he and Thomas Lehéricy posed in 2024, after partial progress from GPT-6 Astra and Claude Fable 5.2. Martin Raič had proposed the third-moment case in 2003.
+
+      The conjecture gives a Berry-Esseen bound on the distance to a normal curve for sums of random variables with a dependency graph of maximum degree D. The bound is C(D+1)^(δ-1) times the sum of the δ-th moments over σ^δ, for 2 < δ ≤ 3 and one absolute constant C. The 7-page arXiv paper uses Stein's method, a deterministic inequality for adjacent pairs, and induction on the number of summands.
+
+      The GitHub repository holds a Lean 4 proof with verification instructions. No outside check of the paper or the Lean statement was found.
     who: [Maximilian Janisch, Thomas Lehéricy, Martin Raič, GPT-6.2 Astra, GPT-6 Astra, Claude Fable 5.2]
     sources:
       - {url: "https://arxiv.org/abs/2611.36519", outlet: arXiv, date: 2026-11-26, role: primary, checked: read}

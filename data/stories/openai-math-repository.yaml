@@ -6,7 +6,12 @@ entries:
     title: OpenAI releases 372 results on github.com/openai/math
     kind: release
     status: ongoing
-    summary: The README calls the release "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit". The release held 372 results at about three hours of ChatGPT Pro compute each. The repository now lists 736 manuscripts in 376 families under Apache-2.0, with about 42% of top-line results formalized. OpenAI consulted the IAS Advisory Group on Mathematics and AI and did not publish prompts. Critics say Lean cannot judge relevance. On 15 October OpenAI added that it would give $5 million to a new Simons Foundation initiative to help mathematicians examine and build on AI results, and would give Simons-supported researchers model access.
+    summary: |-
+      OpenAI released 372 results on GitHub, each produced with about three hours of ChatGPT Pro compute. The README calls them "raw research data, rather than polished academic papers" and says "We defer to the math community completely on matters of credit".
+
+      The repository now lists 736 manuscripts in 376 families under Apache-2.0, with about 42% of top-line results formalized. OpenAI consulted the IAS Advisory Group on Mathematics and AI and did not publish prompts. Critics say Lean cannot judge relevance.
+
+      On 15 October, OpenAI added that it would give $5 million to a new Simons Foundation initiative to help mathematicians examine and build on AI results, and give Simons-supported researchers model access.
     who: [OpenAI, IAS Advisory Group on Mathematics and AI]
     sources:
       - {url: "https://openai.com/index/sharing-ai-progress-in-mathematics/", outlet: OpenAI, date: 2026-10-06, role: primary, checked: read}
@@ -16,7 +21,7 @@ entries:
     title: OpenAI withdraws three manuscripts after a sign error and revises fourteen
     kind: correction
     status: retracted
-    summary: history.md says OpenAI withdrew three manuscripts. One is "Algebraicity of Weil classes on split abelian eightfolds". Two dependent manuscripts were withdrawn, including the rational Hodge conjecture for K3 products. The cause was a sign error. Fourteen other manuscripts were revised.
+    summary: According to history.md, OpenAI withdrew three manuscripts over a sign error and revised fourteen others. The withdrawn papers were "Algebraicity of Weil classes on split abelian eightfolds" and two manuscripts that depended on it, including the rational Hodge conjecture for K3 products.
     who: [OpenAI]
     sources:
       - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
@@ -24,7 +29,7 @@ entries:
     title: "\"The Exponential Time Hypothesis is False\" is posted"
     kind: claim
     status: claimed
-    summary: OpenAI posted a manuscript claiming the Exponential Time Hypothesis is false. It named Russell Impagliazzo, Ramamohan Paturi and Ryan Williams to lead an independent examination.
+    summary: OpenAI posted a manuscript claiming the Exponential Time Hypothesis (a central computer-science assumption that hard search problems require exponential time) is false. It named Russell Impagliazzo, Ramamohan Paturi and Ryan Williams to lead an independent examination.
     who: [OpenAI, Russell Impagliazzo, Ramamohan Paturi, Ryan Williams]
     sources:
       - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
@@ -32,14 +37,17 @@ entries:
     title: "\"Local smoothing for the Euclidean wave equation\" is posted with Kakeya and Stein restriction consequences"
     kind: claim
     status: claimed
-    summary: history.md says the manuscript proves Sogge's local smoothing for waves in every spatial dimension at least two, using an auxiliary partial differential equation. It says the proof also yields the Kakeya maximal and dimension conjectures and Stein's spherical restriction estimates throughout the interior of the conjectured range. OpenAI released the model output directly, as on 6 October. A Lean formalization accompanies it. Unlike the Exponential Time Hypothesis manuscript, the release names no group to examine it.
+    summary: |-
+      OpenAI released a raw model manuscript claiming to prove Sogge's local smoothing for waves (a longstanding estimate on how wave energy spreads) in every spatial dimension of at least two, using an auxiliary partial differential equation. According to history.md, OpenAI released the output directly, as on 6 October.
+
+      The manuscript also claims to resolve the Kakeya maximal and dimension conjectures and Stein's spherical restriction estimates throughout the interior of the conjectured range, all central open problems in harmonic analysis. A Lean formalization accompanies the paper, but unlike the Exponential Time Hypothesis release, OpenAI names no group to examine it.
     who: [OpenAI]
     sources:
       - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
   - date: 2026-10-29
     title: OpenAI adds a Lean proof for the rational Hodge conjecture for CM abelian varieties and fixes its comparator
     kind: correction
-    summary: history.md says the 26 October update added a Lean formalization of the rational Hodge conjecture for CM abelian varieties, and fixed some Comparator configurations. On 29 October OpenAI adjusted diverging namespaces between the Comparator challenge and the solution, so the formal statement and proof use the same declarations.
+    summary: According to history.md, OpenAI's 26 October update added a Lean formalization of the rational Hodge conjecture for CM abelian varieties and fixed some Comparator configurations. On 29 October, OpenAI aligned diverging namespaces between the Comparator challenge and the solution so the formal statement and proof use the same declarations.
     who: [OpenAI]
     sources:
       - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}
@@ -47,7 +55,10 @@ entries:
     title: "\"VP and VNP are different\" and later complexity and geometry claims"
     kind: claim
     status: claimed
-    summary: history.md lists the VP versus VNP manuscript on 23 November. On 24 November it lists a matrix-multiplication exponent of 9/4, a sunflower bound, strongly polynomial linear programming and a disproof of the polynomial Hirsch conjecture for bounded simple rational polytopes. On 4 December it lists exotic four-spheres and the smooth Poincaré conjecture (family 381) with a Lean proof. No independent verification was found.
+    summary: |-
+      OpenAI added a series of complexity and geometry claims in its repository log (history.md). On 23 November, it listed a manuscript claiming VP differs from VNP (an algebraic version of P versus NP).
+
+      On 24 November, it listed a matrix-multiplication exponent of 9/4, a sunflower bound, strongly polynomial linear programming and a disproof of the polynomial Hirsch conjecture for bounded simple rational polytopes. On 4 December, it listed exotic four-spheres and the smooth Poincaré conjecture (family 381) with a Lean proof. No independent verification was found.
     who: [OpenAI]
     sources:
       - {url: "https://github.com/openai/math/blob/main/history.md", outlet: GitHub, role: primary, checked: read}

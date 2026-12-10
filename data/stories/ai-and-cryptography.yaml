@@ -6,7 +6,12 @@ entries:
     title: Anthropic publishes four lattice papers with a quantum attack on structured lattices
     kind: result
     status: claimed
-    summary: Anthropic's formal-math repository holds four papers on lattice problems and a Lean 4 formalization. Its README says an internal Claude research model found the results and AI models wrote the Lean. The lead paper gives a quantum algorithm for some module-lattice problems, including versions of Ring-LWE and Module-LWE, that runs in quasi-polynomial time. These are the lattice problems behind the encryption standards ML-KEM and ML-DSA. The README says the results are asymptotic, so the algorithms are not practical against the real parameters of ML-KEM and ML-DSA. Anthropic found no classical improvement and no quantum improvement on unstructured lattices. The Cryptography Incident Review Group, a panel of 21 cryptographers, some of whom received the results from Anthropic on 16 November, says the attack needs vastly more computation than earlier attacks on those standards and "falls far short of compromising" them. It expects the attack to be improved and recommends continuing the move to post-quantum cryptography. The Lean build was not run here.
+    summary: |-
+      Anthropic's formal-math repository holds four papers on lattice problems and a Lean 4 formalization. Its README says an internal Claude research model found the results and AI models wrote the Lean formalization.
+
+      The lead paper gives a quantum algorithm for some module-lattice problems, including versions of Ring-LWE and Module-LWE, that runs in quasi-polynomial time. Those are the lattice problems behind the encryption standards ML-KEM and ML-DSA. Anthropic's README says the results are asymptotic, so the algorithms are not practical against real parameters of ML-KEM and ML-DSA. It found no classical improvement and no quantum improvement on unstructured lattices.
+
+      The Cryptography Incident Review Group, a panel of 21 cryptographers, says the attack needs vastly more computation than earlier attacks on those standards and "falls far short of compromising" them. Some panel members received the results from Anthropic on 16 November. The group expects the attack to be improved and recommends continuing the move to post-quantum cryptography. The Lean build was not run here.
     who: [Anthropic, Cryptography Incident Review Group]
     sources:
       - {url: "https://github.com/anthropics/formal-math/blob/main/lattices/README.md", outlet: "GitHub (anthropics/formal-math)", date: 2026-11-30, role: primary, checked: read}
@@ -15,7 +20,12 @@ entries:
   - date: 2026-12-02
     title: NSA tells national security systems to speed up the move to post-quantum cryptography
     kind: policy
-    summary: NSA says frontier AI companies have engaged the US government "to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use". It names no company and no system. It tells owners and operators of national security systems to inventory cryptographic dependencies and apply CNSA 2.0. A joint statement the same day from the Office of the National Cyber Director, NSA and CISA says the current assessment is that recent AI advances "do not present an immediate and widespread threat" to that cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle issued a statement supporting the guidance. Cloudflare's post of it first listed SpaceX and not Meta. Two edits removed SpaceX, and the final text names neither. Cloudflare's CEO Matthew Prince wrote that Cloudflare was briefed on something, that "it's a big deal", and that he could not give details yet. The next day he wrote that the researchers had been responsible and that there was time before any technique is released. The UK NCSC said the advisory reflects its own migration timelines, which aim to finish the highest-priority actions by 1 January 2031.
+    summary: |-
+      The NSA told owners and operators of national security systems to inventory cryptographic dependencies and apply CNSA 2.0. It said frontier AI companies had engaged the US government "to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use", without naming any company or system.
+
+      That same day, the Office of the National Cyber Director, NSA and CISA said recent AI advances "do not present an immediate and widespread threat" to that cryptography. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle issued a statement supporting the guidance. Cloudflare's post first listed SpaceX and not Meta; two edits removed SpaceX, and the final text names neither.
+
+      Cloudflare CEO Matthew Prince wrote that Cloudflare was briefed on something, that "it's a big deal", and that he could not give details yet. The next day he wrote that the researchers had been responsible and that there was time before any technique is released. The UK NCSC said the advisory reflects its own migration timelines, which aim to finish the highest-priority actions by 1 January 2031.
     who: [NSA, CISA, Office of the National Cyber Director, UK NCSC, Cloudflare, Matthew Prince]
     sources:
       - {url: "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/", outlet: NSA, date: 2026-12-02, role: primary, checked: read}
@@ -30,7 +40,12 @@ entries:
     title: Martin Shkreli says OpenAI has proved P=BQP, and OpenAI researchers deny it
     kind: claim
     status: disputed
-    summary: Shkreli posted on X headlines from his Godel Terminal, citing unnamed sources, that OpenAI had disclosed a proof of P=BQP to the intelligence community and that most cryptography would be affected. P=BQP would let a classical computer solve everything an efficient quantum computer can, including factoring. He offered no evidence. Dan Roberts of OpenAI replied the same night, "Can confirm we do not have this result." Mark Chen, OpenAI's chief research officer, posted that OpenAI "hasn't proved P=BQP" and that the rumor should not drown out the government's guidance to speed up the move to post-quantum cryptography. Shkreli then said he does not know what the complexity classes mean and reported what he heard, and later put the proof with a mathematician close to OpenAI. Scott Aaronson, who had heard the rumor for weeks, says the labs have no such proof and that the statement was probably garbled from a cryptanalysis result. He notes that Shkreli is a short-seller of quantum computing companies. The Decoder reports that Bitcoin and quantum stocks fell. The denial covers P=BQP only. The cryptography weaknesses the two companies disclosed the next day are a separate claim.
+    summary: |-
+      Martin Shkreli posted headlines from his Godel Terminal on X, citing unnamed sources, claiming OpenAI had disclosed a proof of P=BQP to the intelligence community and that most cryptography would be affected. P=BQP would let a classical computer solve everything an efficient quantum computer can, including factoring. He offered no evidence.
+
+      Dan Roberts of OpenAI replied that night, "Can confirm we do not have this result." OpenAI chief research officer Mark Chen posted that OpenAI "hasn't proved P=BQP" and that the rumor should not drown out government guidance to speed up the move to post-quantum cryptography. Shkreli then said he did not know what the complexity classes mean and had only reported what he heard, later attributing the proof to a mathematician close to OpenAI.
+
+      Computer scientist Scott Aaronson, who had heard the rumor for weeks, says the labs have no such proof and that the statement was probably garbled from a cryptanalysis result. He notes that Shkreli is a short-seller of quantum computing companies. The Decoder reports that Bitcoin and quantum stocks fell. The denial covers P=BQP only; the cryptography weaknesses Anthropic and OpenAI disclosed the next day are a separate claim.
     who: [Martin Shkreli, Dan Roberts, Mark Chen, Scott Aaronson, OpenAI]
     sources:
       - {url: "https://x.com/MartinShkreli/status/2128941103760220336", outlet: Martin Shkreli on X, date: 2026-12-04, role: social, checked: read}
@@ -43,7 +58,10 @@ entries:
     title: Anthropic and OpenAI say they separately found weaknesses in cryptography in use, and publish no details
     kind: claim
     status: claimed
-    summary: A joint statement says researchers at both companies, while testing unreleased models, separately found weaknesses in some cryptography that protects the internet. It says the weaknesses are in the underlying mathematics, do not affect the NIST post-quantum standards, are not an immediate threat to the public and are unrelated to Anthropic's lattice papers. The companies say they reported the findings to the US government, restricted access, and will not publish methods or exact discovery dates. Both bring their own migration forward to the first half of 2027. No outside party has checked the findings, because none has seen them.
+    summary: |-
+      Anthropic and OpenAI said in a joint statement that researchers testing unreleased models at each company separately found weaknesses in some cryptography protecting the internet. They say the weaknesses are in the underlying mathematics, do not affect the NIST post-quantum standards, pose no immediate threat to the public, and are unrelated to Anthropic's lattice papers.
+
+      The companies say they reported the findings to the US government, restricted access, and will not publish their methods or exact discovery dates. Both moved their own migration forward to the first half of 2027. No outside party has checked the findings because none has seen them.
     who: [Anthropic, OpenAI]
     sources:
       - {url: "https://www.anthropic.com/news/joint-statement-cryptography", outlet: Anthropic, date: 2026-12-05, role: primary, checked: read}

@@ -6,7 +6,10 @@ entries:
     title: Imperial reports that co-scientist matched an unpublished finding
     kind: result
     status: claimed
-    summary: Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. The findings were not yet peer reviewed in February 2025. The co-scientist paper (arXiv 2502.18864) says its top-ranked hypothesis, that cf-PICIs interact with diverse phage tails to widen their host range, matched the lab's unpublished experimental finding. The lab published its finding in Cell (volume 188, November 2025), which is paywalled.
+    summary: |-
+      Imperial College researchers tested Google's co-scientist on how cf-PICIs spread among bacteria. They chose a question whose answer the lab already knew from unpublished work. According to the co-scientist arXiv paper (2502.18864), the system's top-ranked hypothesis matched the lab's finding.
+
+      That hypothesis proposed that cf-PICIs interact with diverse phage tails to widen their host range. In February 2025, the findings had not yet received peer review. The lab later published its experimental finding in Cell (volume 188, November 2025), which is paywalled.
     who: [Imperial College London, Google]
     sources:
       - {url: "https://research.google/blog/accelerating-scientific-breakthroughs-with-an-ai-co-scientist/", outlet: Google Research, date: 2025-02-19, role: primary, checked: read}
@@ -15,7 +18,10 @@ entries:
   - date: 2026-05-19
     title: Nature publishes the Co-Scientist paper
     kind: release
-    summary: Nature published "Accelerating scientific discovery with Co-Scientist" online on 19 May 2026, in its July issue (volume 655, pages 487–496). It was received 20 March 2025 and accepted 11 May 2026. An arXiv version dates from February 2025 and was revised in June 2026. The paper describes the same cf-PICI test and says the hypothesis took "just 2 days" and matched a co-timed study before peer review finished. It lists its own limits, open-access literature only, hallucination risk, "preliminary" validation, no public code and Gemini 2.0.
+    summary: |-
+      Nature published "Accelerating scientific discovery with Co-Scientist" online on 19 May 2026, in its July issue (volume 655, pages 487–496). Nature received the paper on 20 March 2025 and accepted it on 11 May 2026. The authors posted an arXiv version in February 2025 and revised it in June 2026.
+
+      The paper describes the same cf-PICI test, saying the hypothesis took "just 2 days" and matched a co-timed study before peer review finished. It lists its own limits: open-access literature only, hallucination risk, "preliminary" validation, no public code, and Gemini 2.0.
     who: [Google, Google DeepMind]
     sources:
       - {url: "https://www.nature.com/articles/s41586-026-10644-y", outlet: Nature, date: 2026-05-19, role: primary, checked: read}

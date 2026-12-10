@@ -5,7 +5,12 @@ entries:
   - date: 2026-11-11
     title: DeepMind releases AlphaGenome 2, which predicts variant effects in single cell types
     kind: release
-    summary: AlphaGenome 2 takes a target tissue, cell type or state as input alongside a million-letter DNA sequence, where the first AlphaGenome predicted many tissues at once. DeepMind trained it on more than 100 million single-cell profiles from 68 tissues, human and mouse. It says the model finds nearly twice as many variants that change gene expression in cells as the previous best model. If a scientist supplies one measurement, such as single-cell gene activity, the model predicts unmeasured ones, such as chromatin accessibility. It is open to non-commercial research through the AlphaGenome API, and in private preview for commercial research on Google Cloud. DeepMind reports the comparison against its own earlier model.
+    summary: |-
+      Google DeepMind released AlphaGenome 2, trained on more than 100 million single-cell profiles from 68 human and mouse tissues. Unlike the first AlphaGenome, which predicted many tissues at once, AlphaGenome 2 takes a target tissue, cell type, or state alongside a million-letter DNA sequence.
+
+      DeepMind says the model finds nearly twice as many variants that change gene expression in cells as the previous best model. If a scientist supplies one measurement, such as single-cell gene activity, the model predicts unmeasured ones, such as chromatin accessibility.
+
+      It is open to non-commercial research through the AlphaGenome API, and in private preview for commercial research on Google Cloud. DeepMind reports the comparison against its own earlier model.
     who: [Google DeepMind, AlphaGenome 2]
     sources:
       - {url: "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/", outlet: Google DeepMind, date: 2026-11-11, role: primary, checked: read}
@@ -13,7 +18,12 @@ entries:
     title: DeepMind releases CellGemma and reports a lab result in CAR T therapy
     kind: result
     status: claimed
-    summary: CellGemma is an open model, built on Gemma 4 E4B and trained on more than 564 million cell states, that predicts how a cell responds to a drug, cytokine or CRISPR change. DeepMind says it beat the average-response baseline in all 32 benchmark evaluations in its study and captures nearly 50 percent more biological signal than that baseline. With academic partners, DeepMind ran over a million virtual experiments on a genome-wide screen of about 20,000 genes and a screen of 15,000 drugs, looking for ways to raise GPNMB on tumor cells. In thyroid cancer cell lines with low or no GPNMB, several of the prioritized drugs raised the protein. Pretreated cells were cleared by GPNMB CAR T cells in co-culture, and untreated cells were not. The post gives no number of drugs tried or hits, and the work is cell lines only. The weights are Apache 2.0 on Hugging Face.
+    summary: |-
+      Google DeepMind released CellGemma, an open model built on Gemma 4 E4B and trained on more than 564 million cell states to predict how a cell responds to a drug, cytokine, or CRISPR change. DeepMind says it beat the average-response baseline in all 32 benchmark evaluations in its study, capturing nearly 50 percent more biological signal.
+
+      With academic partners, DeepMind ran over a million virtual experiments on a genome-wide screen of about 20,000 genes and a screen of 15,000 drugs to raise GPNMB on tumor cells. In thyroid cancer cell lines with low or no GPNMB, several prioritized drugs raised the protein. GPNMB CAR T cells cleared pretreated cells in co-culture, and did not clear untreated cells.
+
+      DeepMind's post gives no number of drugs tried or hits, and the work uses cell lines only. The weights are on Hugging Face under an Apache 2.0 license.
     who: [Google DeepMind, CellGemma]
     sources:
       - {url: "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/", outlet: Google DeepMind, date: 2026-12-01, role: primary, checked: read}
@@ -21,7 +31,14 @@ entries:
     title: DeepMind releases AlphaFold Kinome predictions and reports live-yeast validation
     kind: result
     status: claimed
-    summary: Google DeepMind and researchers in Paul Nurse's laboratory at the Francis Crick Institute posted a preprint describing AlphaFold Kinome, a model built on AlphaFold 3 that predicts which kinase enzymes attach phosphate tags to target proteins in 3D. On unseen human sites tested across all 372 active human serine and threonine kinases, the model placed a known kinase at a median rank of 12 compared with 33 for wet-lab peptide screens (and median rank 5 in its highest trust tier). Trained only on human and mouse data, it reached a median rank of 4 across 109 active kinases in fission yeast without yeast training examples. In live fission-yeast experiments at the Francis Crick Institute, switching off the cell-division kinase Ark1 caused rapid phosphate loss at 16 sites on 14 proteins, including 11 previously unlinked to Ark1; AlphaFold Kinome had ranked Ark1 first for 8 of those 16 sites and in the top 5 for 13 (median rank 1.5). With EMBL-EBI, DeepMind released more than 150 million precomputed predictions across six species in the AlphaFold Database for non-commercial research. The preprint is under peer review, and complete methods, code and model weights are withheld until final publication.
+    summary: |-
+      Google DeepMind and researchers in Paul Nurse's laboratory at the Francis Crick Institute posted a preprint on AlphaFold Kinome. Built on AlphaFold 3, the model predicts in 3D which kinase enzymes attach phosphate tags to target proteins.
+
+      On unseen human sites tested across all 372 active human serine and threonine kinases, the model placed a known kinase at a median rank of 12, compared with 33 for wet-lab peptide screens, and reached median rank 5 in its highest trust tier. Trained only on human and mouse data, it reached a median rank of 4 across 109 active kinases in fission yeast without yeast training examples.
+
+      In live fission-yeast experiments at the Francis Crick Institute, switching off the cell-division kinase Ark1 caused rapid phosphate loss at 16 sites on 14 proteins, including 11 previously unlinked to Ark1. AlphaFold Kinome had ranked Ark1 first for 8 of those 16 sites and in the top 5 for 13, with a median rank of 1.5.
+
+      With EMBL-EBI, DeepMind released more than 150 million precomputed predictions across six species in the AlphaFold Database for non-commercial research. The preprint is under peer review, and the authors are withholding complete methods, code, and model weights until final publication.
     who: [Google DeepMind, AlphaFold Kinome, Francis Crick Institute, Paul Nurse, EMBL-EBI]
     sources:
       - {url: "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/", outlet: Google DeepMind, date: 2026-12-10, role: primary, checked: read}

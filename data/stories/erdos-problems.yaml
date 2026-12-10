@@ -6,7 +6,10 @@ entries:
     title: Erdős problem 728 is credited to Kevin Barreto and ChatGPT
     kind: result
     status: claimed
-    summary: erdosproblems.com says "Barreto and ChatGPT-5.2" proved the problem. In the forum thread Barreto posted a proof built from a GPT-5.2 argument, and Aristotle formalized it in Lean on 4 January. Thomas Bloom said the problem was vaguely stated and the first version proved only one reading. A corrected version was formalized on 6 January, and Terence Tao said the formal proof looks legitimate. Barreto said he found no literature on it, and Bloom said there might be some. Carl Pomerance later posted an independent note.
+    summary: |-
+      The site erdosproblems.com credits Kevin Barreto and ChatGPT-5.2 with proving Erdős problem 728. In the site's forum, Barreto posted a proof built from a GPT-5.2 argument, and Aristotle formalized it in Lean on 4 January.
+
+      Thomas Bloom noted that the problem statement was vague and that the first version proved only one reading. A corrected proof appeared in Lean on 6 January, and Terence Tao said the formal proof looks legitimate. Barreto reported finding no prior literature on the problem, though Bloom said some might exist. Carl Pomerance later posted an independent note.
     who: [Kevin Barreto, OpenAI, erdosproblems.com, Thomas Bloom, Terence Tao]
     sources:
       - {url: "https://www.erdosproblems.com/728", outlet: erdosproblems.com, date: 2026-01-06, role: primary, checked: read}
@@ -15,7 +18,7 @@ entries:
     title: OpenAI says a model disproved Erdős's planar unit-distance conjecture
     kind: result
     status: confirmed
-    summary: OpenAI said an unreleased internal model found a counterexample to the 1946 unit-distance conjecture (n^(1+δ) unit distances). External mathematicians checked it and a companion paper was released. Tim Gowers said he would have recommended it for the Annals. Quanta reports that humans improved the result within weeks. The date comes from Quanta. The OpenAI page showed none.
+    summary: OpenAI said an unreleased internal model found a counterexample to Erdős's 1946 planar unit-distance conjecture (n^(1+δ) unit distances). External mathematicians checked the result, and a companion paper appeared alongside it. Tim Gowers said he would have recommended the paper for the Annals. Quanta Magazine reports that human mathematicians improved on the result within weeks. The date comes from Quanta. OpenAI's page showed none.
     who: [OpenAI, Tim Gowers, Noga Alon, Arul Shankar]
     sources:
       - {url: "https://openai.com/index/model-disproves-discrete-geometry-conjecture/", outlet: OpenAI, role: primary, checked: read}
@@ -31,7 +34,10 @@ entries:
     title: OpenAI announces ten advances from a model named Astra, including three more Erdős problems
     kind: claim
     status: claimed
-    summary: OpenAI announced on 1 August that an unreleased internal model named Astra made ten advances. They include Erdős problems 183, 146 and 180, with Lean certificates, for about 2,000 dollars at API rates. The repository commit is dated 2 August. Quanta calls the Erdős problems "a series of PR coups" for large technology companies. It reports that Bloom's list moved 111 problems from open to solved between 2024 and August 2025, some of them rediscoveries of existing results.
+    summary: |-
+      On 1 August, OpenAI announced that an unreleased internal model named Astra made ten advances, with its repository commit dated 2 August. They include Erdős problems 183, 146, and 180, with Lean certificates, costing about 2,000 dollars at API rates.
+
+      Quanta Magazine calls the Erdős problems "a series of PR coups" for large technology companies. It reports that Thomas Bloom's list moved 111 problems from open to solved between 2024 and August 2025, though some were rediscoveries of existing results.
     who: [OpenAI, Thomas Bloom, Noga Alon]
     sources:
       - {url: "https://openai.com/index/ten-advances-in-mathematics/", outlet: OpenAI, date: 2026-08-01, role: primary, checked: read}
@@ -41,7 +47,10 @@ entries:
     title: erdosproblems.com blog posts "Erdős problems in the OpenAI proofs"
     kind: critique
     status: ongoing
-    summary: The post covers OpenAI's 6 October GitHub release of 372 proof claims, with claims on 25 Erdős problems, 21 of them formalized in Lean, and 12 on the FrontierMath Erdős list. Bloom says he has not checked the proofs. Problem 184 had earlier claims by Coffey and Kim. For problem 3 the Lean file proves a weaker bound than the PDF claims. lefttosolve.com records problem 3 as claimed by an OpenAI internal model with a Lean proof, while erdosproblems.com still lists it as open.
+    summary: |-
+      An erdosproblems.com blog post reviews OpenAI's 6 October GitHub release of 372 proof claims. Those claims cover 25 Erdős problems, including 21 formalized in Lean and 12 on the FrontierMath Erdős list.
+
+      Thomas Bloom notes he has not checked the proofs and that Coffey and Kim had earlier claims on problem 184. For problem 3, the Lean file proves a weaker bound than the accompanying PDF claims. Meanwhile, lefttosolve.com lists problem 3 as claimed by an OpenAI internal model with a Lean proof, while erdosproblems.com still marks it open.
     who: [erdosproblems.com, OpenAI, Thomas Bloom]
     sources:
       - {url: "https://www.erdosproblems.com/forum/thread/blog:10", outlet: "erdosproblems.com blog", date: 2026-10-08, role: primary, checked: read}
@@ -51,7 +60,12 @@ entries:
     title: Three earlier claims on Erdős problem 561 exist outside erdosproblems.ai
     kind: claim
     status: claimed
-    summary: Problem 561 asks for the size Ramsey number of two star forests. A full proof by three authors was withdrawn the next day in June 2026. Three later claims are not on the erdosproblems.ai page. A repository from 14 October presents a paper claiming a complete solution, with 315 numbered statements and an AI-use disclosure. Peilin Liu posted a manuscript on Zenodo on 2 November, and its third version proves the same formula for all star forests. On 7 November the account shuaoo-create published a Lean 4 formalization of Liu's theorem, built with OpenAI Codex, and submitted it to the Justin Sun Prize catalog. Both Liu's submission and the Lean one were still open there on 7 December. The Lean target is the Formal Conjectures statement at a pinned commit. No external verifier is claimed.
+    summary: |-
+      Erdős problem 561 asks for the size Ramsey number of two star forests. In June 2026, three authors withdrew a full proof the next day. Three later claims exist outside the erdosproblems.ai page.
+
+      First, a 14 October GitHub repository presents a paper claiming a complete solution, with 315 numbered statements and an AI-use disclosure. Second, Peilin Liu posted a manuscript on Zenodo on 2 November whose third version proves the same formula for all star forests. Third, on 7 November, the account shuaoo-create used OpenAI Codex to publish a Lean 4 formalization of Liu's theorem and submitted it to the Justin Sun Prize catalog.
+
+      Both Liu's submission and the Lean 4 entry remained open in the prize catalog on 7 December. The formalization targets the Formal Conjectures statement at a pinned commit and claims no external verifier.
     who: [OpenAI]
     sources:
       - {url: "https://github.com/ericjiang18/Erdos-561", outlet: "GitHub (ericjiang18/Erdos-561)", date: 2026-10-14, role: primary, checked: read}
@@ -62,7 +76,10 @@ entries:
     title: erdosproblems.ai accepts a Lean proof of Erdős problem 561 that Google Neon and OpenAI Astra wrote
     kind: result
     status: confirmed
-    summary: The proof, in Lean 4, gives the formula for all star forests. Its repository README says the mathematical proofs were completed by Google Neon and OpenAI Astra, and credits Robert Leshner as author, who posted it on 3 December. On 4 December erdosproblems.ai rebuilt the proof from its pinned commit, and Comparator accepted it against the Formal Conjectures statement. The site says the acceptance is of the Lean proof only, and the written account was not reviewed. The page does not list the earlier claims in the entry above. erdosproblems.com lists the problem with the same statement.
+    summary: |-
+      On 4 December, erdosproblems.ai accepted a Lean 4 proof of Erdős problem 561 that gives the formula for all star forests. Robert Leshner posted the repository on 3 December. Its README credits Leshner as author and says Google Neon and OpenAI Astra completed the mathematical proofs.
+
+      erdosproblems.ai rebuilt the proof from a pinned commit, and Comparator accepted it against the Formal Conjectures statement. The site notes that acceptance covers only the Lean proof and that the written account remains unreviewed. Its page omits the earlier claims in the entry above, while erdosproblems.com lists the problem with the same statement.
     who: [Google, OpenAI, erdosproblems.ai, erdosproblems.com]
     sources:
       - {url: "https://erdosproblems.ai/problems/561", outlet: erdosproblems.ai, date: 2026-12-04, role: primary, checked: read}

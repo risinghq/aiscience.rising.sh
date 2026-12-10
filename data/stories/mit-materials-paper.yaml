@@ -6,7 +6,7 @@ entries:
     title: MIT says it has no confidence in the data of the Toner-Rodgers paper
     kind: correction
     status: retracted
-    summary: MIT said it had "no confidence in the provenance, reliability or validity of the data" in a doctoral student's paper on AI and materials discovery. MIT said privacy law and policy bar it from sharing the outcome of its review, and did not say the data was fabricated. The paper reported a 44% rise in new-materials discovery and a 39% rise in patents.
+    summary: MIT said it had "no confidence in the provenance, reliability or validity of the data" in a doctoral student's paper on AI and materials discovery. The paper reported a 44% rise in new-materials discovery and a 39% rise in patents. MIT said privacy law and policy bar it from sharing the outcome of its review, and did not say the data was fabricated.
     who: [MIT, Aidan Toner-Rodgers]
     sources:
       - {url: "https://economics.mit.edu/news/assuring-accurate-research-record", outlet: "MIT Economics", date: 2025-05-16, role: primary, checked: read}

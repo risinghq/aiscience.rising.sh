@@ -31,6 +31,19 @@ test("an entry may omit status", () => {
   expect(validateStory("s.yaml", { ...story, entries: [noStatus] })).toEqual([]);
 });
 
+test("a summary paragraph over 90 words is rejected", () => {
+  const long = Array(91).fill("word").join(" ");
+  const bad = { ...story, entries: [{ ...entry, summary: long }] };
+  expect(validateStory("s.yaml", bad).join("\n")).toContain("max 90");
+});
+
+test("a multi-paragraph summary within 90 words per paragraph passes", () => {
+  const p1 = Array(50).fill("word").join(" ");
+  const p2 = Array(50).fill("word").join(" ");
+  const good = { ...story, entries: [{ ...entry, summary: `${p1}\n\n${p2}` }] };
+  expect(validateStory("s.yaml", good)).toEqual([]);
+});
+
 test("entries must run oldest first", () => {
   const bad = { ...story, entries: [entry, { ...entry, date: "2026-01" }] };
   expect(validateStory("s.yaml", bad).join("\n")).toContain("oldest first");

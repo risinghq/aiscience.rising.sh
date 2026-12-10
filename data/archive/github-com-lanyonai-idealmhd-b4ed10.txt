@@ -1,0 +1,143 @@
+url: https://github.com/lanyonai/IdealMHD
+fetched: 2026-12-10
+method: cap browser read
+sha256: dc4175b2f5b2e6b05ee46f8b6a6dad84828c008d01454533f8ded2eceaf2f266
+body: full text
+---
+Skip to content
+lanyonai
+IdealMHD
+Type / to search
+Repository navigation
+Code
+Issues
+4
+ (4)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+IdealMHD
+Public
+Watch
+0
+ (0)
+Fork2
+ (2)
+Star13
+ (13)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+JonathanGorard
+Pushing formally verified C implementations, Lean proofs of correctne…
+beeff1a
+ · 
+History
+2 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+implementations
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+proofs
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+screencaps
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+specifications
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+.gitattributes
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+LICENSE
+	
+Initial commit
+	
+
+
+README.md
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+Repository files navigation
+README
+MIT license
+Ideal Magnetohydrodynamics with Lanyon
+Highlights
+End-to-end formally verified solvers for the ideal magnetohydrodynamics (MHD) equations, both with and without hyperbolic divergence cleaning (and assuming an ideal gas equation of state), in 1D, 2D, and 3D.
+Took ~434 seconds for Lanyon to generate everything.
+~40 seconds for ideal magnetohydrodynamics in 1D, ~75 seconds for ideal magnetohydrodynamics in 2D, ~88 seconds for ideal magnetohydrodynamics in 3D, ~48 seconds for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 1D, ~74 seconds for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 2D, ~109 seconds for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 3D.
+49,317 lines of Lean 4 code to prove end-to-end correctness properties.
+4,004 for ideal magnetohydrodynamics in 1D, 7,806 for ideal magnetohydrodynamics in 2D, 11,678 for ideal magnetohydrodynamics in 3D, 4,399 for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 1D, 8,585 for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 2D, 12,845 for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 3D.
+270 total definitions and 156 total theorems.
+31,964 lines of formally verified C code.
+2,628 for ideal magnetohydrodynamics in 1D, 5,064 for ideal magnetohydrodynamics in 2D, 7,542 for ideal magnetohydrodynamics in 3D, 2,881 for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 1D, 5,562 for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 2D, 8,287 for ideal magnetohydrodynamics (with hyperbolic divergence cleaning) in 3D.
+About
+
+End-to-end formally verified solvers for the ideal magnetohydrodynamics equations (with and without hyperbolic divergence cleaning) in 1D, 2D, and 3D.
+
+Resources
+Readme
+MIT license
+Activity
+Custom properties
+Stars
+13 stars
+Watchers
+0 watching
+Forks
+2 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+JonathanGorard
+Languages
+Lean
+57.3%
+C
+40.4%
+Racket
+2.3%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

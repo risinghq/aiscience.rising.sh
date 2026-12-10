@@ -17,12 +17,15 @@
 - {name: Thrive Capital, kind: org}
 - {name: Scale AI, kind: org}
 - {name: alphaXiv, kind: org}
+- {name: Lanyon AI, kind: org}
 
 # Universities, institutes and public bodies
 - {name: MIT, kind: org}
 - {name: Stanford, kind: org}
 - {name: UCSF, kind: org}
 - {name: ETH Zurich, kind: org}
+- {name: Francis Crick Institute, kind: org}
+- {name: EMBL-EBI, kind: org}
 - {name: NYU, kind: org}
 - {name: Imperial College London, kind: org}
 - {name: Berkeley Lab, kind: org}
@@ -179,6 +182,7 @@
 - {name: Gemini 4 Carbon, kind: model, affiliations: [Google DeepMind]}
 - {name: AlphaProof Code, kind: tool, affiliations: [Google DeepMind]}
 - {name: AlphaGenome 2, kind: model, affiliations: [Google DeepMind]}
+- {name: AlphaFold Kinome, kind: model, affiliations: [Google DeepMind]}
 - {name: CellGemma, kind: model, affiliations: [Google DeepMind]}
 - {name: WeatherNext 3, kind: model, affiliations: [Google DeepMind]}
 - {name: Signal, kind: org}
@@ -194,6 +198,18 @@
 - {name: Ethan Byrd, kind: person}
 - {name: Gemini Deep Think, kind: model, affiliations: [Google DeepMind]}
 - {name: AlphaEvolve, kind: tool, affiliations: [Google DeepMind]}
+- {name: FormalGen, kind: tool, affiliations: [MIT]}
 - {name: Bogdan Georgiev, kind: person}
 - {name: Javier Gómez-Serrano, kind: person}
 - {name: Adam Zsolt Wagner, kind: person}
+- {name: Lee Marom, kind: person, affiliations: [MIT]}
+- {name: Markus J. Buehler, kind: person, affiliations: [MIT]}
+- {name: Jonathan Gorard, kind: person, affiliations: [Lanyon AI]}
+- {name: Ammar Hakim, kind: person, affiliations: [Lanyon AI]}
+- {name: Jimmy Juno, kind: person, affiliations: [Lanyon AI]}
+- {name: Martin Hairer, kind: person}
+- {name: Wojciech Dybalski, kind: person}
+- {name: Kasia Rejzner, kind: person}
+- {name: Roland Bauerschmidt, kind: person}
+- {name: Ethan Sussman, kind: person}
+- {name: Paul Nurse, kind: person, affiliations: [Francis Crick Institute]}

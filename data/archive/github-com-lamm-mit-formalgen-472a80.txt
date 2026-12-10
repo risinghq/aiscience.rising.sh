@@ -1,0 +1,279 @@
+url: https://github.com/lamm-mit/FormalGen
+fetched: 2026-12-10
+method: cap browser read
+sha256: d00d5a0a6d5ca73ec130ead31bfefad57cf43431b7f0f134973a3d11966ad94a
+body: full text
+---
+Skip to content
+lamm-mit
+FormalGen
+Type / to search
+Repository navigation
+Code
+Issues
+Pull requests
+3
+ (3)
+Actions
+Projects
+Security and quality
+Insights
+FormalGen
+Public
+Watch
+0
+ (0)
+Fork22
+ (22)
+Star95
+ (95)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+lmarom
+Parameter range update
+faeb7cf
+ · 
+History
+5 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+benchmark
+	
+update repo
+	
+
+
+corpus
+	
+update repo
+	
+
+
+docs
+	
+Parameter range update
+	
+
+
+examples
+	
+Parameter range update
+	
+
+
+figures
+	
+update repo
+	
+
+
+formalgen
+	
+Parameter range update
+	
+
+
+lean
+	
+Add FormalGen code, examples and Lean proofs
+	
+
+
+scripts
+	
+update repo
+	
+
+
+.gitattributes
+	
+update repo
+	
+
+
+.gitignore
+	
+update repo
+	
+
+
+Composition.ipynb
+	
+update repo
+	
+
+
+Discovery.ipynb
+	
+update repo
+	
+
+
+LICENSE
+	
+Initial commit
+	
+
+
+README.md
+	
+Move the supervisor instructions into the package
+	
+
+
+Test.ipynb
+	
+update repo
+	
+
+
+pyproject.toml
+	
+Move the supervisor instructions into the package
+	
+Repository files navigation
+README
+Apache-2.0 license
+
+FormalGen
+
+FormalGen is a Python toolkit that turns the physical mechanisms in papers into compositions of mathematical maps, checks them with Lean, mutates them, and tests their predictions by simulation.
+
+Paper https://arxiv.org/abs/2611.41809
+Documentation workflow, verification, discovery, testing, diagrams
+Worked example sunflower and bamboo
+Features
+Corpus. Two paper lists, bioinspired and stimulus-responsive materials and mechanics, with their search queries. You supply the PDFs of your own corpus for a run.
+Compose. composition.run reconstructs the laws of a mechanism from its papers, derives a reference model, proposes a composition of maps, reviews it against the sources, and checks it in Lean 4 with mathlib. A proof-repair agent revises a failed proof while the statements stay fixed.
+Discover. A mutation request with the parent compositions runs through the same loop. discovery checks which parent laws and domains a candidate keeps or changes.
+Test. simulation.test plans a numerical test, saves its pass criteria, writes a Python script for CalculiX or JAX, and runs it. simulation.loop returns the result to the loop. A model that passes can join the registry, and a model that misses goes back to the agent that the supervisor selects.
+Supervise. supervisor.supervise restarts a stopped run, repairs workflow code or a prompt, or corrects a model record. It cannot change the verifier or a test result.
+Draw. draw_diagram.py renders a composition or a mutation as a string diagram from its maps and connections.
+Quickstart
+
+Use Python 3.11 or later and install elan for the pinned Lean toolchain. Run from the checkout root.
+
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[notebook]'
+cd lean
+lake exe cache get
+lake build
+cd ..
+python -m jupyter lab Composition.ipynb
+
+The three notebooks take one saved case through the cycle. Run them in order. They need no API key.
+
+Notebook	Stage
+Composition	Load a composition and its parents, compile its Lean proofs, compare its maps with the reference equations, and draw its diagram
+Discovery	Show which laws a mutation keeps, replaces, or adds, and compare the outputs before and after
+Test	Compare the predictions with simulation results and report the next step
+
+Each notebook reads the folder named by CASE in its first cells. Run a worked example before you set up your own corpus.
+
+Worked example	Parents	Mutation	Test
+Sunflower and bamboo	Sunflower phototropism and bamboo radial grading	Light-driven bending slides fibers that reorient the wall reinforcement, in an 11-map composition with 246 theorems	Flexural rigidity of the graded wall at two fiber angles, with a predicted ratio of 2.46 and a simulated ratio of 2.45
+PDF collection
+from pathlib import Path
+from openai import OpenAI
+from formalgen import simulation
+
+result = simulation.loop(
+    OpenAI(),
+    ["papers/source.pdf"],
+    "State the mechanism, its inputs, and the response to derive.",
+    Path("results/study"),
+)
+
+This call composes the mechanism under the supervisory agent and tests the accepted model by simulation. composition.run and simulation.test run one stage each. The agents call a language model through the client you pass. The default is gpt-6-astra through the OpenAI Python SDK, which reads OPENAI_API_KEY from the environment, and llm_model selects another model. The test stage runs a script written by a model with your permissions, so use a container or a restricted account.
+
+Two tools outside the package are needed for a run on your own corpus.
+
+pdftotext from Poppler reads the text of the PDFs. Install it with brew install poppler or apt install poppler-utils.
+A simulator for the test stage, either CalculiX with ccx on the path, or JAX with python -m pip install jax. The agent uses the ones that it finds.
+
+The paper used Python 3.11, Lean 4.12.0 with mathlib, gpt-6-astra, CalculiX 2.23, and JAX.
+
+Layout
+Stage	Code	Notebook	Page
+Corpus	corpus/		
+Compose	composition.py, prompts.py	Composition	workflow
+Verify	verification.py, lean/	Composition	verification
+Discover	discovery.py	Discovery	discovery
+Test	simulation.py, testing.py	Test	testing
+Supervise	supervisor.py, supervisor.md		workflow
+Draw	diagram.py, draw_diagram.py		diagrams
+Registry	library.py, registry.json		
+Examples	examples/	All three	sunflower and bamboo
+Benchmarks	benchmark/		case format
+Benchmarks
+
+mutation_benchmark.py is a fault-detection benchmark for mutated models. For each case it keeps the original, makes an equivalent rewrite, introduces one fault at a time, and reports which checks detect it. Put your cases in benchmark/cases/, whose note gives the format. benchmark/example holds one complete case, the mutation of the worked example. Run it with python benchmark/mutation_benchmark.py benchmark/example results/example.
+
+connection_screen.py builds a knowledge graph, its typed links, and the compositional graph from recorded interfaces. The records in benchmark/interfaces/ are the two parents of the worked example. It is the only script that uses Z3. Install it with python -m pip install -e '.[benchmark]'.
+
+Both follow the paper's Supplementary Methods, section 4.
+
+Citation
+@misc{marom2026formalgen,
+  title         = {FormalGen: Agentic formalization and verification of physical mechanisms for compositional design},
+  author        = {Marom, Lee and Buehler, Markus J.},
+  year          = {2026},
+  eprint        = {2611.41809},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2611.41809}
+}
+License
+
+Apache License 2.0. See LICENSE.
+
+About
+No description, website, or topics provided.
+Resources
+Readme
+Apache-2.0 license
+Activity
+Stars
+95 stars
+Watchers
+0 watching
+Forks
+22 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+2
+ (2)
+lmaromLee Marom
+lamm-mitLAMM: MIT Laboratory for Atomistic and Molecular Mechanics
+Languages
+Python
+93.7%
+Jupyter Notebook
+3.6%
+Lean
+2.7%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

@@ -1,0 +1,503 @@
+url: https://github.com/bauerscr/nlsm
+fetched: 2026-12-10
+method: cap browser read
+sha256: d0e0caacf3b03cc27588da314a5e73b9b98bb2bf66446f14fd3db16811ab564a
+body: full text
+---
+Skip to content
+bauerscr
+nlsm
+Type / to search
+Repository navigation
+Code
+Issues
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+nlsm
+Public
+Watch
+2
+ (2)
+Fork0
+ (0)
+Star7
+ (7)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+bauerscr
+Some more cleanup of o3decay
+76ec460
+ · 
+History
+69 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+deslop
+	
+Restore O(4) citations; clarify anchors, P_ell wording, mask graph
+	
+
+
+.gitignore
+	
+Cleanup Section 3.4
+	
+
+
+README.md
+	
+Statement of single RG step in Theorem 9.1
+	
+
+
+blockspin.tex
+	
+Smooth wording of b-window comment
+	
+
+
+nlsm.bib
+	
+References
+	
+
+
+o3decay.tex
+	
+Some more cleanup of o3decay
+	
+
+
+wardidentities.tex
+	
+diff geo computation (incomplete)
+	
+Repository files navigation
+README
+Digesting the O(3) NLSM construction
+
+This is an "open math" community effort to create a beautiful version of the construction of the 2d NLSM with target 
+𝑆
+2
+.
+
+Author: the community
+
+Organization
+Zulip channel: https://probabilistic-qft.zulipchat.com/join/whlijwfr75fksr5gxezhynp5/
+Catchup meetings: Mondays 4pm Amsterdam time, Zoom link in Zulip channel
+Updates
+
+The file blockspin.tex contains human-digested versions in progress of some of the main elements of the construction of the continuum limit.
+
+Contributions are welcome; join Zulip channel for coordination.
+
+This README is mostly out of date; see blockspin.tex for more up to date notes.
+
+Papers
+Exponential decay in two-dimensional classical O(n) models
+Establishes exponential decay for lattice model without estimate on 
+𝑚
+(
+𝛽
+)
+>
+0
+.
+Result is not used in the subsequent papers, but related idea implemented there in a stronger way.
+Understable, Lean available
+O(4) mass bounds
+Establishes 
+𝑚
+(
+𝛽
+)
+≍
+𝛽
+𝑒
+−
+𝜋
+𝛽
+.
+Gets referred to and adapted a lot in the 
+𝑂
+(
+3
+)
+ papers.
+No Lean
+O(4) exact mass asymptotics
+Establishes 
+𝑚
+(
+𝛽
+)
+∼
+𝐶
+𝛽
+𝑒
+−
+𝜋
+𝛽
+ as 
+𝛽
+→
+∞
+ with explicit constant.
+No Lean
+O(3) massive continuum limit
+Establishes continuum limit and all OS axioms.
+No Lean
+O(3) isolated particle pole
+Establishes isolated particle pole and upper mass gap.
+No Lean
+Most interesting ingredients of the construction
+Mixing estimate: obtained using noncommutative Mermin-Wagner idea, correlation inequalities, reflection positivity
+Block spin transformation with intrinsic rather than extrinsic coordinates: spins remain on the sphere and potential does not become a double well.
+Large/small gradient decomposition in the spirit of Gawedzki-Kupiainen and Balaban, but no large fields, only large gradients.
+Finite range fluctuation covariances in the spirit of Brydges, but finite range condition implemented through explicit truncation rather than exact decomposition.
+Nelson's 3/5 argument is used to prove rotational invariance.
+General conventions and notation
+The complete analysis is on the unit lattice until the very end.
+Uses 
+𝐿
+-adic scales with distances 
+𝐿
+−
+𝑗
+. Scales are indexed by 
+𝑗
+=
+𝑁
+,
+…
+,
+0
+ with 
+𝑁
+ the UV scale and 
+0
+ the unit scale.
+Λ
+𝑗
+ denotes the block lattice, i.e., 
+Λ
+𝑗
+−
+1
+ are the centers of the 
+𝐿
+-blocks in 
+Λ
+𝑗
+.
+Microscopic spins are denoted 
+𝑞
+𝑥
+∈
+𝑆
+2
+.
+Block spins are denoted by 
+𝑉
+[
+𝑥
+]
+∈
+𝑆
+2
+ where 
+[
+𝑥
+]
+ is (...).
+𝑁
+𝑅
+(
+𝑃
+)
+ denotes radius 
+𝑅
+ neighborhood of 
+𝑃
+⊂
+𝑍
+2
+.
+𝐻
+𝑗
+ refers to the explicit solution of the second order truncation of the coupling constant recursion: 
+𝐻
+𝑗
+=
+𝐻
++
+𝛾
+𝑗
+.
+The true coupling constants are 
+𝑏
+𝑗
+ and definded in (3.29) and (6.1): 
+𝑏
+𝑗
+−
+1
+=
+𝑏
+𝑗
++
+𝛼
+𝑁
+−
+𝑗
++
+𝜅
+𝑁
+−
+𝑗
+/
+𝑏
+𝑗
++
+Δ
+𝑗
+,
+𝛼
+≈
+log
+⁡
+𝐿
+2
+𝜋
+The symbol 
+ℎ
+𝑗
+ stands for history. It is the sequence of block spin transforms done up scale 
+𝑗
+. The Gaussian kinetic terms 
+𝐾
+ℎ
+ depend on the history 
+ℎ
+. They do not incorporate field strength renormalization. Initially 
+𝐾
+∅
+=
+𝐾
+ℎ
+𝑁
+=
+𝑑
+∗
+𝑑
+=
+−
+Δ
+.
+The renormalized density at scale 
+𝑗
+ with respect to the product measure is represented in the stable form (3.29): 
+𝑍
+𝑗
+(
+𝑞
+)
+=
+𝑒
+𝑣
+𝑗
+|
+Λ
+𝑗
+|
+−
+𝑏
+𝑗
+𝐸
+𝑗
+(
+𝑞
+)
+exp
+⁡
+[
+−
+∑
+𝛼
+(
+.
+.
+.
+)
+]
+Ξ
+𝑗
+(
+𝑞
+)
+.
+Here 
+𝑣
+𝑗
+ is the vacuum energy, 
+𝑏
+𝑗
+ the running coupling constant and the sum over 
+𝛼
+ contains further irrelevant (in RG sense) but lower order terms. This is a familiar polymer representation in RG. I expect the lower order term compensate for the fact that rescaling of the kinetic term is only accurate to lowest order.
+General terminology
+chord: Euclidean distance between spins.
+fallback: the second case of the piecewise definition of block spins
+seed anchors:
+seeds:
+cores: union of seeds within radius 
+50
+𝑀
+ of each other
+halo:
+retained density: is this something like a polymer representation?
+inverse window 
+Ω
+𝑥
+: this seems to be the finite range of the Gaussian fluctuation field.
+...
+Notes
+
+These notes focus on the fouth paper on the 
+𝑂
+(
+3
+)
+ continuum limit. It uses the other ones.
+
+General remarks
+Part I seems to concern the continuum limit for sufficiently large renormalized coupling 
+𝐻
+.
+The mixing estimate of Section 2 only gets used in Section 8.
+The small scale RG flow is self-contained in Sections 3-7. Better organization would be to have this first.
+Part II seems to be the extension to all renormalized couplings 
+𝐻
+.
+Not sure yet if this requires an interesting idea.
+It is not established that the limit is scale covariant (only depends on 
+𝐻
+ through rescaling).
+It is not established that the field strength 
+𝐵
+𝑁
+ diverges like 
+𝑁
+1
+/
+3
+ as expected from RG.
+Mixing estimate (Section 2)
+This section establishes the local a priori mixing estimate. No RG is involved.
+It does not seem to get used until Section 8. It would make sense to move it to after Section 7.
+Gaussian block spins, polymers, norms (Section 3)
+This sections seems to set up a version of the polymer geometry and norms typical in RG.
+Gaussian block spin transformations (Section 3.1-3.2)
+This section seems to do the linear block spin transformations in the Gaussian setting. It should be elementary.
+Looks similar to Gawedezki--Kupiainen, see Section 2 of A Rigorous Block Spin Approach to Massless Lattice Theories.
+Large/small field decomposition (Section 3.3)
+The form of the polymer decomposition / effective densitities seems to be defined here.
+Estimates on Gaussian block spins (Section 4)
+The first display in Section 4.1 seems to embedded the rotated lattice in the original one, preparting for Nelson's 3/5 argument for rotational invariance in Section 10.
+RG transformation (Section 5)
+This is where the actual RG transformation is implemented.
+Can one make the output of this section a "black box" theorem?
+Introduction of the fluctuation field (Section 5.3)
+Intrinsic coordinates. Exact identity: ...
+𝑉
+[
+𝑥
+]
+ seems to be the block spin field.
+Fluctuation integration (Section 5.3)
+Fluctuation covariances have finite range 
+𝑦
+∈
+Ω
+𝑥
+ with 
+Ω
+𝑥
+=
+𝐸
+(
+𝑃
+)
+∩
+𝐵
+𝑅
+(
+𝑦
+)
+ where 
+𝐸
+(
+𝑃
+)
+ is the nonfrozen region.
+Thus no decoupling expansion (cluster expansion) is needed.
+Mayer expansion for exponentiating the small field action still present.
+Large field estimates (Section 5.4)
+How does this compare to Balaban's R operation?
+How exactly is it done?
+Extraction of marginal coupling constants (Section 5.5)
+Is there anything else going on in this section?
+TBC (Section 7)
+Tuning of the bare coupling constant (Section 6)
+Anything special compared to familiar RG constructions?
+Tilting estimate for rotational invariance (Section 8)
+I think this will be used in Nelson's 3/5 estimate to prove rotational invariance
+Local observables and correlation functions (Section 9)
+About
+
+Understanding the construction of the NLSM
+
+Resources
+Readme
+Activity
+Stars
+7 stars
+Watchers
+2 watching
+Forks
+0 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+5
+ (5)
+Languages
+TeX
+100%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

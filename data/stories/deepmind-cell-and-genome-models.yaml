@@ -1,6 +1,6 @@
 title: DeepMind's cell and genome models
 fields: [biology]
-summary: Two models that predict how cells behave, one for the effect of DNA variants and one for the effect of treatments. DeepMind reports the results.
+summary: DeepMind models that predict how cells read DNA, respond to treatments and pass signals through kinases. DeepMind reports the results.
 entries:
   - date: 2026-11-11
     title: DeepMind releases AlphaGenome 2, which predicts variant effects in single cell types
@@ -17,3 +17,12 @@ entries:
     who: [Google DeepMind, CellGemma]
     sources:
       - {url: "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/", outlet: Google DeepMind, date: 2026-12-01, role: primary, checked: read}
+  - date: 2026-12-10
+    title: DeepMind releases AlphaFold Kinome predictions and reports live-yeast validation
+    kind: result
+    status: claimed
+    summary: Google DeepMind and researchers in Paul Nurse's laboratory at the Francis Crick Institute posted a preprint describing AlphaFold Kinome, a model built on AlphaFold 3 that predicts which kinase enzymes attach phosphate tags to target proteins in 3D. On unseen human sites tested across all 372 active human serine and threonine kinases, the model placed a known kinase at a median rank of 12 compared with 33 for wet-lab peptide screens (and median rank 5 in its highest trust tier). Trained only on human and mouse data, it reached a median rank of 4 across 109 active kinases in fission yeast without yeast training examples. In live fission-yeast experiments at the Francis Crick Institute, switching off the cell-division kinase Ark1 caused rapid phosphate loss at 16 sites on 14 proteins, including 11 previously unlinked to Ark1; AlphaFold Kinome had ranked Ark1 first for 8 of those 16 sites and in the top 5 for 13 (median rank 1.5). With EMBL-EBI, DeepMind released more than 150 million precomputed predictions across six species in the AlphaFold Database for non-commercial research. The preprint is under peer review, and complete methods, code and model weights are withheld until final publication.
+    who: [Google DeepMind, AlphaFold Kinome, Francis Crick Institute, Paul Nurse, EMBL-EBI]
+    sources:
+      - {url: "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/", outlet: Google DeepMind, date: 2026-12-10, role: primary, checked: read}
+      - {url: "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf", outlet: "Google DeepMind (preprint)", date: 2026-12-10, role: primary, checked: read}

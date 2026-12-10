@@ -1241,6 +1241,109 @@ bios:
       Javier Gómez-Serrano and Terence Tao.
     bioSources:
       - https://arxiv.org/abs/2511.02864
+  - name: FormalGen
+    bio: FormalGen is a multi-agent framework from MIT that formalizes published physical
+      mechanisms in Lean 4, mutates them into candidate designs and tests them with
+      simulations.
+    bioSources:
+      - https://arxiv.org/abs/2611.41809
+      - https://github.com/lamm-mit/FormalGen
+  - name: Lee Marom
+    bio: Lee Marom is an MIT researcher in Civil and Environmental Engineering who
+      co-authored and implemented FormalGen with Markus J. Buehler.
+    bioSources:
+      - https://arxiv.org/abs/2611.41809
+  - name: Markus J. Buehler
+    bio: Markus J. Buehler is an MIT professor in Civil and Environmental Engineering,
+      Mechanical Engineering and the Center for Computational Science and Engineering
+      who supervised FormalGen.
+    bioSources:
+      - https://arxiv.org/abs/2611.41809
+  - name: Lanyon AI
+    bio: Lanyon AI is an AI company founded by Jonathan Gorard, Ammar Hakim and Jimmy
+      Juno. It builds a neurosymbolic system that generates C physics solvers together
+      with Lean 4 correctness proofs.
+    bioSources:
+      - https://lanyon.ai/blog/welcome/
+      - https://lanyon.ai/company/
+  - name: Jonathan Gorard
+    bio: Jonathan Gorard is an applied mathematician and co-founder and CEO of Lanyon AI,
+      where he leads formal, symbolic and mathematical design.
+    bioSources:
+      - https://lanyon.ai/company/
+      - https://lanyon.ai/blog/welcome/
+  - name: Ammar Hakim
+    bio: Ammar Hakim is co-founder and CTO of Lanyon AI, responsible for the design and
+      implementation of its numerical and computational algorithms.
+    bioSources:
+      - https://lanyon.ai/company/
+  - name: Jimmy Juno
+    bio: Jimmy Juno is a computational physicist and co-founder and chief scientist of
+      Lanyon AI.
+    bioSources:
+      - https://lanyon.ai/company/
+  - name: Martin Hairer
+    bio: Martin Hairer is a mathematician and Fields medallist who started the
+      crowd-sourced humanise-yang-mills project to turn OpenAI's Lean Yang–Mills proof
+      into a human-readable monograph.
+    bioSources:
+      - https://github.com/hairer/humanise-yang-mills
+      - https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/
+  - name: Wojciech Dybalski
+    bio: Wojciech Dybalski is a mathematical physicist at Adam Mickiewicz University who
+      co-launched an independent collaboration using commercially available AI models on
+      four-dimensional Yang–Mills regularity.
+    bioSources:
+      - https://github.com/Mathematical-QFT/YM-UV-Regularity
+      - https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/
+  - name: Kasia Rejzner
+    bio: Kasia Rejzner is a mathematical physicist at the University of York who
+      co-launched an independent collaboration using commercially available AI models on
+      four-dimensional Yang–Mills regularity.
+    bioSources:
+      - https://github.com/Mathematical-QFT/YM-UV-Regularity
+      - https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/
+  - name: Roland Bauerschmidt
+    bio: Roland Bauerschmidt is a mathematical physicist at the University of Bonn who
+      organized an open collaboration to study and digest OpenAI's two-dimensional
+      nonlinear sigma-model proof.
+    bioSources:
+      - https://github.com/bauerscr/nlsm
+      - https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/
+  - name: Ethan Sussman
+    bio: Ethan Sussman is a mathematician who worked with Levent Alpöge using Claude to
+      produce a 1,400-page construction of four-dimensional Yang–Mills theory and a Lean
+      version in November 2026.
+    bioSources:
+      - https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/
+  - name: AlphaFold Kinome
+    bio: AlphaFold Kinome is a Google DeepMind model built on AlphaFold 3 that predicts
+      which kinase enzymes attach phosphate tags to target proteins across species.
+      DeepMind released over 150 million precomputed predictions with EMBL-EBI in December
+      2026 while the paper undergoes peer review.
+    bioSources:
+      - https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+      - https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf
+  - name: Francis Crick Institute
+    bio: The Francis Crick Institute is a biomedical research institute in London whose
+      Cell Cycle Laboratory collaborated with Google DeepMind to test AlphaFold Kinome
+      predictions in live fission yeast.
+    bioSources:
+      - https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+      - https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf
+  - name: EMBL-EBI
+    bio: EMBL-EBI (the European Bioinformatics Institute) hosts the AlphaFold Protein
+      Structure Database and partnered with Google DeepMind to release more than 150
+      million AlphaFold Kinome signaling predictions across six species.
+    bioSources:
+      - https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+  - name: Paul Nurse
+    bio: Sir Paul Nurse heads the Cell Cycle Laboratory at the Francis Crick Institute,
+      which collaborated with Google DeepMind on the live fission-yeast validation of
+      AlphaFold Kinome.
+    bioSources:
+      - https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+      - https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf
 none:
   - name: Scale AI
     reason: Sources only list it as a creator of Humanity's Last Exam in Epoch's review. They

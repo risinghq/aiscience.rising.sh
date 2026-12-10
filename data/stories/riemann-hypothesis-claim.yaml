@@ -16,7 +16,10 @@ entries:
     title: A rival all-human GRH manuscript from Alessandro Masullo
     kind: claim
     status: unclear
-    summary: AMS president Ravi Vakil posted a 940-page manuscript by Stanford postdoc Alessandro Masullo claiming the generalized hypothesis. Vakil said it was "all human, with no AI", that Brian Conrad had given feedback for months, and that the proof needs community acceptance. Masullo says it was shared at Vakil's request and was not meant to be public. Chapter 13 has only headings. A 22 November summary describes a trace-formula strategy. John Baez reports objections within hours.
+    summary: |-
+      American Mathematical Society (AMS) president Ravi Vakil posted a 940-page manuscript by Stanford postdoc Alessandro Masullo claiming the Generalized Riemann Hypothesis. Vakil said the work was "all human, with no AI" and noted that Brian Conrad had given feedback for months.
+
+      A 22 November summary describes a trace-formula strategy. However, Vakil said the proof needs community acceptance, and Masullo says he shared it at Vakil's request and never meant it to be public. Chapter 13 contains only headings, and John Baez reports objections within hours.
     who: [Ravi Vakil, Alessandro Masullo]
     sources:
       - {url: "https://math216.wordpress.com/2026/11/20/hurried-announcement-alessandro-masullo-grh/", outlet: "Ravi Vakil's blog", date: 2026-11-20, role: primary, checked: read}
@@ -26,14 +29,17 @@ entries:
     title: Lean FRO and Mathlib Initiative state that the formal proof checks
     kind: result
     status: confirmed
-    summary: The joint statement says "full confidence" that the formal proof is correct. It lists four checks. Mathlib's statement of the hypothesis was vetted. The library compiles, and dozens of people reproduced the build. Two independent tools, Comparator and con-leche, show the theorem equals Mathlib's statement. The Lean kernel and independent checkers accepted the export. This confirms the formal statement and the compile. The mathematical content has not been reviewed by humans.
+    summary: |-
+      The Lean FRO and Mathlib Initiative issued a joint statement expressing "full confidence" that the formal proof is correct. It lists four checks: Mathlib's statement of the hypothesis passed vetting, and dozens of people reproduced the library build.
+
+      Two independent tools, Comparator and con-leche, show the theorem equals Mathlib's statement, and the Lean kernel and independent checkers accepted the export. This confirms the formal statement and compile, though humans have not reviewed the mathematical content.
     who: [Lean FRO, Mathlib Initiative, Andrew Sutherland]
     sources:
       - {url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/", outlet: Lean community blog, date: 2026-11-21, role: primary, checked: read}
   - date: 2026-11-21
     title: Reactions from Clay, Kontorovich, Glazer and Bloom
     kind: critique
-    summary: Clay's statement of 4 December calls it "a moment of enormous historic significance" and says the path to rigorous human understanding "will undoubtedly be arduous". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formalized statement is the generalized hypothesis and put the chance of a Lean bug under 1%. Thomas Bloom said he is unsure whether the AI proved it.
+    summary: The Clay Mathematics Institute's 4 December statement calls the claimed proof "a moment of enormous historic significance" and says the path to rigorous human understanding "will undoubtedly be arduous". Alex Kontorovich said, "Does that mean I understand it? Not yet." Elliot Glazer said the formalized statement is the generalized hypothesis and put the chance of a Lean bug under 1%. Thomas Bloom said he is unsure whether the AI proved it.
     who: [Martin Bridson, Alex Kontorovich, Elliot Glazer, Thomas Bloom]
     sources:
       - {url: "https://www.claymath.org/news/millennium-prize-problems-update/", outlet: Clay Mathematics Institute, date: 2026-12-04, role: primary, checked: read}
@@ -59,7 +65,12 @@ entries:
     title: Alpöge lists claimed results on abc, effective Mordell and Vojta, with statements and no proofs
     kind: claim
     status: claimed
-    summary: Levent Alpöge says that he and an unnamed colleague, working heavily with Claude, obtained eight more results a couple of days after the 20 November Riemann hypothesis proof. They include abc over number fields with Szpiro, effective Roth, effective Mordell, Vojta's conjecture with Bombieri-Lang, effective Zilber-Pink, a new proof of the extended Riemann hypothesis, and a candidate notion of absolute shtuki. He says the key step was finding "the right definition". He says Scholze and collaborators got to the shtuki idea first. He released only an archive of 41 Lean files that state the theorems without proving them. Each proof is a sorry, Lean's placeholder for a step nobody has written. The new definitions are not included either. He says the full work will be out soon. No mathematician has checked any of it. The 20 November Riemann hypothesis proof, by contrast, came with a full Lean library.
+    summary: |-
+      Levent Alpöge says he and an unnamed colleague, working heavily with Claude, obtained eight more results a couple of days after the 20 November Riemann Hypothesis proof. The claimed results include abc over number fields with Szpiro, effective Roth, effective Mordell, Vojta's conjecture with Bombieri-Lang, effective Zilber-Pink, a new proof of the extended Riemann hypothesis, and a candidate notion of absolute shtuki.
+
+      Alpöge says finding "the right definition" was the key step, though he notes that Scholze and collaborators reached the shtuki idea first. He released only an archive of 41 Lean files that state the theorems without proving them. Each proof uses sorry, Lean's placeholder for an unwritten step, and the archive omits the new definitions.
+
+      Alpöge says the full work will be out soon. No mathematician has checked any of it. By contrast, his 20 November Riemann Hypothesis proof came with a full Lean library.
     who: [Levent Alpöge, Anthropic]
     sources:
       - {url: "https://x.com/__alpoge__/status/2130080183470411888", outlet: "Levent Alpöge on X", date: 2026-12-07, role: social, checked: read}

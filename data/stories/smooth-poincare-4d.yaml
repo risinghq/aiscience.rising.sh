@@ -6,7 +6,12 @@ entries:
     title: OpenAI posts six manuscripts claiming exotic four-spheres
     kind: claim
     status: claimed
-    summary: OpenAI added family 381 to its public math repository. Six manuscripts, credited to "OpenAI", say the smooth four-dimensional Poincaré conjecture is false. The lead paper (177 pages) builds homotopy four-spheres whose classes in the Khovanov skein lasagna module are linearly independent, and says every handle decomposition needs both one- and three-handles. A second route uses nonabelian monopole degrees and claims infinitely many pairwise nondiffeomorphic smoothings of S^4, one with Yamabe invariant exactly -8√2π. The repository calls its contents raw research data at different stages of verification. No independent review of the papers had been published by 7 December.
+    summary: |-
+      OpenAI added family 381 to its public math repository. Six manuscripts, credited to "OpenAI", say the smooth four-dimensional Poincaré conjecture is false. That conjecture asks whether any four-dimensional shape with the topology of a sphere can have a different smooth structure.
+
+      The 177-page lead paper builds homotopy four-spheres, shapes topologically like the four-sphere. Their classes in an algebraic invariant, the Khovanov skein lasagna module, are linearly independent. The paper says every handle decomposition, or assembly from basic pieces, needs both one- and three-handles. A second route uses nonabelian monopole degrees to claim infinitely many pairwise nondiffeomorphic smoothings of S^4, meaning no smooth equivalence between any pair. One has Yamabe invariant exactly -8√2π.
+
+      OpenAI's repository calls its contents raw research data at different stages of verification. Independent researchers had published no review of the papers by 7 December.
     who: [OpenAI]
     sources:
       - {url: "https://raw.githubusercontent.com/openai/math/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf", outlet: "OpenAI (Exotic four-spheres detected by Khovanov homology)", date: 2026-12-04, role: primary, checked: read}
@@ -16,7 +21,10 @@ entries:
     title: The Lean proof covers the headline statement by a different argument
     kind: release
     status: ongoing
-    summary: OpenAI's Lean note for family 381 says the formalized proof differs from the arguments in the papers. It builds a smooth manifold homeomorphic to S^4 by torus fillings and rules out a diffeomorphism to the standard sphere with a nonabelian monopole count, without computing the Yamabe invariant. It states the negation of the smooth Poincaré conjecture in dimension four, checked against a Comparator statement. It does not formalize the Khovanov argument of the lead paper.
+    summary: |-
+      OpenAI's Lean note for family 381 says the formalized proof differs from the arguments in the papers. The proof builds a smooth four-dimensional space topologically matching S^4 (homeomorphic) using torus fillings. It rules out a smooth equivalence (diffeomorphism) to the standard sphere with a nonabelian monopole count, without computing the Yamabe invariant.
+
+      The proof states the negation of the smooth Poincaré conjecture in dimension four, and a Comparator statement checks the formal claim. It does not formalize the Khovanov argument of the lead paper.
     who: [OpenAI]
     sources:
       - {url: "https://raw.githubusercontent.com/openai/math/main/lean/docs/381.md", outlet: OpenAI (Lean scope note, family 381), date: 2026-12-04, role: primary, checked: read}

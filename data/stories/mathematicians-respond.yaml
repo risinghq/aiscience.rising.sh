@@ -5,7 +5,7 @@ entries:
   - date: 2026-09-10
     title: A letter on "slop mathematics"; OpenAI withdraws from the Caltech Mathathon
     kind: policy
-    summary: An open letter with 771 signatories asked Caltech to suspend the Mathathon, naming "the creation of slop mathematics" as its first concern. It says Anthropic and OpenAI would supply 2 million dollars in AI credits, and the organizers confirm over 2M. Press reports say OpenAI withdrew and Anthropic stayed; no primary source was found for the withdrawal. The event was later redesigned without AI-lab sponsors; see the 28 September entry.
+    summary: An open letter with 771 signatories asked Caltech to suspend the Mathathon, naming "the creation of slop mathematics" as its first concern. It says Anthropic and OpenAI would supply 2 million dollars in AI credits, and the organizers confirm over 2M. Press reports say OpenAI withdrew and Anthropic stayed, though no primary source confirms the withdrawal. A later redesign removed AI-lab sponsors; see the 28 September entry.
     who: [Caltech signatories, OpenAI, Anthropic]
     sources:
       - {url: "https://proofsandprompts.com/2026/09/10/open-letter-about-the-mathathon/", outlet: "Open letter about the Mathathon", date: 2026-09-10, role: primary, checked: read}
@@ -30,7 +30,10 @@ entries:
     title: Association for Human Mathematics statement on OpenAI
     kind: critique
     status: disputed
-    summary: The Association for Human Mathematics (AHM) published a statement on OpenAI's 6 October release of over 700 documents. It says OpenAI showed total disregard for the norms of scientific research and that the release was a demonstration of power, not of scholarship. It urges mathematicians to discontinue their work with OpenAI. The word boycott does not appear. Tao reposted it as a guest post with no text of his own. The Decoder's 28 November article says Tao and others called for a boycott, which the statement and Tao's post do not support.
+    summary: |-
+      The Association for Human Mathematics (AHM) published a statement on OpenAI's 6 October release of over 700 documents. It says OpenAI showed total disregard for the norms of scientific research and that the release was a demonstration of power, not of scholarship. It urges mathematicians to discontinue their work with OpenAI.
+
+      The word boycott does not appear in the statement. Terence Tao reposted it as a guest post with no text of his own. The Decoder's 28 November article says Tao and others called for a boycott, which neither the statement nor Tao's post supports.
     who: [Association for Human Mathematics, Terence Tao, OpenAI]
     sources:
       - {url: "https://terrytao.wordpress.com/2026/10/07/ahm-statement-on-openais-october-6-release-of-mathematical-documents/", outlet: "Terence Tao's blog (AHM statement)", date: 2026-10-07, role: primary, checked: read}
@@ -39,7 +42,10 @@ entries:
   - date: 2026-11-09
     title: Tao calls big-tech AI proofs "toxic waste"
     kind: critique
-    summary: On the Hard Fork podcast, recorded on 9 November and released on 27 November, Terence Tao said mathematics may move toward "big math", with larger groups working together as in big science. He said the AI companies are sitting on a pile of "toxic waste", proofs produced as a byproduct of training, which they clean up only minimally. He said early releases cited prior work badly and later ones did better. The Decoder reported this on 28 November. The wording is Tao's own, checked against the interview's auto-generated captions.
+    summary: |-
+      On the Hard Fork podcast, recorded on 9 November and released on 27 November, Terence Tao said mathematics may move toward "big math", with larger groups working together as in big science. He said AI companies are sitting on a pile of "toxic waste", proofs produced as a byproduct of training, which they clean up only minimally.
+
+      Tao said early releases cited prior work badly and later ones did better. The Decoder reported this on 28 November. The quoted wording is Tao's own, checked against the interview's auto-generated captions.
     who: [Terence Tao, Hard Fork hosts]
     sources:
       - {url: "https://podcasts.apple.com/us/podcast/how-a-i-is-transforming-mathematics/id1528594034?i=1000804370450", outlet: "Hard Fork, The New York Times (episode listing)", date: 2026-11-27, role: primary, checked: read}
@@ -48,7 +54,10 @@ entries:
   - date: 2026-11-17
     title: The Academy for the Mathematical Sciences publishes a report on AI and the UK mathematical community
     kind: policy
-    summary: The report names four risks, an eroding pipeline of early-career expertise, decisions on weak foundations, concentration of capability in a few overseas firms, and strained verification and credit. It sets four priorities. They are to protect the pipeline, secure access and shared infrastructure, reform assessment, publication and norms, and build independent evidence through a standing observatory. It says AI costs should be eligible on grants. Thomas Bloom is one of the six authors.
+    summary: |-
+      The Academy for the Mathematical Sciences published a report by six authors, including Thomas Bloom. It names four risks: an eroding pipeline of early-career expertise, decisions on weak foundations, capability concentrated in a few overseas firms, and strained verification and credit.
+
+      It sets four priorities: protect the pipeline; secure access and shared infrastructure; reform assessment, publication and norms; and build independent evidence through a standing observatory. It also says AI costs should be eligible on grants.
     who: [Academy for the Mathematical Sciences, Christoph Reisinger, Thomas Bloom]
     sources:
       - {url: "https://eprints.gla.ac.uk/398675/1/398675.pdf", outlet: "Academy for the Mathematical Sciences (report, via Glasgow Enlighten)", date: 2026-11-17, role: primary, checked: read}

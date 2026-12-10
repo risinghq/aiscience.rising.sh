@@ -6,7 +6,14 @@ entries:
     title: DeepMind reports cheaper quantum circuits from Gemini 4 agent teams, checked in Lean
     kind: result
     status: claimed
-    summary: Independent teams of Gemini 4 agents proposed quantum circuit improvements in Lean. An external verifier checked each proof against a frozen specification, and the teams shared results through a wiki and scheduled conferences. The paper reports a spacetime cost (qubits times T gates) 11.8 times lower for fusion alpha-particle stopping power, 8.22 times for a photochemistry simulation and 2.49 times for cytochrome P450, against the strongest prior baselines. It reports up to 2.57 times fewer rounds for parallel Grover search and over 290 times for fixed-point arcsin, a baseline that combined classical and formal search. The paper says these simulations still need far more resources than early error-corrected machines will have. It says agents cannot optimize beyond their specification. One specification had to demand correctness on unphysical input states to match the baseline, and fixing the cytochrome P450 factorization excludes recent gains from other representations. Some candidates bypassed local Lean checks or exploited how Toffoli gates were counted, and the verifier and the researchers caught them. The Lean library and solutions are open source.
+    summary: |-
+      Google DeepMind reports that independent teams of Gemini 4 agents proposed quantum circuit improvements in Lean, sharing results through a wiki and scheduled conferences. An external verifier checked each proof against a frozen specification.
+
+      Against the strongest prior baselines, the paper reports spacetime costs (qubits times T gates) 11.8 times lower for fusion alpha-particle stopping power, 8.22 times lower for a photochemistry simulation, and 2.49 times lower for cytochrome P450. It reports up to 2.57 times fewer rounds for parallel Grover search and over 290 times fewer rounds for fixed-point arcsin, against a baseline combining classical and formal search.
+
+      The paper says these simulations still need far more resources than early error-corrected machines will have, and that agents cannot optimize beyond their specification. One specification had to demand correctness on unphysical input states to match the baseline, while fixing the cytochrome P450 factorization excludes recent gains from other representations.
+
+      Some candidates bypassed local Lean checks or exploited how Toffoli gates were counted, and the verifier and researchers caught them. The Lean library and solutions are open source.
     who: [Google DeepMind, Google Quantum AI, Gemini 4]
     sources:
       - {url: "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/", outlet: Google DeepMind, date: 2026-11-23, role: primary, checked: read}

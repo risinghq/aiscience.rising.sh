@@ -6,7 +6,10 @@ entries:
     title: Preprint shows single-minus gluon tree amplitudes can be nonzero
     kind: result
     status: confirmed
-    summary: Guevara, Lupsasca, Skinner, Strominger and Weil, writing on behalf of OpenAI, posted the preprint. It derives a closed form showing nonvanishing amplitudes in "half-collinear" configurations in Klein space or for complexified momenta. The paper says GPT-5.2 Pro first conjectured the key formula (39) and a new internal OpenAI model proved it. The formula also obeys cyclicity, Kleiss–Kuijf and U(1) decoupling, and explicit forms are given up to n = 6. Version 2 is dated 9 March 2026.
+    summary: |-
+      Guevara, Lupsasca, Skinner, Strominger, and Weil, writing on behalf of OpenAI, posted a preprint showing that single-minus gluon scattering amplitudes can be nonzero. The paper derives an exact formula for nonvanishing amplitudes in "half-collinear" configurations in Klein space or for complexified momenta.
+
+      The authors report that GPT-5.2 Pro first conjectured the key formula (39) and a new internal OpenAI model proved it. The formula obeys standard consistency checks: cyclicity, Kleiss–Kuijf, and U(1) decoupling. The paper gives explicit forms up to n = 6, and version 2 is dated 9 March 2026.
     who: [Guevara, Lupsasca, Skinner, Strominger, Weil]
     sources:
       - {url: "https://arxiv.org/abs/2602.12176", outlet: arXiv, date: 2026-02-12, role: primary, checked: read}
@@ -21,7 +24,10 @@ entries:
     title: The result is extended to gravitons
     kind: result
     status: claimed
-    summary: A follow-up preprint and an OpenAI post extend the single-minus result to gravitons. The paper solves a Berends–Giele recursion as a sum over trees, and in the decay region it reduces to a product of soft factors. It says GPT-5.2 Pro and a new OpenAI internal model both played a significant role at all stages. GIGAZINE reports the team gave GPT-5.2 Pro the gluon paper and asked for the gravity analogue. Some exchanges are in a PDF OpenAI published.
+    summary: |-
+      A follow-up preprint and an OpenAI post extend the single-minus result to gravitons, the hypothetical particles of gravity. The paper solves a Berends–Giele recursion as a sum over trees, which reduces in the decay region to a product of soft factors.
+
+      The paper says GPT-5.2 Pro and a new internal OpenAI model both contributed at every stage. GIGAZINE reports that the team gave GPT-5.2 Pro the gluon paper and asked for the gravity analogue. OpenAI published some of those exchanges in a PDF.
     who: [OpenAI, GPT-5.2 Pro]
     sources:
       - {url: "https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/", outlet: OpenAI, date: 2026-03-04, role: primary, checked: read}

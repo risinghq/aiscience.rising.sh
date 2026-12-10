@@ -5,7 +5,12 @@ entries:
   - date: 2026-11-25
     title: DeepMind releases Mass Spec Skills, an agent workflow from tandem mass spectrum to proposed structure
     kind: tool
-    summary: Mass Spec Skills pairs Gemini with open tools such as matchms and queries to GNPS, MoNA and PubChem. From one prompt the agent cleans a spectrum, searches reference libraries, predicts the molecular formula, ranks candidate isomers against simulated fragments and writes a report for a chemist to review. DeepMind's worked example identifies C20H21ClN6O, ranks 845 PubChem isomers, and maps fragments onto 14 of 19 peaks. DeepMind says spectral library searches annotate about 5 percent of measured spectra. A University of Pretoria chemist quoted on the page reports above 90 percent accuracy in most of their evaluations. The page gives no benchmark table for the claim of frontier-level retrieval accuracy with a lightweight model.
+    summary: |-
+      Google DeepMind's Mass Spec Skills pairs Gemini with open tools such as matchms and queries to GNPS, MoNA and PubChem. From one prompt, the agent cleans a mass spectrum, searches reference libraries, predicts the molecular formula, ranks candidate isomers against simulated fragments, and writes a report for a chemist to review.
+
+      In a worked example, the agent identifies C20H21ClN6O, ranks 845 PubChem isomers, and maps fragments onto 14 of 19 peaks. DeepMind says spectral library searches annotate about 5 percent of measured spectra.
+
+      A University of Pretoria chemist quoted on the page reports above 90 percent accuracy in most of their evaluations. The page gives no benchmark table for the claim of frontier-level retrieval accuracy with a lightweight model.
     who: [Google DeepMind]
     sources:
       - {url: "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/", outlet: Google DeepMind, date: 2026-11-25, role: primary, checked: read}

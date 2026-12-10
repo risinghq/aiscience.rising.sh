@@ -30,7 +30,7 @@ entries:
     title: DeepMind describes Aletheia, a math research agent built on Deep Think
     kind: release
     status: claimed
-    summary: DeepMind says Aletheia, built on Gemini Deep Think, produced one AI-only paper and one human-AI paper. It was run on 700 open problems from Thomas Bloom's Erdős database and solved four autonomously. The post says human experts graded the results and claims no major advance. The post was read. The two papers were not.
+    summary: DeepMind says Aletheia, built on Gemini Deep Think, produced one AI-only paper and one human-AI paper. DeepMind ran it on 700 open problems from Thomas Bloom's Erdős database, where it solved four autonomously. The blog post says human experts graded the results and makes no claim of a major advance. The post was read, but the two papers were not.
     who: [Google DeepMind, Thomas Bloom]
     sources:
       - {url: "https://deepmind.google/blog/accelerating-mathematical-and-scientific-discovery-with-gemini-deep-think/", outlet: Google DeepMind, date: 2026-02-11, role: primary, checked: read}
@@ -46,7 +46,7 @@ entries:
     title: A Chinese lab says its model scored 42 of 42 at IMO 2026
     kind: claim
     status: claimed
-    summary: IMO 2026 was held 15–16 July in Shanghai. The dots.ai team says the organizing committee invited it and that official marking gave 42 of 42. The page gives no date of its own and does not say when the attempt ran. The IMO has published no marking report.
+    summary: The dots.ai team says the IMO 2026 organizing committee invited it to compete and that official marking gave its model 42 of 42. IMO 2026 took place on 15 to 16 July in Shanghai, though the dots.ai page gives no date of its own and does not say when the attempt ran. The IMO has published no marking report.
     who: [dots.ai]
     sources:
       - {url: "https://studio.dots.ai/dots/imo-en.html", outlet: dots.ai, role: primary, checked: read}
@@ -61,7 +61,7 @@ entries:
   - date: 2026-08
     title: Epoch publishes FrontierMath Erdős and an open-problems set
     kind: tool
-    summary: Epoch's open-problems page listed 49 problems when read, 50 from 31 July. Of them 5 are solved by AI, 5 by humans with AI and 39 unsolved. Epoch says OpenAI is the only buyer of the verifiers. FrontierMath Erdős has 68 conjectures, all open in August 2026, and 17 were solved as of 29 October. Each model gets one attempt with 300 dollars and 72 hours. Thomas Bloom selected the problems.
+    summary: Epoch AI's FrontierMath open-problems page listed 49 problems when read, and 50 from 31 July. AI solved 5 of them, humans with AI solved 5, and 39 remain unsolved; Epoch says OpenAI is the only buyer of the verifiers. A second set, FrontierMath Erdős, holds 68 conjectures, all open in August 2026, with 17 solved as of 29 October. Thomas Bloom selected the problems, and each model gets one attempt with $300 and 72 hours.
     who: [Epoch AI, OpenAI, Thomas Bloom]
     sources:
       - {url: "https://epoch.ai/frontiermath/open-problems", outlet: Epoch AI, role: primary, checked: read}

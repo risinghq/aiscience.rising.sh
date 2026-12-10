@@ -6,7 +6,12 @@ entries:
     title: DeepMind says AlphaProof Code formally verified the code of Signal's protocol
     kind: result
     status: claimed
-    summary: DeepMind says Gemini Carbon agents wrote more than six million lines of Lean proving that the compiled Signal protocol code keeps its key security properties, such as protecting messages before and after a device is briefly compromised. Human experts reviewed every specification, and the agents flagged about one percent of the codebase for human review. DeepMind says the work took four weeks and that no widely deployed protocol implementation had been verified at this depth by any method. To test the method, DeepMind put two real, previously fixed bugs back into an isolated copy of the code, and the system proved both versions insecure. Signal's CTO Ehren Kret is quoted in praise, and DeepMind thanks three Signal engineers for feedback on the method. DeepMind says it is open-sourcing the verification artifacts. No outside party is cited as rechecking the proofs.
+    summary: |-
+      DeepMind says Gemini Carbon agents wrote more than six million lines of Lean proving that compiled Signal protocol code keeps its key security properties. Those properties include protecting messages before and after a device is briefly compromised. DeepMind says the work took four weeks and that no widely deployed protocol implementation had been verified at this depth by any method.
+
+      Human experts reviewed every specification, and the agents flagged about one percent of the codebase for human review. To test the method, DeepMind put two real, previously fixed bugs back into an isolated copy of the code. The system proved both versions insecure.
+
+      DeepMind quotes Signal's CTO Ehren Kret praising the work and thanks three Signal engineers for feedback on the method. DeepMind says it is open-sourcing the verification artifacts. The post cites no outside party rechecking the proofs.
     who: [Google DeepMind, AlphaProof Code, Gemini 4 Carbon, Signal]
     sources:
       - {url: "https://deepmind.google/blog/introducing-alphaproof-code/", outlet: Google DeepMind, date: 2026-11-10, role: primary, checked: read}

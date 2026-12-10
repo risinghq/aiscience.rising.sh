@@ -13,7 +13,7 @@ entries:
   - date: 2026-05-12
     title: Isomorphic Labs announces a $2.1 billion Series B
     kind: release
-    summary: Isomorphic Labs announced the raise to scale its AI drug design engine and progress its drug candidate pipeline. Thrive led the round, with Alphabet, GV, MGX, Temasek, CapitalG and the UK Sovereign AI Fund. The funds go to its drug design engine, the pipeline towards the clinic and hiring. Novartis, Lilly and J&J are named partners. The company's release gives no clinical results.
+    summary: Isomorphic Labs announced a $2.1 billion Series B round led by Thrive, with Alphabet, GV, MGX, Temasek, CapitalG and the UK Sovereign AI Fund. The company says the funds will scale its AI drug design engine, advance its candidate pipeline toward clinical trials, and pay for hiring. The release names Novartis, Lilly and J&J as partners, and gives no clinical results.
     who: [Isomorphic Labs, Thrive Capital]
     sources:
       - {url: "https://www.isomorphiclabs.com/press/isomorphic-labs-funding", outlet: Isomorphic Labs, date: 2026-05-12, role: primary, checked: read}
@@ -38,7 +38,10 @@ entries:
     title: STAT reports on Isomorphic Labs, its backing and the Nobel link
     kind: claim
     status: unclear
-    summary: STAT found little public evidence of drug development at Isomorphic, and partners decline to discuss it. Hassabis pledged human testing by the end of 2026. Executives say the work is preclinical and would not say whether the goal will be met. The chief medical officer says one or two development candidates are in late preclinical work. STAT says the company was reportedly raising at a 40 billion dollar valuation. Isomorphic claims its IsoDDE system is twice as accurate as AlphaFold at folding small molecules into proteins, and outside reviewers call the technical paper promising. The Boston Globe republished the article on 21 October.
+    summary: |-
+      STAT reported little public evidence of drug development at Isomorphic Labs, and partners declined to discuss it. Demis Hassabis had pledged human testing by the end of 2026, but executives say the work is preclinical and would not say whether the company will meet that goal. Its chief medical officer says one or two development candidates are in late preclinical work.
+
+      STAT says the company was reportedly raising funds at a $40 billion valuation. Isomorphic claims its IsoDDE system is twice as accurate as AlphaFold at folding small molecules into proteins, and outside reviewers call the technical paper promising. The Boston Globe republished the article on 21 October.
     who: [Isomorphic Labs, Thrive Capital, Demis Hassabis]
     sources:
       - {url: "https://www.statnews.com/2026/10/19/can-isomorphic-labs-revolutionize-drugmaking/", outlet: STAT, date: 2026-10-19, role: press, checked: read}
@@ -46,7 +49,7 @@ entries:
   - date: 2026-11-17
     title: Isomorphic Labs announces a $5 billion Series C
     kind: release
-    summary: Greenoaks and Sequoia Capital co-led the round, with Andreessen Horowitz and continued Alphabet investment. Thrive Capital and all other existing investors took part. This is the second round of 2026, six months after the $2.1 billion Series B. The announcement reports no clinical results. Reuters quotes Isomorphic as seeing positive preclinical results in internal oncology and immunology programs and with partners, "setting the stage for clinical entry".
+    summary: Isomorphic Labs announced a $5 billion Series C round, its second raise of 2026 and six months after its $2.1 billion Series B. Greenoaks and Sequoia Capital co-led the round, with Andreessen Horowitz and continued Alphabet investment, plus Thrive Capital and all other existing investors. Reuters quotes Isomorphic as seeing positive preclinical results in internal oncology and immunology programs and with partners, "setting the stage for clinical entry". The announcement reports no clinical results.
     who: [Isomorphic Labs, Thrive Capital, Google]
     sources:
       - {url: "https://www.isomorphiclabs.com/articles/isomorphic-labs-announces-series-c-investment-round", outlet: Isomorphic Labs, date: 2026-11-17, role: primary, checked: read}
@@ -55,7 +58,10 @@ entries:
     title: Insilico nominates ISM3167, an oral APJ agonist, and reports mouse data with tirzepatide
     kind: claim
     status: claimed
-    summary: Insilico's press release names ISM3167 as its 36th preclinical candidate since 2021, designed with its generative chemistry platform Chemistry42. It reports that in diet-induced obese mice, tirzepatide alone cut weight 10.8% and the combination 28%, and that orforglipron alone cut it 15% against 28% combined. In a second mouse model it reports 7.7% against 22.6%. It says the combination kept lean muscle mass. The release gives no doses, group sizes, study length or statistics, and no figure for ISM3167 alone. The release cites no paper and reports no human data.
+    summary: |-
+      Insilico Medicine named ISM3167 as its 36th preclinical candidate since 2021, designed with its generative chemistry platform Chemistry42. Its press release reports that in diet-induced obese mice, tirzepatide alone cut weight 10.8% against 28% combined, and orforglipron alone cut it 15% against 28% combined.
+
+      In a second mouse model the release reports 7.7% against 22.6%, and says the combination kept lean muscle mass. It gives no doses, group sizes, study length or statistics, and no figure for ISM3167 alone. It cites no paper and reports no human data.
     who: [Insilico Medicine]
     sources:
       - {url: "https://www.prnewswire.com/news-releases/ai-against-aging-target-insilico-medicine-nominates-oral-biased-apj-agonist-ism3167-as-preclinical-candidate-302957682.html", outlet: PR Newswire (Insilico release), date: 2026-12-04, role: primary, checked: read}

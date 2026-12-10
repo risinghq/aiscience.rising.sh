@@ -47,7 +47,10 @@ entries:
     title: Alpöge and Buckmaster post a 79-page Navier–Stokes blow-up paper with a Lean package
     kind: release
     status: ongoing
-    summary: A 79-page paper claims unforced finite-time blow-up for Navier–Stokes on R³ and T³, disproving statements (A) and (B) of the Millennium problem. The proof rests on a computer-checked certificate that is not yet released, and the paper gives only its hash. The Lean package of about 2,270 files states an earlier version of the theorems and omits the interval-arithmetic step. The authors say they used Claude throughout. A day earlier they posted arXiv 2611.26772, an unforced 3D Euler singularity. No independent verification is reported.
+    summary: |-
+      Levent Alpöge and Tristan Buckmaster posted a 79-page paper claiming unforced finite-time blow-up for Navier–Stokes on R³ and T³, disproving statements (A) and (B) of the Millennium problem. They say they used Claude throughout, and a day earlier they posted arXiv 2611.26772 on an unforced 3D Euler singularity.
+
+      The Navier–Stokes proof rests on a computer-checked certificate they have not yet released, giving only its hash in the paper. Their Lean package of about 2,270 files states an earlier version of the theorems and omits the interval-arithmetic step. No one has reported independent verification.
     who: [Levent Alpöge, Tristan Buckmaster]
     sources:
       - {url: "https://raw.githubusercontent.com/tristanbuckmaster/navier-stokes/main/paper/finite-time-blow-up-navier-stokes.pdf", outlet: "Alpöge and Buckmaster (paper)", date: 2026-11-20, role: primary, checked: read}

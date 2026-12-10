@@ -14,7 +14,10 @@ entries:
     title: Tao and DeepMind authors test AlphaEvolve on 67 problems
     kind: result
     status: claimed
-    summary: Georgiev, Gómez-Serrano, Tao and Wagner report AlphaEvolve on 67 problems in analysis, combinatorics and geometry. It matched the best known bound in most and improved several. The paper says it was not able to match earlier results in all cases and that some improvements could likely have been matched by conventional methods. It is built to construct examples, so it gives bounds in one direction only. For the finite field Kakeya problem, AlphaEvolve found a general construction, Deep Think derived a proof and a size formula, and AlphaProof formalized the proof in Lean. That last step worked only where the proof used steps already in mathlib.
+    summary: |-
+      Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao and Adam Zsolt Wagner tested AlphaEvolve on 67 problems in analysis, combinatorics and geometry. It matched the best known bound in most cases and improved several. The paper notes it did not match earlier results in all cases, and conventional methods could likely have matched some improvements. Because AlphaEvolve constructs examples, it gives bounds in one direction only.
+
+      On the finite field Kakeya problem, AlphaEvolve found a general construction, Gemini Deep Think derived a proof and a size formula, and AlphaProof formalized the proof in Lean. That last step worked only where the proof used steps already in Mathlib.
     who: [Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao, Adam Zsolt Wagner, AlphaEvolve, Gemini Deep Think]
     sources:
       - {url: "https://arxiv.org/abs/2511.02864", outlet: arXiv, date: 2025-11-03, role: primary, checked: read}

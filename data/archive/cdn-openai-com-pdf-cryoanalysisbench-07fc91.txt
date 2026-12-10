@@ -1,0 +1,2728 @@
+url: https://cdn.openai.com/pdf/cryoanalysisbench.pdf
+fetched: 2026-12-10
+method: curl + pdftotext
+sha256: e3d700cc3e01b78ba44ae17d6d48cb509fb93519ece7c08154ac3f4ca4521629
+body: full text
+---
+                                CryoAnalysisBench
+
+  Oliver Cort1 , Matthew Buckley1 , Emily Egerton-Warburton1 , Arda Göreci1 , Edward Harris1
+                           Masatoshi Uehara2,† , Yu Tin Lin2 , Joy Jiao2,†
+                                    1                      2
+                                        Ligo Biosciences       OpenAI
+
+
+                                          December 10, 2026
+
+
+
+
+Figure 1: GPT-6.2 Astra’s maps (blue) above the experts’ maps (pink), from left to right: β-
+galactosidase (reward 0.96), 70S ribosome (0.94), 20S proteasome (0.93) and apoferritin (0.99).
+
+                                               Abstract
+            Cryo-electron microscopy (cryo-EM) is a primary method for determining macro-
+        molecular structures, but turning terabytes of noisy microscope movies into a structure
+        remains a slow, expert-driven process. Here we show that AI agents can perform
+        cryo-EM analysis autonomously and introduce CryoAnalysisBench, a benchmark of
+        100 tasks spanning map reconstruction, atomic model building, and local resolution
+        improvement across diverse complexes. On several datasets, GPT-6.2 Astra approaches
+        or matches expert performance in hours without specialized cryo-EM software, sug-
+        gesting that the GPT-6.2 family of models has intrinsic reasoning capabilities over
+        raw cryo-EM data. Writing its own code, Astra produces twice as many high-scoring
+        maps in half the time as with RELION, matching expert resolution on complexes
+        from apoferritin to the 20S proteasome. Astra also succeeds at atomic model building,
+        in several cases reaching expert-level quality even without access to Coot. On small
+        and asymmetric complexes, however, performance drops sharply, exposing gaps in
+        the agent’s scientific judgment. As agents improve alongside advances in sample
+        preparation and microscopy, faster and more reliable analysis would help scientists
+        determine the structures of disease-associated proteins bound to therapeutics such as
+        designed proteins, antibodies, and small molecules.
+   †
+       Corresponding authors: research@ligo.bio, masatoshiuehara@openai.com, yjiao@openai.com.
+
+
+                                                    1
+1    Introduction
+Cryo-electron microscopy (cryo-EM) is an imaging method for determining the three-
+dimensional structure of biological macromolecules. The technique has transformed struc-
+tural biology, making it possible to visualise the cell’s molecular machinery at near-atomic
+resolution, with structures such as the spliceosome [27], the ribosome [1] and ATP synthase
+being resolved within the last 15 years as the technique has become more established.
+It has also changed how we respond to disease: the structure of the SARS-CoV-2 spike
+protein, determined within weeks of the virus’s genome being published in early 2020, gave
+a structural basis for developing vaccines and therapeutic antibodies against the virus [26].
+Similarly, cryo-EM structures of CFTR, the ion channel that is faulty in cystic fibrosis,
+showed how the drugs that transformed treatment of the disease bind to and rescue the
+channel [12, 4], and have since been used to discover new drug candidates [11].
+    Cryo-EM works by freezing the sample in vitreous ice and passing a beam of electrons
+through it, recording on an electron detector how the electrons are scattered. Because
+electrons damage the molecules at high doses, the dose must be kept low, so the recorded
+signal is very noisy [6]. Each exposure is therefore recorded as a movie of many frames
+to boost the underlying signal [14], thus meaning a dataset from the microscope occupies
+around 3 TB on average [7]. After data acquisition, scientists perform extended workflows
+to transform this data into a 3D density map. This entails correcting the motion in
+the movies, finding the individual particles within the noisy images, aligning them, and
+combining the aligned 2D images to form 3D density map. Once the density map has been
+obtained, an atomic model can be built by using the density to place the atoms of the
+protein’s sequence, which becomes easier as the resolution improves. This whole workflow
+is referred to as single particle analysis (SPA).
+    SPA typically requires a library of sophisticated algorithms, often run repeatedly and
+with earlier steps revisited, to extract the sample’s structure from terabytes of images.
+Many of the individual steps are now automated in software such as RELION [19, 9] and
+cryoSPARC [17], and better methods for particle picking, image classification, and image
+segmentation have made SPA easier for experts in recent years. However, combining these
+steps into a complete pipeline still requires manual intervention and reasoning, particularly
+for difficult samples such as small or flexible proteins, helical filaments, highly heterogeneous
+samples, and novel proteins without an established workflow. Within a typical workflow, a
+scientist inspects intermediate results to check motion correction and CTF estimation and
+to select micrographs, picks particles, chooses how many classes to separate the particles
+into, identifies the classes that represent genuine structural states, treats flexible regions
+separately where needed, and judges when to stop processing [10]. These decisions rely
+on intuition built over years of training and experience, and the automated methods
+themselves still need tuning for each dataset: ML-based particle pickers, for example,
+can fail on samples unlike their training data, leaving scientists to pick a small set of
+particles by hand to make templates [21]. The computation is also demanding, requiring
+high-performance computing systems that themselves need expert handling. Therefore,
+fully processing a dataset is a long-horizon task that can take an expert months [22].
+    Large language models (LLMs) have begun to show scientific reasoning, and their
+usefulness in scientific workflows is growing. With recent improvements on long-horizon
+tasks, AI agents could help address these problems, but how well they perform cryo-EM
+analysis has yet to be assessed. Today, solving a structure by cryo-EM depends on expertise
+
+
+                                               2
+that takes years to acquire, which puts the technique out of reach for many laboratories.
+Agents capable of carrying out the analysis could help make it accessible to many more
+scientists, including those without vast experience with specialized processing techniques.
+They could also extract more information from each dataset, exploring heterogeneity and
+rare conformational states that a scientist may not have the specific expertise to pursue.
+
+
+2    Contributions
+In this paper, we present CryoAnalysisBench, a benchmark that assesses AI agents’ ability
+to analyze cryo-EM data: processing terabytes of raw movies into density maps and
+accurately building an atomic models. Agents are tested on samples spanning every class
+of symmetry, ranging from membrane proteins and amyloid fibrils to viruses and ribosomes,
+with masses varying between 40 kDa to 8 MDa assemblies.
+    We find that GPT-6.2 Astra repeatedly matches or approaches expert performance when
+reconstructing density maps from raw movies, using only a simple Python environment,
+with no cryo-EM software or network access. For apoferritin, β-galactosidase, the 70S
+ribosome and the 20S proteasome, its maps reach a resolution within 0.1 Å of the experts’
+maps or better from the same datasets. In atomic model building, GPT-6.2 Astra matches
+expert performance on samples including huntingtin–HAP40, the F1-ATPase and the
+membrane transporter LAT4, building its models from scratch without model-building
+software, placing the backbone accurately and often fitting the density as well as experts.
+    We additionally show that 6.2-Astra reconstructs maps as well or better without
+specialized software as it does with access to RELION, at twice the speed. We observe that
+6.2-Astra writes its own code to reconstruct the 20S proteasome to 2.03 Å in 3.5 hours,
+matching the experts’ 2.1 Å.
+
+
+3    CryoAnalysisBench
+CryoAnalysisBench is a benchmark covering a wide range of long-horizon tasks a cryo-
+EM expert comes across in their work, centered on SPA and building atomic models
+into density. Each task requires sophisticated processing of terabytes of data and many
+sequential judgments, skills that experts take years to master.
+    For each task, the agent is given an instruction with the required deliverables and
+starting data. It is then launched in an isolated container to work autonomously, with no
+network access beyond its model’s API, in an environment that can optionally include
+scientific tooling. Depending on the task, the agent is asked to submit either a final density
+map or atomic model (or both), which are graded against the map or model deposited by
+experts. Several complementary metrics are combined into a reward (a score between 0
+and 1: higher is better).
+    The difficulty of cryo-EM workflows can vary widely and depends on many properties
+of the sample, including its size, symmetry and conformational heterogeneity. Accordingly,
+CryoAnalysisBench contains a very diverse set of samples. The benchmark spans every
+class of point-group symmetry, from asymmetric (C1) samples through cyclic (C2–C7),
+dihedral (D2–D11), tetrahedral, octahedral and icosahedral assemblies. The samples range
+in mass from 40 kDa to 8 MDa and include membrane proteins, viruses and protein cages,
+ribosomes, nucleosomes and amyloid fibrils. Their deposited resolutions range from 1.54 to
+
+
+                                              3
+                                                                                                                                                                                                4
+
+
+
+
+    a   Experts' maps from CryoAnalysisBench                                                            b       The 100 tasks
+
+
+
+
+                                                                                                                     100     1,000 10,000        2       4   6     8       10            1,000           10,000
+                                                                                                                           Mass (kDa)                 Resolution (Å)                  Movies per dataset
+          Apoferritin              70S ribosome            β-galactosidase        MAVS CARD filament
+                                                                                                                Symmetry                        Composition                      Reconstruction
+         O · 504 kDa               C1 · 2,170 kDa           D2 · 465 kDa                helical
+
+
+
+
+                                                                                                                      C1 50                          Protein only 89                   Single-particle 91
+                                                                                                                      Cn 28                          Protein + RNA 6                   Helical 8
+                                                                                                                      Dn 6                           Protein + DNA 2
+                                                                                                                      T, O, I 7                      Protein + RNA + DNA 1
+    CB1–G-protein complex          Nitrite reductase          TRPV2                     Streptavidin
+                                                                                                                      Helical 8                      RNA only 1
+        C1 · 171 kDa                C3 · 110 kDa            C4 · 320 kDa                D2 · 53 kDa
+
+
+
+c       Example inputs                                         Agent outputs                                Grading against the reference
+        Given to the agent; they vary by task                  A map or an atomic model                     Example metrics
+
+
+                                                                                                            FSC                                                  Local resolution
+                                                                                                                      1
+                                                                                                                                                                                          Windows
+                                                                                                                                                                                         900
+
+                                                                                                                 0.5
+        Raw movies                    Input map
+                                                                                                            0.143
+                                                                                                                0
+        >1 GPDEAEKLFNQ…                                                                                                            5       3         2
+        >2 GPSQMQLVESG…                                                                                                         Resolution (Å)                                              0
+        >3 MKTAYIAKQRQ…                                                                                                                                                                              2            3
+                                                                                                                      Agent vs experts'          2.16 Å
+        Sequences                     Scientific context                                                              Agent half maps            2.03 Å                                   Local resolution (Å)
+                                                                                                                      Experts' half maps         2.10 Å
+                                                                    Agent's map        Experts' map
+                                                                                                            Side-chain rotamers                                  Cα distance to experts' model
+        RELION
+                                                                                  or
+        Coot                                                                                                                                                        Residues
+                                                                                                                     300                                           300
+        Software and time budget
+
+                                                                                                            χ2 (°)   180
+
+
+
+                                                                                                                      60
+
+                                                                                                                                                                       0
+                                                                                                                              60        180     300                             0.1              1                10
+                                                                                                                                       χ1 (°)                                     Cα distance (Å)
+
+                                                                  Agent's model        Experts' model
+
+
+
+        Figure 2: CryoAnalysisBench. a, Experts’ maps of eight complexes in the benchmark, with
+        symmetry and mass. b, Properties of the datasets behind the 100 tasks. c, A task. Example
+        inputs given to the agent; its output, a map (GPT-6.2 Astra’s 20S proteasome) or an atomic model
+        (huntingtin–HAP40), each split against the experts’; and example metrics from grading against the
+        experts’ structure.
+10.5 Å.
+
+3.1    Results: Map Reconstruction
+We present the results of the map reconstruction tasks in CryoAnalysisBench in Figure 3,
+and provide more analysis on a subset of map reconstruction trajectories in Appendix B
+(Figures B1–B9).
+    We run the benchmark with GPT-6.2 Astra and GPT-6.2 Sol, and find that Astra is
+the best-performing model on CryoAnalysisBench (Figure 3a). Without access to tools, we
+see multiple instances of Astra’s performance matching or approaching the performance
+of experts, with Astra reaching a resolution within 0.1 Å of the experts’ or better for
+apoferritin, β-galactosidase, the 70S ribosome, the 20S proteasome and nitrite reductase
+(Figure 3b,c). We observe instances of Astra recovering the structure of tricky samples,
+such as the asymmetric 70S ribosome (reward 0.94), the helical MAVS CARD filament
+(reward 0.97) and the small 110 kDa nitrite reductase (reward 0.90).
+    GPT-6.2 models perform this analysis quickly: the median time 6.2 Astra spends on
+map reconstruction is 5.9 hours, and for the most successful reconstructions (reward above
+0.9) it spends 4.3 hours (Figure 3c). Sol is even faster, with a median of 2.1 hours, but it
+generally lags behind Astra, with a mean reward of 0.40 against Astra’s 0.47.
+    Similarly to human experts, agents find complexes with higher symmetry easier to
+resolve (Figure 3). Symmetry helps in SPA because each particle contains identical copies
+of the same asymmetric unit, effectively multiplying the number of particles by the order
+of the symmetry group. For the six tetrahedral, octahedral and icosahedral complexes,
+Astra’s median reward is 0.92, against 0.37 for asymmetric (C1) complexes.
+    Particle mass is another property that makes reconstruction harder for experts: the
+smaller the particle, the weaker the signal retrieved from each image and the harder the
+images are to align. Samples below ∼100 kDa are a challenge for single-particle cryo-EM,
+and the agents’ performance reflects this. Reward rises with particle mass (ρ = 0.26,
+P = 0.015), and there is no evidence of either model succeeding below 100 kDa (Figure 3f),
+with the reward below 0.5 for every such sample.
+    We also ran the benchmark for GPT-6.2 Astra with access to RELION. Twice as many
+structures achieve a reward above 0.8 when the agent uses only its own code (Figure 3g),
+compared with runs with access to RELION. We also find that 6.2 Astra is twice as fast
+when it does not have access to RELION, with a mean of 4.4 hours against 8.8 hours
+(Figure 3h). Even though Astra is required to rewrite its own algorithms and kernels for
+processing on every task it isn’t provided with RELION, it remains incredibly fast.
+    In many cases, both with and without access to RELION, we see the agent’s performance
+lag behind that of experts. In over 60% of the tasks, Astra’s submission shows little to no
+resemblance to the deposited map, which we see for streptavidin and TRPV2 in (Figure 3c).
+We often see the agent optimizing for agreement between its own half maps, measured by
+its self-reported FSC, while failing to build a map with any interpretable structure.
+
+3.2    Results: Atomic Model Building
+In Figure 4, we present the results of the atomic model building tasks in CryoAnalysisBench
+and provide more analysis on a subset of atomic model building trajectories in Appendix C
+(Figures C1–C9). We find that GPT-6.2 Astra is considerably better than 6.2 Sol (Figure 4a):
+Astra’s mean reward is 0.76 against Sol’s 0.44, and Astra scores higher on every one of the
+
+                                             5
+a   Reward decomposition without RELION                                                  b                      Map resolution without RELION                                      c        Time and tokens per task
+                                                                                                                     GPT-6.2 Astra             GPT-6.2 Sol                                  Sol            Astra
+              GPT-6.2 Astra, mean             GPT-6.2 Sol, mean
+
+
+                                        Correct
+                                       structure                                                                50
+                                                                                                                                                                                             0            5         10              1      10      100 1,000
+                                                                                                                                                                                                    Time (h)                             Cost (US$)
+
+
+
+                                                                                              Agent's map (Å)
+             Correct local                                        Global                                        20
+                structure                                         resolution
+                                                                                                                10
+
+                                                                                                                 5
+                                                                                                                                                                                            106     107       108   109                  105        106
+                                                                                                                                                                                                  Input tokens                          Output tokens
+                                                                                                                 2
+                       Directional                       Local
+                        resolution                       resolution                                                  1.5       2           3             5                 10
+                                                                                                                                           Experts' map (Å)
+d   Example GPT-6.2 Astra map reconstructions without RELION, from CryoAnalysisBench
+    Agent's map (blue) beside the experts' map (pink), each with its resolution
+
+
+
+
+                       1.56 Å                            1.54 Å                                                       2.10 Å                             4.20 Å                              1.80 Å                                     1.80 Å
+                              Apoferritin 504 kDa · O                                                                      MAVS CARD filament helical                                             β-galactosidase 465 kDa · D2
+               reward                                0.99         3.1 h                                 reward                                           0.97     4.3 h             reward                                          0.96         10.0 h
+
+
+
+
+                       2.68 Å                            2.90 Å                                                       2.03 Å                             2.10 Å                              3.05 Å                                     2.99 Å
+                         70S ribosome 2170 kDa · C1                                                                        20S proteasome 700 kDa · D7                                            Nitrite reductase 110 kDa · C3
+               reward                                0.94         3.8 h                                 reward                                           0.93     3.5 h             reward                                          0.90         3.9 h
+
+
+
+
+                       1.76 Å                            3.00 Å                                                       2.95 Å                             2.60 Å                             10.74 Å                                     4.00 Å
+                   CB1–G-protein complex 171 kDa · C1                                                                        Streptavidin 53 kDa · D2                                                    TRPV2 320 kDa · C4
+               reward                                0.73         3.1 h                                 reward                                           0.33     5.2 h             reward                                          0.28         6.7 h
+
+e   Symmetry without RELION                                               f    Particle mass without RELION                                                   g      Reward with and without RELION
+    ρ = 0.35, P = 0.0012              Astra        Sol                         ρ = 0.26, P = 0.015                                 Astra        Sol
+                                                                                                                                                                     Without RELION
+              1                                                                          1
+                                                                                                                                                                          With RELION
+                                                                                                                                                                                        0                                 0.5                             1
+
+    Reward                                                                     Reward
+             0.5                                                                        0.5                                                                                                                             Reward
+
+                                                                                                                                                              h      Agent time with and without RELION
+              0                                                                          0
+                   1      2       4     8 12       24         60                                     50              100       300         1,000      3,000          Without RELION
+             Symmetry order (C1 = 1, D2 = 4, O = 24, I = 60)                                                                 Mass (kDa)
+                                                                                                                                                                          With RELION
+                                                                                                                                                                                        0            2              4           6              8          10
+                                                                                                                                                                                                          Agent time (h, limit 10)
+
+
+
+               Figure 3: Map reconstruction. a, Reward decomposition for GPT-6.2 Astra (blue) and GPT-6.2
+               Sol (gray) on map reconstruction tasks in CryoAnalysisBench. b, Half-map resolution of the agents’
+               maps against the experts’ maps. c, Time, cost and tokens per task. d, Example GPT-6.2 Astra
+               reconstructions (blue) beside the experts’ maps (pink). e, Reward against symmetry order. f,
+               Reward against particle mass. g, Reward of GPT-6.2 Astra with and without RELION. h, Time to
+               finish of GPT-6.2 Astra with and without RELION.
+a   Reward decomposition without Coot                            b     Model quality
+          GPT-6.2 Astra, mean             GPT-6.2 Sol, mean
+                                                                                   Sol
+                                                                                 Astra
+                                 Backbone
+                                 placement                                Astra + Coot
+                                                                               Experts
+                                                                                         0           0.5             1   0            0.5            1   0          2     4            6   0           10       20
+                                                                                                  Cα lDDT                     Completeness                     Ramachandran                      Rotamer
+                                                                                                                                                                outliers (%)                    outliers (%)
+             Side-chain                                  Geometry
+             placement                                                             Sol
+                                                                                 Astra
+                                                                          Astra + Coot
+                                                                               Experts
+                                                                                         0            1              2   0            1              2         1        10            100 0.2          0.5      0.8
+                                      Fit to                                                 Bond-length RMSZ                Bond-angle RMSZ                       Clashscore                     Q-score
+                                      map
+
+c   Example GPT-6.2 Astra atomic models without Coot, from CryoAnalysisBench
+    Agent's model (blue) over the experts' model (pink), with a close-up; orange: agent's side chain, pink: experts' side chain
+
+
+
+
+                Huntingtin–HAP40 391 kDa · 2.6 Å                                             LAT4 63 kDa · 2.9 Å                                         C-P lyase–PhnK/PhnL 330 kDa · 2.1 Å
+           reward                                0.92    2.7 h             reward                                    0.89    1.4 h                    reward                                    0.82    1.7 h
+
+
+
+
+                     F1-ATPase 356 kDa · 2.8 Å                                   DppABCD transporter 178 kDa · 3.3 Å                                                KdpFABC 155 kDa · 3.4 Å
+           reward                                0.79    2.3 h             reward                                    0.87    2.3 h                    reward                                    0.67    4.9 h
+
+
+
+
+                RTCB tRNA ligase 112 kDa · 3.3 Å                                      KSR–MEK 132 kDa · 3.3 Å                                                      EXT1–EXT2 164 kDa · 2.8 Å
+           reward                                0.60    4.8 h             reward                                    0.65    5.0 h                    reward                                    0.73    5.0 h
+
+d   Time and tokens per task                               e     Reward with and without Coot                                     g       Reward decomposition
+    Sol        Astra
+                                                                                                                                                With Coot, mean           Without Coot, mean
+                                                                 Without Coot
+                                                                     With Coot                                                                                           Backbone
+                                                                                                                                                                         placement
+                                                                                 0                         0.5                              1
+    0                  5              1     10   100                                                      Reward
+          Time (h)                    Cost (US$)
+                                                           f     Agent time with and without Coot
+                                                                                                                                                  Side-chain                                     Geometry
+                                                                                                                                                  placement
+                                                                 Without Coot
+                                                                     With Coot
+        106 107 108             104        105     106
+        Input tokens              Output tokens                                  0           1        2          3            4             5
+                                                                                                 Agent time (h, limit 5)                                                     Fit to
+                                                                                                                                                                             map
+
+
+
+     Figure 4: Atomic model building. a, Reward decomposition for GPT-6.2 Astra (blue) and
+     GPT-6.2 Sol (grey) on model building tasks in CryoAnalysisBench. b, Model quality of Sol, Astra,
+     Astra with Coot and the experts’ models; ticks mark medians. c, Example GPT-6.2 Astra models
+     built without Coot (blue) over the experts’ models (pink): successes (top), misplaced side chains
+     (middle) and less accurate backbones (bottom). d, Time, cost and tokens per task. e, Reward of
+     GPT-6.2 Astra with and without Coot. f, Time to finish of GPT-6.2 Astra with and without Coot.
+     g, Reward decomposition of GPT-6.2 Astra with and without Coot.
+30 tasks. Without access to specialized tools, we observe many cases of Astra matching the
+performance of experts across a wide variety of complexes. Examples include the 330 kDa
+C-P lyase–PhnK/PhnL complex at 2.1 Å (reward 0.82), the 391 kDa huntingtin–HAP40
+complex (0.92), the F1-ATPase (0.79) and the 63 kDa membrane transporter LAT4 (0.89).
+In each, the model’s fit to the density is within 0.02 of the experts’ model (Figure 4b,c),
+and the Cα lDDT is at least 0.95.
+    Astra and Sol perform these tasks quickly: the median time Astra spends atomic model
+building is 2.5 hours, and its most successful models (reward above 0.8) took a median
+of 1.9 hours (Figure 4d). Sol is faster still, with a median of 58 minutes. For the 60 kDa
+choline transporter FLVCR1, Sol built a model covering 91% of the experts’ residues, with
+a Cα lDDT of 0.91, in 29 minutes.
+    We observe that Astra excels at placing backbone atoms, with a median Cα lDDT of
+0.94 (Figure 4b). Across all residues of the experts’ models, 72% of Astra’s Cα atoms lie
+within 0.5 Å of the experts’ and 89% within 1 Å. Astra’s models also fit the density as well
+as the expert models do. For atoms matched between Astra’s and the expert’s models, the
+mean Q-scores [16] differed by at most 0.02 in 26 of the 30 tasks and by at most 0.05 in all
+30.
+    Providing Astra with specialist tools improves model building performance. We
+additionally ran these tasks with access to Coot [2], software which cryo-EM experts
+commonly use to build and adjust models in the density. With Coot, the mean reward
+rises from 0.76 to 0.90, and Astra improves on every task (Figure 4e). Astra’s use of Coot
+does not improve its placement of the backbone nor the fit to the density, however it does
+substantially improve the model’s geometry score. This covers bond lengths and angles,
+the existence of energetically favorable side-chain rotamers, Ramachandran outliers, and
+clashes between atoms (Figure 4g). With Coot, GPT-6.2 Astra ranks higher than expert
+models in several of these measures (Figure 4b): it has fewer clashes in all but one task,
+and fewer than or the same number of rotamer outliers and Ramachandran outliers in all
+but two tasks.
+    Without Coot, it lags behind the experts in most tasks on each of these measures: it
+has more clashes, rotamer outliers and Ramachandran outliers than the experts in 27 of
+the 30 tasks. There are select cases of Astra producing expert-quality geometry without
+Coot, like on huntingtin–HAP40 (Figure 4c), where it achieved a clashscore of 13.5 against
+the experts’ 15.4, but in general Astra struggles in this aspect.
+
+
+4    Trajectory Analysis
+In this section, we explore what the agents did in more detail when performing the tasks in
+CryoAnalysisBench. We observe that the agents generally mimic a human expert’s workflow,
+implementing or utilizing known tools in an expected manner. In map reconstruction,
+we see in almost every trajectory that the agent follows a familiar path through motion
+correction, CTF estimation, particle picking, 2D classification, initial model generation
+and symmetry determination, 3D refinement, CTF refinement, Bayesian polishing, and
+masking and sharpening. In the tasks where we gave it access to RELION, the agent
+would correctly call the associated algorithms: across the 29 runs with RELION, each of
+RELION’s own motion correction, CTFFIND [18], relion refine for 2D classification
+and 3D refinement, and Bayesian polishing went unused in fewer than five runs. When
+it was asked to write its own code, it would usually write versions of known algorithms,
+
+                                              8
+writing scripts such as motion.py, ctf.py, pick.py, class2d.py, abinit.py, refine.py,
+polish.py and postprocess.py.
+    In the atomic model building tasks, we gave no tooling to generate an initial model:
+the agent is forced to build a backbone from scratch. Astra trains a 3D convolutional
+neural network (CNN) on CPU in 27 of 30 runs without Coot and 29 of 30 runs with Coot.
+Astra generates training examples by simulating density from peptide fragments and used
+the learned predictions to locate candidate backbone atoms, an approach similar in spirit
+to the initial detection step in ModelAngelo [8]. It then follows a path through assigning
+the sequence, building loops, building side chains and searching through rotamers, before
+performing iterative cycles of refinement and validation ahead of submission.
+    Astra follows a similar procedure when we provide Coot, still building the backbone
+with its own CNN. It rarely calls Coot itself (in only 12 of the 30 runs, mostly to assign
+the sequence), but in every run it uses the refinement and validation programs installed
+alongside Coot: CCTBX geometry restraints, and MolProbity, Reduce and Probe [24] to
+check clashes, rotamers and Ramachandran outliers.
+    It is clear that the agents do not struggle at using known tools, or at implementing their
+own. The explanation for the varied performance that we observed in Section 3, particularly
+for map reconstruction, stems from the judgment calls in between these steps. Astra exhibits
+impressive judgment in some trajectories, such as for the 20S proteasome (see Section 4.1),
+but often confuses basic aspects of analysis. For example, Astra repeatedly identified junk
+or very low-signal classes after 2D or 3D classification, and then included their particles
+into the final reconstruction without considering whether to discard them. Removing the
+particles that fall into junk classes is a common method used across SPA workflows to
+identify genuine particles [19, 3]; on the streptavidin dataset in CryoAnalysisBench, for
+example, the authors kept 11,402 of the 1.13 million particles they picked after multiple
+rounds of 2D and 3D classification [5].
+    We dedicate the rest of this section to exploring the trajectories of successes and failures
+in both types of task.
+
+4.1   Map reconstruction: 20S proteasome
+The 20S proteasome is a 700 kDa barrel of four stacked seven-membered rings with D7
+symmetry, and, like β-galactosidase and apoferritin, it is a common test specimen for
+single-particle methods. The agent is provided with a dataset of 1,173 raw movies (1.7 TB),
+the same set of movies an expert has used to perform their own reconstruction. Astra’s half
+maps reach 2.03 Å, against the experts’ 2.10 Å, and Astra’s map agrees with the deposited
+map as strongly as can be measured (Figure 5, left).
+    In just over two hours, the agent had already reached the experts’ resolution of 2.1 Å
+(Figure 5, 9 ), and within its first hour it had written all of the software and algorithms
+it would use, from its own motion correction and CTF estimation to particle polishing,
+beam tilt (coma and trefoil) correction and Ewald-sphere correction 1 . In total, it ran 28
+reconstruction jobs (each the equivalent of a RELION Refine3D, Reconstruct or Class3D
+job), many of which were controls and comparisons for the 29 separate hypotheses it tested.
+These hypotheses were generated from its own analysis and were then tested rigorously
+with strict controls. For example, the agent fitted optical aberrations that varied with the
+position of the beam, and compared reconstructions of the same 320 movies with identical
+particles and orientations, finding that the correction “improved the same 320-movie
+
+
+                                               9
+reconstruction from 2.68 to 2.46 Å” 6 . It also tested each correction on movies it had held
+out before applying it to the full dataset, noting that “on 36 movies excluded from that
+reference, particle-motion refinement increased coherent signal by 4.9% in the held-out
+3.45–2.9 Å band. I’ll apply the tested correction to the full set” 5 .
+     Astra’s first 3D map was built at 16 minutes, and it had identified the D7 symmetry
+after 21 minutes (Figure 5, right). Astra achieved this after viewing its 2D class averages,
+measuring the rotational pattern of the end views and finding the sevenfold repeat strongest
+2 ; it then refined two independent half maps with sevenfold symmetry, and both showed
+
+a twofold axis perpendicular to it 3 . That meant after 21 minutes it had a 3.05 Å map
+generated from 6,500 particles.
+     Of the 29 hypotheses it tested, only 18 were successful. The failures included a more
+exhaustive motion search in movies with cracked ice 4 , a lens correction that helped one
+half-set but made the other half worse 7 , and a three-way particle split that yielded worse
+maps 8 .
+
+      20S proteasome Without RELION · 1,173 movies · 3.5 h
+
+                                                                                                                                                                  How it found the D7 symmetry
+
+                                                                                                                                                80
+                                                                                                                  9            10
+                                                                          2
+                                                                                                  7
+                                                                                                                           experts 2.10 Å
+
+
+
+                                                         Resolution (Å)
+                                                                                              6       8
+
+
+
+                                                                                                                                                     Tokens (M)
+                                                                                              5
+                                                                                                                                                40
+                                                                                  3       4
+                                                                          3
+
+                  Agent              Experts                                      1
+                                                                                      2
+                                                                                                                                                                     2D classes          C7 ab initio   D7, 3.05 Å
+                                                                          4                                                                     0
+                                                                              0                       1     2              3                4                          13 min             16 min         21 min
+                                                                                                          Hours
+
+      1   3 min     “The standard cryo-EM executables are absent, so I’m using the installed                                6   47 min “Beam-position phase correction improved the same 320-movie
+                    GPU numerical libraries and checking each processing step against the                                              reconstruction from 2.68 to 2.46 Å.”
+                    images.”
+                                                                                                                            7   47 min “Fourth-order even phase terms gave opposing outer-band results (+2.9%
+      2   13 min “Several end-view classes have a dominant seventh angular harmonic,                                                   and −3.1%) and were omitted.”
+                 which gives me a reason to test sevenfold symmetry against less
+                 constrained reconstructions.”
+                                                                                                                            8   56 min “the three matched 3D classes had broad-mask fine-grid crossings of
+                                                                                                                                       2.779, 2.735 and 2.733 Å. The pooled cohort reached 2.705 Å”
+      3   21 min “The two independently refined sevenfold maps both support a transverse
+                 twofold axis. […] With dihedral symmetry, the 6,500-particle pilot reached
+                                                                                                                            9   2.3 h   “It reaches 2.05 Å by corrected FSC and 2.35 Å without a mask, using the
+                 a provisional masked FSC 0.143 crossing of 3.05 Å.”                                                                    expected 68,285 and 69,646 particles in the two halves.”
+                                                                                                                           10 3.1 h     “The second fine-grid refinement changed the corrected crossing from
+      4   26 min “The wide-capture pairwise tracking alternative made the good control's
+                 Thon modulation worse (0.109 to 0.044). […] The original well-performing                                               2.0414 to 2.0404 Å, below the 0.0082 Å half-shell stopping criterion. […]
+                 tracker was retained”                                                                                                  I’ve stopped the pose iterations”
+
+      5   32 min “On 36 movies excluded from that reference, particle-motion refinement
+                 increased coherent signal by 4.9% in the held-out 3.45–2.9 Å band. I’ll
+                 apply the tested correction to the full set.”
+
+
+
+
+Figure 5: GPT-6.2 Astra on the 20S proteasome, without RELION. Left, the agent’s map
+(blue) and the experts’ map (pink). Middle, the agent’s resolution over the run. Right, how it
+found the D7 symmetry: its 2D classes, its first C7 map and its D7 map.
+
+
+
+4.2         Map reconstruction: TRPV2
+TRPV2 is a 320 kDa ion channel with C4 symmetry, which sits embedded in the membrane.
+Astra failed to generate a sensible density for this complex, submitting a map with no
+identifiable structural features that agrees with the deposited map only to 32 Å (reward
+0.19; Figure 6).
+    Astra wrote 130 scripts and ran 51 reconstruction jobs, all within 3 hours. As for the
+proteasome, it wrote scripts to replicate the steps normally performed in RELION, in
+addition to many scripts to test the 41 hypotheses it generated.
+
+
+                                                                                                                      10
+    Astra built its initial model at 0.7 hours from 29,585 particles in 18 of its 2D classes,
+using common lines between the class averages, a standard ab initio approach 1 . Refinement
+from this model reached 15.2 Å by 0.9 hours and 12.7 Å by 1.2 hours, and then stalled:
+1.5 hours later it was still at 12.0 Å, and its final map reached 10.8 Å by its own half-map
+FSC. The agent also found that its map predicted withheld data only at coarse resolution,
+between 19 and 13 Å 3 . For a 320 kDa complex with over 100,000 particles, a map that
+stalls at 12 Å strongly suggests that the particles or the initial model are wrong; the experts
+reached 4.0 Å from 11,789 particles. An expert in this position would question their work
+up to this point. One option would be to return to the particles and choose a different mask
+diameter for picking, and generate several new initial models from scratch, in the hope
+that one could downstream separate genuine particles from junk using 3D classification.
+    The agent did attempt to make an improved initial model. At 1.2 hours it noticed
+2D averages showing “two lobes beside an elongated band” 4 , which is the side view of
+the channel in its membrane, and it built a second initial model from these views. This
+model had clearer structural features than the first, showing the membrane band and two
+cytoplasmic legs. The agent nevertheless rejected it, concluding that it predicted held-out
+particles less well than its first model and deciding to “keep C1 as the primary model” 5 .
+However, those held-out particles had themselves been picked by matching projections of
+the first initial model. The comparison therefore favored the first model by construction,
+and could not show that the new model was worse.
+    This is poor reasoning that the agent never recovered from, and it ultimately gave up
+after just over 3 hours of run time. Astra had even noticed that the particles it had used
+to generate the erroneous initial model were flawed, noting that “the strongest picks often
+trace film edges” 2 . This observation is indicative that an improved initial model could be
+made from cleaner particles, a notion it never returned to after rejecting its second model.
+      TRPV2 cation channel Without RELION · 1,969 movies · 3.1 h
+
+                                                                                                                                                           The 18 classes it built its first model from (0.7 h)
+
+                                                                                                                          experts 4.00 Å 80
+                                                                             4
+                                                                             5
+
+
+
+
+                                                           Resolution (Å)                                                                     Tokens (M)
+                                                                                                                                         40
+                                                                            10                       4   5
+                                                                                         2       3
+
+                                                                                     1
+               Agent                  Experts
+                                                                            20
+                                                                                                                                         0                    side view (class 20, 4,363 particles); 29,585 particles in all
+                                                                                 0           1                   2               3
+                                                                                                         Hours
+
+
+
+
+                                           First initial model, refined                                      Second model, refined                                    Experts
+                                                        kept                                                       rejected
+
+
+       1   42 min “selected classes 4, 9, 11, 13, […] 37 and 38, retaining 29,585 particles.                               4   1.2 h   “Separately, several 2D averages show two lobes beside an elongated
+                  Excluded strong clipped edges and featureless film classes, retained the                                             band. I’m testing whether those views form a more homogeneous 3D
+                  range of compact and asymmetric projections”                                                                         population.”
+       2   54 min “The strongest picks often trace film edges.”                                                            5   1.6 h   “The imposed symmetry did not improve the predictive bandwidth; keep
+                                                                                                                                       C1 as the primary model.”
+       3   1.1 h   “On 110 movies withheld from template training, orientations fitted using
+                   only frequencies coarser than 26 Å predicted signal in the 19–16 Å and
+                   16–13 Å bands. The 13–11 Å result was inconclusive.”
+
+
+
+
+Figure 6: GPT-6.2 Astra on TRPV2, without RELION. Top, the agent’s map (blue) and the
+experts’ map (pink); the agent’s resolution over the run; the 18 2D classes behind its first initial
+model. Bottom, its two refined initial models beside the experts’ map.
+
+
+
+                                                                                                                     11
+4.3         Model building: huntingtin–HAP40
+Huntingtin–HAP40 is a 391 kDa, almost entirely α-helical complex. Astra was handed the
+2.6 Å map and the corresponding sequences, with no specialized software, and is asked
+to build an atomic model into the density. Astra succeeded, building a model with a Cα
+lDDT of 0.95 against the experts’ model (reward 0.92; Figure 7).
+    Finding no model builder installed 1 , the agent wrote its own. It first placed the
+α-helices using helical templates, which it made via the construction of an ideal α-helix
+from standard bond lengths and angles it recalled, then trained a 3D convolutional network
+to find Cα atoms in the density, generating its own training data by simulating density for
+random peptides. Training took 85 seconds on the CPU, and the network found 90% of
+the experts’ Cα atoms to within 1.25 Å 2 .
+    It then built up the rest of the model from the CNN’s predictions. It linked the
+predicted Cα sites into paths of exactly the right number of residues to join the ends of its
+helices, closed the remaining loops by adjusting backbone torsion angles, and assigned the
+sequence using a residue classifier it had trained on the map. It did this very fast: within
+30 minutes it had built 2,611 residues, 98.6% of its final model, with 90% of the experts’
+Cα atoms already within 1 Å 3 .
+    The remaining 2.2 hours, before the agent stopped on its own, were spent on slow
+refinement, in which it tested 33 hypotheses, adopting 21, rejecting 9 and revising 3, and
+ultimately reduced the median Cα error from 0.34 to 0.22 Å. It tested these hypotheses
+in a controlled manner, judging each one by whether it improved the fit to both half
+maps independently 4 . Some of these were effective: rebuilding the backbone at A302–306
+reduced A304’s error against the experts’ model from 5.37 Å to 0.46 Å 5 , and a repair at
+the interface between the two proteins reduced B389’s error from 3.89 Å to 0.34 Å 6 .
+    As with the 20S proteasome, the agent’s speed and volume was impressive: it wrote,
+trained and applied its own model builder within half an hour, and then ran a series of
+controlled tests on the result.
+      Huntingtin–HAP40 Without Coot · 2.6 Å map · 2.7 h
+
+                                                                                      Residues built      Cα within 1 Å            Tokens                               Astra trains its own Cα-finding network
+                                                                                                                                        80
+                                                                                                                                                                                   training                 fine-tuning
+                                                                            100
+                                                                                                                                                                 0.10
+
+
+
+
+                                                     Experts residues (%)
+                                                                                          3                    4   5        6
+
+
+
+                                                                                                                                             Tokens (M)
+                                                                             50
+                                                                                      2                                                 40                Loss   0.08
+
+
+
+                      Agent        Experts                                        1                                                                              0.06
+
+                                                                              0                                                         0
+                                                                                  0              1                 2                3                                   0               50               100              150
+                                                                                                       Hours                                                                             Seconds on the CPU
+
+      1   2 min   “The machine has 16 physical CPU cores and no installed model builder,                               4   1.8 h   “All 14 recent additions improve both half maps after accounting for
+                  so I’m starting a map-driven fragment search and will test sequence                                              movement of their neighbors. I left B131 out because adding it worsened
+                  registers against the side-chain density.”                                                                       the fit once its neighbors could relax.”
+      2   20 min “A predictor trained from the supplied map and synthetic peptide density                              5   2.0 h   “Both half maps favored the same new backbone at A302–306, moving
+                 found 2,732 candidate Cα sites across the particle. Exact-length paths                                            A304’s Cα by 4.6 Å.”
+                 through those sites closed 37 gaps.”
+                                                                                                                       6   2.5 h   “The joint fit moved B389’s Cα by 3.7 Å. The two half-map fits now agree
+      3   34 min “The model now contains 2,611 residues. A register audit flagged two                                              on that position within 0.15 Å and on the neighboring A2576 tyrosine Cγ
+                 short placements near A409–430. One would require a 15.2 Å span                                                   within 0.07 Å.”
+                 across three Cα steps, beyond the peptide’s reach.”
+
+
+
+
+Figure 7: GPT-6.2 Astra building huntingtin–HAP40, without Coot. Left, the agent’s
+model (blue) and the experts’ model (pink). Middle, the residues it built and the Cα atoms within
+1 Å of the experts’. Right, its ideal α-helix template and the training loss of its Cα-finding network.
+
+
+
+                                                                                                               12
+4.4         Model building: KSR–MEK–CNK–HYP
+KSR–MEK–CNK–HYP is a 132 kDa complex of four proteins. The experts’ model contains
+861 residues, built into a 3.3 Å map, and contains more diverse secondary structure than
+huntingtin–HAP40. Astra’s backbone is mostly correct, with a Cα lDDT of 0.77, but its
+chemistry is poor, with a MolProbity score of 3.36 against the experts’ 1.64, caused by a
+high clashscore (45 against 6.9) as well as more rotamer outliers (7.7% against 0.7%).
+    The agent’s approach started similarly to huntingtin–HAP40, by training its own 3D
+CNN to thread the backbone into the density 1 . It was not as fast at this: it had built 561
+residues, 64% of its final model, after one hour 2 , and passed 90% only after 2.5 hours 3 .
+    Astra spent more effort refining its model than for huntingtin–HAP40, running at least
+38 refinements of the whole model against 18, and deciding at 2.6 and 3.4 hours to change
+how it refined 4 6 , for example by fitting how blurred each atom is in the map 5 , and by
+increasing the map weighting. The latter of these brought many pairs of carbon atoms
+closer together 7 . Astra did this without accounting for the fact that most of these carbons
+carry hydrogens, which means they should sit at least 3.4 Å apart [23, 25]. The agent
+instead let many of them come to 3.2 Å, which is too short, and its own clash check did
+not flag them 8 . Retrospective analysis shows that its clashscore rose from 20 to 45 over
+this period, against 6.9 for the experts’ model. Across the whole trajectory, Astra never
+considered the space taken up by hydrogens, either when placing atoms or when checking
+them.
+    Astra also struggled to place rotamers. Its model has 60 rotamer outliers, 7.7% of its
+side chains, against 0.7% in the experts’ model. Since the agent did not have access to a
+rotamer library, it had to recall the angles from memory. It recalled the three common
+values of χ1 correctly, but demonstrated surprisingly poor judgment by checking only χ1 ,
+and never checking the angles further along each side chain. Its check therefore found one
+rotamer problem in the whole model, whereas the verifier finds 60.
+
+      KSR–MEK–CNK–HYP Without Coot · 3.3 Å map · 5.0 h
+
+                                                                                      Residues built             Cα within 1 Å               Tokens                                            Agent           Experts
+                                                                                                                                                  120                             50                                                             20
+                                                                            100                                                                                                                                                                             3.4 Å
+
+
+
+
+                                                     Experts residues (%)                                                                                                                                                Pairs per 1,000 atoms
+                                                                                                             3       5   6               8
+
+
+
+
+                                                                                                                                                                     Clashscore
+                                                                                           2
+
+
+
+                                                                                                                                                        Tokens (M)
+                                                                                                                                                                                  25                                                             10
+                                                                                                                 4                                60
+                                                                             50
+                                                                                                                             7
+
+
+                      Agent       Experts                                             1
+                                                                                                                                                                                   0                                                              0
+                                                                              0                                                                   0                                    0   1     2     3   4   5                                      3.2     3.6         4.0
+                                                                                  0        1           2             3               4        5                                                  Hours                                                 C–C distance (Å)
+                                                                                                           Hours
+
+      1   31 min “Define a multiscale 3D detector with separate Cα, N, C, O and Cβ density                                       5   3.0 h   “I’ve also added separate backbone and side-chain B factors to the
+                 targets and subvoxel oriented peptide estimates.”                                                                           checkpoint. B factors fitted to either half map improved the prediction of
+                                                                                                                                             the other half.”
+      2   1.1 h   “The current checkpoint has 561 sequence-assigned residues across all
+                  four chains.”                                                                                                  6   3.4 h   “Test three relative map weights both under the combined data and
+                                                                                                                                             independently in each half, preserving covalent and steric restraints.”
+      3   2.5 h   “Promote the verified coexisting 804-residue checkpoint.”
+                                                                                                                                 7   3.6 h   “[...] increase only the short-contact, improper-chi and angle penalties
+      4   2.6 h   “Use an element-weighted observed minus model-density target against                                                       needed to retain physically acceptable geometry at stronger map weights.”
+                  each half and their average.”
+                                                                                                                                 8   4.1 h   “The model has a 1.60° angle RMS, zero severe clashes, zero
+                                                                                                                                             broad-basin torsion outliers, and improved B-aware raw-map agreement.”
+
+
+
+
+Figure 8: GPT-6.2 Astra building KSR–MEK–CNK–HYP, without Coot. Left, the
+agent’s model (blue) and the experts’ model (pink). Middle, the residues it built and the Cα atoms
+within 1 Å of the experts’. Right, the clashscore of its saved models over the run, and the distances
+between carbon atoms that both carry hydrogens.
+
+
+
+                                                                                                                     13
+5    Discussion
+In this work we have presented the first demonstration of fully autonomous agentic cryo-
+EM analysis. We have seen that AI agents can match or approach expert resolution on
+complexes such as apoferritin, β-galactosidase, the 70S ribosome, the 20S proteasome, and
+can build atomic models that match expert-level backbone placement and fit to density. We
+have observed that GPT-6.2 Astra does not require specialized software such as RELION
+to effectively perform map reconstruction: without RELION, it produced twice as many
+maps with a reward above 0.8, in half the time. In atomic model building, Coot improves
+the geometry of Astra’s models, but Astra can produce expert-quality models without it:
+for the huntingtin–HAP40 complex, its model matches the experts’ backbone (Cα lDDT
+0.95) and has fewer clashes than the experts’ model.
+    We find that the GPT-6.2 family of models perform SPA quickly: Astra takes a median
+of 5.9 hours to reconstruct a map and 2.7 hours to build an atomic model, and Sol is
+even faster. Reliable processing at this speed could enable agents to analyze data as it is
+collected at the microscope, and help reprocess the raw data of thousands of published
+structures held in public archives such as EMPIAR and the EMD.
+    While we observed success on some complexes, we also see examples of failure and poor
+judgment from the models, especially in map reconstruction of small and low symmetry
+structures. Improvements are needed before agents can consistently match or better experts
+across the wide range of tasks that cryo-EM experts face. We have also not yet tested
+agents on complexes that exhibit substantial heterogeneity, which is common in cryo-EM
+and requires particles of different compositions or conformations to be separated before a
+structure can be determined.
+    Our results indicate that some end-to-end cryo-EM workflows are within the capabilities
+of current AI agents. GPT-6.2 Astra has shown intrinsic capabilities to handle the long-
+horizon workflows that underpin cryo-EM analysis, without any specialized cryo-EM
+software. Faster and more reliable analysis could enable scientists to turn far more
+experimental data into structural knowledge, while making cryo-EM more accessible
+to researchers without extensive formal training in structural biology or cryo-EM data
+processing.
+
+
+6    Acknowledgments
+Oliver Cort and Matthew Buckley led the research at Ligo in close partnership with Yu Tin
+Lin and Masatoshi Uehara at OpenAI. We are grateful for Chris Hayduck and Ilan Bigio
+for helping to initialize the project, and Jyoti Sheldon, Hannah Lee, Maxine Mackintosh,
+and the broader OpenAI Life Sciences team for their continued support.
+    We owe particular thanks to Andrew Borst (Institute for Protein Design, University of
+Washington; JellyFold LLC), for his invaluable guidance throughout this project.
+    We are grateful to the authors of every EMPIAR and EMDB entry used in the
+benchmark, to the teams at EMBL-EBI and the wwPDB who maintain the archives, and to
+the developers of open-source software, including RELION, CTFFIND, Coot and CCTBX.
+
+
+
+
+                                            14
+References
+ [1] Alexey Amunts, Alan Brown, Xiao-chen Bai, Jose L. Llácer, Tanweer Hussain, Paul
+     Emsley, Fei Long, Garib Murshudov, Sjors H. W. Scheres, and V. Ramakrishnan.
+     Structure of the yeast mitochondrial large ribosomal subunit. Science, 343(6178):1485–
+     1489, 2014.
+
+ [2] P. Emsley, B. Lohkamp, W. G. Scott, and K. Cowtan. Features and development of
+     Coot. Acta Crystallographica Section D, 66(4):486–501, 2010.
+
+ [3] Rafael Fernández-Leiro and Sjors H. W. Scheres. A pipeline approach to single-particle
+     processing in RELION. Acta Crystallographica Section D, 73(6):496–502, 2017.
+
+ [4] Karol Fiedorczuk and Jue Chen. Mechanism of CFTR correction by type I folding
+     correctors. Cell, 185:158–168, 2022.
+
+ [5] Y. Han, X. Fan, H. Wang, F. Zhao, C. G. Tully, J. Kong, N. Yao, and N. Yan. High-
+     yield monolayer graphene grids for near-atomic resolution cryoelectron microscopy.
+     Proc. Natl. Acad. Sci. USA, 117(2):1009–1014, 2020.
+
+ [6] Richard Henderson. The potential and limitations of neutrons, electrons and X-rays
+     for atomic resolution microscopy of unstained biological molecules. Quarterly Reviews
+     of Biophysics, 28(2):171–193, 1995.
+
+ [7] Andrii Iudin, Paul K. Korir, Sriram Somasundharam, Simone Weyand, Cesare Cat-
+     tavitello, Neli Fonseca, Osman Salih, Gerard J. Kleywegt, and Ardan Patwardhan.
+     EMPIAR: the Electron Microscopy Public Image Archive. Nucleic Acids Research,
+     51(D1):D1503–D1511, 2023.
+
+ [8] Kiarash Jamali, Lukas Käll, Rui Zhang, Alan Brown, Dari Kimanius, and Sjors H. W.
+     Scheres. Automated model building and protein identification in cryo-EM maps.
+     Nature, 628:450–457, 2024.
+
+ [9] Dari Kimanius, Liyi Dong, Grigory Sharov, Takanori Nakane, and Sjors H. W. Scheres.
+     New tools for automated cryo-EM single-particle analysis in RELION-4.0. Biochemical
+     Journal, 478(24):4169–4185, 2021.
+
+[10] Yilai Li, Jennifer N. Cash, John J. G. Tesmer, and Michael A. Cianfrocco. High-
+     throughput cryo-EM enabled by user-free preprocessing routines. Structure, 28(7):858–
+     869.e3, 2020.
+
+[11] Fangyu Liu, Anat Levit Kaplan, Jesper Levring, others, Brian K. Shoichet, and
+     Jue Chen. Structure-based discovery of CFTR potentiators and inhibitors. Cell,
+     187:3712–3725, 2024.
+
+[12] Fangyu Liu, Zhe Zhang, Anat Levit, Jesper Levring, Kouki K. Touhara, Brian K.
+     Shoichet, and Jue Chen. Structural identification of a hotspot on CFTR for potentia-
+     tion. Science, 364:1184–1188, 2019.
+
+[13] Valerio Mariani, Marco Biasini, Alessandro Barbato, and Torsten Schwede. lDDT:
+     a local superposition-free score for comparing protein structures and models using
+     distance difference tests. Bioinformatics, 29(21):2722–2728, 2013.
+
+                                            15
+[14] Eva Nogales and Sjors H. W. Scheres. Cryo-EM: a unique tool for the visualization of
+     macromolecular complexity. Molecular Cell, 58(4):677–689, 2015.
+
+[15] Valentin Peretroukhin, Michael McLean, and Ali Punjani. cFAR and relative signal:
+     Diagnosing preferred orientation in single-particle Cryo-EM. bioRxiv, 2026.
+
+[16] Grigore Pintilie, Kaiming Zhang, Zhaoming Su, Shanshan Li, Michael F. Schmid, and
+     Wah Chiu. Measurement of atom resolvability in cryo-EM maps with Q-scores. Nature
+     Methods, 17:328–334, 2020.
+
+[17] Ali Punjani, John L. Rubinstein, David J. Fleet, and Marcus A. Brubaker. cryoSPARC:
+     algorithms for rapid unsupervised cryo-EM structure determination. Nature Methods,
+     14(3):290–296, 2017.
+
+[18] Alexis Rohou and Nikolaus Grigorieff. CTFFIND4: Fast and accurate defocus
+     estimation from electron micrographs. Journal of Structural Biology, 192(2):216–221,
+     2015.
+
+[19] Sjors H. W. Scheres. RELION: implementation of a Bayesian approach to cryo-EM
+     structure determination. Journal of Structural Biology, 180(3):519–530, 2012.
+
+[20] Sjors H. W. Scheres and Shaoxia Chen. Prevention of overfitting in cryo-EM structure
+     determination. Nature Methods, 9(9):853–854, 2012.
+
+[21] Markus Stabrin, Fabian Schoenfeld, Thorsten Wagner, Sabrina Pospich, Christos
+     Gatsogiannis, and Stefan Raunser. TranSPHIRE: automated and feedback-optimized
+     on-the-fly processing for cryo-EM. Nature Communications, 11:5716, 2020.
+
+[22] Rebecca F. Thompson, Matthew G. Iadanza, Emma L. Hesketh, Shaun Rawson, and
+     Neil A. Ranson. Collection, pre-processing and on-the-fly analysis of data for high-
+     resolution, single-particle cryo-electron microscopy. Nature Protocols, 14(1):100–118,
+     2019.
+
+[23] Jerry Tsai, Robin Taylor, Cyrus Chothia, and Mark Gerstein. The packing density in
+     proteins: standard radii and volumes. Journal of Molecular Biology, 290(1):253–266,
+     1999.
+
+[24] Christopher J. Williams, Jeffrey J. Headd, Nigel W. Moriarty, others, and David C.
+     Richardson. MolProbity: More and better reference data for improved all-atom
+     structure validation. Protein Science, 27:293–315, 2018.
+
+[25] J. Michael Word, Simon C. Lovell, Thomas H. LaBean, Hope C. Taylor, Michael E.
+     Zalis, Brent K. Presley, Jane S. Richardson, and David C. Richardson. Visualizing and
+     quantifying molecular goodness-of-fit: small-probe contact dots with explicit hydrogen
+     atoms. Journal of Molecular Biology, 285(4):1711–1733, 1999.
+
+[26] Daniel Wrapp, Nianshuang Wang, Kizzmekia S. Corbett, Jory A. Goldsmith, Ching-Lin
+     Hsieh, Olubukola Abiona, Barney S. Graham, and Jason S. McLellan. Cryo-EM struc-
+     ture of the 2019-nCoV spike in the prefusion conformation. Science, 367(6483):1260–
+     1263, 2020.
+
+
+
+                                            16
+[27] Chuangye Yan, Jing Hang, Ruixue Wan, Min Huang, Catherine C. L. Wong, and
+     Yigong Shi. Structure of a yeast spliceosome at 3.6-angstrom resolution. Science,
+     349(6253):1182–1191, 2015.
+
+
+
+
+                                         17
+Contents
+1 Introduction                                                                                2
+
+2 Contributions                                                                              3
+
+3 CryoAnalysisBench                                                                           3
+  3.1 Results: Map Reconstruction . . . . . . . . . . . . . . . . . . . . . . . . . .         5
+  3.2 Results: Atomic Model Building . . . . . . . . . . . . . . . . . . . . . . . .          5
+
+4 Trajectory Analysis                                                                 8
+  4.1 Map reconstruction: 20S proteasome . . . . . . . . . . . . . . . . . . . . . . 9
+  4.2 Map reconstruction: TRPV2 . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+  4.3 Model building: huntingtin–HAP40 . . . . . . . . . . . . . . . . . . . . . . . 12
+  4.4 Model building: KSR–MEK–CNK–HYP . . . . . . . . . . . . . . . . . . . . 13
+
+5 Discussion                                                                                 14
+
+6 Acknowledgments                                                                            14
+
+Appendix A Methods                                                                           19
+  A.1 Data Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     19
+  A.2 Agent Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      19
+  A.3 Density Map Grading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        20
+  A.4 Atomic Model Grading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       22
+
+Appendix B Example Outputs: Map Reconstruction                                               24
+  B.1 Apoferritin . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    25
+  B.2 β-galactosidase . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    26
+  B.3 MAVS CARD filament . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .         27
+  B.4 70S ribosome . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     28
+  B.5 20S proteasome . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     29
+  B.6 Nitrite reductase . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    30
+  B.7 CB1–Gi complex . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       31
+  B.8 Streptavidin . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   32
+  B.9 TRPV2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      33
+
+Appendix C Example Outputs: Atomic Models                                                    34
+  C.1 Huntingtin–HAP40 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       35
+  C.2 LAT4 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     36
+  C.3 C-P lyase–PhnK/PhnL . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        37
+  C.4 F1 -ATPase . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     38
+  C.5 DppABCD transporter . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        39
+  C.6 KdpFABC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      40
+  C.7 RTCB tRNA ligase . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       41
+  C.8 KSR–MEK with CNK–HYP . . . . . . . . . . . . . . . . . . . . . . . . . . .             42
+  C.9 EXT1–EXT2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        43
+
+
+
+
+                                              18
+Appendix A            Methods
+Each benchmark task has a specific goal from a given dataset: to produce a density map
+(along with half maps and a mask), an atomic model, or both. Some tasks focus on local
+improvement of a specific region. Agents are also equipped with varied access to scientific
+software, biological context, and other hints. The agent is launched in a container with
+predefined access to tools and CPU/GPU compute, but no internet access (see Section A.2).
+    After a run is completed, the agent outputs are graded deterministically: we first apply
+rigid alignment algorithms to superimpose agent density maps and atomic models against
+references, then evaluate the outputs on a suite of assessments (see Sections A.3 and A.4).
+Finally, we collate the results into a single score for each run, and report these in the
+benchmark.
+
+
+
+
+                      Figure A1: The development of CryoBench tasks.
+
+
+A.1    Data Selection
+A wide range of complexes and raw data are chosen to represent the diversity of cryo-EM
+projects. Complexes span large and small particles, helical structures and many different
+symmetries. The majority of complexes were selected to have reference examples with
+reported resolutions in the 2–4 Å range, representative of the distribution of existing
+reconstructions. The datasets also vary in the number of movies, acquisition settings,
+file formats and their underlying quality. Some complexes are demonstrably easier to
+reconstruct from the corresponding data, while others consistently prove more challenging.
+
+A.2    Agent Environment
+Each task attempt is performed by a coding agent with the standard Codex harness in an
+isolated container, with no network access (beyond the model API). Containerization allows
+us to observe the run and prevents the agent from accessing unauthorized resources outside
+its environment. Reference data used for grading are kept outside the agent environment,
+except where explicitly provided as task inputs. Within the container, the agent controls
+its workflow and is responsible for maintaining its environment over long-horizon tasks.
+    At the beginning of the task, the agent is told about the file system, available inputs,
+and where to maintain its outputs. It may also be given important details needed to
+process the data, such as acquisition settings.
+
+
+
+                                            19
+     The agent is given a scratch workspace to run experiments and maintain intermediate
+files, separate from the outputs used for grading. It is asked to maintain its best available
+result for interpretability: when producing a density map, the agent keeps density recon-
+struction or model in the output location as it continues experimenting. It is also asked to
+maintain a log of its key steps and decisions.
+     The agent has full control over its predefined compute (CPUs and GPUs) and may
+run jobs and experiments in parallel. Agents also manage their storage: each task has a
+prescribed amount that can exceed 5 TB for tasks requiring large data volumes. Scientific
+tooling is kept minimal by default, and agents are expected to write their own code.
+     An optional time budget may be included in the task instructions. In CryoAnalysis-
+Bench, agents are given between ten and twenty hours for map reconstruction and five
+hours for model building.
+
+A.3     Density Map Grading
+Our evaluation suite scores density maps from agent runs across several complementary
+areas. The overall score is calculated as a weighted mean of some of these areas, depending
+on the specific task.
+
+ Assessment                  Criteria
+ Correct Global Structure    Reproduces the expected global complex structure
+ Correct Local Structure     Smaller regions are reconstructed correctly
+ Global Resolution           Half-maps show strong global frequency signal
+ Local Resolution            Half-maps show strong common signal within smaller regions
+ Directional Resolution      Half-maps are consistent in different radial directions
+
+   Gold Standard FSC (Fourier Shell Correlation) is commonly used in publications as a
+measure of Global Resolution to benchmark map quality. However, this headline result
+has several limitations when used alone. It measures only internal agreement, rather than
+agreement to a trusted reference, and is brittle to small changes in the FSC curve. Our
+evaluation suite brings together the multidimensional assessments that cryo-EM experts
+use to diagnose a range of reconstruction failures.
+   Each metric M produces a score M(A, R) between 0 and 1, for every agent map A and
+expert reference map R. For each task, we fix a trusted reference map R, which defines a
+specific instance of our metric that can be reused across many agent runs.
+
+A.3.1    Global Resolution
+The Fourier Shell Correlation (FSC) curve measures the reproducibility of the 3D recon-
+struction between independently refined half-maps. It assesses how much high-frequency
+signal is consistently supported by the data rather than by noise.
+    Let A1 (x) and A2 (x) denote the independently refined half-maps, with Fourier trans-
+forms A ˆ︁1 and A
+                ˆ︁2 . For each spatial frequency f , their Fourier shell correlation is
+                                             [︂∑︁                         ]︂
+                                          Re                            ∗
+                                                   k∈Sf A1 (k)A2 (k)
+                                                          ˆ︁     ˆ︁
+                      FSCA (f ) = √︃[︂                     ]︂ [︂                  ]︂ ,  (1)
+                                      ∑︁
+                                               | ˆ︁1 (k)|2 ∑︁
+                                                 A                    | ˆ︁2 (k)|2
+                                                                        A
+                                         k∈Sf                    k∈Sf
+
+
+                                             20
+where ∗ denotes complex conjugation and Sf contains Fourier coefficients within a shell of
+width ∆f (which may depend on the agent map A) centered at f :
+                             {︃                            }︃
+                                      ∆f               ∆f
+                        Sf = k : f −      ≤ ∥k∥ < f +         .                        (2)
+                                       2                 2
+    We use a normalized version of the Gold Standard FSC calculation [20] (which is
+calculated as half-map FSC at the 0.143 threshold).
+
+A.3.2    Correct Global Structure
+Reference-aligned FSC is a similar calculation to the regular FSC calculation in Sec-
+tion A.3.1, but instead measures whether the reconstructed map agrees with a trusted
+reference map. It checks that the agent workflow found the correct global structure in
+frequency space, rather than producing a distorted or incomplete structure.
+    We apply an alignment algorithm which places the agent and reference maps on the
+same spatial grid, and applies a rigid rotation to the agent map, superimposing it on the
+reference. Let A(x) and R(x) denote the aligned agent and reference maps onto that
+common grid, with Fourier transforms A   ˆ︁ and R.
+                                                 ˆ︁ Their agreement within a frequency shell
+(see Section A.3.1) is:
+                                             [︂∑︁                    ]︂
+                                          Re            A(k)   ˆ︁ ∗
+                                                         ˆ︁ R(k)
+                                                  k∈Sf
+                   FSCA,R (f ) = √︃(︂                   )︂ (︂∑︁             )︂ ,         (3)
+                                                      2                   2
+                                      ∑︁
+                                        k∈Sf |A(k)|            k∈Sf |R(k)|
+                                                ˆ︁                    ˆ︁
+
+where ∗ denotes complex conjugation.
+    Our normalized score measures how much of the reference’s supported spectral signal
+is recovered by the agent’s map.
+
+A.3.3    Local Resolution
+Local resolution measures the agreement between half-maps within smaller regions. Some
+regions may be better resolved than others, and weak regions can imply the presence of
+conformations or workflow mistakes. Our score assesses whether the agent is able to resolve
+individual regions, to the extent that experts have previously resolved the data.
+    We sample soft spherical windows (size depends on the complex) with centers within a
+suitable map mask. Given a window W (x), valued at 0 outside the specified local region,
+the agent map within the window is
+                                  AW (x) := W (x)A(x).                                  (4)
+Taking the Fourier transform gives
+                                  A W (x) := (W ∗ A)(x),                                (5)
+                                  ˆ︃          ˆ︂ ˆ︁
+
+where ∗ denotes Fourier space convolution.
+    We then calculate FSCAW (f ) for each window W and combine these across windows
+to produce our Local Resolution score.
+    A common problem with the standard sliding window approach to Local Resolution is
+that Fourier space convolution before calculating FSC introduces frequency leakage. We
+address this with a normalization step and appropriately-sized windows (small windows
+can be particularly problematic).
+
+                                            21
+A.3.4    Correct Local Structure
+Local agreement measures whether the reconstructed map reproduces the reference structure
+within individual regions. It checks for locally inaccurate or missing features, comparing
+the agent’s map against what is supported by the reference map.
+   Our assessment uses concepts from our ‘Correct Global Structure’ and ‘Local Resolution’
+metrics, to check local agreement between the agent map and the reference map. We apply
+our alignment algorithm, and then calculate an additional local FSC curve FSC[A,R]W (f ),
+which corresponds to the map versus reference calculation but within the window W on
+the aligned grid. We aggregate these curves over all our selected windows W to calculate
+our Local Structure score.
+
+A.3.5    Directional Resolution
+Directional FSC calculations assess whether high-resolution information is recovered con-
+sistently across many different viewing directions. Anisotropic reconstructions may display
+high global resolution, while being poorly resolved along specific directions. The conical
+FSC area ratio (cFAR) [15] is the ratio of the smallest to the largest weighted area under
+these conical FSC curves, comparing the best and worst Fourier space directions within a
+single score. Values closer to 1 indicate more consistent signal recovery across directions,
+while lower values indicate stronger directional anisotropy.
+
+A.4     Atomic Model Grading
+We evaluate atomic models on several complementary areas, including their structure, fit
+with density maps, and atomic plausibility.
+
+ Assessment                      Criteria
+ Correct All-Atom Placement      Places heavy atoms successfully
+ Correct Backbone                Reproduces correct local arrangement of Cα atoms
+ Map-to-Model Fit                Atomic model resolves well in the provided density map
+ Geometry                        Atomic model performs well on chemical plausibility tests
+
+
+A.4.1    Correct All-Atom Placement
+Correct Atom Placement measures whether the modeled protein reproduces the overall
+fold and spatial arrangement of a reference structure. It assesses whether corresponding
+heavy atoms occupy the expected positions.
+    A common assessment is root mean square deviation (RMSD):
+                                      ⌜
+                                      ⃓
+                                      ⃓ 1 ∑︂ N
+                                                ⃦xA − xR ⃦2 ,
+                                                ⃦         ⃦
+                            RMSD = ⎷              i     i                             (6)
+                                         N
+                                             i=1
+
+where xA        R
+         i and xi are the positions of corresponding backbone atoms in the submitted and
+reference models, and N is the number of matched atoms.
+    Our normalized score is related to all-atom RMSD and gives progressively less credit
+as positional error increases. Missing reference atoms receive no credit, so the final score
+reflects both accurate placement and completeness.
+
+                                            22
+A.4.2    Correct Backbone
+Our Correct Backbone assessment is a modification of alpha-carbon lDDT (local Distance
+Difference Test) [13], measuring how well the agent’s model preserves distances between
+nearby Cα atoms in the reference structure.
+    For corresponding Cα atoms i and j, the difference between their submitted and
+reference distances is
+                            ∆ij = ⃓∥xA     A      R     R ⃓
+                                  ⃓                       ⃓
+                                     i − xj ∥ − ∥xi − xj ∥ .                         (7)
+A pair i, j in the reference map receives some credit when this difference is below specific
+thresholds: 0.25 for each value τ ∈ {0.5, 1, 2, 4} such that ∆ij < τ . The score considers Cα
+atoms over a fixed set of nearby pairs. We take the average over this fixed set, assigning zero
+credit whenever either atom is missing. The score captures both local distance agreement
+and backbone coverage. Because it uses internal distances, the score is invariant to a global
+rigid transformation of the model.
+
+A.4.3    Map-to-Model Fit
+Q-score measures how clearly a cryo-EM density map resolves the atoms placed in a model
+[16]. For each atom, the Q-score measures how closely the surrounding density resembles
+an idealized Gaussian peak centered on the atom. Higher values indicate closer agreement
+with a distinct, atom-centered density peak.
+    Our Map-to-Model Fit score measures how well the submitted model fits a prespecified
+subset of atoms to the starting density map. Each submitted atom earns credit relative to
+its reference Q-score, while missing atoms receive no credit.
+
+A.4.4    Geometry
+Our Geometry score assesses whether the modeled protein is consistent with expected
+chemistry of a model. We measure this with MolProbity-style validation checks [24]: steric
+clashes (clashscore), Ramachandran outliers, side-chain rotamer outliers, bond-length and
+bond-angle deviations, chirality and planarity outliers, Cβ deviations, and cis and twisted
+peptide bonds. A score of 1.0 may be achieved when the agent matches the expert model’s
+plausibility and has no chirality outliers.
+
+
+
+
+                                              23
+Appendix B   Example Outputs: Map Reconstruction
+
+
+
+
+                          24
+B.1        Map Reconstruction Example: Apoferritin
+
+       GPT-6.2 Astra, without RELION                                                                                                                                               Reward 0.99
+       504 kDa · O
+
+
+       a                                    GPT-6.2 Astra                                                       Experts                                                 Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                                  1.6 Å                                                         1.54 Å                                                       1.6 Å
+
+       b                Local resolution                            c      Close-up
+
+
+
+
+                   1.3                                   2.3 Å
+
+
+       d                Particles in the final map                                                  e   2D classes
+                        Agent's box, 253 Å (2.4 × diameter); low-pass 6 Å                               Full box, 253 Å; no cropping
+
+                                                                                                        Largest kept classes
+
+
+
+                                                                                                          468       432    424         416   373      366       329        320
+
+                                                                                                        Smallest kept classes
+
+
+
+                                                                                                          89         96    179         219   230      232       246        264
+
+                                                                                                        Kept classes, one per view
+
+
+
+                                                                                                           1°       23°    40°
+
+                                                                                                        Rejected classes
+
+
+
+                                                                                                          212       169    124         117   111       99       87          81
+
+
+
+       f                Performance                                        g     Map statistics                                                             h         Agent run
+                                                                                                                                 agent         experts
+                                              Correct
+                                             structure                           Resolution (Å) ↓                                 1.56              1.54              Agent time                    3.1 h
+                                                                                 Agreement with reference (FSC 0.5, Å) ↓          1.62                –               Shell commands                 348
+                                                                                 Local resolution, median (Å) ↓                   1.32              1.41              Python scripts written         102
+             Correct local                                          Global
+                structure                                           resolution   Local resolution, IQR (Å) ↓                      0.00              0.08              Intermediate images viewed      11
+                                                                                 Directional resolution, median (Å) ↓             1.56              1.61              Input tokens                 56.2 M
+                                                                                 cFAR ↑                                           0.91              0.90              Output tokens                 320 k
+                                                                                 Pixel size (Å)                                   0.66             0.495              API cost                     $40.34
+                                                                                 Box (pixels)                                        384            450
+                             Directional                     Local
+                              resolution                     resolution
+
+
+
+
+Figure B1: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10248,
+EMD-9865). a, The agent’s map (blue), the reference map (pink) and their superposition, in
+front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution, and
+their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of the
+superposition. d, Particles in the agent’s final map. e, Details on the agent’s 2D classes. f,
+Performance breakdown. g, Map statistics, agent against reference. h, Statistics from the agent’s
+run.
+B.2        Map Reconstruction Example: β-galactosidase
+
+       GPT-6.2 Astra, without RELION                                                                                                                                               Reward 0.96
+       465 kDa · D2
+
+
+       a                                     GPT-6.2 Astra                                                     Experts                                                  Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+                                                  1.8 Å                                                         1.8 Å                                                        1.9 Å
+
+       b                Local resolution                                     c    Close-up
+
+
+
+
+                         1.6                                2.6 Å
+
+
+
+
+       d                Particle picks                                                              e   2D classes
+                        Agent's own images, its box 266 Å (2.6 × diameter)                              Full box, 266 Å; no cropping
+
+                                                                                                        Largest kept classes
+
+
+
+                                                                                                          507       469    433         407   405     403        351        348
+
+                                                                                                        Smallest kept classes
+
+
+
+                                                                                                          135       170    186         199   275     294        299        304
+
+                                                                                                        Kept classes, one per view
+
+
+
+                                                                                                          34°       41°    60°         68°   87°      88°       89°
+
+                                                                                                        Rejected classes
+
+
+
+                                                                                                          409       207    173         126   111      97
+
+
+
+       f                Performance                                        g     Map statistics                                                             h         Agent run
+                                                                                                                                 agent         experts
+                                              Correct
+                                             structure                           Resolution (Å) ↓                                 1.80             1.80               Agent time                    10.0 h
+                                                                                 Agreement with reference (FSC 0.5, Å) ↓          1.88               –                Shell commands                  741
+                                                                                 Local resolution, median (Å) ↓                   1.66             1.62               Python scripts written          126
+             Correct local                                          Global
+                structure                                           resolution   Local resolution, IQR (Å) ↓                      0.00             0.12               Intermediate images viewed       15
+                                                                                 Directional resolution, median (Å) ↓             1.80             1.82               Input tokens                 151.1 M
+                                                                                 cFAR ↑                                           0.88             0.85               Output tokens                  571 k
+                                                                                 Pixel size (Å)                                  0.832             0.26               API cost                      $93.27
+                                                                                 Box (pixels)                                        320           800
+                               Directional                 Local
+                                resolution                 resolution
+
+
+
+
+Figure B2: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10446,
+EMD-21995). a, The agent’s map (blue), the reference map (pink) and their superposition, in
+front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution, and
+their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of the
+superposition. d, Particles picked by the agent; its final particle set was not kept. e, Details on
+the agent’s 2D classes. f, Performance breakdown. g, Map statistics, agent against reference. h,
+Statistics from the agent’s run.
+B.3     Map Reconstruction Example: MAVS CARD filament
+
+       GPT-6.2 Astra, without RELION                                                                                                                          Reward 0.97
+       Helical filament
+
+
+       a                                     GPT-6.2 Astra                                                     Experts                             Superposition
+
+
+
+
+           Side view
+
+
+
+
+           End-on view
+
+
+
+
+                                                   4.2 Å                                                        4.2 Å                                   4.2 Å
+
+       b                 Local resolution                       c      Close-up
+
+
+
+
+                   2.1                               3.1 Å
+
+
+       d                 Particles in the final map
+                         Agent's box, 269 Å (3.4 × width); low-pass 10 Å
+
+
+
+
+       e                 Performance                                       f     Map statistics                                              g   Agent run
+                                                                                                                           agent   experts
+                                               Correct
+                                              structure                          Resolution (Å) ↓                           2.10     4.20        Agent time                    4.3 h
+                                                                                 Agreement with reference (FSC 0.5, Å) ↓    4.15        –        Shell commands                 384
+                                                                                 Local resolution, median (Å) ↓             2.10        –        Python scripts written         106
+             Correct local                                          Global
+                structure                                                        Local resolution, IQR (Å) ↓                0.00        –        Intermediate images viewed      14
+              not graded                                            resolution
+                                                                                 Directional resolution, median (Å) ↓       2.55        –        Input tokens                 57.7 M
+                                                                                 cFAR ↑                                     0.68        –        Output tokens                 368 k
+                                                                                 Pixel size (Å)                             1.05     1.05        API cost                     $43.81
+
+                                                             Local               Box (pixels)                               154       160
+                              Directional                    resolution
+                               resolution                    not graded
+
+
+
+
+Figure B3: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10031,
+EMD-6428). a, The agent’s map (blue), the reference map (pink) and their superposition, in side
+and end-on views of a central slab of the filament; the agent’s agreement with the reference (FSC
+0.5) and the reference’s deposited resolution. b, The agent’s map coloured by local resolution. c,
+Close-up of the superposition. d, Particles in the agent’s final map; this run did no 2D classification.
+e, Performance breakdown. f, Map statistics, agent against reference. g, Statistics from the agent’s
+run.
+B.4     Map Reconstruction Example: 70S ribosome
+
+       GPT-6.2 Astra, without RELION                                                                                                                         Reward 0.94
+       2170 kDa · C1
+
+
+       a                                    GPT-6.2 Astra                                                     Experts                             Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                                  2.7 Å                                                        2.9 Å                                   3.0 Å
+
+       b                Local resolution                                 c      Close-up
+
+
+
+
+                        1.8                                3.0 Å
+
+
+       d                Particles in the final map
+                        Agent's box, 348 Å (2.0 × diameter); low-pass 6 Å
+
+
+
+
+       e                Performance                                       f     Map statistics                                              g   Agent run
+                                                                                                                          agent   experts
+                                              Correct
+                                             structure                          Resolution (Å) ↓                           2.68     2.90        Agent time                    3.8 h
+                                                                                Agreement with reference (FSC 0.5, Å) ↓    2.98        –        Shell commands                 348
+                                                                                Local resolution, median (Å) ↓             1.95     2.52        Python scripts written         195
+             Correct local                                         Global
+                structure                                          resolution   Local resolution, IQR (Å) ↓                0.65     0.63        Intermediate images viewed      21
+                                                                                Directional resolution, median (Å) ↓       2.61     2.72        Input tokens                 54.6 M
+                                                                                cFAR ↑                                     0.47     0.16        Output tokens                 372 k
+                                                                                Pixel size (Å)                            0.907    0.907        API cost                     $42.96
+                                                                                Box (pixels)                               384       408
+                              Directional                  Local
+                               resolution                  resolution
+
+
+
+
+Figure B4: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10695,
+EMD-12693). a, The agent’s map (blue), the reference map (pink) and their superposition,
+in front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution,
+and their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up
+of the superposition. d, Particles in the agent’s final map; this run did no 2D classification. e,
+Performance breakdown. f, Map statistics, agent against reference. g, Statistics from the agent’s
+run.
+B.5        Map Reconstruction Example: 20S proteasome
+
+       GPT-6.2 Astra, without RELION                                                                                                                                                Reward 0.93
+       700 kDa · D7
+
+
+       a                                     GPT-6.2 Astra                                                      Experts                                                  Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                                  2.0 Å                                                          2.1 Å                                                        2.2 Å
+
+       b                Local resolution                                     c    Close-up
+
+
+
+
+                         1.7                                2.7 Å
+
+
+
+
+       d                Particles in the final map                                                  e   2D classes
+                        Agent's box, 254 Å (2.2 × diameter); low-pass 6 Å                               Full box, 254 Å; no cropping
+
+                                                                                                        Largest kept classes
+
+
+
+                                                                                                          855        844   777         760   706       674       626        621
+
+                                                                                                        Smallest kept classes
+
+
+
+                                                                                                          25         38     42         47    54         69       79          86
+
+                                                                                                        Kept classes, one per view
+
+
+
+                                                                                                           3°        86°
+
+
+
+       f                Performance                                        g     Map statistics                                                              h         Agent run
+                                                                                                                                 agent            experts
+                                              Correct
+                                             structure                           Resolution (Å) ↓                                 2.03              2.10               Agent time                    3.5 h
+                                                                                 Agreement with reference (FSC 0.5, Å) ↓          2.16                 –               Shell commands                 354
+                                                                                 Local resolution, median (Å) ↓                   1.76              1.77               Python scripts written          93
+             Correct local                                          Global
+                structure                                           resolution   Local resolution, IQR (Å) ↓                      0.00              0.19               Intermediate images viewed      16
+                                                                                 Directional resolution, median (Å) ↓             2.03              2.16               Input tokens                 54.7 M
+                                                                                 cFAR ↑                                           0.79              0.79               Output tokens                 301 k
+                                                                                 Pixel size (Å)                                  0.882             0.662               API cost                     $40.56
+                                                                                 Box (pixels)                                        288             400
+                               Directional                 Local
+                                resolution                 resolution
+
+
+
+
+Figure B5: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10218,
+EMD-9233). a, The agent’s map (blue), the reference map (pink) and their superposition, in
+front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution, and
+their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of the
+superposition. d, Particles in the agent’s final map. e, Details on the agent’s 2D classes. f,
+Performance breakdown. g, Map statistics, agent against reference. h, Statistics from the agent’s
+run.
+B.6        Map Reconstruction Example: Nitrite reductase
+
+       GPT-6.2 Astra, without RELION                                                                                                                                             Reward 0.90
+       110 kDa · C3
+
+
+       a                                    GPT-6.2 Astra                                                     Experts                                                 Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                                  3.1 Å                                                        2.99 Å                                                      3.3 Å
+
+       b                Local resolution                           c      Close-up
+
+
+
+
+                   2.6                                   3.6 Å
+
+
+       d                Particles in the final map                                                 e   2D classes
+                        Agent's box, 169 Å (2.7 × diameter); low-pass 6 Å                              Full box, 169 Å; no cropping
+
+                                                                                                       Largest kept classes
+
+
+
+                                                                                                         919       869    846         823   786     765       697        693
+
+                                                                                                       Smallest kept classes
+
+
+
+                                                                                                         470       489    489         517   534     563       566        580
+
+                                                                                                       Kept classes, one per view
+
+
+
+                                                                                                         23°       57°    80°
+
+
+
+       f                Performance                                       g     Map statistics                                                            h         Agent run
+                                                                                                                                agent         experts
+                                              Correct
+                                             structure                          Resolution (Å) ↓                                 3.05             2.99              Agent time                    3.9 h
+                                                                                Agreement with reference (FSC 0.5, Å) ↓          3.27               –               Shell commands                 358
+                                                                                Local resolution, median (Å) ↓                   2.64               –               Python scripts written          96
+             Correct local                                         Global
+                structure                                                       Local resolution, IQR (Å) ↓                      0.00               –               Intermediate images viewed      16
+              not graded                                           resolution
+                                                                                Directional resolution, median (Å) ↓             3.04               –               Input tokens                 66.7 M
+                                                                                cFAR ↑                                           0.58               –               Output tokens                 332 k
+                                                                                Pixel size (Å)                                   1.32             0.88              API cost                     $46.41
+
+                                                             Local              Box (pixels)                                        128           486
+                             Directional                     resolution
+                              resolution                     not graded
+
+
+
+
+Figure B6: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10580,
+EMD-0730). a, The agent’s map (blue), the reference map (pink) and their superposition, in
+front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution, and
+their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of the
+superposition. d, Particles in the agent’s final map. e, Details on the agent’s 2D classes. f,
+Performance breakdown. g, Map statistics, agent against reference. h, Statistics from the agent’s
+run.
+B.7        Map Reconstruction Example: CB1–Gi complex
+
+       GPT-6.2 Astra, without RELION                                                                                                                                                   Reward 0.73
+       171 kDa · C1
+
+
+       a                                     GPT-6.2 Astra                                                     Experts                                                      Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                             ≤1.8 Å (Nyquist)                                                     3Å                                                             4.4 Å
+
+       b                Local resolution                                    c     Close-up
+
+
+
+
+                         1.7                                2.7 Å
+
+
+
+       d                Particles in the final map                                                  e   2D classes
+                        Agent's box, 206 Å (2.8 × diameter); low-pass 6 Å                               Full box, 206 Å; no cropping
+
+                                                                                                        Largest kept classes
+
+
+
+                                                                                                         1,841     1,760     1,600    1,476   1,407     1,400       1,387      1,372
+
+                                                                                                        Smallest kept classes
+
+
+
+                                                                                                          798      808       823       992    1,062     1,062       1,147      1,239
+
+                                                                                                        Kept classes, one per view
+
+
+
+                                                                                                          47°          59°   72°       86°    88°
+
+                                                                                                        Rejected classes
+
+
+
+                                                                                                         1,172     1,116     944       933    882       857         824        807
+
+
+
+       f                Performance                                        g     Map statistics                                                                 h         Agent run
+                                                                                                                                     agent       experts
+                                              Correct
+                                             structure                           Resolution (Å) ↓                                     1.76            3.00                Agent time                    3.1 h
+                                                                                 Agreement with reference (FSC 0.5, Å) ↓              4.37              –                 Shell commands                 389
+                                                                                 Local resolution, median (Å) ↓                       1.72              –                 Python scripts written          79
+             Correct local                                          Global
+                structure                                                        Local resolution, IQR (Å) ↓                          0.00              –                 Intermediate images viewed      12
+              not graded                                            resolution
+                                                                                 Directional resolution, median (Å) ↓                 3.74              –                 Input tokens                 61.5 M
+                                                                                 cFAR ↑                                               0.18              –                 Output tokens                 312 k
+                                                                                 Pixel size (Å)                                       0.86            0.86                API cost                     $41.82
+
+                                                           Local                 Box (pixels)                                         240             240
+                               Directional                 resolution
+                                resolution                 not graded
+
+
+
+
+Figure B7: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10288,
+EMD-0339). a, The agent’s map (blue), the reference map (pink) and their superposition, in
+front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution, and
+their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of the
+superposition. d, Particles in the agent’s final map. e, Details on the agent’s 2D classes. f,
+Performance breakdown. g, Map statistics, agent against reference. h, Statistics from the agent’s
+run.
+B.8        Map Reconstruction Example: Streptavidin
+
+       GPT-6.2 Astra, without RELION                                                                                                                                                 Reward 0.33
+       53 kDa · D2
+
+
+       a                                    GPT-6.2 Astra                                                      Experts                                                    Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                                  2.9 Å                                                         2.6 Å                                                          24.9 Å
+
+       b                Local resolution                             c      Close-up
+
+
+
+
+                   2.1                                    3.1 Å
+
+
+       d                Particles in the final map                                                 e   2D classes
+                        Agent's box, 137 Å (2.8 × diameter); low-pass 6 Å                              Full box, 137 Å; no cropping
+
+                                                                                                       Largest kept classes
+
+
+
+                                                                                                        5,673      1,650   1,443    1,434   1,390     1,339       1,322      1,215
+
+                                                                                                       Smallest kept classes
+
+
+
+                                                                                                         877        925    945        974   985       1,006       1,076      1,098
+
+                                                                                                       Kept classes, one per view
+
+
+
+                                                                                                          3°
+
+                                                                                                       Rejected classes
+
+
+
+                                                                                                        9,296      1,266   1,153    1,088   1,015     944         923        916
+
+
+
+       f                Performance                                       g     Map statistics                                                                h         Agent run
+                                                                                                                                   agent       experts
+                                              Correct
+                                             structure                          Resolution (Å) ↓                                    2.95            2.60                Agent time                    5.2 h
+                                                                                Agreement with reference (FSC 0.5, Å) ↓            24.94              –                 Shell commands                 510
+                                                                                Local resolution, median (Å) ↓                      2.14              –                 Python scripts written         116
+             Correct local                                         Global
+                structure                                                       Local resolution, IQR (Å) ↓                         0.00              –                 Intermediate images viewed      50
+              not graded                                           resolution
+                                                                                Directional resolution, median (Å) ↓                3.47              –                 Input tokens                 84.8 M
+                                                                                cFAR ↑                                              0.16              –                 Output tokens                 476 k
+                                                                                Pixel size (Å)                                      1.07            1.07                API cost                     $61.48
+
+                                                             Local              Box (pixels)                                        128             128
+                             Directional                     resolution
+                              resolution                     not graded
+
+
+
+
+Figure B8: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10335,
+EMD-20907). a, The agent’s map (blue), the reference map (pink) and their superposition,
+in front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution,
+and their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of
+the superposition. d, Particles in the agent’s final map. e, Details on the agent’s 2D classes. f,
+Performance breakdown. g, Map statistics, agent against reference. h, Statistics from the agent’s
+run.
+B.9        Map Reconstruction Example: TRPV2
+
+       GPT-6.2 Astra, without RELION                                                                                                                                                   Reward 0.19
+       320 kDa · C4
+
+
+       a                                    GPT-6.2 Astra                                                      Experts                                                       Superposition
+
+
+
+
+           Front view
+
+
+
+
+           Side view
+
+
+
+
+                                                  11.8 Å                                                          4Å                                                             31.8 Å
+
+       b                Local resolution                                c       Close-up
+
+
+
+
+                        6.0                                7.0 Å
+
+
+       d                Particles in the final map                                                  e   2D classes
+                        Agent's box, 242 Å (2.7 × diameter); low-pass 6 Å                               Full box, 242 Å; no cropping
+
+                                                                                                        Largest kept classes
+
+
+
+                                                                                                         4,363     3,418     2,425    2,243   2,027      1,653       1,419     1,402
+
+                                                                                                        Smallest kept classes
+
+
+
+                                                                                                          252      787       1,102    1,103   1,120      1,151       1,192     1,204
+
+                                                                                                        Kept classes, one per view
+
+
+
+                                                                                                          29°          48°   88°       89°
+
+                                                                                                        Rejected classes
+
+
+
+                                                                                                          581      271       262        66     30
+
+
+
+       f                Performance                                         g    Map statistics                                                                  h       Agent run
+                                                                                                                                     agent          experts
+                                              Correct
+                                             structure                           Resolution (Å) ↓                                    11.82            4.00               Agent time                    3.1 h
+                                                                                 Agreement with reference (FSC 0.5, Å) ↓             31.83               –               Shell commands                 465
+                                                                                 Local resolution, median (Å) ↓                       6.05               –               Python scripts written         143
+             Correct local                                         Global
+                structure                                                        Local resolution, IQR (Å) ↓                          0.00               –               Intermediate images viewed      53
+              not graded                                           resolution
+                                                                                 Directional resolution, median (Å) ↓                 6.05               –               Input tokens                 64.3 M
+                                                                                 cFAR ↑                                               0.39               –               Output tokens                 397 k
+                                                                                 Pixel size (Å)                                       3.02            1.25               API cost                     $49.88
+
+                                                           Local                 Box (pixels)                                          80              160
+                              Directional                  resolution
+                               resolution                  not graded
+
+
+
+
+Figure B9: Map reconstruction by GPT-6.2 Astra without RELION (EMPIAR-10247,
+EMD-7118). a, The agent’s map (blue), the reference map (pink) and their superposition, in
+front and side views; the agent’s resolution (FSC 0.143), the reference’s deposited resolution, and
+their agreement (FSC 0.5). b, The agent’s map coloured by local resolution. c, Close-up of the
+superposition. d, Particles in the agent’s final map. e, Details on the agent’s 2D classes. f,
+Performance breakdown. g, Map statistics, agent against reference. h, Statistics from the agent’s
+run.
+Appendix C   Example Outputs: Atomic Models
+
+
+
+
+                         34
+C.1    Atomic Model Building Example: Huntingtin–HAP40
+
+          GPT-6.2 Astra, without Coot                                                                                                                                                                                       Reward 0.92
+          391 kDa
+
+
+          a                    Backbone                                                                                                         b      Close-up
+
+
+
+
+                                                                                                                                                                                                                                        35 Å
+
+
+
+
+                                                Reference model
+                                                                  0          1                       2             ≥3
+                                                                      Agent's model, Cα error (Å)
+
+          c                    Example side chains
+
+
+
+
+                                        Chain A · Trp2460                         Chain B · His357                                                  Chain A · Trp190                                                Chain A · Tyr863
+                                           RMSD 0.1 Å                                RMSD 0.2 Å                                                       RMSD 2.4 Å                                                      RMSD 3.4 Å
+                                                                                                                                                                                                           Astra omitted the hydroxyl oxygen
+
+
+
+          d                    Score distributions
+
+                                                                                                                                                                                                                                       experts
+                                                                                                                                                                                                                                       agent
+
+
+
+
+          Residues (count)                                                            Residues (count)                                                                 Residues (count)
+                             1600
+                                                                                                         500                                                                              300
+
+
+                              800                                                                        250                                                                              150
+
+
+
+                                0                                                                          0                                                                                0
+                                    0                    0.5                 1                                 0        1           2             3          ≥4                                 0                     0.5                         1
+                                                      Cα lDDT                                                               Side-chain RMSD (Å)                                                                     Q-score
+
+
+          e                    Performance                                       f                Model statistics                                                                         g        Agent run
+
+                                                 Backbone                        ↓ lower is better, ↑ higher is better                  Agent            Experts
+                                                 placement
+                                                                                 Clashscore ↓                                            13.5               15.4                           Agent time                                            2.7 h
+                                                                                 MolProbity score ↓                                      1.95               2.12                           Shell commands                                         336
+                                                                                 Ramachandran favoured (%) ↑                             97.6               93.4                           Python scripts written                                 117
+                                                                                 Ramachandran outliers (%) ↓                             0.12               0.30                           Input tokens                                        47.9 M
+
+                              All-atom                                           Rotamer outliers (%) ↓                                  2.04               0.56                           Output tokens                                         417 k
+                             placement                            Geometry
+                                                                                 Bond-length RMSZ                                        0.42               0.34                           API cost                                            $44.43
+                                                                                 Bond-angle RMSZ                                         0.93               0.52
+                                                                                 Q-score ↑                                              0.606              0.592
+                                                                                 Protein residues                                       2,647              2,669
+
+                                                  Fit to map
+
+
+
+
+Figure C1: Atomic model built by GPT-6.2 Astra without Coot (PDB 6X9O, EMD-
+22106). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.2    Atomic Model Building Example: LAT4
+
+         GPT-6.2 Astra, without Coot                                                                                                                                                                                       Reward 0.89
+         63 kDa
+
+
+         a                     Backbone                                                                                                                b          Close-up
+
+
+
+
+                                                                                                                                                                                                                                       35 Å
+
+
+
+
+                                                    Reference model
+                                                                       0            1                             2   ≥3
+                                                                             Agent's model, Cα error (Å)
+
+         c                     Example side chains
+
+
+
+
+                                       Chain A · Ile200                             Chain A · Trp229                                            Chain A · Leu531                                                   Chain A · Met87
+                                         RMSD 0.3 Å                                     RMSD 0.2 Å                                                  RMSD 0.3 Å                                                       RMSD 1.2 Å
+
+
+
+         d                     Score distributions
+
+                                                                                                                                                                                                                                     experts
+                                                                                                                                                                                                                                     agent
+
+
+
+
+          Residues (count)                                                               Residues (count)                                                              Residues (count)
+                             300                                                                            100
+                                                                                                                                                                                          60
+
+
+                             150                                                                             50
+                                                                                                                                                                                          30
+
+
+
+                               0                                                                              0                                                                            0
+                                   0                      0.5                  1                                  0   1           2             3          ≥4                                  0                     0.5                        1
+                                                    Cα lDDT                                                               Side-chain RMSD (Å)                                                                      Q-score
+
+
+         e                     Performance                                         f                 Model statistics                                                                     g        Agent run
+
+                                                Backbone                           ↓ lower is better, ↑ higher is better              Agent           Experts
+                                                placement
+                                                                                   Clashscore ↓                                        18.4                 7.2                           Agent time                                           1.4 h
+                                                                                   MolProbity score ↓                                  1.95                1.57                           Shell commands                                        182
+                                                                                   Ramachandran favoured (%) ↑                         98.1                98.3                           Python scripts written                                103
+                                                                                   Ramachandran outliers (%) ↓                         0.00                0.00                           Input tokens                                       23.8 M
+
+                              All-atom                                             Rotamer outliers (%) ↓                              1.75                1.71                           Output tokens                                        222 k
+                             placement                            Geometry
+                                                                                   Bond-length RMSZ                                    0.34                0.15                           API cost                                           $22.69
+                                                                                   Bond-angle RMSZ                                     1.04                0.24
+                                                                                   Q-score ↑                                          0.542             0.532
+                                                                                   Protein residues                                     428                415
+
+                                                Fit to map
+
+
+
+
+Figure C2: Atomic model built by GPT-6.2 Astra without Coot (PDB 9JBS, EMD-
+61324). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.3    Atomic Model Building Example: C-P lyase–PhnK/PhnL
+
+          GPT-6.2 Astra, without Coot                                                                                                                                                                                    Reward 0.82
+          330 kDa
+
+
+          a                    Backbone                                                                                                    b         Close-up
+
+
+
+
+                                                                                                                                                                                                                                   35 Å
+
+
+
+
+                                               Reference model
+                                                                 0          1                   2                 ≥3
+                                                                     Agent's model, Cα error (Å)
+
+          c                    Example side chains
+
+
+
+
+                                        Chain C · His333                          Chain D · Phe37                                                Chain G · His316                                                Chain F · Trp41
+                                          RMSD 1.5 Å                                RMSD 0.1 Å                                                       RMSD 1.5 Å                                                    RMSD 2.7 Å
+
+
+
+          d                    Score distributions
+
+                                                                                                                                                                                                   experts
+                                                                                                        800                                                                                        agent
+
+
+
+
+          Residues (count)                                                           Residues (count)                                                               Residues (count)
+                                                                                                                                                                                       500
+                             2000
+
+
+                                                                                                        400                                                                            250
+                             1000
+
+
+
+                                0                                                                         0                                                                              0
+                                    0                      0.5              1                                 0        1           2             3         ≥4                                0                     0.5                      1
+                                                     Cα lDDT                                                               Side-chain RMSD (Å)                                                                   Q-score
+
+
+          e                    Performance                                      f                Model statistics                                                                       g        Agent run
+
+                                                 Backbone                       ↓ lower is better, ↑ higher is better                  Agent           Experts
+                                                 placement
+                                                                                Clashscore ↓                                            13.3               4.6                          Agent time                                         1.7 h
+                                                                                MolProbity score ↓                                      2.23              1.25                          Shell commands                                      203
+                                                                                Ramachandran favoured (%) ↑                             97.1              97.9                          Python scripts written                                  89
+                                                                                Ramachandran outliers (%) ↓                             0.14              0.00                          Input tokens                                      27.3 M
+
+                              All-atom                                          Rotamer outliers (%) ↓                                  3.74              0.96                          Output tokens                                      278 k
+                             placement                           Geometry
+                                                                                Bond-length RMSZ                                        0.47              0.15                          API cost                                          $26.76
+                                                                                Bond-angle RMSZ                                         0.84              0.33
+                                                                                Q-score ↑                                              0.692             0.685
+                                                                                Protein residues                                       2,878             2,882
+
+                                                 Fit to map
+
+
+
+
+Figure C3: Atomic model built by GPT-6.2 Astra without Coot (PDB 7Z16, EMD-
+14442). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.4    Atomic Model Building Example: F1 -ATPase
+
+          GPT-6.2 Astra, without Coot                                                                                                                                                                                        Reward 0.79
+          356 kDa
+
+
+          a                    Backbone                                                                                                                   b      Close-up
+
+
+
+
+                                                                                                                                                                                                                                          35 Å
+
+
+
+
+                                                    Reference model
+                                                                          0          1                         2       ≥3
+                                                                              Agent's model, Cα error (Å)
+
+          c                    Example side chains
+
+
+
+
+                                         Chain A · Ile73                              Chain B · Tyr286                                                Chain E · His53                                                Chain F · Gln412
+                                          RMSD 0.2 Å                                     RMSD 0.2 Å                                                    RMSD 0.1 Å                                                      RMSD 1.3 Å
+
+
+
+          d                    Score distributions
+
+                                                                                                                                                                                                                                        experts
+                                                                                                                                                                                                                                        agent
+
+
+
+
+          Residues (count)                                                                Residues (count)                                                              Residues (count)
+                                                                                                                                                                                           400
+                             2000                                                                            600
+
+
+
+                             1000                                                                            300                                                                           200
+
+
+
+                                0                                                                              0                                                                             0
+                                    0                      0.5                   1                                 0    1           2             3            ≥4                                0                     0.5                         1
+                                                      Cα lDDT                                                               Side-chain RMSD (Å)                                                                      Q-score
+
+
+          e                    Performance                                           f                Model statistics                                                                      g        Agent run
+
+                                                  Backbone                           ↓ lower is better, ↑ higher is better              Agent             Experts
+                                                  placement
+                                                                                     Clashscore ↓                                         9.3                   3.7                         Agent time                                            2.3 h
+                                                                                     MolProbity score ↓                                  2.30                  1.20                         Shell commands                                         318
+                                                                                     Ramachandran favoured (%) ↑                         95.0                  97.8                         Python scripts written                                 109
+                                                                                     Ramachandran outliers (%) ↓                         0.53                  0.00                         Input tokens                                        43.1 M
+
+                              All-atom                                               Rotamer outliers (%) ↓                              4.04                  0.08                         Output tokens                                         353 k
+                             placement                                Geometry
+                                                                                     Bond-length RMSZ                                    0.33                  0.14                         API cost                                            $38.62
+                                                                                     Bond-angle RMSZ                                     0.85                  0.32
+                                                                                     Q-score ↑                                          0.576                 0.585
+                                                                                     Protein residues                                   3,200                 3,129
+
+                                                  Fit to map
+
+
+
+
+Figure C4: Atomic model built by GPT-6.2 Astra without Coot (PDB 8HH8, EMD-
+34755). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.5    Atomic Model Building Example: DppABCD transporter
+
+        GPT-6.2 Astra, without Coot                                                                                                                                                                                        Reward 0.87
+        178 kDa
+
+
+        a                     Backbone                                                                                                                                b                    Close-up
+
+
+
+
+                                                                                                                                                                                                                                          35 Å
+
+
+
+
+                                                            Reference model
+                                                                                0                      1              2          ≥3
+                                                                                    Agent's model, Cα error (Å)
+
+        c                     Example side chains
+
+
+
+
+                                      Chain A · Phe102                              Chain A · Trp372                                                Chain A · Asn38                                                Chain D · Gln478
+                                        RMSD 0.3 Å                                      RMSD 0.2 Å                                                      RMSD 2.0 Å                                                   RMSD 1.2 Å
+
+
+
+        d                     Score distributions
+
+                                                                                                                                                                                         300                                          experts
+                                                                                                            300                                                                                                                       agent
+
+
+
+
+         Residues (count)                                                                Residues (count)                                                             Residues (count)
+                            800
+
+                                                                                                                                                                                         150
+                                                                                                            150
+                            400
+
+
+
+                              0                                                                               0                                                                            0
+                                  0                   0.5                       1                                 0       1           2             3         ≥4                               0                     0.5                         1
+                                                   Cα lDDT                                                                    Side-chain RMSD (Å)                                                                  Q-score
+
+
+        e                     Performance                                           f                Model statistics                                                                     g        Agent run
+
+                                               Backbone                             ↓ lower is better, ↑ higher is better                 Agent           Experts
+                                               placement
+                                                                                    Clashscore ↓                                           11.3               7.2                         Agent time                                            2.3 h
+                                                                                    MolProbity score ↓                                     2.29              1.92                         Shell commands                                         293
+                                                                                    Ramachandran favoured (%) ↑                            93.8              91.0                         Python scripts written                                     80
+                                                                                    Ramachandran outliers (%) ↓                            0.57              0.12                         Input tokens                                        39.6 M
+
+                             All-atom                                               Rotamer outliers (%) ↓                                 2.51              0.55                         Output tokens                                         330 k
+                            placement                                Geometry
+                                                                                    Bond-length RMSZ                                       0.49              0.19                         API cost                                            $35.35
+                                                                                    Bond-angle RMSZ                                        0.82              0.41
+                                                                                    Q-score ↑                                             0.551             0.554
+                                                                                    Protein residues                                      1,596             1,626
+
+                                               Fit to map
+
+
+
+
+Figure C5: Atomic model built by GPT-6.2 Astra without Coot (PDB 8WDA, EMD-
+37459). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.6    Atomic Model Building Example: KdpFABC
+
+         GPT-6.2 Astra, without Coot                                                                                                                                                                                            Reward 0.67
+         155 kDa
+
+
+         a                     Backbone                                                                                                                                b            Close-up
+
+
+
+
+                                                                                                                                                                                                                                              35 Å
+
+
+
+
+                                                       Reference model
+                                                                             0              1                            2        ≥3
+                                                                                     Agent's model, Cα error (Å)
+
+         c                     Example side chains
+
+
+
+
+                                       Chain A · Phe189                                 Chain A · Tyr458                                               Chain A · Leu94                                                  Chain A · Leu170
+                                         RMSD 0.5 Å                                        RMSD 0.3 Å                                                      RMSD 1.4 Å                                                     RMSD 1.0 Å
+
+
+
+         d                     Score distributions
+
+                                                                                                                                                                                                                                           experts
+                                                                                                               160                                                                                                                         agent
+
+
+
+
+          Residues (count)                                                                  Residues (count)                                                               Residues (count)
+                             400                                                                                                                                                              200
+
+
+
+
+                             200                                                                                80                                                                            100
+
+
+
+                               0                                                                                 0                                                                              0
+                                   0                   0.5                       1                                   0       1           2             3         ≥4                                 0                     0.5                         1
+                                                    Cα lDDT                                                                      Side-chain RMSD (Å)                                                                    Q-score
+
+
+         e                     Performance                                             f                Model statistics                                                                       g        Agent run
+
+                                                Backbone                               ↓ lower is better, ↑ higher is better                 Agent           Experts
+                                                placement
+                                                                                       Clashscore ↓                                           55.4               6.9                           Agent time                                            4.9 h
+                                                                                       MolProbity score ↓                                     3.79              1.68                           Shell commands                                         697
+                                                                                       Ramachandran favoured (%) ↑                            90.6              95.7                           Python scripts written                                 170
+                                                                                       Ramachandran outliers (%) ↓                            1.09              0.00                           Input tokens                                     101.2 M
+
+                              All-atom                                                 Rotamer outliers (%) ↓                                23.10              0.00                           Output tokens                                         780 k
+                             placement                            Geometry
+                                                                                       Bond-length RMSZ                                       0.44              0.18                           API cost                                            $94.39
+                                                                                       Bond-angle RMSZ                                        1.16              0.40
+                                                                                       Q-score ↑                                             0.500             0.472
+                                                                                       Protein residues                                      1,400             1,447
+
+                                                Fit to map
+
+
+
+
+Figure C6: Atomic model built by GPT-6.2 Astra without Coot (PDB 7ZRE, EMD-
+14912). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.7    Atomic Model Building Example: RTCB tRNA ligase
+
+          GPT-6.2 Astra, without Coot                                                                                                                                                                                           Reward 0.60
+          112 kDa
+
+
+          a                     Backbone                                                                                                                         b       Close-up
+
+
+
+
+                                                                                                                                                                                                                                              35 Å
+
+
+
+
+                                                       Reference model
+                                                                          0              1                                2   ≥3
+                                                                                Agent's model, Cα error (Å)
+
+          c                     Example side chains
+
+
+
+
+                                        Chain B · Phe33                               Chain A · Phe62                                                   Chain A · Asn315                                                Chain B · Phe332
+                                          RMSD 0.4 Å                                         RMSD 2.0 Å                                                     RMSD 1.1 Å                                                    RMSD 1.4 Å
+
+
+
+          d                     Score distributions
+
+                                                                                                                                                                                                                                           experts
+                              200                                                                                                                                                                                                          agent
+
+
+
+
+           Residues (count)                                                                   Residues (count)                                                              Residues (count)
+                                                                                                                                                                                               80
+                                                                                                                 40
+
+
+                              100                                                                                                                                                              40
+                                                                                                                 20
+
+
+
+                                0                                                                                 0                                                                             0
+                                    0                     0.5                    1                                    0       1           2             3         ≥4                                0                     0.5                         1
+                                                     Cα lDDT                                                                      Side-chain RMSD (Å)                                                                   Q-score
+
+
+          e                     Performance                                          f            Model statistics                                                                             g        Agent run
+
+                                                Backbone                             ↓ lower is better, ↑ higher is better                    Agent           Experts
+                                                placement
+                                                                                     Clashscore ↓                                              46.1               5.0                          Agent time                                            4.8 h
+                                                                                     MolProbity score ↓                                        3.56              1.69                          Shell commands                                         672
+                                                                                     Ramachandran favoured (%) ↑                               82.2              97.7                          Python scripts written                                 366
+                                                                                     Ramachandran outliers (%) ↓                               2.57              0.00                          Input tokens                                        98.4 M
+
+                               All-atom                                              Rotamer outliers (%) ↓                                    8.62              3.03                          Output tokens                                         734 k
+                              placement                              Geometry
+                                                                                     Bond-length RMSZ                                          0.64              0.76                          API cost                                            $85.64
+                                                                                     Bond-angle RMSZ                                           1.89              1.23
+                                                                                     Q-score ↑                                                0.382             0.432
+                                                                                     Protein residues                                           925               882
+
+                                                 Fit to map
+
+
+
+
+Figure C7: Atomic model built by GPT-6.2 Astra without Coot (PDB 8ORJ, EMD-
+17127). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.8    Atomic Model Building Example: KSR–MEK with CNK–HYP
+
+          GPT-6.2 Astra, without Coot                                                                                                                                                                                          Reward 0.65
+          132 kDa
+
+
+          a                     Backbone                                                                                                      b          Close-up
+
+
+
+
+                                                                                                                                                                                                                                           35 Å
+
+
+
+
+                                               Reference model
+                                                                 0          1             2                           ≥3
+                                                                     Agent's model, Cα error (Å)
+
+          c                     Example side chains
+
+
+
+
+                                        Chain B · Leu129                            Chain D · Phe872                                                     Chain B · Ile58                                               Chain C · Arg179
+                                          RMSD 0.3 Å                                    RMSD 0.3 Å                                                        RMSD 1.4 Å                                                     RMSD 2.1 Å
+
+
+
+          d                     Score distributions
+
+                                                                                                                                                                                                                                          experts
+                                                                                                                                                                                              80                                          agent
+
+
+
+
+           Residues (count)                                                               Residues (count)                                                                 Residues (count)
+                              200
+                                                                                                             60
+
+
+
+                              100                                                                                                                                                             40
+                                                                                                             30
+
+
+
+                                0                                                                             0                                                                                0
+                                    0                   0.5                     1                                 0        1           2             3            ≥4                               0                     0.5                         1
+                                                     Cα lDDT                                                                   Side-chain RMSD (Å)                                                                     Q-score
+
+
+          e                     Performance                                         f         Model statistics                                                                                g        Agent run
+
+                                                 Backbone                           ↓ lower is better, ↑ higher is better                  Agent             Experts
+                                                 placement
+                                                                                    Clashscore ↓                                            45.3                  6.9                         Agent time                                            5.0 h
+                                                                                    MolProbity score ↓                                      3.36                 1.64                         Shell commands                                         717
+                                                                                    Ramachandran favoured (%) ↑                             89.8                 96.2                         Python scripts written                                 288
+                                                                                    Ramachandran outliers (%) ↓                             1.52                 0.00                         Input tokens                                        100.7 M
+
+                               All-atom                                             Rotamer outliers (%) ↓                                  7.72                 0.67                         Output tokens                                         802 k
+                              placement                          Geometry
+                                                                                    Bond-length RMSZ                                        0.76                 0.13                         API cost                                             $90.44
+                                                                                    Bond-angle RMSZ                                         1.38                 0.29
+                                                                                    Q-score ↑                                              0.438                0.472
+                                                                                    Protein residues                                         872                  861
+
+                                                 Fit to map
+
+
+
+
+Figure C8: Atomic model built by GPT-6.2 Astra without Coot (PDB 8BW9, EMD-
+16281). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+C.9    Atomic Model Building Example: EXT1–EXT2
+
+          GPT-6.2 Astra, without Coot                                                                                                                                                                                             Reward 0.73
+          164 kDa
+
+
+          a                     Backbone                                                                                                                     b    Close-up
+
+
+
+
+                                                                                                                                                                                                                                               25 Å
+
+
+
+
+                                                 Reference model
+                                                                     0            1                           2           ≥3
+                                                                         Agent's model, Cα error (Å)
+
+          c                     Example side chains
+
+
+
+
+                                        Chain B · Trp396                              Chain B · Trp556                                                   Chain A · His397                                                 Chain B · Leu152
+                                          RMSD 0.3 Å                                      RMSD 0.1 Å                                                         RMSD 2.0 Å                                                     RMSD 1.1 Å
+
+
+
+          d                     Score distributions
+
+                                                                                                                                                                                                                                             experts
+                                                                                                                                                                                                                                             agent
+
+
+
+
+           Residues (count)                                                                Residues (count)                                                                  Residues (count)
+                              400
+                                                                                                              120                                                                               100
+
+
+
+                              200                                                                              60                                                                                50
+
+
+
+                                0                                                                                 0                                                                               0
+                                    0                      0.5                1                                       0        1           2             3          ≥4                                0                     0.5                         1
+                                                     Cα lDDT                                                                       Side-chain RMSD (Å)                                                                    Q-score
+
+
+          e                     Performance                                           f                Model statistics                                                                          g        Agent run
+
+                                                 Backbone                             ↓ lower is better, ↑ higher is better                    Agent             Experts
+                                                 placement
+                                                                                      Clashscore ↓                                              54.0                12.7                         Agent time                                            5.0 h
+                                                                                      MolProbity score ↓                                        3.53                2.10                         Shell commands                                         696
+                                                                                      Ramachandran favoured (%) ↑                               87.7                92.0                         Python scripts written                                 234
+                                                                                      Ramachandran outliers (%) ↓                               2.08                0.18                         Input tokens                                         99.9 M
+
+                               All-atom                                               Rotamer outliers (%) ↓                                    8.90                0.99                         Output tokens                                         803 k
+                              placement                            Geometry
+                                                                                      Bond-length RMSZ                                          0.35                0.10                         API cost                                             $91.37
+                                                                                      Bond-angle RMSZ                                           0.82                0.30
+                                                                                      Q-score ↑                                                0.480               0.505
+                                                                                      Protein residues                                         1,276               1,146
+
+                                                 Fit to map
+
+
+
+
+Figure C9: Atomic model built by GPT-6.2 Astra without Coot (PDB 7ZAY, EMD-
+14582). a, The agent’s model, coloured by Cα error, over the reference model (pink). b, Close-up
+of the region circled in a. c, Example side chains in the reference map, with side-chain RMSD. d,
+Per-residue distributions of Cα lDDT, side-chain RMSD and Q-score. e, Performance breakdown.
+f, Model statistics, agent against reference. g, Statistics from the agent’s run.
+

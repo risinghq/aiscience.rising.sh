@@ -68,6 +68,7 @@
 - {name: GPT-5.2 Pro, kind: model, affiliations: [OpenAI]}
 - {name: Claude Mythos 5, kind: model, affiliations: [Anthropic]}
 - {name: Claude Fable 5.2, kind: model, affiliations: [Anthropic]}
+- {name: Claude, kind: model, affiliations: [Anthropic]}
 
 # People
 - {name: Demis Hassabis, kind: person, affiliations: [Google DeepMind, Isomorphic Labs]}
@@ -217,3 +218,10 @@
 - {name: Roland Bauerschmidt, kind: person}
 - {name: Ethan Sussman, kind: person}
 - {name: Paul Nurse, kind: person, affiliations: [Francis Crick Institute]}
+- {name: Joshua Wolk, kind: person}
+- {name: Will DePue, kind: person}
+- {name: Luke Farritor, kind: person}
+- {name: Nolan Koblischke, kind: person}
+- {name: Adel Javanmard, kind: person, affiliations: [Google]}
+- {name: Vahab Mirrokni, kind: person, affiliations: [Google]}
+- {name: David Woodruff, kind: person, affiliations: [Google]}

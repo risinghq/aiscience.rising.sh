@@ -1,0 +1,18 @@
+title: Google's proof of the symmetric q-stability conjecture
+fields: [math]
+summary: Google authors report that Gemini 4 helped prove a conjecture about noisy yes-or-no functions, with a very large Lean proof. The checks so far are their own.
+entries:
+  - date: 2026-12-09
+    title: Google releases a 1.78-billion-line Lean proof built with Gemini 4
+    kind: result
+    status: claimed
+    summary: |-
+      Adel Javanmard, Vahab Mirrokni and David Woodruff posted a proof of the symmetric q-stability conjecture for exponents from 1/2 to 9. The conjecture says that when noise corrupts the input of a balanced yes-or-no function, copying a single input bit is optimal by a certain measure. The range includes the balanced case of the Courtade–Kumar inequality.
+
+      The authors say they directed the research, and Gemini 4 agents helped find the proof, write the checking code and formalize it. Google Research released the Lean proof on December 9. It has 1.78 billion lines, mostly machine-generated numerical certificates.
+
+      The release reports a clean rebuild that passed 30 separate checking runs. Loading the whole proof in one process needs more than 220 GiB of memory, so the final assembly was checked in pieces. The authors say they inspected the formal statements themselves. No outside check is reported yet.
+    who: [Google, Google Research, Gemini 4, Adel Javanmard, Vahab Mirrokni, David Woodruff]
+    sources:
+      - {url: "https://arxiv.org/pdf/2612.11578", outlet: arXiv, date: 2026-12-07, role: primary, checked: read}
+      - {url: "https://github.com/google-research/symmetric-q-stability-lean", outlet: GitHub, date: 2026-12-09, role: primary, checked: read}

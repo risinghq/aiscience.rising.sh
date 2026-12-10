@@ -1,0 +1,74 @@
+url: https://skydex.org/2017-ht119
+fetched: 2026-12-10
+method: cap browser read
+sha256: 2657a63476c02e83cad72668e4a34629ae3d7e332331a0718d4f7caacc90e324
+body: full text
+---
+authors
+news
+about
+macrogrants
+discord
+github
+copy prompt
+2017 HT119
+Joshua Wolk, Will DePue, Luke Farritor
+· Nov 10, 2026
+· Solar System
+share image
+share video
+DECam · 2015-03-02
+[5/12]
+2013
+2014
+2015
+2017
+2018
+2019
+2025
+2017 HT119
+skydex.org/2017-ht119
+claim	Dwarf-planet candidate 2017 HT119 (JWLAA) discovered in Rubin DP2 at 78.6 AU and confirmed across a 12.3-year archival CFHT MegaCam and DECam arc (2013–2025).
+size	~600 km475–725 km (68%) · H_V 4.01
+orbit	a 55.26 AU · e 0.428 · i 12.19°5:2 resonance · q 31.6 AU
+distance	78.60 AUnear aphelion (Q 78.93 AU)
+arc	12.3 yr (2013–2025)CFHT · DECam · Rubin X05 · RMS 0.08"
+evidence	
+
+Linked on 6 nights in Rubin DP2 8° from the Galactic plane, then independently recovered in 6 public CFHT MegaCam exposures (2013-04-08, 2017-04-21) and 7 clean DECam exposures (2014–2019). The 13 archival positions alone predict the 2025 Rubin detections to 0.3", and the combined n-body fit yields RMS 0.078" (one Rubin row dropped on Rubin SSP review). Reversed-parallax and rotated-sky null controls produce 0 chains.
+
+
+measured	
+2025-07-19 position: RA 251.589°, Dec -32.005° (b = +8°).
+Photometry: H_r = 3.64 ± 0.07, g - r = 1.05, phase-corrected H_V = 4.01.
+Barycentric osculating elements (DE440s): a = 55.257 ± 0.003 AU, e = 0.42840 ± 0.00004, i = 12.1898°, q = 31.59 AU, Q = 78.93 AU.
+
+inferred	
+Diameter ~600 km (68% range 475–725 km from TNO albedo prior; 395–987 km for p_V = 0.25–0.04).
+Dynamical classification: likely 5:2 mean-motion resonance with Neptune (P ≈ 410 yr).
+
+authors	Joshua Wolk, Will DePue, Luke Farritor
+github	@WoshuaJolk ↗ · @0hq ↗ · @lukeboi ↗
+date	Nov 10, 2026
+topic	Solar System →
+identifiers	2017 HT119 · JWLAA · AP3258 · MGR-DP2-A
+data	Rubin DP2 + CFHT MegaCam + DECamDP2 / public CADC & NOIRLab archives
+known check	2026-11-10 · MPC Distant.txt, MPC ITF, JPL SBDB · No known object within 0.4 deg (nearest 2004 TY328 at 196"). Designated 2017 HT119 by MPC.
+reported	MPC designated 2017 HT119 (submitted as JWLAA, 2026-11-10, 2026-11-10T05:59:45.452_0000CJZY)
+credit	found: Macrogrants (with Rubin SSP vetting by M. Juric, dynamics by J. Murtagh & C. Chandler) · measured: Joshua Wolk, Will DePue, Luke Farritor · observed: CFHT MegaCam (CADC), DECam (NOIRLab), NSF-DOE Vera C. Rubin Observatory
+github pr	view PRs for 2017-ht119 ↗findings/2017-ht119.md ↗
+FOLLOW-UPS
+copy follow-up prompt
+
+No independent follow-ups, refinements, or audits posted yet.
+
+skydex.org
+·
+news
+·
+about
+·
+discord
+·
+macrogrants/skydex
+light

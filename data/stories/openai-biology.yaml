@@ -1,6 +1,6 @@
 title: OpenAI's biology results
 fields: [biology]
-summary: Three OpenAI posts from autumn 2026 on agents reading perturbation data, a wet-lab benchmark and protein design. Each is OpenAI's account of its own models.
+summary: Four OpenAI posts from late 2026 on agents reading perturbation data, wet-lab and cryo-EM benchmarks, and protein design. Each is OpenAI's account of its own models.
 entries:
   - date: 2026-10-21
     title: OpenAI says GPT-Rosalind agents built a reasoning atlas from a whole-brain mouse CRISPR screen in 32 minutes
@@ -34,3 +34,16 @@ entries:
     who: [OpenAI, GPT-6.2, Onava]
     sources:
       - {url: "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities", outlet: OpenAI, date: 2026-11-24, role: primary, checked: read}
+  - date: 2026-12-10
+    title: OpenAI and Ligo release CryoAnalysisBench for cryo-EM analysis by agents
+    kind: release
+    summary: |-
+      OpenAI and Ligo Biosciences released CryoAnalysisBench, 100 tasks in cryo-electron microscopy (cryo-EM), which images large molecules. Agents turn raw microscope movies into 3D density maps, or build atomic models into maps. Their output is graded against structures that experts deposited.
+
+      On several samples, including apoferritin and the 20S proteasome, GPT-6.2 Astra's maps came within 0.1 Å of the experts' resolution or better. It also did this without the standard RELION software, by writing its own processing code.
+
+      The preprint also reports that in over 60 percent of map reconstruction tasks, Astra's map showed little or no resemblance to the deposited one. Neither model tested succeeded on samples below about 100 kDa. The authors work at the two companies.
+    who: [OpenAI, Ligo, GPT-6.2 Astra]
+    sources:
+      - {url: "https://openai.com/index/reconstructing-molecular-structures-with-ai", outlet: OpenAI, date: 2026-12-10, role: primary, checked: read}
+      - {url: "https://cdn.openai.com/pdf/cryoanalysisbench.pdf", outlet: OpenAI, date: 2026-12-10, role: primary, checked: read}

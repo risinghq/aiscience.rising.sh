@@ -1,0 +1,133 @@
+url: https://github.com/harmonic-ai/IMO2025
+fetched: 2026-12-10
+method: cap browser read
+sha256: 0fa27a887f26223bede7c15c6e7b89a28000c703dfe2f5d8c63d803aa562807e
+body: full text
+---
+Skip to content
+harmonic-ai
+IMO2025
+Type / to search
+Repository navigation
+Code
+Pull requests
+Actions
+Security and quality
+Insights
+IMO2025
+Public
+Watch
+2
+ (2)
+Fork8
+ (8)
+Star73
+ (73)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+lawrence-harmonic
+fix root imports and add P6 statement
+72b6240
+ · 
+History
+4 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+.github/workflows
+	
+as prophecy foretold
+	
+
+
+HarmonicLean
+	
+fix root imports and add P6 statement
+	
+
+
+.gitignore
+	
+as prophecy foretold
+	
+
+
+HarmonicLean.lean
+	
+fix root imports and add P6 statement
+	
+
+
+README.md
+	
+Update README.md
+	
+
+
+lake-manifest.json
+	
+as prophecy foretold
+	
+
+
+lakefile.toml
+	
+as prophecy foretold
+	
+
+
+lean-toolchain
+	
+as prophecy foretold
+	
+Repository files navigation
+README
+Harmonic's IMO 2025 Results
+
+Harmonic's model Aristotle achieved gold medal performance, solving 5 problems. This repository contains the lean statement files and proofs for Problems 1-5.
+
+About
+No description, website, or topics provided.
+Resources
+Readme
+Activity
+Custom properties
+Stars
+73 stars
+Watchers
+2 watching
+Forks
+8 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+3
+ (3)
+lawrence-harmonicLawrence Wu
+m-harmonic
+yury-harmonicYury Kudryashov
+Languages
+Lean
+100%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

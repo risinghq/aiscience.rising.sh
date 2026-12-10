@@ -30,3 +30,16 @@ entries:
     sources:
       - {url: "https://github.com/yang-mills-group/submissions/raw/main/docs/assessments/november-4-assessment.pdf", outlet: "Yang–Mills shepherding committee (November assessment)", date: 2026-11-25, role: primary, checked: read}
       - {url: "https://github.com/yang-mills-group/YM", outlet: "GitHub (yang-mills-group/YM)", date: 2026-11-25, role: primary, checked: read}
+  - date: 2026-12-09
+    title: Physicists launch open projects to translate and independently check AI Yang–Mills and sigma-model proofs
+    kind: result
+    status: ongoing
+    summary: In its 25 November fourth statement, the Yang–Mills shepherding committee ended its policy of holding materials before release, publishing all remaining OpenAI submissions (informal manuscripts, massive QCD and chiral SU(5)) as unassessed while noting that OpenAI's initial formal theorem was slightly too weak and earlier work was not properly credited. Following the November release of about one million lines of Lean, Scott Armstrong used AI agents to produce a 278-page natural-language draft on GitHub, and Martin Hairer started a crowd-sourced project to turn it into a human-readable monograph, noting that a full build, axiom audit and line-by-line mathematical audit remain outstanding. Maria Stella Adamo, Wojciech Dybalski, Kasia Rejzner and Yoh Tanimoto launched an independent GitHub project using commercially available models (Claude Opus 5.5, ChatGPT-6.1 Sol and GPT-6 Pro) on the small-field renormalization flow of four-dimensional Yang–Mills theory in a box without big-lab internal models. Quanta Magazine reports on 9 December that Ethan Sussman and Levent Alpöge posted their own 1,400-page Claude-assisted Yang–Mills proof on 9 November and a Lean version on 20 November, that John Imbrie called OpenAI's short-distance construction a "huge accomplishment" and its long-distance step a "cop-out", and that Roland Bauerschmidt organized an open group on GitHub to digest five October OpenAI preprints on a mass gap in the two-dimensional O(3) nonlinear sigma model, only the first of which has a Lean formalization.
+    who: [Yang–Mills shepherding committee, OpenAI, Scott Armstrong, Martin Hairer, Wojciech Dybalski, Kasia Rejzner, Roland Bauerschmidt, Ethan Sussman, Levent Alpöge]
+    sources:
+      - {url: "https://www.kitp.ucsb.edu/sites/default/files/4th-Statement-About-Quantum-YangMills-Theory_Nov-25.pdf", outlet: "Yang–Mills shepherding committee (4th statement)", date: 2026-11-25, role: primary, checked: read}
+      - {url: "https://github.com/scottnarmstrong/yang-mills-informalization", outlet: "GitHub (scottnarmstrong/yang-mills-informalization)", role: primary, checked: read}
+      - {url: "https://github.com/hairer/humanise-yang-mills", outlet: "GitHub (hairer/humanise-yang-mills)", role: primary, checked: read}
+      - {url: "https://github.com/Mathematical-QFT/YM-UV-Regularity", outlet: "GitHub (Mathematical-QFT/YM-UV-Regularity)", role: primary, checked: read}
+      - {url: "https://github.com/bauerscr/nlsm", outlet: "GitHub (bauerscr/nlsm)", role: primary, checked: read}
+      - {url: "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/", outlet: Quanta Magazine, date: 2026-12-09, role: press, checked: read}

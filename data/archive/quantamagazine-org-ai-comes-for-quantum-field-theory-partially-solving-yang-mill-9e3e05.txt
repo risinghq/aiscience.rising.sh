@@ -1,0 +1,5 @@
+url: https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/
+fetched: 2026-12-10
+method: cap browser read
+sha256: 62ebdb900715bafd3a6dc9ad9bc4d31cdf30b8323d903d87fac0a81dd003e29c
+body: withheld, press text is copyrighted

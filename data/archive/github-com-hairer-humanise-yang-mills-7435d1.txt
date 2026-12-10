@@ -1,0 +1,213 @@
+url: https://github.com/hairer/humanise-yang-mills
+fetched: 2026-12-10
+method: cap browser read
+sha256: cdf457840f524a2dfd42ca61634227686dfab9be8164e963c3c96dd5f8f702d6
+body: full text
+---
+Skip to content
+hairer
+humanise-yang-mills
+Type / to search
+Repository navigation
+Code
+Issues
+1
+ (1)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+humanise-yang-mills
+Public
+Watch
+1
+ (1)
+Fork10
+ (10)
+Star18
+ (18)
+main
+2 Branches
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+hairer
+Merge pull request #509 from hairer/editorial/ch4-density-publication
+bd402a7
+ · 
+History
+1,089 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+.github
+	
+CI: also install texlive-fonts-recommended (rsfs fonts for mathrsfs)
+	
+
+
+Bots
+	
+Review of #477 terminology revision: math preservation (refs #479)
+	
+
+
+Lean
+	
+chore(source): import OpenAI Yang-Mills formalisation
+	
+
+
+blueprint
+	
+Merge pull request #481 from ADB991/claude/issue-479-81c1
+	
+
+
+docs
+	
+workflow: write in LaTeX and allow contributor self-claims
+	
+
+
+manuscript
+	
+Refresh Booklet I and the delivery record for the Chapter 4 revision
+	
+
+
+scripts
+	
+workflow: write in LaTeX and allow contributor self-claims
+	
+
+
+source
+	
+Merge pull request #78 from schmittj/claude/issue-37-comparator
+	
+
+
+templates
+	
+Fix CI after removing main.tex, preamble.tex and pilots/
+	
+
+
+tests
+	
+workflow: write in LaTeX and allow contributor self-claims
+	
+
+
+.gitignore
+	
+workflow: write in LaTeX and allow contributor self-claims
+	
+
+
+AGENTS.md
+	
+workflow: write in LaTeX and allow contributor self-claims
+	
+
+
+CONTRIBUTING.md
+	
+Point readers and contributors to the authoritative v3 manuscript
+	
+
+
+LICENSE
+	
+docs: license project material under CC BY 4.0
+	
+
+
+README.md
+	
+Update README.md
+	
+Repository files navigation
+README
+Contributing
+CC-BY-4.0 license
+Humanise Yang-Mills
+
+This project coordinates a crowd-sourced effort to turn the announced Lean formalisation of four-dimensional Yang–Mills theory into a human-readable proof. The intended result is a research monograph giving detailed proofs of the argument, with statements and reasoning traceable to a fixed version of the formalisation. Existing mathematical results should be found and cited wherever applicable. Authors explain their application and prove any additional steps or variants; standard machinery implemented in Lean need not be reproved in the monograph.
+
+The current authoritative manuscript is HumanizeYM_v3. The monograph PDF opens with the main theorem and a guide to its proof.
+
+At this stage, the overall structure of the document is frozen. Anyone is still welcome to contribute PRs with improvements to the exposition or to the proof itself.
+
+Lean source and dependency mapping. The source is pinned to revision 3456e5e75cf8d4cd558955a5c7638fba2d68f464. The 17 audited release roots and a first-pass mathematical decomposition are recorded in the source audit, proof outline, and provisional unit plan. A full build, axiom audit, and line-by-line mathematical audit are still outstanding.
+
+Repository map
+Path	Purpose
+Lean/	The upstream formalisation, preserved at a fixed revision
+source/	Source provenance, build instructions, and audit evidence
+blueprint/	Interfaces, literature notes, source correspondence, and review records
+manuscript/HumanizeYM_v3/	Current authoritative manuscript, LaTeX sources and compiled PDF
+Bots/	Durable discoveries and handoffs for future sessions
+templates/	Proof unit and review templates
+docs/	Contributor, coordinator, and mathematical review guidance
+scripts/	Small structural checks, with no third-party Python dependencies
+
+The Lean source, proof map, and English exposition have separate roles. Passing Lean checks does not establish that an English argument accurately describes the formal theorem; that correspondence requires review. See Lean's proof validation guidance.
+
+Prior dependency mapping
+
+The initial source clustering and much of the navigation data used by this repository come from Scott Armstrong's Yang-Mills informalization project. That project supplies the same-revision theorem restatement, 32-unit source map, declaration ownership table, selected statements, glossary, and work-item catalog. This repository's first-pass monograph outline adapts that work into proposed mathematical proof units; it does not claim the underlying mapping as original. See the pinned attribution and methodological limits.
+
+Licence
+
+Except where another notice applies, original material in this repository is licensed under the Creative Commons Attribution 4.0 International licence. The imported formalisation under Lean/ retains its separate upstream licence and other notices; the root licence does not relicense that third-party material.
+
+About
+
+Turn the 4D YM Lean proof into a human-readable proof
+
+Resources
+Readme
+CC-BY-4.0 license
+Contributing
+Contributing
+Activity
+Stars
+18 stars
+Watchers
+1 watching
+Forks
+10 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+8
+ (8)
+Languages
+Lean
+89.8%
+TeX
+10%
+Other
+0.2%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

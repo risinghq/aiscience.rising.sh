@@ -1,0 +1,15 @@
+title: Lanyon AI publishes Lean-verified physics solvers
+fields: [physics, math]
+summary: A startup says its neurosymbolic system generates C simulation solvers together with Lean 4 correctness proofs for standard physics equations.
+entries:
+  - date: 2026-07
+    title: Lanyon AI emerges from stealth and releases Lean-verified PDE solver repositories
+    kind: release
+    status: claimed
+    summary: Lanyon AI, founded by Jonathan Gorard, Ammar Hakim and Jimmy Juno, came out of stealth in July 2026 describing Lanyon, a neurosymbolic system that compiles a formal specification into both numerical C simulation code and Lean 4 proofs of correctness. Between July and August 2026 the company published seven public GitHub repositories of C solvers and Lean 4 proofs for standard partial differential equations in physics, covering advection-diffusion, Burgers' equation, Maxwell's equations, general relativistic Maxwell equations, the electrostatic Vlasov equation, compressible Euler fluid dynamics and ideal magnetohydrodynamics. Its Maxwell repository reports 15,209 lines of Lean 4 and 8,516 lines of C generated in about 130 seconds, and its ideal magnetohydrodynamics repository reports 49,317 lines of Lean 4 and 31,964 lines of C generated in about 434 seconds. The Lean proofs were not independently checked here, and the public benchmark scores promised in the July launch post have not been published on the site.
+    who: [Lanyon AI, Jonathan Gorard, Ammar Hakim, Jimmy Juno]
+    sources:
+      - {url: "https://lanyon.ai/blog/welcome/", outlet: Lanyon AI, date: 2026-07, role: primary, checked: read}
+      - {url: "https://lanyon.ai/company/", outlet: Lanyon AI, role: primary, checked: read}
+      - {url: "https://github.com/lanyonai/MaxwellEquations", outlet: "GitHub (lanyonai/MaxwellEquations)", date: 2026-07-20, role: primary, checked: read}
+      - {url: "https://github.com/lanyonai/IdealMHD", outlet: "GitHub (lanyonai/IdealMHD)", date: 2026-08-27, role: primary, checked: read}

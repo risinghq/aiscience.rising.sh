@@ -1,0 +1,300 @@
+url: https://github.com/lanyonai/MaxwellEquations
+fetched: 2026-12-10
+method: cap browser read
+sha256: c685fa55dcc2c3fb37856b82683abf3ae857d344984a16640dd28c58526d0fbc
+body: full text
+---
+Skip to content
+lanyonai
+MaxwellEquations
+Type / to search
+Repository navigation
+Code
+Issues
+2
+ (2)
+Pull requests
+Actions
+Projects
+Security and quality
+Insights
+MaxwellEquations
+Public
+Watch
+1
+ (1)
+Fork7
+ (7)
+Star60
+ (60)
+main
+1 Branch
+0 Tags
+t
+T
+Add file
+Add file
+Code
+Latest commit
+JonathanGorard
+Pushing formally verified C implementations, Lean proofs of correctne…
+801558f
+ · 
+History
+2 Commits
+Folders and files
+Name	Last commit message	Last commit date
+
+implementations
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+proofs
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+screencaps
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+specifications
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+.gitattributes
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+EM-pulse-ez_snapshots.png
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+
+
+LICENSE
+	
+Initial commit
+	
+
+
+README.md
+	
+Pushing formally verified C implementations, Lean proofs of correctne…
+	
+Repository files navigation
+README
+MIT license
+Maxwell's Equations for Electrodynamics with Lanyon
+Highlights
+End-to-end formally verified solvers for the Maxwell equations and perfectly hyperbolic Maxwell equations (with electric and magnetic divergence error correction), in 1D, 2D, and 3D.
+Took ~130 seconds for Lanyon to generate everything.
+~18 seconds for the Maxwell equations in 1D, ~23 seconds for the Maxwell equations in 2D, ~25 seconds for the Maxwell equations in 3D, ~12 seconds for the perfectly hyperbolic Maxwell equations in 1D, ~23 seconds for the perfectly hyperbolic Maxwell equations in 2D, ~29 seconds for the perfectly hyperbolic Maxwell equations in 3D.
+Real-time screen captures are shown in /screencaps.
+15,209 lines of Lean 4 code to prove end-to-end correctness properties.
+1,187 for the Maxwell equations in 1D, 2,192 for the Maxwell equations in 2D, 3,259 for the Maxwell equations in 3D, 1,519 for the perfectly hyperbolic Maxwell equations in 1D, 2,833 for the perfectly hyperbolic Maxwell equations in 2D, and 4,219 for the perfectly hyperbolic Maxwell equations in 3D.
+270 total definitions and 156 total theorems.
+8,516 lines of formally verified C code.
+728 for the Maxwell equations in 1D, 1,276 for the Maxwell equations in 2D, 1,862 for the Maxwell equations in 3D, 866 for the perfectly hyperbolic Maxwell equations in 1D, 1,536 for the perfectly hyperbolic Maxwell equations in 2D, and 2,248 for the perfectly hyperbolic Maxwell equations in 3D.
+Further Details
+
+The Maxwell equations of electromagnetism combine a pair of hyperbolic evolution equations:
+
+𝜕
+𝐵
+𝜕
+𝑡
++
+∇
+×
+𝐸
+=
+0
+
+𝜀
+0
+𝜇
+0
+𝜕
+𝐸
+𝜕
+𝑡
+−
+∇
+×
+𝐵
+=
+−
+𝜇
+0
+𝐽
+
+with a pair of elliptic divergence constraints:
+
+∇
+⋅
+𝐸
+=
+𝜌
+𝑐
+𝜀
+0
+
+∇
+⋅
+𝐵
+=
+0
+
+for electric field 
+𝐸
+, magnetic field 
+𝐵
+, permittivity and permeability of free space 
+𝜀
+0
+ and 
+𝜇
+0
+ respectively, current density 
+𝐽
+, and charge density 
+𝜌
+𝑐
+.
+
+The extension to the perfectly hyperbolic Maxwell equations introduces the auxiliary scalar fields 
+𝜓
+ and 
+𝜙
+, governed by error propagation speeds 
+𝛾
+ and 
+𝜒
+, respectively, to obtain the new pair of hyperbolic evolution equations:
+
+𝜕
+𝐵
+𝜕
+𝑡
++
+∇
+×
+𝐸
++
+𝛾
+∇
+𝜓
+=
+0
+
+𝜀
+0
+𝜇
+0
+𝜕
+𝐸
+𝜕
+𝑡
+−
+∇
+×
+𝐵
++
+𝜒
+∇
+𝜙
+=
+−
+𝜇
+0
+𝐽
+
+and a new pair of elliptic divergence constraints:
+
+1
+𝜒
+𝜕
+𝜙
+𝜕
+𝑡
++
+∇
+⋅
+𝐸
+=
+𝜌
+𝑐
+𝜀
+0
+
+𝜀
+0
+𝜇
+0
+𝛾
+𝜕
+𝜓
+𝜕
+𝑡
++
+∇
+⋅
+𝐵
+=
+0
+
+For full details of the equations, the numerical methods used for solving them, and the specific prompts used within Lanyon for running simulations, see our technical deep dive on the Maxwell equations of electromagnetism.
+
+About
+
+End-to-end formally verified solvers for the Maxwell and perfectly hyperbolic Maxwell equations in 1D, 2D, and 3D.
+
+Resources
+Readme
+MIT license
+Activity
+Custom properties
+Stars
+60 stars
+Watchers
+1 watching
+Forks
+7 forks
+Report repository
+Releases
+No releases published
+Packages
+No packages published
+Contributors
+1
+ (1)
+JonathanGorard
+Languages
+Lean
+55.4%
+C
+37.6%
+Racket
+7%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

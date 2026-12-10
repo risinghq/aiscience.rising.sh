@@ -1,0 +1,13 @@
+title: FormalGen verifies physical mechanism designs in Lean
+fields: [materials, physics]
+summary: An MIT multi-agent system formalizes published physical mechanisms in Lean 4, mutates them into candidate material designs and tests predictions by simulation.
+entries:
+  - date: 2026-11-30
+    title: MIT researchers report FormalGen, verifying composed materials mechanisms in Lean
+    kind: result
+    status: claimed
+    summary: Lee Marom and Markus J. Buehler at MIT posted a preprint describing FormalGen, a multi-agent system built on OpenAI's GPT-6 Astra. It translates physical mechanisms from 2,225 published papers into formal mathematical models, mutates them into new designs, checks their claims in Lean 4 with Mathlib, and tests accepted designs with finite-element simulations in CalculiX and JAX. Across 32 formalized mechanisms, screening connections by physical interfaces and allowed domains found 100 verified direct connections after testing 97% fewer candidates than ranking by graph links alone (rank 455 against 15,166). Growing the registry from 8 to 32 mechanisms increased individual law proofs roughly fourfold (median 58 to 234), while Lean-checked two-mechanism chains built by reusing those proofs grew 27-fold (median 175 to 4,766). In a user-guided design coupling sunflower phototropism to bamboo graded-wall mechanics, bending reorients wall fibers and predicts a 2.46-fold rise in flexural rigidity between 53-degree and aligned fiber orientations; simulations gave 2.45-fold, while a bonded-strip simulation stopped at 16 to 18 degrees when the matrix exceeded its strength limit, and no physical prototype was built. The researcher set aside one Lean-verified candidate, another Lean-verified candidate failed simulation before agents changed its wall law on the fourth pass, and only 8 of 21 complete mechanism runs needed no supervisory edits to code, records or proofs. The preprint is not peer reviewed.
+    who: [FormalGen, Lee Marom, Markus J. Buehler, MIT, GPT-6 Astra]
+    sources:
+      - {url: "https://arxiv.org/abs/2611.41809", outlet: arXiv, date: 2026-11-30, role: primary, checked: read}
+      - {url: "https://github.com/lamm-mit/FormalGen", outlet: "GitHub (lamm-mit/FormalGen)", role: primary, checked: read}

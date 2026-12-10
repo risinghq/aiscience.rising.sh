@@ -3,6 +3,7 @@ export const KINDS = ["claim", "result", "release", "tool", "critique", "policy"
 export const STATUSES = ["claimed", "confirmed", "disputed", "retracted", "ongoing", "unclear"] as const;
 export const ROLES = ["primary", "press", "social"] as const;
 export const CHECKED = ["read", "partial"] as const;
+export const MAX_PARAGRAPH_WORDS = 90;
 
 export type Source = {
   url: string;
@@ -57,6 +58,19 @@ export function validateStory(file: string, story: any): string[] {
     if (typeof e?.date !== "string" || !DATE.test(e.date)) errors.push(`${where}: date must be YYYY-MM or YYYY-MM-DD`);
     text(errors, where, "title", e?.title);
     text(errors, where, "summary", e?.summary);
+    if (typeof e?.summary === "string" && e.summary.trim() !== "") {
+      e.summary
+        .trim()
+        .split(/\n\s*\n/)
+        .forEach((para: string, p: number) => {
+          const words = para.trim().split(/\s+/).filter(Boolean).length;
+          if (words > MAX_PARAGRAPH_WORDS) {
+            errors.push(
+              `${where}: summary paragraph ${p + 1} has ${words} words (max ${MAX_PARAGRAPH_WORDS}); split into shorter paragraphs`,
+            );
+          }
+        });
+    }
     oneOf(errors, where, "kind", e?.kind, KINDS);
     if (e?.status !== undefined) oneOf(errors, where, "status", e.status, STATUSES);
     if (!Array.isArray(e?.who) || e.who.length === 0) errors.push(`${where}: who must be a non-empty list`);

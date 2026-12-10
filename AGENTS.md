@@ -14,3 +14,5 @@ A reader outside the field reads a summary. Write for that reader.
   tarball".
 - Explain a specialist term once in plain words, or add it to the glossary.
 - Keep a number only when it carries the claim.
+- Order an entry from what happened and who did it, to the result or mechanism, to how it was checked and what followed.
+- Keep each paragraph under 90 words (`bun run check` enforces this). Split longer summaries into short paragraphs using YAML `|-` with blank lines between them.

@@ -4,7 +4,12 @@ This repository is data plus the code that validates it. The website that shows
 the data is
 [`sites/aiscience.rising.sh`](https://github.com/risinghq/rising.sh/tree/master/sites/aiscience.rising.sh)
 in the rising.sh repository. That repository mounts this one at
-`sites/aiscience.rising.sh/data` as a git submodule.
+`sites/aiscience.rising.sh/data` as a git submodule, and its deploy builds this
+repository's master. Any push to master runs
+[`publish.yml`](../.github/workflows/publish.yml), which starts that deploy with
+a token from the `rising-publish` GitHub App. The org variable
+`PUBLISH_CLIENT_ID` and the org secret `PUBLISH_APP_KEY` hold the app's client
+id and private key.
 
 ## The path of a check
 
